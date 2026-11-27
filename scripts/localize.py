@@ -95,8 +95,14 @@ def extract_keys():
     if result.returncode != 0:
         sys.stderr.write(result.stdout[-4000:] + result.stderr[-4000:])
         sys.exit("✗ Extraction build failed")
-    keys = {}
-    for path in glob.glob(os.path.join(strings_dir, "**", "*.stringsdata"), recursive=True):
+    # Where the data lands depends on SwiftPM's build system: the older one
+    # honors the path above, the one that came with Xcode 27 ignores it and
+    # writes next to its object files. Of two files for the same source, the
+    # newer one counts.
+    paths = glob.glob(os.path.join(strings_dir, "**", "*.stringsdata"), recursive=True)
+    paths += glob.glob(os.path.join(SCRATCH, "out", "**", "*.stringsdata"), recursive=True)
+    newest = {}
+    for path in paths:
         data = json.load(open(path, encoding="utf-8"))
         source = data.get("source", "")
         if not os.path.realpath(source).startswith(os.path.realpath(SOURCES)):
@@ -104,11 +110,19 @@ def extract_keys():
         if not os.path.exists(source):
             os.remove(path)  # the file was deleted or renamed
             continue
+        modified = os.path.getmtime(path)
+        if source not in newest or modified > newest[source][0]:
+            newest[source] = (modified, data)
+    keys = {}
+    for source, (_, data) in sorted(newest.items()):
         for table, entries in data.get("tables", {}).items():
             if table != "Localizable":
                 sys.exit(f"✗ {source}: strings must use L(…), not table {table!r}")
             for entry in entries:
                 keys.setdefault(entry["key"], entry.get("comment") or "")
+    if not keys:
+        # An empty result would wipe the catalog and every compiled language.
+        sys.exit("✗ The extraction found no strings: the build wrote no .stringsdata where this script looks. Nothing was changed.")
     return keys
 
 
