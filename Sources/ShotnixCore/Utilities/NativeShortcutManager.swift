@@ -15,6 +15,10 @@ enum NativeShortcutManager {
     // Set when the user picks "Don't Ask Again" — suppresses the conflict prompt
     // until they opt back in via restoreNativeShortcuts().
     private static let declinedPromptKey = "declinedNativeShortcutsPrompt"
+    // Set once the person has answered the prompt for the conflict that's
+    // there now, whatever the answer. Cleared when the conflict is gone, so a
+    // later one (macOS's shortcuts turned on again) is asked about once more.
+    private static let answeredConflictKey = "answeredNativeShortcutsConflict"
     private static let appID = "com.apple.symbolichotkeys"
     private static let hotkeysKey = "AppleSymbolicHotKeys"
     private static let screenshotHotkeyParameters: [Int: [Int]] = [
@@ -24,6 +28,18 @@ enum NativeShortcutManager {
         31: [52, 21, 1_441_792],
         184: [53, 23, 1_179_648]
     ]
+
+    /// What the prompt needs to know and do. Tests put their own answers here.
+    struct Environment {
+        var conflict: @MainActor () -> Bool = { NativeShortcutManager.nativeShortcutsEnabled }
+        var disable: @MainActor () -> Bool = { NativeShortcutManager.disableNativeShortcuts() }
+        var present: @MainActor (NSAlert, @escaping @MainActor (NSApplication.ModalResponse) -> Void) -> Void = { alert, completion in
+            UnattendedAlert.show(alert, completion: completion)
+        }
+        var openKeyboardSettings: @MainActor () -> Void = { NativeShortcutManager.openKeyboardSettings() }
+        var showToast: @MainActor (String) -> Void = { ToastWindow.show(message: $0) }
+    }
+    @MainActor static var environment = Environment()
 
     /// Returns true if any native screenshot shortcuts are still enabled.
     static var nativeShortcutsEnabled: Bool {
@@ -51,12 +67,19 @@ enum NativeShortcutManager {
 
     /// Re-enables Apple's native screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) —
     /// an escape hatch for users who want the system shortcuts back.
-    /// Also clears the "Don't Ask Again" flag so the conflict prompt can reappear.
+    /// That is their answer about the conflict it brings back: the next
+    /// launch doesn't ask them to turn the shortcuts off again.
     @discardableResult
     static func restoreNativeShortcuts() -> Bool {
-        UserDefaults.standard.removeObject(forKey: declinedPromptKey)
-        UserDefaults.standard.removeObject(forKey: promptKey)
-        return setNativeShortcuts(enabled: true) && nativeShortcutsEnabled
+        let restored = setNativeShortcuts(enabled: true) && nativeShortcutsEnabled
+        if restored { noteRestoredByChoice() }
+        return restored
+    }
+
+    /// Apple's shortcuts are back on because the person asked for it.
+    static func noteRestoredByChoice() {
+        Settings.defaults.removeObject(forKey: promptKey)
+        Settings.defaults.set(true, forKey: answeredConflictKey)
     }
 
     private static func setNativeShortcuts(enabled: Bool) -> Bool {
@@ -78,21 +101,28 @@ enum NativeShortcutManager {
         return cfWrite || currentHostWrite
     }
 
-    /// Shows a dialog offering to disable conflicting native shortcuts.
-    /// Suppressed once the user picks "Don't Ask Again" (tracked via UserDefaults)
-    /// until they opt back in via restoreNativeShortcuts().
+    /// At launch: asks once about a conflict with Apple's shortcuts, as an
+    /// alert that waits without blocking Shotnix (see `UnattendedAlert`).
+    ///
+    /// It used to ask at every launch until "Don't Ask Again", restarts after
+    /// an update included, which kept turning up for people who keep Apple's
+    /// shortcuts on purpose. Now any answer settles the conflict that's there;
+    /// the menu's Health section goes on showing it. A conflict that goes away
+    /// and comes back later is asked about once more, unless "Don't Ask Again".
     @MainActor
     static func promptIfNeeded(onDisabled: (() -> Void)? = nil) {
-        guard nativeShortcutsEnabled else {
-            UserDefaults.standard.set(true, forKey: promptKey)
+        let defaults = Settings.defaults
+        guard environment.conflict() else {
+            defaults.set(true, forKey: promptKey)
+            defaults.removeObject(forKey: answeredConflictKey)
             onDisabled?()
             return
         }
 
-        guard !UserDefaults.standard.bool(forKey: declinedPromptKey) else { return }
+        guard !defaults.bool(forKey: declinedPromptKey), !defaults.bool(forKey: answeredConflictKey) else { return }
 
-        if UserDefaults.standard.bool(forKey: promptKey) {
-            UserDefaults.standard.removeObject(forKey: promptKey)
+        if defaults.bool(forKey: promptKey) {
+            defaults.removeObject(forKey: promptKey)
         }
 
         showConflictAlert(onDisabled: onDisabled)
@@ -100,9 +130,27 @@ enum NativeShortcutManager {
 
     @MainActor
     private static func showConflictAlert(onDisabled: (() -> Void)?) {
-        NSApp.ensureForegroundCapable()
-        NSApp.activate(ignoringOtherApps: true)
+        environment.present(makeConflictAlert()) { response in
+            let defaults = Settings.defaults
+            defaults.set(true, forKey: answeredConflictKey)
+            if response == .alertFirstButtonReturn {
+                if environment.disable() {
+                    defaults.set(true, forKey: promptKey)
+                    environment.showToast(L("Apple screenshot shortcuts disabled. Shotnix shortcuts are now active."))
+                    onDisabled?()
+                } else {
+                    showManualInstructionsAlert()
+                }
+            } else if response == .alertSecondButtonReturn {
+                environment.openKeyboardSettings()
+            } else {
+                defaults.set(true, forKey: declinedPromptKey)
+            }
+        }
+    }
 
+    @MainActor
+    static func makeConflictAlert() -> NSAlert {
         let alert = NSAlert()
         alert.messageText = L("Shortcut Conflict Detected")
         alert.informativeText = L("""
@@ -117,24 +165,10 @@ enum NativeShortcutManager {
         alert.addButton(withTitle: L("Disable Apple Shortcuts"))
         alert.addButton(withTitle: L("Open Keyboard Settings"))
         alert.addButton(withTitle: L("Don't Ask Again"))
-
-        let response = alert.runModal()
-
-        if response == .alertFirstButtonReturn {
-            if disableNativeShortcuts() {
-                UserDefaults.standard.set(true, forKey: promptKey)
-                showSuccessToast()
-                onDisabled?()
-            } else {
-                showManualInstructionsAlert()
-            }
-        } else if response == .alertSecondButtonReturn {
-            openKeyboardSettings()
-        } else {
-            UserDefaults.standard.set(true, forKey: declinedPromptKey)
-        }
-
-        NSApp.restoreBackgroundOnlyActivationPolicyIfNeeded()
+        // It changes a system setting and nobody asked for the question: a
+        // Return meant for something else mustn't answer it.
+        alert.buttons.first?.keyEquivalent = ""
+        return alert
     }
 
     private static func reloadSystemShortcutPreferences() {
@@ -209,11 +243,6 @@ enum NativeShortcutManager {
     }
 
     @MainActor
-    private static func showSuccessToast() {
-        ToastWindow.show(message: L("Apple screenshot shortcuts disabled. Shotnix shortcuts are now active."))
-    }
-
-    @MainActor
     private static func showManualInstructionsAlert() {
         let alert = NSAlert()
         alert.messageText = L("Could Not Disable Apple Shortcuts")
@@ -222,8 +251,10 @@ enum NativeShortcutManager {
         alert.addButton(withTitle: L("Open Keyboard Settings"))
         alert.addButton(withTitle: L("OK"))
 
-        if alert.runModal() == .alertFirstButtonReturn {
-            openKeyboardSettings()
+        environment.present(alert) { response in
+            if response == .alertFirstButtonReturn {
+                environment.openKeyboardSettings()
+            }
         }
     }
 }

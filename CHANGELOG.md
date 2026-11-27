@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **The menu keeps working while a prompt of Shotnix's waits for an answer.** Two prompts open by themselves when Shotnix starts, also after an update has restarted it: the one about macOS's own screenshot shortcuts, and the offer to send a report after a crash. Until one was answered, the menu still opened but none of its buttons did anything, Settings included. With the prompt on another desktop there was no sign why, and restarting Shotnix was the way out. These prompts now wait in the middle of the screen while the rest of Shotnix keeps working. They no longer take the keyboard from the app you're in either.
+- **Shotnix asks about macOS's screenshot shortcuts once, not at every start.** If you keep ⌘⇧3, ⌘⇧4 and ⌘⇧5 for macOS, the prompt came back each time Shotnix started, and Return on it turned the macOS shortcuts off. Now one answer settles it, whichever button it is, Return no longer picks "Disable Apple Shortcuts", and "Restore Apple Shortcuts" in Settings isn't followed by the question. The menu's Health section still shows the conflict.
+- **Settings opens on the desktop you're on.** With the Settings window still open on another desktop, the menu's Settings button seemed to do nothing. The window now comes to you, also over a full-screen app.
+- **A dialog left open somewhere no longer leaves the menu dead.** If a folder picker or a confirmation of Shotnix's is still waiting for an answer, clicking the menu bar icon brings that dialog to you.
+
 ## [0.33.2-beta] - 2026-11-22
 
 ### Fixed

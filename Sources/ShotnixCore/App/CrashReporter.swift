@@ -71,7 +71,7 @@ enum CrashReporter {
         guard !defaults.bool(forKey: declinedKey) else { return }
         Task { @MainActor in
             try? await Task.sleep(nanoseconds: attempt == 0 ? 2_500_000_000 : 10_000_000_000)
-            if NSApp.modalWindow != nil || isBusy() {
+            if NSApp.modalWindow != nil || UnattendedAlert.isWaiting || isBusy() {
                 if attempt < 30 { offerReportIfNeeded(isBusy: isBusy, attempt: attempt + 1) }
                 return
             }
@@ -88,23 +88,23 @@ enum CrashReporter {
         }
     }
 
+    /// Nobody clicked for this offer and nobody may be at the Mac, so it
+    /// waits without blocking Shotnix (see `UnattendedAlert`).
     private static func present(_ reason: CrashPromptReason, defaults: UserDefaults) {
-        NSApp.ensureForegroundCapable()
-        NSApp.activate(ignoringOtherApps: true)
         let alert = makeAlert(for: reason)
-        let response = alert.runModal()
-        if alert.suppressionButton?.state == .on { defaults.set(true, forKey: declinedKey) }
-        if case .crash(let report) = reason {
-            var handled = defaults.stringArray(forKey: handledKey) ?? []
-            handled.append(report.incident)
-            defaults.set(Array(handled.suffix(50)), forKey: handledKey)
+        UnattendedAlert.show(alert) { response in
+            if alert.suppressionButton?.state == .on { defaults.set(true, forKey: declinedKey) }
+            if case .crash(let report) = reason {
+                var handled = defaults.stringArray(forKey: handledKey) ?? []
+                handled.append(report.incident)
+                defaults.set(Array(handled.suffix(50)), forKey: handledKey)
+            }
+            switch response {
+            case .alertFirstButtonReturn: sendEmail(reason)
+            case .alertSecondButtonReturn: openIssue(reason)
+            default: break
+            }
         }
-        switch response {
-        case .alertFirstButtonReturn: sendEmail(reason)
-        case .alertSecondButtonReturn: openIssue(reason)
-        default: break
-        }
-        NSApp.restoreBackgroundOnlyActivationPolicyIfNeeded()
     }
 
     static func makeAlert(for reason: CrashPromptReason) -> NSAlert {

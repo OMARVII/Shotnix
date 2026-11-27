@@ -58,6 +58,10 @@ final class PreferencesWindowController: NSWindowController, NSWindowDelegate {
         window.minSize = NSSize(width: 520, height: 520)
         window.center()
         window.isReleasedWhenClosed = false
+        // Opening Settings brings the window to the desktop the user is on,
+        // also over a full-screen app. Left on another desktop it stayed
+        // there, and the menu's Settings button seemed to do nothing.
+        window.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
         
         super.init(window: window)
         window.delegate = self

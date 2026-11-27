@@ -691,6 +691,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             menuPresenter.dismiss()
             return
         }
+        // A dialog of Shotnix's is waiting for an answer (a folder picker
+        // left on another desktop, say). Until it gets one, AppKit ignores
+        // clicks in the menu: show the dialog instead of a menu that's dead.
+        if WaitingDialog.bringForward() { return }
 
         guard let button = statusItem.button else { return }
         menuPresenter.showCommandCenter(
