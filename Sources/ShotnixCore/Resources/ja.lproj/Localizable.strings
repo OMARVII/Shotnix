@@ -298,14 +298,10 @@
 	<string>ビデオを末尾に追加…</string>
 	<key>Apple Shortcuts</key>
 	<string>Appleのショートカット</string>
-	<key>Apple screenshot shortcuts disabled.</key>
-	<string>Appleのスクリーンショット用ショートカットを無効にしました。</string>
 	<key>Apple screenshot shortcuts disabled. Shotnix shortcuts are now active.</key>
 	<string>Appleのスクリーンショット用ショートカットを無効にしました。Shotnixのショートカットが有効になりました。</string>
 	<key>Apple screenshot shortcuts restored.</key>
 	<string>Appleのスクリーンショット用ショートカットを元に戻しました。</string>
-	<key>Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger.</key>
-	<string>⌘⇧3/4/5はまだAppleのスクリーンショット用ショートカットに使われているため、二重に取り込まれることがあります。</string>
 	<key>Apple's shortcuts are out of the way.</key>
 	<string>Appleのショートカットと競合しません。</string>
 	<key>Applies at every cut. Click a cut's marker on the timeline, or select a clip, to choose one for that cut only.</key>
@@ -556,6 +552,8 @@
 	<string>カードには背景が使われ、その分タイムラインが長くなります。“Made with Shotnix”エンドカードはこれとは別で、書き出しオプションにあります。</string>
 	<key>Center</key>
 	<string>中央</string>
+	<key>Change Shotnix Shortcuts</key>
+	<string>Shotnixのショートカットを変更</string>
 	<key>Check</key>
 	<string>確認</string>
 	<key>Check for Updates</key>
@@ -580,6 +578,8 @@
 	<string>書き込み可能なフォルダを選択してください。</string>
 	<key>Choose folder</key>
 	<string>フォルダを選択</string>
+	<key>Choose other keys for Shotnix below, or turn the macOS shortcuts off.</key>
+	<string>下でShotnixに別のキーを選ぶか、macOSのショートカットを無効にしてください。</string>
 	<key>Choose screen</key>
 	<string>ディスプレイを選択</string>
 	<key>Choose what happens immediately after taking a screenshot.</key>
@@ -2644,8 +2644,6 @@
 	<string>ショートカット</string>
 	<key>Shortcut %@</key>
 	<string>ショートカット%@</string>
-	<key>Shortcut Conflict Detected</key>
-	<string>ショートカットの競合が検出されました</string>
 	<key>Shortcut hidden</key>
 	<string>ショートカットを非表示にしました</string>
 	<key>Shortcuts</key>
@@ -2660,6 +2658,10 @@
 	<string>1秒を超える無音部分をすべて短縮します（このビデオにはShotnixのポインタデータがないため、画面上の動きを判別できません）</string>
 	<key>Shotnix Preferences</key>
 	<string>Shotnixの設定</string>
+	<key>Shotnix and macOS both use %@</key>
+	<string>ShotnixとmacOSの両方が%@を使っています</string>
+	<key>Shotnix and macOS both use %@.</key>
+	<string>ShotnixとmacOSの両方が%@を使っています。</string>
 	<key>Shotnix appearance</key>
 	<string>外観</string>
 	<key>Shotnix can't open this file</key>
@@ -3602,16 +3604,18 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>前回、メモリが不足したためmacOSがShotnixを終了しました</string>
 	<key>macOS downloads %@ once, then translates right here — nothing is uploaded.</key>
 	<string>macOSが%@を一度ダウンロードすると、以降はこのMac上で翻訳します。何もアップロードされません。</string>
-	<key>macOS screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) conflict with Shotnix.
+	<key>macOS takes its own screenshots with these keys. Choose which one they should open.
 
-Disable them so Shotnix owns the capture shortcuts and screenshots do not double-trigger.
+Disable Apple Shortcuts: the keys open Shotnix. You can bring Apple's shortcuts back in Shotnix Settings → Shortcuts.
 
-You can re-enable Apple's shortcuts anytime in System Settings → Keyboard → Keyboard Shortcuts → Screenshots.</key>
-	<string>macOSのスクリーンショット用ショートカット（⌘⇧3、⌘⇧4、⌘⇧5）がShotnixと競合しています。
+Change Shotnix Shortcuts: the keys stay with macOS, and you choose others for Shotnix.</key>
+	<string>macOSはこれらのキーで独自のスクリーンショットを撮ります。どちらを開くかを選んでください。
 
-これらを無効にすると、取り込みのショートカットをShotnixが使えるようになり、スクリーンショットが二重に撮られることもなくなります。
+“Appleのショートカットを無効にする”：これらのキーでShotnixが開きます。Appleのショートカットは“Shotnixの設定”＞“ショートカット”で元に戻せます。
 
-Appleのショートカットは、“システム設定”＞“キーボード”＞“キーボードショートカット…”＞“スクリーンショット”でいつでも再度有効にできます。</string>
+“Shotnixのショートカットを変更”：キーはmacOSのままで、Shotnixには別のキーを選びます。</string>
+	<key>macOS uses these keys too</key>
+	<string>macOSもこれらのキーを使っています</string>
 	<key>mic</key>
 	<string>マイク</string>
 	<key>music</key>

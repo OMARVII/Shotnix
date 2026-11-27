@@ -298,14 +298,10 @@
 	<string>追加视频…</string>
 	<key>Apple Shortcuts</key>
 	<string>Apple 快捷键</string>
-	<key>Apple screenshot shortcuts disabled.</key>
-	<string>已停用 Apple 截屏快捷键。</string>
 	<key>Apple screenshot shortcuts disabled. Shotnix shortcuts are now active.</key>
 	<string>已停用 Apple 截屏快捷键。Shotnix 快捷键现已生效。</string>
 	<key>Apple screenshot shortcuts restored.</key>
 	<string>已恢复 Apple 截屏快捷键。</string>
-	<key>Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger.</key>
-	<string>Apple 的截屏快捷键仍占用 ⌘⇧3/4/5 — 可能会重复截屏。</string>
 	<key>Apple's shortcuts are out of the way.</key>
 	<string>Apple 的快捷键已不再冲突。</string>
 	<key>Applies at every cut. Click a cut's marker on the timeline, or select a clip, to choose one for that cut only.</key>
@@ -556,6 +552,8 @@
 	<string>卡片使用你的背景，时间线会随之延长。“Made with Shotnix”结尾画面是单独的 — 它位于导出选项中。</string>
 	<key>Center</key>
 	<string>居中</string>
+	<key>Change Shotnix Shortcuts</key>
+	<string>更改 Shotnix 快捷键</string>
 	<key>Check</key>
 	<string>检查</string>
 	<key>Check for Updates</key>
@@ -580,6 +578,8 @@
 	<string>请选择一个可写入的文件夹。</string>
 	<key>Choose folder</key>
 	<string>选择文件夹</string>
+	<key>Choose other keys for Shotnix below, or turn the macOS shortcuts off.</key>
+	<string>请在下方为 Shotnix 另选按键，或停用 macOS 的快捷键。</string>
 	<key>Choose screen</key>
 	<string>选择显示器</string>
 	<key>Choose what happens immediately after taking a screenshot.</key>
@@ -2644,8 +2644,6 @@
 	<string>快捷键</string>
 	<key>Shortcut %@</key>
 	<string>快捷键 %@</string>
-	<key>Shortcut Conflict Detected</key>
-	<string>检测到快捷键冲突</string>
 	<key>Shortcut hidden</key>
 	<string>已隐藏快捷键</string>
 	<key>Shortcuts</key>
@@ -2660,6 +2658,10 @@
 	<string>缩短每段超过一秒的静音（此视频没有 Shotnix 指针数据，无法识别屏幕上发生了什么）</string>
 	<key>Shotnix Preferences</key>
 	<string>Shotnix 设置</string>
+	<key>Shotnix and macOS both use %@</key>
+	<string>Shotnix 和 macOS 都在使用 %@</string>
+	<key>Shotnix and macOS both use %@.</key>
+	<string>Shotnix 和 macOS 都在使用 %@。</string>
 	<key>Shotnix appearance</key>
 	<string>外观</string>
 	<key>Shotnix can't open this file</key>
@@ -3602,16 +3604,18 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>上次 macOS 因内存不足关闭了 Shotnix</string>
 	<key>macOS downloads %@ once, then translates right here — nothing is uploaded.</key>
 	<string>macOS 会下载一次%@，之后直接在此翻译 — 不会上传任何内容。</string>
-	<key>macOS screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) conflict with Shotnix.
+	<key>macOS takes its own screenshots with these keys. Choose which one they should open.
 
-Disable them so Shotnix owns the capture shortcuts and screenshots do not double-trigger.
+Disable Apple Shortcuts: the keys open Shotnix. You can bring Apple's shortcuts back in Shotnix Settings → Shortcuts.
 
-You can re-enable Apple's shortcuts anytime in System Settings → Keyboard → Keyboard Shortcuts → Screenshots.</key>
-	<string>macOS 截屏快捷键（⌘⇧3、⌘⇧4、⌘⇧5）与 Shotnix 冲突。
+Change Shotnix Shortcuts: the keys stay with macOS, and you choose others for Shotnix.</key>
+	<string>macOS 用这些按键进行自带的截屏。请选择它们要打开哪一个。
 
-停用它们，让 Shotnix 接管截屏快捷键，避免重复截屏。
+停用 Apple 快捷键：这些按键将打开 Shotnix。你可以在“Shotnix 设置”→“快捷键”中恢复 Apple 的快捷键。
 
-你可以随时在“系统设置”→“键盘”→“键盘快捷键”→“截屏”中重新启用 Apple 的快捷键。</string>
+更改 Shotnix 快捷键：这些按键仍归 macOS 使用，你为 Shotnix 另选按键。</string>
+	<key>macOS uses these keys too</key>
+	<string>macOS 也在使用这些按键</string>
 	<key>mic</key>
 	<string>麦克风</string>
 	<key>music</key>

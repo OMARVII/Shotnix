@@ -208,11 +208,6 @@
     "fr" : "Raccourcis Apple",
     "zh-Hans" : "Apple 快捷键"
   },
-  "Apple screenshot shortcuts disabled." : {
-    "de" : "Apples Bildschirmfoto-Kurzbefehle deaktiviert.",
-    "fr" : "Raccourcis de capture d’Apple désactivés.",
-    "zh-Hans" : "已停用 Apple 截屏快捷键。"
-  },
   "Apple screenshot shortcuts disabled. Shotnix shortcuts are now active." : {
     "de" : "Apples Bildschirmfoto-Kurzbefehle deaktiviert. Die Kurzbefehle von Shotnix sind jetzt aktiv.",
     "fr" : "Raccourcis de capture d’Apple désactivés. Les raccourcis de Shotnix sont maintenant actifs.",
@@ -222,11 +217,6 @@
     "de" : "Apples Bildschirmfoto-Kurzbefehle wiederhergestellt.",
     "fr" : "Raccourcis de capture d’Apple restaurés.",
     "zh-Hans" : "已恢复 Apple 截屏快捷键。"
-  },
-  "Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger." : {
-    "de" : "Apples Bildschirmfoto-Kurzbefehle belegen noch ⌘⇧3/4/5 – Bildschirmfotos können doppelt ausgelöst werden.",
-    "fr" : "Les raccourcis de capture d’Apple utilisent encore ⌘⇧3/4/5 — les captures peuvent se déclencher deux fois.",
-    "zh-Hans" : "Apple 的截屏快捷键仍占用 ⌘⇧3/4/5 — 可能会重复截屏。"
   },
   "Apple's shortcuts are out of the way." : {
     "de" : "Apples Kurzbefehle stören nicht mehr.",
@@ -411,6 +401,11 @@
     "fr" : "Arc de carbone",
     "zh-Hans" : "碳弧"
   },
+  "Change Shotnix Shortcuts" : {
+    "de" : "Shotnix-Kurzbefehle ändern",
+    "fr" : "Modifier les raccourcis Shotnix",
+    "zh-Hans" : "更改 Shotnix 快捷键"
+  },
   "Check" : {
     "comment" : "Health: button that checks for updates",
     "de" : "Prüfen",
@@ -436,6 +431,11 @@
     "de" : "Ordner wählen",
     "fr" : "Choisir un dossier",
     "zh-Hans" : "选择文件夹"
+  },
+  "Choose other keys for Shotnix below, or turn the macOS shortcuts off." : {
+    "de" : "Wähle unten andere Tasten für Shotnix oder schalte die macOS-Kurzbefehle aus.",
+    "fr" : "Choisissez d’autres touches pour Shotnix ci-dessous, ou désactivez les raccourcis de macOS.",
+    "zh-Hans" : "请在下方为 Shotnix 另选按键，或停用 macOS 的快捷键。"
   },
   "Choose what happens immediately after taking a screenshot." : {
     "de" : "Lege fest, was direkt nach einem Bildschirmfoto passiert.",
@@ -1836,11 +1836,6 @@
     "fr" : "Forme",
     "zh-Hans" : "形状"
   },
-  "Shortcut Conflict Detected" : {
-    "de" : "Konflikt bei Kurzbefehlen erkannt",
-    "fr" : "Conflit de raccourcis détecté",
-    "zh-Hans" : "检测到快捷键冲突"
-  },
   "Shortcuts" : {
     "de" : "Kurzbefehle",
     "fr" : "Raccourcis",
@@ -1850,6 +1845,16 @@
     "de" : "Shotnix-Einstellungen",
     "fr" : "Réglages de Shotnix",
     "zh-Hans" : "Shotnix 设置"
+  },
+  "Shotnix and macOS both use %@" : {
+    "de" : "Shotnix und macOS verwenden beide %@",
+    "fr" : "Shotnix et macOS utilisent tous deux %@",
+    "zh-Hans" : "Shotnix 和 macOS 都在使用 %@"
+  },
+  "Shotnix and macOS both use %@." : {
+    "de" : "Shotnix und macOS verwenden beide %@.",
+    "fr" : "Shotnix et macOS utilisent tous deux %@.",
+    "zh-Hans" : "Shotnix 和 macOS 都在使用 %@。"
   },
   "Shotnix appearance" : {
     "comment" : "General setting, shown as \"Appearance\": light, dark, or like the Mac. The name macOS uses for it",
@@ -2285,10 +2290,15 @@
     "fr" : "macOS a fermé Shotnix la dernière fois, faute de mémoire disponible",
     "zh-Hans" : "上次 macOS 因内存不足关闭了 Shotnix"
   },
-  "macOS screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) conflict with Shotnix.\n\nDisable them so Shotnix owns the capture shortcuts and screenshots do not double-trigger.\n\nYou can re-enable Apple's shortcuts anytime in System Settings → Keyboard → Keyboard Shortcuts → Screenshots." : {
-    "de" : "Die Bildschirmfoto-Kurzbefehle von macOS (⌘⇧3, ⌘⇧4, ⌘⇧5) kollidieren mit Shotnix.\n\nDeaktiviere sie, damit Shotnix die Aufnahme-Kurzbefehle übernimmt und Bildschirmfotos nicht doppelt ausgelöst werden.\n\nDu kannst Apples Kurzbefehle jederzeit unter „Systemeinstellungen“ → „Tastatur“ → „Tastaturkurzbefehle“ → „Bildschirmfotos“ wieder aktivieren.",
-    "fr" : "Les raccourcis de capture d’écran de macOS (⌘⇧3, ⌘⇧4, ⌘⇧5) entrent en conflit avec Shotnix.\n\nDésactivez-les pour que Shotnix gère les raccourcis de capture et que les captures ne se déclenchent pas deux fois.\n\nVous pouvez réactiver les raccourcis d’Apple à tout moment dans Réglages Système → Clavier → Raccourcis clavier → Captures d’écran.",
-    "zh-Hans" : "macOS 截屏快捷键（⌘⇧3、⌘⇧4、⌘⇧5）与 Shotnix 冲突。\n\n停用它们，让 Shotnix 接管截屏快捷键，避免重复截屏。\n\n你可以随时在“系统设置”→“键盘”→“键盘快捷键”→“截屏”中重新启用 Apple 的快捷键。"
+  "macOS takes its own screenshots with these keys. Choose which one they should open.\n\nDisable Apple Shortcuts: the keys open Shotnix. You can bring Apple's shortcuts back in Shotnix Settings → Shortcuts.\n\nChange Shotnix Shortcuts: the keys stay with macOS, and you choose others for Shotnix." : {
+    "de" : "macOS nimmt mit diesen Tasten seine eigenen Bildschirmfotos auf. Wähle, was sie öffnen sollen.\n\nApple-Kurzbefehle deaktivieren: Die Tasten öffnen Shotnix. Du kannst Apples Kurzbefehle unter „Shotnix-Einstellungen“ → „Kurzbefehle“ wiederherstellen.\n\nShotnix-Kurzbefehle ändern: Die Tasten bleiben bei macOS, und du wählst andere für Shotnix.",
+    "fr" : "macOS fait ses propres captures d’écran avec ces touches. Choisissez ce qu’elles doivent ouvrir.\n\nDésactiver les raccourcis Apple : les touches ouvrent Shotnix. Vous pouvez rétablir les raccourcis d’Apple dans Réglages de Shotnix → Raccourcis.\n\nModifier les raccourcis Shotnix : les touches restent à macOS, et vous en choisissez d’autres pour Shotnix.",
+    "zh-Hans" : "macOS 用这些按键进行自带的截屏。请选择它们要打开哪一个。\n\n停用 Apple 快捷键：这些按键将打开 Shotnix。你可以在“Shotnix 设置”→“快捷键”中恢复 Apple 的快捷键。\n\n更改 Shotnix 快捷键：这些按键仍归 macOS 使用，你为 Shotnix 另选按键。"
+  },
+  "macOS uses these keys too" : {
+    "de" : "macOS verwendet diese Tasten auch",
+    "fr" : "macOS utilise aussi ces touches",
+    "zh-Hans" : "macOS 也在使用这些按键"
   },
   "© 2026 Shotnix Contributors" : {
     "de" : "© 2026 Shotnix-Mitwirkende",

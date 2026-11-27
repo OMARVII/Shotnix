@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Changed
+- **Shotnix only warns about macOS's screenshot shortcuts when the keys really clash.** It used to report a conflict whenever the macOS shortcuts were on, whatever keys Shotnix had. Give Shotnix other keys and you can keep both sets: no prompt when it starts, and the menu's Health section stays green. macOS's copy-to-clipboard shortcuts (⌃⌘⇧3 and ⌃⌘⇧4) never counted as a clash with ⌘⇧3 and ⌘⇧4, and no longer raise one.
+- **The shortcut prompt is a choice, with a way to keep both.** It names the keys Shotnix and macOS share and offers two answers. "Disable Apple Shortcuts" gives the keys to Shotnix. "Change Shotnix Shortcuts" opens Settings on the Shortcuts tab and leaves macOS alone; the middle button used to send you to System Settings. The Welcome window offers the same two.
+- **Settings > Shortcuts shows which keys are shared.** A notice at the top names them, and each field that sits on shared keys carries a mark that goes the moment it gets other keys. The notice goes with the last one. "Restore Apple Shortcuts" is greyed out while there is nothing to restore.
+- **"Fix" in the menu's Health section asks first.** One click used to turn the macOS shortcuts off without saying so. It now opens the same choice, with Cancel.
+
 ### Fixed
 - **The menu keeps working while a prompt of Shotnix's waits for an answer.** Two prompts open by themselves when Shotnix starts, also after an update has restarted it: the one about macOS's own screenshot shortcuts, and the offer to send a report after a crash. Until one was answered, the menu still opened but none of its buttons did anything, Settings included. With the prompt on another desktop there was no sign why, and restarting Shotnix was the way out. These prompts now wait in the middle of the screen while the rest of Shotnix keeps working. They no longer take the keyboard from the app you're in either.
 - **Shotnix asks about macOS's screenshot shortcuts once, not at every start.** If you keep ⌘⇧3, ⌘⇧4 and ⌘⇧5 for macOS, the prompt came back each time Shotnix started, and Return on it turned the macOS shortcuts off. Now one answer settles it, whichever button it is, Return no longer picks "Disable Apple Shortcuts", and "Restore Apple Shortcuts" in Settings isn't followed by the question. The menu's Health section still shows the conflict.

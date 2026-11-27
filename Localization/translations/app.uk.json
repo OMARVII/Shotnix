@@ -111,17 +111,11 @@
   "Apple Shortcuts" : {
     "uk" : "Скорочення Apple"
   },
-  "Apple screenshot shortcuts disabled." : {
-    "uk" : "Скорочення Apple для знімків екрана вимкнено."
-  },
   "Apple screenshot shortcuts disabled. Shotnix shortcuts are now active." : {
     "uk" : "Скорочення Apple для знімків екрана вимкнено. Тепер діють скорочення Shotnix."
   },
   "Apple screenshot shortcuts restored." : {
     "uk" : "Скорочення Apple для знімків екрана відновлено."
-  },
-  "Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger." : {
-    "uk" : "Скорочення Apple для знімків екрана досі займають ⌘⇧3/4/5 — знімки можуть спрацьовувати двічі."
   },
   "Apple's shortcuts are out of the way." : {
     "uk" : "Скорочення Apple більше не заважають."
@@ -228,6 +222,9 @@
   "Carbon Arc" : {
     "uk" : "Вуглецева дуга"
   },
+  "Change Shotnix Shortcuts" : {
+    "uk" : "Змінити скорочення Shotnix"
+  },
   "Check" : {
     "uk" : "Перевірити"
   },
@@ -242,6 +239,9 @@
   },
   "Choose folder" : {
     "uk" : "Вибрати папку"
+  },
+  "Choose other keys for Shotnix below, or turn the macOS shortcuts off." : {
+    "uk" : "Виберіть нижче інші клавіші для Shotnix або вимкніть скорочення macOS."
   },
   "Choose what happens immediately after taking a screenshot." : {
     "uk" : "Виберіть, що відбувається одразу після створення знімка екрана."
@@ -1042,14 +1042,17 @@
   "Shape" : {
     "uk" : "Форма"
   },
-  "Shortcut Conflict Detected" : {
-    "uk" : "Виявлено конфлікт скорочень"
-  },
   "Shortcuts" : {
     "uk" : "Скорочення"
   },
   "Shotnix Preferences" : {
     "uk" : "Параметри Shotnix"
+  },
+  "Shotnix and macOS both use %@" : {
+    "uk" : "І Shotnix, і macOS використовують %@"
+  },
+  "Shotnix and macOS both use %@." : {
+    "uk" : "І Shotnix, і macOS використовують %@."
   },
   "Shotnix appearance" : {
     "uk" : "Вигляд"
@@ -1299,8 +1302,11 @@
   "macOS closed Shotnix last time because it ran out of memory" : {
     "uk" : "Минулого разу macOS закрила Shotnix через нестачу пам’яті"
   },
-  "macOS screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) conflict with Shotnix.\n\nDisable them so Shotnix owns the capture shortcuts and screenshots do not double-trigger.\n\nYou can re-enable Apple's shortcuts anytime in System Settings → Keyboard → Keyboard Shortcuts → Screenshots." : {
-    "uk" : "Скорочення macOS для знімків екрана (⌘⇧3, ⌘⇧4, ⌘⇧5) конфліктують із Shotnix.\n\nВимкніть їх, щоб скорочення для знімання належали Shotnix і знімки не спрацьовували двічі.\n\nСкорочення Apple можна будь-коли знову ввімкнути тут: Системні параметри → Клавіатура → Клавіатурні скорочення → Знімки екрана."
+  "macOS takes its own screenshots with these keys. Choose which one they should open.\n\nDisable Apple Shortcuts: the keys open Shotnix. You can bring Apple's shortcuts back in Shotnix Settings → Shortcuts.\n\nChange Shotnix Shortcuts: the keys stay with macOS, and you choose others for Shotnix." : {
+    "uk" : "macOS робить власні знімки екрана цими клавішами. Виберіть, що вони мають відкривати.\n\n«Вимкнути скорочення Apple»: клавіші відкривають Shotnix. Скорочення Apple можна повернути тут: Параметри Shotnix → Скорочення.\n\n«Змінити скорочення Shotnix»: клавіші залишаються за macOS, а для Shotnix ви вибираєте інші."
+  },
+  "macOS uses these keys too" : {
+    "uk" : "macOS теж використовує ці клавіші"
   },
   "© 2026 Shotnix Contributors" : {
     "uk" : "© 2026 Учасники Shotnix"

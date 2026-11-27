@@ -636,46 +636,125 @@ struct ShortcutsSettingsView: View {
         ShotnixShortcut.allCases.filter { $0.section == .recording }
     }
 
+    /// Shotnix's shortcuts on the keys of a macOS screenshot shortcut that is
+    /// on. Kept up to date while the tab is open: the notice and the marks on
+    /// the rows go the moment the last shared key is changed.
+    @State private var clashes: [ShortcutClash] = []
+    @State private var canRestoreAppleShortcuts = false
+
+    private var sharedWithMacOS: Set<ShotnixShortcut> { Set(clashes.map(\.shortcut)) }
+
+    private func refreshSharedKeys() {
+        clashes = NativeShortcutManager.clashes
+        canRestoreAppleShortcuts = NativeShortcutManager.someAppleShortcutsAreOff
+    }
+
     var body: some View {
         PreferencesPaneWithFooter {
-            ShortcutSection(title: L("Screenshots"), shortcuts: screenshotShortcuts)
+            if !clashes.isEmpty {
+                SharedKeysNotice(keys: NativeShortcutManager.keyList(clashes)) {
+                    NativeShortcutManager.disableByChoice()
+                    refreshSharedKeys()
+                }
+            }
+
+            ShortcutSection(title: L("Screenshots"), shortcuts: screenshotShortcuts, sharedWithMacOS: sharedWithMacOS)
 
             PreferenceFootnote(text: L("Hotkeys are system-wide and active while Shotnix is running. The ⌘⇧3 default works best after Apple's screenshot shortcut is disabled."))
 
-            ShortcutSection(title: L("Recording"), shortcuts: recordingShortcuts)
+            ShortcutSection(title: L("Recording"), shortcuts: recordingShortcuts, sharedWithMacOS: sharedWithMacOS)
 
             PreferenceFootnote(text: L("Recording shortcuts are unassigned by default — click a field to set one. Stop Recording also cancels recording setup. While recording, \(RecordingStopHotkey.displayText) always stops it, from any app."))
 
-            ShortcutSection(title: L("Advanced Tools"), shortcuts: toolShortcuts)
+            ShortcutSection(title: L("Advanced Tools"), shortcuts: toolShortcuts, sharedWithMacOS: sharedWithMacOS)
 
             PreferenceFootnote(text: L("Capture Text and Scrolling Capture come without shortcuts, so ⌘⇧O and ⌘⇧S keep meaning Open and Save As in your other apps — click a field to set your own. Pressing the Scrolling Capture shortcut again finishes a scrolling capture."))
         } footer: {
             HStack {
                 Button(L("Reset Defaults")) {
                     HotkeyManager.resetDefaults()
+                    refreshSharedKeys()
                 }
                 .buttonStyle(.bordered)
 
                 Spacer()
 
                 Button(L("Restore Apple Shortcuts")) {
-                    if NativeShortcutManager.restoreNativeShortcuts() {
-                        ToastWindow.show(message: L("Apple screenshot shortcuts restored."))
+                    let environment = NativeShortcutManager.environment
+                    if environment.restore() {
+                        environment.showToast(L("Apple screenshot shortcuts restored."))
                     } else {
-                        ToastWindow.show(message: L("Could not restore Apple shortcuts."))
-                        NativeShortcutManager.openKeyboardSettings()
+                        environment.showToast(L("Could not restore Apple shortcuts."))
+                        environment.openKeyboardSettings()
                     }
+                    refreshSharedKeys()
                 }
                 .buttonStyle(.bordered)
+                // Nothing to bring back while they are all on.
+                .disabled(!canRestoreAppleShortcuts)
                 .help(L("Re-enable Apple's ⌘⇧3/4/5 screenshot shortcuts"))
             }
         }
+        .onAppear(perform: refreshSharedKeys)
+        // A new key in one of the fields, or a change made in System Settings
+        // while Shotnix was in the background.
+        .onReceive(NotificationCenter.default.publisher(for: NativeShortcutManager.shotnixShortcutDidChange).receive(on: DispatchQueue.main)) { _ in
+            refreshSharedKeys()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            refreshSharedKeys()
+        }
+    }
+}
+
+/// On the Shortcuts tab while Shotnix shares keys with macOS's own screenshot
+/// shortcuts: says which keys, and offers both ways out. Changing the keys in
+/// the fields below is one; the button is the other.
+struct SharedKeysNotice: View {
+    let keys: String
+    let disableAppleShortcuts: () -> Void
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(Color(nsColor: .systemOrange))
+                .padding(.top, 1)
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L("Shotnix and macOS both use \(keys)"))
+                    .font(.system(size: 12.5, weight: .semibold))
+                    .foregroundStyle(ShotnixTheme.ink(0.9))
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text(L("Choose other keys for Shotnix below, or turn the macOS shortcuts off."))
+                    .font(.system(size: 11.5, weight: .medium))
+                    .foregroundStyle(ShotnixTheme.ink(0.62))
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Button(L("Disable Apple Shortcuts"), action: disableAppleShortcuts)
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .padding(.top, 4)
+            }
+
+            Spacer(minLength: 0)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(nsColor: .systemOrange).opacity(0.10), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .stroke(Color(nsColor: .systemOrange).opacity(0.30), lineWidth: 1)
+        )
     }
 }
 
 private struct ShortcutSection: View {
     let title: String
     let shortcuts: [ShotnixShortcut]
+    var sharedWithMacOS: Set<ShotnixShortcut> = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -685,7 +764,7 @@ private struct ShortcutSection: View {
 
             VStack(spacing: 0) {
                 ForEach(shortcuts) { shortcut in
-                    ShortcutRecorderRow(shortcut: shortcut)
+                    ShortcutRecorderRow(shortcut: shortcut, sharesKeysWithMacOS: sharedWithMacOS.contains(shortcut))
 
                     if shortcut.id != shortcuts.last?.id {
                         Divider()
@@ -708,6 +787,7 @@ private struct ShortcutSection: View {
 
 private struct ShortcutRecorderRow: View {
     let shortcut: ShotnixShortcut
+    var sharesKeysWithMacOS = false
 
     var body: some View {
         HStack(spacing: 12) {
@@ -716,6 +796,15 @@ private struct ShortcutRecorderRow: View {
                 .foregroundStyle(ShotnixTheme.ink(0.88))
                 .lineLimit(1)
                 .frame(maxWidth: .infinity, alignment: .leading)
+
+            // Which fields to change, for someone who keeps macOS's shortcuts.
+            if sharesKeysWithMacOS {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Color(nsColor: .systemOrange))
+                    .help(L("macOS uses these keys too"))
+                    .accessibilityLabel(L("macOS uses these keys too"))
+            }
 
             KeyboardShortcuts.Recorder("", name: shortcut.name)
                 .frame(width: 134)

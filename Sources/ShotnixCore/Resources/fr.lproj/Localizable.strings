@@ -238,14 +238,10 @@
 	<string>Ajouter une vidéo à la suite…</string>
 	<key>Apple Shortcuts</key>
 	<string>Raccourcis Apple</string>
-	<key>Apple screenshot shortcuts disabled.</key>
-	<string>Raccourcis de capture d’Apple désactivés.</string>
 	<key>Apple screenshot shortcuts disabled. Shotnix shortcuts are now active.</key>
 	<string>Raccourcis de capture d’Apple désactivés. Les raccourcis de Shotnix sont maintenant actifs.</string>
 	<key>Apple screenshot shortcuts restored.</key>
 	<string>Raccourcis de capture d’Apple restaurés.</string>
-	<key>Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger.</key>
-	<string>Les raccourcis de capture d’Apple utilisent encore ⌘⇧3/4/5 — les captures peuvent se déclencher deux fois.</string>
 	<key>Apple's shortcuts are out of the way.</key>
 	<string>Les raccourcis d’Apple ne gênent plus.</string>
 	<key>Applies at every cut. Click a cut's marker on the timeline, or select a clip, to choose one for that cut only.</key>
@@ -490,6 +486,8 @@
 	<string>Les cartons utilisent votre arrière-plan, et la timeline s’allonge pour les accueillir. L’écran de fin « Made with Shotnix » est à part — il se trouve dans les options d’exportation.</string>
 	<key>Center</key>
 	<string>Centrer</string>
+	<key>Change Shotnix Shortcuts</key>
+	<string>Modifier les raccourcis Shotnix</string>
 	<key>Check</key>
 	<string>Vérifier</string>
 	<key>Check for Updates</key>
@@ -514,6 +512,8 @@
 	<string>Choisissez un dossier accessible en écriture.</string>
 	<key>Choose folder</key>
 	<string>Choisir un dossier</string>
+	<key>Choose other keys for Shotnix below, or turn the macOS shortcuts off.</key>
+	<string>Choisissez d’autres touches pour Shotnix ci-dessous, ou désactivez les raccourcis de macOS.</string>
 	<key>Choose screen</key>
 	<string>Choisir un écran</string>
 	<key>Choose what happens immediately after taking a screenshot.</key>
@@ -2522,8 +2522,6 @@
 	<string>Raccourci</string>
 	<key>Shortcut %@</key>
 	<string>Raccourci %@</string>
-	<key>Shortcut Conflict Detected</key>
-	<string>Conflit de raccourcis détecté</string>
 	<key>Shortcut hidden</key>
 	<string>Raccourci masqué</string>
 	<key>Shortcuts</key>
@@ -2534,6 +2532,10 @@
 	<string>Raccourcit chaque silence de plus d’une seconde (cette vidéo n’a pas de données de pointeur Shotnix pour repérer ce qui se passe à l’écran)</string>
 	<key>Shotnix Preferences</key>
 	<string>Réglages de Shotnix</string>
+	<key>Shotnix and macOS both use %@</key>
+	<string>Shotnix et macOS utilisent tous deux %@</string>
+	<key>Shotnix and macOS both use %@.</key>
+	<string>Shotnix et macOS utilisent tous deux %@.</string>
 	<key>Shotnix appearance</key>
 	<string>Apparence</string>
 	<key>Shotnix can't open this file</key>
@@ -3460,16 +3462,18 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>macOS a fermé Shotnix la dernière fois, faute de mémoire disponible</string>
 	<key>macOS downloads %@ once, then translates right here — nothing is uploaded.</key>
 	<string>macOS télécharge la langue %@ une seule fois, puis traduit directement ici — rien n’est envoyé en ligne.</string>
-	<key>macOS screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) conflict with Shotnix.
+	<key>macOS takes its own screenshots with these keys. Choose which one they should open.
 
-Disable them so Shotnix owns the capture shortcuts and screenshots do not double-trigger.
+Disable Apple Shortcuts: the keys open Shotnix. You can bring Apple's shortcuts back in Shotnix Settings → Shortcuts.
 
-You can re-enable Apple's shortcuts anytime in System Settings → Keyboard → Keyboard Shortcuts → Screenshots.</key>
-	<string>Les raccourcis de capture d’écran de macOS (⌘⇧3, ⌘⇧4, ⌘⇧5) entrent en conflit avec Shotnix.
+Change Shotnix Shortcuts: the keys stay with macOS, and you choose others for Shotnix.</key>
+	<string>macOS fait ses propres captures d’écran avec ces touches. Choisissez ce qu’elles doivent ouvrir.
 
-Désactivez-les pour que Shotnix gère les raccourcis de capture et que les captures ne se déclenchent pas deux fois.
+Désactiver les raccourcis Apple : les touches ouvrent Shotnix. Vous pouvez rétablir les raccourcis d’Apple dans Réglages de Shotnix → Raccourcis.
 
-Vous pouvez réactiver les raccourcis d’Apple à tout moment dans Réglages Système → Clavier → Raccourcis clavier → Captures d’écran.</string>
+Modifier les raccourcis Shotnix : les touches restent à macOS, et vous en choisissez d’autres pour Shotnix.</string>
+	<key>macOS uses these keys too</key>
+	<string>macOS utilise aussi ces touches</string>
 	<key>mic</key>
 	<string>micro</string>
 	<key>music</key>

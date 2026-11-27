@@ -244,14 +244,10 @@
 	<string>Video anhängen …</string>
 	<key>Apple Shortcuts</key>
 	<string>Apple-Kurzbefehle</string>
-	<key>Apple screenshot shortcuts disabled.</key>
-	<string>Apples Bildschirmfoto-Kurzbefehle deaktiviert.</string>
 	<key>Apple screenshot shortcuts disabled. Shotnix shortcuts are now active.</key>
 	<string>Apples Bildschirmfoto-Kurzbefehle deaktiviert. Die Kurzbefehle von Shotnix sind jetzt aktiv.</string>
 	<key>Apple screenshot shortcuts restored.</key>
 	<string>Apples Bildschirmfoto-Kurzbefehle wiederhergestellt.</string>
-	<key>Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger.</key>
-	<string>Apples Bildschirmfoto-Kurzbefehle belegen noch ⌘⇧3/4/5 – Bildschirmfotos können doppelt ausgelöst werden.</string>
 	<key>Apple's shortcuts are out of the way.</key>
 	<string>Apples Kurzbefehle stören nicht mehr.</string>
 	<key>Applies at every cut. Click a cut's marker on the timeline, or select a clip, to choose one for that cut only.</key>
@@ -496,6 +492,8 @@
 	<string>Karten nutzen deinen Hintergrund, und die Zeitleiste wird für sie länger. Die Endkarte „Made with Shotnix“ ist davon getrennt – du findest sie in den Exportoptionen.</string>
 	<key>Center</key>
 	<string>Zentrieren</string>
+	<key>Change Shotnix Shortcuts</key>
+	<string>Shotnix-Kurzbefehle ändern</string>
 	<key>Check</key>
 	<string>Prüfen</string>
 	<key>Check for Updates</key>
@@ -520,6 +518,8 @@
 	<string>Wähle einen beschreibbaren Ordner.</string>
 	<key>Choose folder</key>
 	<string>Ordner wählen</string>
+	<key>Choose other keys for Shotnix below, or turn the macOS shortcuts off.</key>
+	<string>Wähle unten andere Tasten für Shotnix oder schalte die macOS-Kurzbefehle aus.</string>
 	<key>Choose screen</key>
 	<string>Bildschirm wählen</string>
 	<key>Choose what happens immediately after taking a screenshot.</key>
@@ -2528,8 +2528,6 @@
 	<string>Kurzbefehl</string>
 	<key>Shortcut %@</key>
 	<string>Kurzbefehl %@</string>
-	<key>Shortcut Conflict Detected</key>
-	<string>Konflikt bei Kurzbefehlen erkannt</string>
 	<key>Shortcut hidden</key>
 	<string>Kurzbefehl ausgeblendet</string>
 	<key>Shortcuts</key>
@@ -2540,6 +2538,10 @@
 	<string>Kürzt jede Stille über einer Sekunde (dieses Video hat keine Shotnix-Zeigerdaten, um zu erkennen, was auf dem Bildschirm passiert)</string>
 	<key>Shotnix Preferences</key>
 	<string>Shotnix-Einstellungen</string>
+	<key>Shotnix and macOS both use %@</key>
+	<string>Shotnix und macOS verwenden beide %@</string>
+	<key>Shotnix and macOS both use %@.</key>
+	<string>Shotnix und macOS verwenden beide %@.</string>
 	<key>Shotnix appearance</key>
 	<string>Erscheinungsbild</string>
 	<key>Shotnix can't open this file</key>
@@ -3466,16 +3468,18 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>macOS hat Shotnix beim letzten Mal beendet, weil der Arbeitsspeicher nicht mehr gereicht hat</string>
 	<key>macOS downloads %@ once, then translates right here — nothing is uploaded.</key>
 	<string>macOS lädt %@ einmalig und übersetzt dann direkt hier – nichts wird hochgeladen.</string>
-	<key>macOS screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) conflict with Shotnix.
+	<key>macOS takes its own screenshots with these keys. Choose which one they should open.
 
-Disable them so Shotnix owns the capture shortcuts and screenshots do not double-trigger.
+Disable Apple Shortcuts: the keys open Shotnix. You can bring Apple's shortcuts back in Shotnix Settings → Shortcuts.
 
-You can re-enable Apple's shortcuts anytime in System Settings → Keyboard → Keyboard Shortcuts → Screenshots.</key>
-	<string>Die Bildschirmfoto-Kurzbefehle von macOS (⌘⇧3, ⌘⇧4, ⌘⇧5) kollidieren mit Shotnix.
+Change Shotnix Shortcuts: the keys stay with macOS, and you choose others for Shotnix.</key>
+	<string>macOS nimmt mit diesen Tasten seine eigenen Bildschirmfotos auf. Wähle, was sie öffnen sollen.
 
-Deaktiviere sie, damit Shotnix die Aufnahme-Kurzbefehle übernimmt und Bildschirmfotos nicht doppelt ausgelöst werden.
+Apple-Kurzbefehle deaktivieren: Die Tasten öffnen Shotnix. Du kannst Apples Kurzbefehle unter „Shotnix-Einstellungen“ → „Kurzbefehle“ wiederherstellen.
 
-Du kannst Apples Kurzbefehle jederzeit unter „Systemeinstellungen“ → „Tastatur“ → „Tastaturkurzbefehle“ → „Bildschirmfotos“ wieder aktivieren.</string>
+Shotnix-Kurzbefehle ändern: Die Tasten bleiben bei macOS, und du wählst andere für Shotnix.</string>
+	<key>macOS uses these keys too</key>
+	<string>macOS verwendet diese Tasten auch</string>
 	<key>mic</key>
 	<string>Mikro</string>
 	<key>music</key>

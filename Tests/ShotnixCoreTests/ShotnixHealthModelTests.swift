@@ -6,7 +6,7 @@ final class ShotnixHealthModelTests: XCTestCase {
     func testRowsReportHealthyConfiguration() {
         let snapshot = ShotnixHealthSnapshot(
             screenRecordingGranted: true,
-            nativeShortcutsEnabled: false,
+            sharesKeysWithMacOS: false,
             updatesConfigured: true,
             autoSavePath: "/tmp",
             autoSaveWritable: true,
@@ -29,7 +29,7 @@ final class ShotnixHealthModelTests: XCTestCase {
     func testUnassignedOptionalShortcutsAreHealthy() {
         let snapshot = ShotnixHealthSnapshot(
             screenRecordingGranted: true,
-            nativeShortcutsEnabled: false,
+            sharesKeysWithMacOS: false,
             updatesConfigured: true,
             autoSavePath: "/tmp",
             autoSaveWritable: true,
@@ -52,7 +52,7 @@ final class ShotnixHealthModelTests: XCTestCase {
     func testRowsReportFixableIssues() {
         let snapshot = ShotnixHealthSnapshot(
             screenRecordingGranted: false,
-            nativeShortcutsEnabled: true,
+            sharesKeysWithMacOS: true,
             updatesConfigured: false,
             autoSavePath: "/missing",
             autoSaveWritable: false,

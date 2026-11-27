@@ -11,14 +11,21 @@ final class UnattendedPromptTests: XCTestCase {
     private var defaults: UserDefaults!
     private var windows: [NSWindow] = []
 
-    // What the prompt did, through `NativeShortcutManager.environment`.
-    private var conflict = true
-    private var disableWorks = true
-    private var presented: [NSAlert] = []
-    private var answers: [@MainActor (NSApplication.ModalResponse) -> Void] = []
-    private var disables = 0
-    private var keyboardSettingsOpened = 0
-    private var toasts: [String] = []
+    // The Mac's shortcuts, and what the prompt did about them.
+    private var world: ShortcutWorld!
+    private var presented: [NSAlert] { world.presented }
+    private var disables: Int { world.disables }
+    private var keyboardSettingsOpened: Int { world.keyboardSettingsOpened }
+    private var toasts: [String] { world.toasts }
+    /// Shotnix ships on ⌘⇧3, ⌘⇧4 and ⌘⇧5: macOS's shortcuts being on is a conflict.
+    private var conflict: Bool {
+        get { world.apple.contains(where: \.enabled) }
+        set { world.setAppleShortcuts(enabled: newValue) }
+    }
+    private var disableWorks: Bool {
+        get { world.disableWorks }
+        set { world.disableWorks = newValue }
+    }
 
     override func setUp() async throws {
         _ = NSApplication.shared
@@ -26,17 +33,12 @@ final class UnattendedPromptTests: XCTestCase {
         defaults = UserDefaults(suiteName: suiteName)
         Settings.defaults = defaults
         UnattendedAlert.hostOrigin = NSPoint(x: -9000, y: -9000)
-        NativeShortcutManager.environment = .init(
-            conflict: { [unowned self] in self.conflict },
-            disable: { [unowned self] in self.disables += 1; if self.disableWorks { self.conflict = false }; return self.disableWorks },
-            present: { [unowned self] alert, completion in self.presented.append(alert); self.answers.append(completion) },
-            openKeyboardSettings: { [unowned self] in self.keyboardSettingsOpened += 1 },
-            showToast: { [unowned self] in self.toasts.append($0) }
-        )
+        world = ShortcutWorld()
+        world.install()
     }
 
     override func tearDown() async throws {
-        NativeShortcutManager.environment = .init()
+        ShortcutWorld.uninstall()
         UnattendedAlert.hostOrigin = nil
         for sheet in UnattendedAlert.sheets { sheet.sheetParent?.endSheet(sheet, returnCode: .abort) }
         windows.forEach { $0.orderOut(nil) }
@@ -54,8 +56,11 @@ final class UnattendedPromptTests: XCTestCase {
 
     /// The person presses the prompt's button.
     private func answer(_ response: NSApplication.ModalResponse) {
-        guard !answers.isEmpty else { return XCTFail("no prompt is waiting") }
-        answers.removeFirst()(response)
+        world.answer(response)
+    }
+
+    private func makeAlert() -> NSAlert {
+        NativeShortcutManager.makeConflictAlert(clashes: NativeShortcutManager.clashes)
     }
 
     private func pump(_ seconds: TimeInterval) {
@@ -86,7 +91,7 @@ final class UnattendedPromptTests: XCTestCase {
     func testAnAlertShotnixOpensByItselfRunsNoModalSession() async throws {
         _ = otherWindow(pressed: {})
         var response: NSApplication.ModalResponse?
-        let alert = NativeShortcutManager.makeConflictAlert()
+        let alert = makeAlert()
         UnattendedAlert.show(alert) { response = $0 }
         pump(0.6)
 
@@ -110,7 +115,7 @@ final class UnattendedPromptTests: XCTestCase {
     func testAClickInAnotherWindowArrivesWhileTheAlertWaits() async throws {
         var presses = 0
         let (window, button) = otherWindow(pressed: { presses += 1 })
-        UnattendedAlert.show(NativeShortcutManager.makeConflictAlert()) { _ in }
+        UnattendedAlert.show(makeAlert()) { _ in }
         pump(0.5)
         XCTAssertTrue(UnattendedAlert.isWaiting)
 
@@ -136,7 +141,7 @@ final class UnattendedPromptTests: XCTestCase {
         launch()
         XCTAssertEqual(presented.count, 1)
         answer(.alertSecondButtonReturn)
-        XCTAssertEqual(keyboardSettingsOpened, 1, "Open Keyboard Settings")
+        XCTAssertEqual(world.shortcutSettingsOpened, 1, "Change Shotnix Shortcuts")
         XCTAssertEqual(disables, 0, "which changes nothing by itself")
 
         launch()
@@ -146,7 +151,9 @@ final class UnattendedPromptTests: XCTestCase {
 
     func testAPromptNobodyAnsweredComesBackAtTheNextStart() {
         launch()
-        answers.removeAll()
+        // Shotnix quit with the prompt still up.
+        world.answers.removeAll()
+        NativeShortcutManager.choiceIsShowing = false
         launch()
         XCTAssertEqual(presented.count, 2)
     }
@@ -211,7 +218,7 @@ final class UnattendedPromptTests: XCTestCase {
     }
 
     func testReturnDoesNotAnswerThePrompt() {
-        let alert = NativeShortcutManager.makeConflictAlert()
+        let alert = makeAlert()
         XCTAssertEqual(alert.buttons.count, 3)
         XCTAssertEqual(alert.buttons[0].keyEquivalent, "", "Return would turn macOS's shortcuts off")
         XCTAssertFalse(alert.buttons.contains { $0.keyEquivalent == "\r" })

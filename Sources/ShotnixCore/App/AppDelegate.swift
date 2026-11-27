@@ -148,6 +148,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self?.warnIfMenuBarIconHidden()
             }
         }
+        NativeShortcutManager.afterDisabling = { [weak self] in
+            self?.registerHotkeys()
+        }
         let promptForNativeShortcuts = { [weak self] in
             NativeShortcutManager.promptIfNeeded {
                 self?.registerHotkeys()
@@ -344,7 +347,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             guard Settings.hasLaunchedBefore,
                   !Settings.didShowReadyToast,
                   PermissionsManager.hasScreenRecordingPermission,
-                  !NativeShortcutManager.nativeShortcutsEnabled else { return }
+                  !NativeShortcutManager.hasConflict else { return }
 
             Settings.didShowReadyToast = true
             ToastWindow.show(message: L("Shotnix is ready to use!"), duration: 3.0, anchorView: self.statusItem.button)
@@ -783,15 +786,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ]
     }
 
-    private func healthActions() -> [ShotnixHealthKind: () -> Void] {
+    /// What each Health row's button does (tests press them).
+    func healthActions() -> [ShotnixHealthKind: () -> Void] {
         [
             .screenRecording: { PermissionsManager.openScreenRecordingSettings() },
+            // The same choice as at launch. One click here used to switch
+            // macOS's shortcuts off without saying so.
             .nativeShortcuts: {
-                if NativeShortcutManager.disableNativeShortcuts() {
-                    ToastWindow.show(message: L("Apple screenshot shortcuts disabled."))
-                } else {
-                    NativeShortcutManager.openKeyboardSettings()
-                }
+                NativeShortcutManager.askAboutConflict()
             },
             .updates: { [weak self] in self?.checkForUpdates(nil) },
             .autoSave: { [weak self] in self?.chooseAutoSaveFolder() },

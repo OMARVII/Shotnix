@@ -238,14 +238,10 @@
 	<string>Добавить видео в конец…</string>
 	<key>Apple Shortcuts</key>
 	<string>Сочетания клавиш Apple</string>
-	<key>Apple screenshot shortcuts disabled.</key>
-	<string>Сочетания клавиш Apple для снимков экрана отключены.</string>
 	<key>Apple screenshot shortcuts disabled. Shotnix shortcuts are now active.</key>
 	<string>Сочетания клавиш Apple для снимков экрана отключены. Теперь работают сочетания клавиш Shotnix.</string>
 	<key>Apple screenshot shortcuts restored.</key>
 	<string>Сочетания клавиш Apple для снимков экрана восстановлены.</string>
-	<key>Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger.</key>
-	<string>⌘⇧3/4/5 по-прежнему заняты сочетаниями Apple для снимков экрана — снимок может сработать дважды.</string>
 	<key>Apple's shortcuts are out of the way.</key>
 	<string>Сочетания клавиш Apple больше не мешают.</string>
 	<key>Applies at every cut. Click a cut's marker on the timeline, or select a clip, to choose one for that cut only.</key>
@@ -490,6 +486,8 @@
 	<string>Титры используют ваш фон, а шкала времени удлиняется, чтобы их вместить. Финальная заставка «Made with Shotnix» — отдельно: она в параметрах экспорта.</string>
 	<key>Center</key>
 	<string>По центру</string>
+	<key>Change Shotnix Shortcuts</key>
+	<string>Изменить сочетания клавиш Shotnix</string>
 	<key>Check</key>
 	<string>Проверить</string>
 	<key>Check for Updates</key>
@@ -514,6 +512,8 @@
 	<string>Выберите папку, доступную для записи.</string>
 	<key>Choose folder</key>
 	<string>Выбрать папку</string>
+	<key>Choose other keys for Shotnix below, or turn the macOS shortcuts off.</key>
+	<string>Выберите ниже другие клавиши для Shotnix или отключите сочетания клавиш macOS.</string>
 	<key>Choose screen</key>
 	<string>Выбрать экран</string>
 	<key>Choose what happens immediately after taking a screenshot.</key>
@@ -2522,8 +2522,6 @@
 	<string>Сочетание клавиш</string>
 	<key>Shortcut %@</key>
 	<string>Сочетание %@</string>
-	<key>Shortcut Conflict Detected</key>
-	<string>Обнаружен конфликт сочетаний клавиш</string>
 	<key>Shortcut hidden</key>
 	<string>Сочетание скрыто</string>
 	<key>Shortcuts</key>
@@ -2534,6 +2532,10 @@
 	<string>Сокращает каждую паузу длиннее секунды (в этом видео нет данных указателя Shotnix, чтобы понять, что происходит на экране)</string>
 	<key>Shotnix Preferences</key>
 	<string>Настройки Shotnix</string>
+	<key>Shotnix and macOS both use %@</key>
+	<string>И Shotnix, и macOS используют %@</string>
+	<key>Shotnix and macOS both use %@.</key>
+	<string>И Shotnix, и macOS используют %@.</string>
 	<key>Shotnix appearance</key>
 	<string>Оформление</string>
 	<key>Shotnix can't open this file</key>
@@ -3460,16 +3462,18 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>В прошлый раз macOS закрыла Shotnix из-за нехватки памяти</string>
 	<key>macOS downloads %@ once, then translates right here — nothing is uploaded.</key>
 	<string>macOS один раз скачает язык «%@», а затем будет переводить прямо здесь — ничего не отправляется в сеть.</string>
-	<key>macOS screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) conflict with Shotnix.
+	<key>macOS takes its own screenshots with these keys. Choose which one they should open.
 
-Disable them so Shotnix owns the capture shortcuts and screenshots do not double-trigger.
+Disable Apple Shortcuts: the keys open Shotnix. You can bring Apple's shortcuts back in Shotnix Settings → Shortcuts.
 
-You can re-enable Apple's shortcuts anytime in System Settings → Keyboard → Keyboard Shortcuts → Screenshots.</key>
-	<string>Сочетания клавиш macOS для снимков экрана (⌘⇧3, ⌘⇧4, ⌘⇧5) конфликтуют с Shotnix.
+Change Shotnix Shortcuts: the keys stay with macOS, and you choose others for Shotnix.</key>
+	<string>macOS делает собственные снимки экрана этими клавишами. Выберите, что они должны открывать.
 
-Отключите их, чтобы сочетания для снимков принадлежали Shotnix и снимки не срабатывали дважды.
+«Отключить сочетания клавиш Apple»: клавиши открывают Shotnix. Сочетания клавиш Apple можно вернуть в разделе Настройки Shotnix → Сочетания.
 
-Сочетания клавиш Apple можно снова включить в любой момент в разделе Системные настройки → Клавиатура → Сочетания клавиш → Снимки экрана.</string>
+«Изменить сочетания клавиш Shotnix»: клавиши остаются за macOS, а для Shotnix вы выбираете другие.</string>
+	<key>macOS uses these keys too</key>
+	<string>macOS тоже использует эти клавиши</string>
 	<key>mic</key>
 	<string>микр.</string>
 	<key>music</key>

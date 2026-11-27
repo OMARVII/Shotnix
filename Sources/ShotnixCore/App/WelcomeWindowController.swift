@@ -44,7 +44,9 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
     struct SetupState {
         var hasPermission: Bool
         var requestedPermission: Bool
-        var nativeShortcutsEnabled: Bool
+        /// The keys Shotnix shares with macOS's screenshot shortcuts
+        /// ("⇧⌘3, ⇧⌘4, ⇧⌘5"), nil when there are none.
+        var sharedKeys: String?
         var onboardingCompleted: Bool
         var captureAreaShortcut: String?
 
@@ -52,7 +54,7 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
             SetupState(
                 hasPermission: PermissionsManager.hasScreenRecordingPermission,
                 requestedPermission: Settings.didRequestScreenRecordingPermission,
-                nativeShortcutsEnabled: NativeShortcutManager.nativeShortcutsEnabled,
+                sharedKeys: NativeShortcutManager.sharedKeysText,
                 onboardingCompleted: Settings.onboardingCompleted,
                 captureAreaShortcut: ShotnixShortcut.captureArea.displayShortcut
             )
@@ -240,12 +242,14 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
             )
         }
 
-        if state.nativeShortcutsEnabled {
+        if let sharedKeys = state.sharedKeys {
+            // Either way is fine: Shotnix takes the keys, or it gets others
+            // and macOS keeps its own.
             shortcutsRow?.update(
                 done: false,
-                subtitle: L("Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger."),
+                subtitle: L("Shotnix and macOS both use \(sharedKeys)."),
                 primary: (L("Disable Apple Shortcuts"), { [weak self] in self?.disableShortcutsClicked() }),
-                secondary: nil
+                secondary: (L("Change Shotnix Shortcuts"), { NativeShortcutManager.environment.openShortcutSettings() })
             )
         } else {
             shortcutsRow?.update(
@@ -309,11 +313,7 @@ final class WelcomeWindowController: NSObject, NSWindowDelegate {
     }
 
     private func disableShortcutsClicked() {
-        if NativeShortcutManager.disableNativeShortcuts() {
-            ToastWindow.show(message: L("Apple screenshot shortcuts disabled."))
-        } else {
-            NativeShortcutManager.openKeyboardSettings()
-        }
+        NativeShortcutManager.disableByChoice()
         refresh()
     }
 
@@ -445,9 +445,10 @@ private final class ChecklistStepRow: NSView {
     }
 
     /// The buttons sit beside the subtitle, as designed, while the subtitle
-    /// fits there in up to three lines (English always does). A longer
-    /// translation gets the row's full width, with the buttons on a line of
-    /// their own below it, and the row grows to fit.
+    /// fits there in up to three lines. A longer translation, or two buttons
+    /// that leave the subtitle no room, gets the row's full width, with the
+    /// buttons below it, and the row grows to fit. Two buttons too wide for
+    /// one line (the shortcut step in Russian) get a line each.
     private func layoutContent() {
         let textX: CGFloat = 44
         let trailing = frame.width - 14
@@ -460,7 +461,9 @@ private final class ChecklistStepRow: NSView {
 
         // As designed: 222 pt, ending at least 4 pt before the buttons.
         let besideWidth = min(frame.width - 220, trailing - buttonsWidth - 4 - textX)
-        let stacked = subtitleLines(width: besideWidth) > 3
+        let stacked = besideWidth <= 8 || subtitleLines(width: besideWidth) > 3
+        let buttonLines = stacked && buttonsWidth > trailing - textX ? buttons.count : min(1, buttons.count)
+        let buttonsHeight = CGFloat(buttonLines) * 24 + CGFloat(max(0, buttonLines - 1)) * 6
         let subtitleWidth = stacked ? trailing - textX : besideWidth
         // Room for three lines beside the buttons (the text starts at the
         // top, so shorter subtitles look as designed), or all of it below.
@@ -469,7 +472,7 @@ private final class ChecklistStepRow: NSView {
             : 44
 
         let height = stacked
-            ? max(Self.designHeight, 34 + subtitleHeight + (buttons.isEmpty ? 0 : 8 + 24) + 12)
+            ? max(Self.designHeight, 34 + subtitleHeight + (buttons.isEmpty ? 0 : 8 + buttonsHeight) + 12)
             : Self.designHeight
         if frame.height != height {
             setFrameSize(NSSize(width: frame.width, height: height))
@@ -480,6 +483,15 @@ private final class ChecklistStepRow: NSView {
         // The subtitle's first line stays where the design puts it.
         subtitleField.frame = NSRect(x: textX, y: height - 34 - subtitleHeight, width: subtitleWidth, height: subtitleHeight)
 
+        if buttonLines > 1 {
+            // The first button on top, each ending at the row's right edge.
+            var y = 12 + buttonsHeight - 24
+            for (button, width) in zip(buttons, buttonWidths) {
+                button.frame = NSRect(x: trailing - width, y: y, width: width, height: 24)
+                y -= 30
+            }
+            return
+        }
         var x = trailing
         for (button, width) in zip(buttons, buttonWidths) {
             x -= width

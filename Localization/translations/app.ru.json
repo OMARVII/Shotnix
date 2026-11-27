@@ -111,17 +111,11 @@
   "Apple Shortcuts" : {
     "ru" : "Сочетания клавиш Apple"
   },
-  "Apple screenshot shortcuts disabled." : {
-    "ru" : "Сочетания клавиш Apple для снимков экрана отключены."
-  },
   "Apple screenshot shortcuts disabled. Shotnix shortcuts are now active." : {
     "ru" : "Сочетания клавиш Apple для снимков экрана отключены. Теперь работают сочетания клавиш Shotnix."
   },
   "Apple screenshot shortcuts restored." : {
     "ru" : "Сочетания клавиш Apple для снимков экрана восстановлены."
-  },
-  "Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger." : {
-    "ru" : "⌘⇧3/4/5 по-прежнему заняты сочетаниями Apple для снимков экрана — снимок может сработать дважды."
   },
   "Apple's shortcuts are out of the way." : {
     "ru" : "Сочетания клавиш Apple больше не мешают."
@@ -228,6 +222,9 @@
   "Carbon Arc" : {
     "ru" : "Угольная дуга"
   },
+  "Change Shotnix Shortcuts" : {
+    "ru" : "Изменить сочетания клавиш Shotnix"
+  },
   "Check" : {
     "ru" : "Проверить"
   },
@@ -242,6 +239,9 @@
   },
   "Choose folder" : {
     "ru" : "Выбрать папку"
+  },
+  "Choose other keys for Shotnix below, or turn the macOS shortcuts off." : {
+    "ru" : "Выберите ниже другие клавиши для Shotnix или отключите сочетания клавиш macOS."
   },
   "Choose what happens immediately after taking a screenshot." : {
     "ru" : "Выберите, что происходит сразу после снимка экрана."
@@ -1042,14 +1042,17 @@
   "Shape" : {
     "ru" : "Форма"
   },
-  "Shortcut Conflict Detected" : {
-    "ru" : "Обнаружен конфликт сочетаний клавиш"
-  },
   "Shortcuts" : {
     "ru" : "Сочетания"
   },
   "Shotnix Preferences" : {
     "ru" : "Настройки Shotnix"
+  },
+  "Shotnix and macOS both use %@" : {
+    "ru" : "И Shotnix, и macOS используют %@"
+  },
+  "Shotnix and macOS both use %@." : {
+    "ru" : "И Shotnix, и macOS используют %@."
   },
   "Shotnix appearance" : {
     "ru" : "Оформление"
@@ -1299,8 +1302,11 @@
   "macOS closed Shotnix last time because it ran out of memory" : {
     "ru" : "В прошлый раз macOS закрыла Shotnix из-за нехватки памяти"
   },
-  "macOS screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) conflict with Shotnix.\n\nDisable them so Shotnix owns the capture shortcuts and screenshots do not double-trigger.\n\nYou can re-enable Apple's shortcuts anytime in System Settings → Keyboard → Keyboard Shortcuts → Screenshots." : {
-    "ru" : "Сочетания клавиш macOS для снимков экрана (⌘⇧3, ⌘⇧4, ⌘⇧5) конфликтуют с Shotnix.\n\nОтключите их, чтобы сочетания для снимков принадлежали Shotnix и снимки не срабатывали дважды.\n\nСочетания клавиш Apple можно снова включить в любой момент в разделе Системные настройки → Клавиатура → Сочетания клавиш → Снимки экрана."
+  "macOS takes its own screenshots with these keys. Choose which one they should open.\n\nDisable Apple Shortcuts: the keys open Shotnix. You can bring Apple's shortcuts back in Shotnix Settings → Shortcuts.\n\nChange Shotnix Shortcuts: the keys stay with macOS, and you choose others for Shotnix." : {
+    "ru" : "macOS делает собственные снимки экрана этими клавишами. Выберите, что они должны открывать.\n\n«Отключить сочетания клавиш Apple»: клавиши открывают Shotnix. Сочетания клавиш Apple можно вернуть в разделе Настройки Shotnix → Сочетания.\n\n«Изменить сочетания клавиш Shotnix»: клавиши остаются за macOS, а для Shotnix вы выбираете другие."
+  },
+  "macOS uses these keys too" : {
+    "ru" : "macOS тоже использует эти клавиши"
   },
   "© 2026 Shotnix Contributors" : {
     "ru" : "© 2026 Участники проекта Shotnix"

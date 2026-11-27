@@ -240,14 +240,10 @@
 	<string>Додати відео в кінець…</string>
 	<key>Apple Shortcuts</key>
 	<string>Скорочення Apple</string>
-	<key>Apple screenshot shortcuts disabled.</key>
-	<string>Скорочення Apple для знімків екрана вимкнено.</string>
 	<key>Apple screenshot shortcuts disabled. Shotnix shortcuts are now active.</key>
 	<string>Скорочення Apple для знімків екрана вимкнено. Тепер діють скорочення Shotnix.</string>
 	<key>Apple screenshot shortcuts restored.</key>
 	<string>Скорочення Apple для знімків екрана відновлено.</string>
-	<key>Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger.</key>
-	<string>Скорочення Apple для знімків екрана досі займають ⌘⇧3/4/5 — знімки можуть спрацьовувати двічі.</string>
 	<key>Apple's shortcuts are out of the way.</key>
 	<string>Скорочення Apple більше не заважають.</string>
 	<key>Applies at every cut. Click a cut's marker on the timeline, or select a clip, to choose one for that cut only.</key>
@@ -492,6 +488,8 @@
 	<string>Заставки використовують ваше тло, а шкала часу подовжується, щоб їх умістити. Кінцева заставка «Made with Shotnix» окрема — вона в параметрах експорту.</string>
 	<key>Center</key>
 	<string>По центру</string>
+	<key>Change Shotnix Shortcuts</key>
+	<string>Змінити скорочення Shotnix</string>
 	<key>Check</key>
 	<string>Перевірити</string>
 	<key>Check for Updates</key>
@@ -516,6 +514,8 @@
 	<string>Виберіть папку, у яку можна записувати.</string>
 	<key>Choose folder</key>
 	<string>Вибрати папку</string>
+	<key>Choose other keys for Shotnix below, or turn the macOS shortcuts off.</key>
+	<string>Виберіть нижче інші клавіші для Shotnix або вимкніть скорочення macOS.</string>
 	<key>Choose screen</key>
 	<string>Вибрати екран</string>
 	<key>Choose what happens immediately after taking a screenshot.</key>
@@ -2524,8 +2524,6 @@
 	<string>Скорочення</string>
 	<key>Shortcut %@</key>
 	<string>Скорочення %@</string>
-	<key>Shortcut Conflict Detected</key>
-	<string>Виявлено конфлікт скорочень</string>
 	<key>Shortcut hidden</key>
 	<string>Скорочення сховано</string>
 	<key>Shortcuts</key>
@@ -2536,6 +2534,10 @@
 	<string>Скорочує кожну тишу, довшу за секунду (у цьому відео немає даних курсора Shotnix, щоб розпізнати, що відбувається на екрані)</string>
 	<key>Shotnix Preferences</key>
 	<string>Параметри Shotnix</string>
+	<key>Shotnix and macOS both use %@</key>
+	<string>І Shotnix, і macOS використовують %@</string>
+	<key>Shotnix and macOS both use %@.</key>
+	<string>І Shotnix, і macOS використовують %@.</string>
 	<key>Shotnix appearance</key>
 	<string>Вигляд</string>
 	<key>Shotnix can't open this file</key>
@@ -3462,16 +3464,18 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Минулого разу macOS закрила Shotnix через нестачу пам’яті</string>
 	<key>macOS downloads %@ once, then translates right here — nothing is uploaded.</key>
 	<string>macOS один раз завантажить мову «%@», а потім перекладатиме просто тут — нічого не вивантажується.</string>
-	<key>macOS screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) conflict with Shotnix.
+	<key>macOS takes its own screenshots with these keys. Choose which one they should open.
 
-Disable them so Shotnix owns the capture shortcuts and screenshots do not double-trigger.
+Disable Apple Shortcuts: the keys open Shotnix. You can bring Apple's shortcuts back in Shotnix Settings → Shortcuts.
 
-You can re-enable Apple's shortcuts anytime in System Settings → Keyboard → Keyboard Shortcuts → Screenshots.</key>
-	<string>Скорочення macOS для знімків екрана (⌘⇧3, ⌘⇧4, ⌘⇧5) конфліктують із Shotnix.
+Change Shotnix Shortcuts: the keys stay with macOS, and you choose others for Shotnix.</key>
+	<string>macOS робить власні знімки екрана цими клавішами. Виберіть, що вони мають відкривати.
 
-Вимкніть їх, щоб скорочення для знімання належали Shotnix і знімки не спрацьовували двічі.
+«Вимкнути скорочення Apple»: клавіші відкривають Shotnix. Скорочення Apple можна повернути тут: Параметри Shotnix → Скорочення.
 
-Скорочення Apple можна будь-коли знову ввімкнути тут: Системні параметри → Клавіатура → Клавіатурні скорочення → Знімки екрана.</string>
+«Змінити скорочення Shotnix»: клавіші залишаються за macOS, а для Shotnix ви вибираєте інші.</string>
+	<key>macOS uses these keys too</key>
+	<string>macOS теж використовує ці клавіші</string>
 	<key>mic</key>
 	<string>мікр.</string>
 	<key>music</key>

@@ -8559,46 +8559,6 @@
         }
       }
     },
-    "Apple screenshot shortcuts disabled." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apples Bildschirmfoto-Kurzbefehle deaktiviert."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raccourcis de capture d’Apple désactivés."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appleのスクリーンショット用ショートカットを無効にしました。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сочетания клавиш Apple для снимков экрана отключены."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Скорочення Apple для знімків екрана вимкнено."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已停用 Apple 截屏快捷键。"
-          }
-        }
-      }
-    },
     "Apple screenshot shortcuts disabled. Shotnix shortcuts are now active." : {
       "localizations" : {
         "de" : {
@@ -8675,46 +8635,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已恢复 Apple 截屏快捷键。"
-          }
-        }
-      }
-    },
-    "Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apples Bildschirmfoto-Kurzbefehle belegen noch ⌘⇧3/4/5 – Bildschirmfotos können doppelt ausgelöst werden."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les raccourcis de capture d’Apple utilisent encore ⌘⇧3/4/5 — les captures peuvent se déclencher deux fois."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "⌘⇧3/4/5はまだAppleのスクリーンショット用ショートカットに使われているため、二重に取り込まれることがあります。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "⌘⇧3/4/5 по-прежнему заняты сочетаниями Apple для снимков экрана — снимок может сработать дважды."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Скорочення Apple для знімків екрана досі займають ⌘⇧3/4/5 — знімки можуть спрацьовувати двічі."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apple 的截屏快捷键仍占用 ⌘⇧3/4/5 — 可能会重复截屏。"
           }
         }
       }
@@ -14020,6 +13940,46 @@
         }
       }
     },
+    "Change Shotnix Shortcuts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shotnix-Kurzbefehle ändern"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier les raccourcis Shotnix"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shotnixのショートカットを変更"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить сочетания клавиш Shotnix"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Змінити скорочення Shotnix"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更改 Shotnix 快捷键"
+          }
+        }
+      }
+    },
     "Check" : {
       "comment" : "Health: button that checks for updates",
       "localizations" : {
@@ -14498,6 +14458,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "选择文件夹"
+          }
+        }
+      }
+    },
+    "Choose other keys for Shotnix below, or turn the macOS shortcuts off." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle unten andere Tasten für Shotnix oder schalte die macOS-Kurzbefehle aus."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez d’autres touches pour Shotnix ci-dessous, ou désactivez les raccourcis de macOS."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下でShotnixに別のキーを選ぶか、macOSのショートカットを無効にしてください。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите ниже другие клавиши для Shotnix или отключите сочетания клавиш macOS."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виберіть нижче інші клавіші для Shotnix або вимкніть скорочення macOS."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请在下方为 Shotnix 另选按键，或停用 macOS 的快捷键。"
           }
         }
       }
@@ -58475,46 +58475,6 @@
         }
       }
     },
-    "Shortcut Conflict Detected" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konflikt bei Kurzbefehlen erkannt"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conflit de raccourcis détecté"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ショートカットの競合が検出されました"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Обнаружен конфликт сочетаний клавиш"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Виявлено конфлікт скорочень"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "检测到快捷键冲突"
-          }
-        }
-      }
-    },
     "Shortcut hidden" : {
       "localizations" : {
         "de" : {
@@ -58971,6 +58931,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shotnix 设置"
+          }
+        }
+      }
+    },
+    "Shotnix and macOS both use %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shotnix und macOS verwenden beide %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shotnix et macOS utilisent tous deux %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShotnixとmacOSの両方が%@を使っています"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "И Shotnix, и macOS используют %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "І Shotnix, і macOS використовують %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shotnix 和 macOS 都在使用 %@"
+          }
+        }
+      }
+    },
+    "Shotnix and macOS both use %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shotnix und macOS verwenden beide %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shotnix et macOS utilisent tous deux %@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ShotnixとmacOSの両方が%@を使っています。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "И Shotnix, и macOS используют %@."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "І Shotnix, і macOS використовують %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shotnix 和 macOS 都在使用 %@。"
           }
         }
       }
@@ -78488,42 +78528,82 @@
         }
       }
     },
-    "macOS screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) conflict with Shotnix.\n\nDisable them so Shotnix owns the capture shortcuts and screenshots do not double-trigger.\n\nYou can re-enable Apple's shortcuts anytime in System Settings → Keyboard → Keyboard Shortcuts → Screenshots." : {
+    "macOS takes its own screenshots with these keys. Choose which one they should open.\n\nDisable Apple Shortcuts: the keys open Shotnix. You can bring Apple's shortcuts back in Shotnix Settings → Shortcuts.\n\nChange Shotnix Shortcuts: the keys stay with macOS, and you choose others for Shotnix." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Bildschirmfoto-Kurzbefehle von macOS (⌘⇧3, ⌘⇧4, ⌘⇧5) kollidieren mit Shotnix.\n\nDeaktiviere sie, damit Shotnix die Aufnahme-Kurzbefehle übernimmt und Bildschirmfotos nicht doppelt ausgelöst werden.\n\nDu kannst Apples Kurzbefehle jederzeit unter „Systemeinstellungen“ → „Tastatur“ → „Tastaturkurzbefehle“ → „Bildschirmfotos“ wieder aktivieren."
+            "value" : "macOS nimmt mit diesen Tasten seine eigenen Bildschirmfotos auf. Wähle, was sie öffnen sollen.\n\nApple-Kurzbefehle deaktivieren: Die Tasten öffnen Shotnix. Du kannst Apples Kurzbefehle unter „Shotnix-Einstellungen“ → „Kurzbefehle“ wiederherstellen.\n\nShotnix-Kurzbefehle ändern: Die Tasten bleiben bei macOS, und du wählst andere für Shotnix."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les raccourcis de capture d’écran de macOS (⌘⇧3, ⌘⇧4, ⌘⇧5) entrent en conflit avec Shotnix.\n\nDésactivez-les pour que Shotnix gère les raccourcis de capture et que les captures ne se déclenchent pas deux fois.\n\nVous pouvez réactiver les raccourcis d’Apple à tout moment dans Réglages Système → Clavier → Raccourcis clavier → Captures d’écran."
+            "value" : "macOS fait ses propres captures d’écran avec ces touches. Choisissez ce qu’elles doivent ouvrir.\n\nDésactiver les raccourcis Apple : les touches ouvrent Shotnix. Vous pouvez rétablir les raccourcis d’Apple dans Réglages de Shotnix → Raccourcis.\n\nModifier les raccourcis Shotnix : les touches restent à macOS, et vous en choisissez d’autres pour Shotnix."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOSのスクリーンショット用ショートカット（⌘⇧3、⌘⇧4、⌘⇧5）がShotnixと競合しています。\n\nこれらを無効にすると、取り込みのショートカットをShotnixが使えるようになり、スクリーンショットが二重に撮られることもなくなります。\n\nAppleのショートカットは、“システム設定”＞“キーボード”＞“キーボードショートカット…”＞“スクリーンショット”でいつでも再度有効にできます。"
+            "value" : "macOSはこれらのキーで独自のスクリーンショットを撮ります。どちらを開くかを選んでください。\n\n“Appleのショートカットを無効にする”：これらのキーでShotnixが開きます。Appleのショートカットは“Shotnixの設定”＞“ショートカット”で元に戻せます。\n\n“Shotnixのショートカットを変更”：キーはmacOSのままで、Shotnixには別のキーを選びます。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сочетания клавиш macOS для снимков экрана (⌘⇧3, ⌘⇧4, ⌘⇧5) конфликтуют с Shotnix.\n\nОтключите их, чтобы сочетания для снимков принадлежали Shotnix и снимки не срабатывали дважды.\n\nСочетания клавиш Apple можно снова включить в любой момент в разделе Системные настройки → Клавиатура → Сочетания клавиш → Снимки экрана."
+            "value" : "macOS делает собственные снимки экрана этими клавишами. Выберите, что они должны открывать.\n\n«Отключить сочетания клавиш Apple»: клавиши открывают Shotnix. Сочетания клавиш Apple можно вернуть в разделе Настройки Shotnix → Сочетания.\n\n«Изменить сочетания клавиш Shotnix»: клавиши остаются за macOS, а для Shotnix вы выбираете другие."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скорочення macOS для знімків екрана (⌘⇧3, ⌘⇧4, ⌘⇧5) конфліктують із Shotnix.\n\nВимкніть їх, щоб скорочення для знімання належали Shotnix і знімки не спрацьовували двічі.\n\nСкорочення Apple можна будь-коли знову ввімкнути тут: Системні параметри → Клавіатура → Клавіатурні скорочення → Знімки екрана."
+            "value" : "macOS робить власні знімки екрана цими клавішами. Виберіть, що вони мають відкривати.\n\n«Вимкнути скорочення Apple»: клавіші відкривають Shotnix. Скорочення Apple можна повернути тут: Параметри Shotnix → Скорочення.\n\n«Змінити скорочення Shotnix»: клавіші залишаються за macOS, а для Shotnix ви вибираєте інші."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS 截屏快捷键（⌘⇧3、⌘⇧4、⌘⇧5）与 Shotnix 冲突。\n\n停用它们，让 Shotnix 接管截屏快捷键，避免重复截屏。\n\n你可以随时在“系统设置”→“键盘”→“键盘快捷键”→“截屏”中重新启用 Apple 的快捷键。"
+            "value" : "macOS 用这些按键进行自带的截屏。请选择它们要打开哪一个。\n\n停用 Apple 快捷键：这些按键将打开 Shotnix。你可以在“Shotnix 设置”→“快捷键”中恢复 Apple 的快捷键。\n\n更改 Shotnix 快捷键：这些按键仍归 macOS 使用，你为 Shotnix 另选按键。"
+          }
+        }
+      }
+    },
+    "macOS uses these keys too" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS verwendet diese Tasten auch"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS utilise aussi ces touches"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSもこれらのキーを使っています"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS тоже использует эти клавиши"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS теж використовує ці клавіші"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 也在使用这些按键"
           }
         }
       }

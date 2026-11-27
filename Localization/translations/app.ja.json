@@ -113,17 +113,11 @@
   "Apple Shortcuts" : {
     "ja" : "Appleのショートカット"
   },
-  "Apple screenshot shortcuts disabled." : {
-    "ja" : "Appleのスクリーンショット用ショートカットを無効にしました。"
-  },
   "Apple screenshot shortcuts disabled. Shotnix shortcuts are now active." : {
     "ja" : "Appleのスクリーンショット用ショートカットを無効にしました。Shotnixのショートカットが有効になりました。"
   },
   "Apple screenshot shortcuts restored." : {
     "ja" : "Appleのスクリーンショット用ショートカットを元に戻しました。"
-  },
-  "Apple's screenshot shortcuts still own ⌘⇧3/4/5 — captures can double-trigger." : {
-    "ja" : "⌘⇧3/4/5はまだAppleのスクリーンショット用ショートカットに使われているため、二重に取り込まれることがあります。"
   },
   "Apple's shortcuts are out of the way." : {
     "ja" : "Appleのショートカットと競合しません。"
@@ -275,6 +269,9 @@
   "Carbon Arc" : {
     "ja" : "カーボンアーク"
   },
+  "Change Shotnix Shortcuts" : {
+    "ja" : "Shotnixのショートカットを変更"
+  },
   "Check" : {
     "ja" : "確認"
   },
@@ -292,6 +289,9 @@
   },
   "Choose folder" : {
     "ja" : "フォルダを選択"
+  },
+  "Choose other keys for Shotnix below, or turn the macOS shortcuts off." : {
+    "ja" : "下でShotnixに別のキーを選ぶか、macOSのショートカットを無効にしてください。"
   },
   "Choose what happens immediately after taking a screenshot." : {
     "ja" : "スクリーンショットを撮った直後の動作を選択します。"
@@ -1163,14 +1163,17 @@
   "Shape" : {
     "ja" : "形状"
   },
-  "Shortcut Conflict Detected" : {
-    "ja" : "ショートカットの競合が検出されました"
-  },
   "Shortcuts" : {
     "ja" : "ショートカット"
   },
   "Shotnix Preferences" : {
     "ja" : "Shotnixの設定"
+  },
+  "Shotnix and macOS both use %@" : {
+    "ja" : "ShotnixとmacOSの両方が%@を使っています"
+  },
+  "Shotnix and macOS both use %@." : {
+    "ja" : "ShotnixとmacOSの両方が%@を使っています。"
   },
   "Shotnix appearance" : {
     "ja" : "外観"
@@ -1445,8 +1448,11 @@
   "macOS closed Shotnix last time because it ran out of memory" : {
     "ja" : "前回、メモリが不足したためmacOSがShotnixを終了しました"
   },
-  "macOS screenshot shortcuts (⌘⇧3, ⌘⇧4, ⌘⇧5) conflict with Shotnix.\n\nDisable them so Shotnix owns the capture shortcuts and screenshots do not double-trigger.\n\nYou can re-enable Apple's shortcuts anytime in System Settings → Keyboard → Keyboard Shortcuts → Screenshots." : {
-    "ja" : "macOSのスクリーンショット用ショートカット（⌘⇧3、⌘⇧4、⌘⇧5）がShotnixと競合しています。\n\nこれらを無効にすると、取り込みのショートカットをShotnixが使えるようになり、スクリーンショットが二重に撮られることもなくなります。\n\nAppleのショートカットは、“システム設定”＞“キーボード”＞“キーボードショートカット…”＞“スクリーンショット”でいつでも再度有効にできます。"
+  "macOS takes its own screenshots with these keys. Choose which one they should open.\n\nDisable Apple Shortcuts: the keys open Shotnix. You can bring Apple's shortcuts back in Shotnix Settings → Shortcuts.\n\nChange Shotnix Shortcuts: the keys stay with macOS, and you choose others for Shotnix." : {
+    "ja" : "macOSはこれらのキーで独自のスクリーンショットを撮ります。どちらを開くかを選んでください。\n\n“Appleのショートカットを無効にする”：これらのキーでShotnixが開きます。Appleのショートカットは“Shotnixの設定”＞“ショートカット”で元に戻せます。\n\n“Shotnixのショートカットを変更”：キーはmacOSのままで、Shotnixには別のキーを選びます。"
+  },
+  "macOS uses these keys too" : {
+    "ja" : "macOSもこれらのキーを使っています"
   },
   "© 2026 Shotnix Contributors" : {
     "ja" : "© 2026 Shotnixのコントリビュータ"

@@ -37,7 +37,9 @@ struct ShotnixHealthRow: Identifiable, Equatable {
 
 struct ShotnixHealthSnapshot: Equatable {
     let screenRecordingGranted: Bool
-    let nativeShortcutsEnabled: Bool
+    /// A Shotnix shortcut and a macOS screenshot shortcut, both on, share
+    /// their keys. macOS's shortcuts being on is not a conflict by itself.
+    let sharesKeysWithMacOS: Bool
     let updatesConfigured: Bool
     let autoSavePath: String
     let autoSaveWritable: Bool
@@ -47,11 +49,12 @@ struct ShotnixHealthSnapshot: Equatable {
     let version: String
     let build: String
 
+    @MainActor
     static func live(updatesConfigured: Bool = AppUpdateConfiguration.current != nil) -> ShotnixHealthSnapshot {
         let autoSavePath = Settings.autoSaveLocation
         return ShotnixHealthSnapshot(
             screenRecordingGranted: PermissionsManager.hasScreenRecordingPermission,
-            nativeShortcutsEnabled: NativeShortcutManager.nativeShortcutsEnabled,
+            sharesKeysWithMacOS: NativeShortcutManager.hasConflict,
             updatesConfigured: updatesConfigured,
             autoSavePath: autoSavePath,
             autoSaveWritable: isWritableAutoSavePath(autoSavePath),
@@ -107,10 +110,10 @@ enum ShotnixHealthModel {
         ShotnixHealthRow(
             kind: .nativeShortcuts,
             title: L("Apple Shortcuts"),
-            detail: snapshot.nativeShortcutsEnabled ? L("Conflict detected") : L("No conflict"),
-            symbolName: snapshot.nativeShortcutsEnabled ? "keyboard.badge.exclamationmark" : "keyboard",
-            state: snapshot.nativeShortcutsEnabled ? .warning : .ok,
-            actionTitle: snapshot.nativeShortcutsEnabled ? L("Fix") : nil
+            detail: snapshot.sharesKeysWithMacOS ? L("Conflict detected") : L("No conflict"),
+            symbolName: snapshot.sharesKeysWithMacOS ? "keyboard.badge.exclamationmark" : "keyboard",
+            state: snapshot.sharesKeysWithMacOS ? .warning : .ok,
+            actionTitle: snapshot.sharesKeysWithMacOS ? L("Fix") : nil
         )
     }
 

@@ -243,13 +243,13 @@ final class LocalizedLayoutTests: XCTestCase {
     func testRenderCommandCenterInEveryLanguage() async throws {
         let delegate = AppDelegate()
         let broken = ShotnixHealthSnapshot(
-            screenRecordingGranted: false, nativeShortcutsEnabled: true, updatesConfigured: false,
+            screenRecordingGranted: false, sharesKeysWithMacOS: true, updatesConfigured: false,
             autoSavePath: "/nonexistent", autoSaveWritable: false,
             configuredShortcutCount: 5, expectedShortcutCount: 7, optionalUnassignedShortcutCount: 3,
             version: "0.24.1", build: "62"
         )
         let healthy = ShotnixHealthSnapshot(
-            screenRecordingGranted: true, nativeShortcutsEnabled: false, updatesConfigured: true,
+            screenRecordingGranted: true, sharesKeysWithMacOS: false, updatesConfigured: true,
             autoSavePath: "/tmp", autoSaveWritable: true,
             configuredShortcutCount: 7, expectedShortcutCount: 7, optionalUnassignedShortcutCount: 3,
             version: "0.24.1", build: "62"
@@ -273,10 +273,10 @@ final class LocalizedLayoutTests: XCTestCase {
     func testRenderWelcomeWindowInEveryLanguage() throws {
         typealias State = WelcomeWindowController.SetupState
         let states: [(String, State)] = [
-            ("fresh", State(hasPermission: false, requestedPermission: false, nativeShortcutsEnabled: true, onboardingCompleted: false, captureAreaShortcut: "⇧⌘4")),
-            ("requested", State(hasPermission: false, requestedPermission: true, nativeShortcutsEnabled: true, onboardingCompleted: false, captureAreaShortcut: "⇧⌘4")),
-            ("granted", State(hasPermission: true, requestedPermission: true, nativeShortcutsEnabled: false, onboardingCompleted: false, captureAreaShortcut: "⇧⌘4")),
-            ("done", State(hasPermission: true, requestedPermission: true, nativeShortcutsEnabled: false, onboardingCompleted: true, captureAreaShortcut: nil)),
+            ("fresh", State(hasPermission: false, requestedPermission: false, sharedKeys: "⇧⌘3, ⇧⌘4, ⇧⌘5", onboardingCompleted: false, captureAreaShortcut: "⇧⌘4")),
+            ("requested", State(hasPermission: false, requestedPermission: true, sharedKeys: "⇧⌘3, ⇧⌘4, ⇧⌘5", onboardingCompleted: false, captureAreaShortcut: "⇧⌘4")),
+            ("granted", State(hasPermission: true, requestedPermission: true, sharedKeys: nil, onboardingCompleted: false, captureAreaShortcut: "⇧⌘4")),
+            ("done", State(hasPermission: true, requestedPermission: true, sharedKeys: nil, onboardingCompleted: true, captureAreaShortcut: nil)),
         ]
         for language in Self.languages {
             L10n.use(language)
