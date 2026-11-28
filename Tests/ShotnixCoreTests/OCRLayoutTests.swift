@@ -104,7 +104,10 @@ final class OCRLayoutTests: XCTestCase {
 
     func testLinksAndEmailAddressesAreFound() {
         let links = OCRLayout.links(in: "Docs: https://shotnix.com/support\nWrite to hello@shotnix.com or visit shotnix.com again https://shotnix.com/support")
-        XCTAssertEqual(links.map(\.url.absoluteString), ["https://shotnix.com/support", "mailto:hello@shotnix.com", "http://shotnix.com"])
+        // A bare address gets the scheme macOS picks: http before macOS 27, https since.
+        XCTAssertEqual(links.prefix(2).map(\.url.absoluteString), ["https://shotnix.com/support", "mailto:hello@shotnix.com"])
+        XCTAssertEqual(links.count, 3, "the repeated link is listed once")
+        XCTAssertTrue(["http://shotnix.com", "https://shotnix.com"].contains(links.last?.url.absoluteString ?? ""), links.last?.url.absoluteString ?? "none")
         XCTAssertEqual(links.filter(\.isEmail).count, 1)
         XCTAssertTrue(OCRLayout.links(in: "no links here").isEmpty)
     }

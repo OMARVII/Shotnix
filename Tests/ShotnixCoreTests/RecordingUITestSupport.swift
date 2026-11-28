@@ -21,7 +21,11 @@ enum RecordingUITestSupport {
     }
 
     /// A real click: mouse-down sent to the window, mouse-up queued for the
-    /// button's tracking loop — the path a user's click takes.
+    /// button's tracking loop — the path a user's click takes. Since macOS
+    /// 27 some buttons (borderless ones with a title or an image) don't track
+    /// the click in a loop of their own: the mouse-up reaches them through
+    /// the app's event queue, as a real click's does, so it's handed over
+    /// if it's still there.
     static func click(_ view: NSView, in window: NSWindow) {
         let point = view.convert(NSPoint(x: view.bounds.midX, y: view.bounds.midY), to: nil)
         let timestamp = ProcessInfo.processInfo.systemUptime
@@ -29,6 +33,9 @@ enum RecordingUITestSupport {
               let up = NSEvent.mouseEvent(with: .leftMouseUp, location: point, modifierFlags: [], timestamp: timestamp + 0.05, windowNumber: window.windowNumber, context: nil, eventNumber: 2, clickCount: 1, pressure: 0) else { return }
         NSApp.postEvent(up, atStart: false)
         window.sendEvent(down)
+        if let pending = NSApp.nextEvent(matching: .leftMouseUp, until: Date(), inMode: .default, dequeue: true) {
+            NSApp.sendEvent(pending)
+        }
     }
 
     static func keyDown(_ characters: String, keyCode: UInt16, in window: NSWindow) -> NSEvent? {
