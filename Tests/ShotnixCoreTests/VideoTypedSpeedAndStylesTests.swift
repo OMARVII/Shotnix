@@ -143,6 +143,28 @@ final class VideoTypedSpeedAndStylesTests: XCTestCase {
             let down = NSEvent.mouseEvent(with: .leftMouseDown, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
             field.mouseDown(with: down)
             await T.settle(0.3)
+            if !(window.firstResponder is NSTextView) {
+                // macOS 27: the field takes focus from the click and the
+                // mouse-up then lands in the field editor, through the event
+                // queue, putting the caret where the click was. The same
+                // order here: focus first, then the click in the editor.
+                NSApp.discardEvents(matching: .leftMouseUp, before: nil)
+                window.makeFirstResponder(field)
+                // The mouse-up comes a moment later, after Shotnix has had
+                // its turn at the focused field.
+                await T.settle(0.1)
+                guard let editor = window.firstResponder as? NSTextView else { return }
+                let inEditor = editor.convert(NSPoint(x: editor.bounds.maxX - 1, y: editor.bounds.midY), to: nil)
+                let editorUp = NSEvent.mouseEvent(with: .leftMouseUp, location: inEditor, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 0)!
+                NSApp.postEvent(editorUp, atStart: false)
+                let editorDown = NSEvent.mouseEvent(with: .leftMouseDown, location: inEditor, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
+                editor.mouseDown(with: editorDown)
+                // In a test the editor takes its mouse-up in a loop of its
+                // own; macOS 27 hands a real click's up to the app after the
+                // caret is placed, and that's the one Shotnix waits for.
+                NSApp.sendEvent(editorUp)
+                await T.settle(0.3)
+            }
         }
         func type(_ text: String) async {
             for character in text {

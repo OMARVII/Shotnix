@@ -1578,13 +1578,9 @@ struct VideoSpeedField: View {
             if isFocused {
                 cancelled = false
                 // A click leaves the caret where it lands, after the "1" the
-                // field shows. Once the click is over (its tracking runs in
-                // another run loop mode), select the number, so typing 1.3
-                // replaces it instead of making 11.3.
-                let box = anchor
-                RunLoop.main.perform(inModes: [.default]) {
-                    MainActor.assumeIsolated { box.selectAllInFocusedField() }
-                }
+                // field shows: select the number once the click is over, so
+                // typing 1.3 replaces it instead of making 11.3.
+                anchor.selectAllAfterClick()
             } else if cancelled {
                 cancelled = false
                 text = shown
@@ -1630,6 +1626,43 @@ struct VideoViewAnchor: NSViewRepresentable {
         func selectAllInFocusedField() {
             guard let editor = view?.window?.firstResponder as? NSTextView, editor.isFieldEditor else { return }
             editor.selectAll(nil)
+        }
+
+        /// Selects all of the focused field's text once the click that gave
+        /// it focus is over. Up to macOS 26 the field tracks the click in a
+        /// run loop mode of its own, so the next turn of the default mode
+        /// comes after it. Since macOS 27 the click's mouse-up comes later,
+        /// through the event queue, and puts the caret where it lands: the
+        /// text is selected again once that's done. Focus that came another
+        /// way (Tab) sees no mouse-up and keeps the first selection.
+        func selectAllAfterClick() {
+            selectAllSoon()
+            let watch = ClickWatch()
+            watch.monitor = NSEvent.addLocalMonitorForEvents(matching: .leftMouseUp) { [weak self, watch] event in
+                watch.stop()
+                self?.selectAllSoon()
+                return event
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + ClickWatch.longest) { watch.stop() }
+        }
+
+        private func selectAllSoon() {
+            RunLoop.main.perform(inModes: [.default]) { [weak self] in
+                MainActor.assumeIsolated { self?.selectAllInFocusedField() }
+            }
+        }
+    }
+
+    /// The mouse-up of the click that just focused a field.
+    @MainActor
+    private final class ClickWatch {
+        /// A click is over well within this; a later mouse-up is another one.
+        static let longest: TimeInterval = 0.6
+        var monitor: Any?
+
+        func stop() {
+            if let monitor { NSEvent.removeMonitor(monitor) }
+            monitor = nil
         }
     }
 

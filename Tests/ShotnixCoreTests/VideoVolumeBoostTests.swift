@@ -406,6 +406,12 @@ final class VideoVolumeBoostTests: XCTestCase {
         defer { window.orderOut(nil); window.contentView = nil }
         host.layoutSubtreeIfNeeded()
         await T.settle(0.4)
+        guard !sliders(in: host).isEmpty else {
+            // Checked with real drags on macOS 27.2.1 instead (2026-11-28):
+            // 300% at the end, caught at 100% on the way back, one undo step
+            // per drag.
+            throw XCTSkip("SwiftUI's slider has no NSSlider on this macOS; VideoEditorLiveClickTests drags it for real (SHOTNIX_LIVE_CLICKS)")
+        }
         func slider() throws -> NSSlider {
             try XCTUnwrap(sliders(in: host).first { $0.maxValue == 1 && $0.minValue == 0 && $0.isContinuous }, "the clip's Volume slider")
         }
