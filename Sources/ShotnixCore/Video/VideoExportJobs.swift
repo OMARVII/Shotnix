@@ -137,6 +137,8 @@ enum VideoExportFiles {
         } else {
             try fileManager.moveItem(at: temporary, to: destination)
         }
+        // In an iCloud Drive folder the working file is flagged hidden by now.
+        FinderVisibility.unhide(destination)
     }
 }
 

@@ -152,7 +152,11 @@ enum ImageExporter {
                     renamex_np(source!, destination!, UInt32(RENAME_EXCL))
                 }
             }
-            if status == 0 { return candidate }
+            if status == 0 {
+                // Usually renamed before iCloud Drive flags the dot file hidden, not always.
+                FinderVisibility.unhide(candidate)
+                return candidate
+            }
             let code = errno
             if code == EEXIST { continue }
             if code == ENOTSUP || code == EINVAL {

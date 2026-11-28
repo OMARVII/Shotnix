@@ -48,6 +48,52 @@ final class VideoExportFlowTests: XCTestCase {
         XCTAssertTrue(leftovers().isEmpty, "no half-written file is left behind: \(leftovers())")
     }
 
+    /// Whether Finder would hide the file: the flag iCloud Drive puts on
+    /// files whose name starts with a dot.
+    private func isFlaggedHidden(_ url: URL) throws -> Bool {
+        var url = url
+        url.removeAllCachedResourceValues()
+        return try url.resourceValues(forKeys: [.isHiddenKey]).isHidden ?? false
+    }
+
+    /// A working file the way iCloud Drive leaves it after a few seconds:
+    /// flagged hidden.
+    private func flaggedWorkingFile(for output: URL) throws -> URL {
+        var temporary = VideoExportFiles.temporaryURL(beside: output, fileExtension: "mp4")
+        try Data("the finished video".utf8).write(to: temporary)
+        var values = URLResourceValues()
+        values.isHidden = true
+        try temporary.setResourceValues(values)
+        return temporary
+    }
+
+    func testAnExportIsNotLeftHiddenWhenItsWorkingFileWas() throws {
+        let output = directory.appendingPathComponent("lesson.mp4")
+        let temporary = try flaggedWorkingFile(for: output)
+        // The flag is on the file, not in its name: it survives a rename.
+        let renamed = directory.appendingPathComponent("renamed-by-hand.mp4")
+        try FileManager.default.copyItem(at: temporary, to: directory.appendingPathComponent(".copy.mp4"))
+        try FileManager.default.moveItem(at: directory.appendingPathComponent(".copy.mp4"), to: renamed)
+        var copyValues = URLResourceValues()
+        copyValues.isHidden = true
+        var flagged = renamed
+        try flagged.setResourceValues(copyValues)
+        XCTAssertTrue(try isFlaggedHidden(renamed), "a visible name alone doesn't show a flagged file")
+
+        try VideoExportFiles.replace(output, with: temporary)
+        XCTAssertFalse(try isFlaggedHidden(output), "Finder shows the finished export")
+        XCTAssertEqual(try Data(contentsOf: output), Data("the finished video".utf8))
+    }
+
+    func testAnExportThatReplacesAFileIsNotLeftHiddenEither() throws {
+        let output = directory.appendingPathComponent("lesson.mp4")
+        try Data("an older export".utf8).write(to: output)
+        let temporary = try flaggedWorkingFile(for: output)
+        try VideoExportFiles.replace(output, with: temporary)
+        XCTAssertFalse(try isFlaggedHidden(output), "Finder shows the finished export")
+        XCTAssertEqual(try Data(contentsOf: output), Data("the finished video".utf8), "and it is the new one")
+    }
+
     func testAFailedExportLeavesTheExistingFileAlone() async throws {
         let project = try await recording()
         let output = directory.appendingPathComponent("keep.mp4")
