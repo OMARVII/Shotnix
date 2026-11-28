@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.33.3-beta] - 2026-11-28
 
 ### Changed
 - **Shotnix only warns about macOS's screenshot shortcuts when the keys really clash.** It used to report a conflict whenever the macOS shortcuts were on, whatever keys Shotnix had. Give Shotnix other keys and you can keep both sets: no prompt when it starts, and the menu's Health section stays green. macOS's copy-to-clipboard shortcuts (⌃⌘⇧3 and ⌃⌘⇧4) never counted as a clash with ⌘⇧3 and ⌘⇧4, and no longer raise one.

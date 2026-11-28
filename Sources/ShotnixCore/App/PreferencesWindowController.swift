@@ -1215,7 +1215,7 @@ struct RecordingSettingsView: View {
 }
 
 struct AboutSettingsView: View {
-    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.33.2"
+    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.33.3"
     
     var body: some View {
         PreferencesPane {
@@ -1259,6 +1259,13 @@ struct AboutSettingsView: View {
                 ScrollView {
                     // The release notes stay in English (l10n-ignore); everything around them is localized.
                     Text(verbatim: """
+                    Version 0.33.3
+                    • Shotnix asks about macOS's screenshot shortcuts only when the keys really clash, and lets you keep both
+                    • A prompt Shotnix opens by itself no longer leaves the menu and Settings dead until a restart
+                    • "Hide menu bar icons" works on macOS 27
+                    • Videos exported to an iCloud Drive folder are no longer hidden
+                    • Clicking the speed field selects its number again on macOS 27
+
                     Version 0.33.2
                     • Settings shows a new save folder as soon as you choose it
 
