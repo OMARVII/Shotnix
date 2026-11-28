@@ -1294,6 +1294,8 @@
 	<string>隐藏菜单栏图标</string>
 	<key>Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out.</key>
 	<string>“隐藏菜单栏图标”会让菜单栏右侧的图标和时钟不出现在视频中，但你仍能在屏幕上看到它们。“隐藏桌面图标”会遮住所录制显示器上的文件、文件夹和小组件，直到录制结束。菜单栏中的录制计时器及其旁边的紫色指示器始终不会出现在视频中。</string>
+	<key>Hide menu bar icons leaves the whole menu bar out of the video, app menus included, while you still see it on your screen: on this version of macOS the icons can't be left out on their own. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops.</key>
+	<string>“隐藏菜单栏图标”会让整个菜单栏（包括 App 菜单）不出现在视频中，但你仍能在屏幕上看到它：在此版本的 macOS 中，无法单独隐藏图标。“隐藏桌面图标”会遮住所录制显示器上的文件、文件夹和小组件，直到录制结束。</string>
 	<key>Hide the Menu Bar Icon?</key>
 	<string>要隐藏菜单栏图标吗？</string>
 	<key>Hide the move to Stop</key>
@@ -1444,6 +1446,8 @@
 	<string>布局</string>
 	<key>Leaves the icons and the clock on the right of the menu bar out of the video. You still see them.</key>
 	<string>让菜单栏右侧的图标和时钟不出现在视频中。你仍能看到它们。</string>
+	<key>Leaves the whole menu bar out of the video, app menus included: on this version of macOS the icons can't be left out on their own. You still see it.</key>
+	<string>让整个菜单栏（包括 App 菜单）不出现在视频中：在此版本的 macOS 中，无法单独隐藏图标。你仍能看到它。</string>
 	<key>Left</key>
 	<string>左侧</string>
 	<key>Length</key>

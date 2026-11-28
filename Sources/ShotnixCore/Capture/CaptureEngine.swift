@@ -2732,7 +2732,9 @@ final class RecordingControlsWindow: NSWindow {
                 menuBarIcons.target = self
                 menuBarIcons.state = Settings.recordingHidesMenuBarIcons ? .on : .off
                 menuBarIcons.indentationLevel = 1
-                menuBarIcons.toolTip = L("Leaves the icons and the clock on the right of the menu bar out of the video. You still see them.")
+                menuBarIcons.toolTip = RecordingMenuBar.iconsCanBeLeftOutOnTheirOwn
+                    ? L("Leaves the icons and the clock on the right of the menu bar out of the video. You still see them.")
+                    : L("Leaves the whole menu bar out of the video, app menus included: on this version of macOS the icons can't be left out on their own. You still see it.")
                 menu.addItem(menuBarIcons)
             }
             let desktopIcons = NSMenuItem(title: L("Desktop Icons"), action: #selector(hideDesktopIconsToggled), keyEquivalent: "")

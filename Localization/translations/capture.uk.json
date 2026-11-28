@@ -312,6 +312,9 @@
   "Leaves the icons and the clock on the right of the menu bar out of the video. You still see them." : {
     "uk" : "Прибирає з відео значки й годинник у правій частині смуги меню. Ви бачите їх і далі."
   },
+  "Leaves the whole menu bar out of the video, app menus included: on this version of macOS the icons can't be left out on their own. You still see it." : {
+    "uk" : "Прибирає з відео всю смугу меню разом із меню програм: у цій версії macOS значки не можна прибрати окремо. Ви бачите її і далі."
+  },
   "Link" : {
     "uk" : "Посилання"
   },

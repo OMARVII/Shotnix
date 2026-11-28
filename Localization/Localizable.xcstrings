@@ -29302,6 +29302,46 @@
         }
       }
     },
+    "Hide menu bar icons leaves the whole menu bar out of the video, app menus included, while you still see it on your screen: on this version of macOS the icons can't be left out on their own. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Symbole in der Menüleiste ausblenden“ lässt die ganze Menüleiste im Video weg, samt den Menüs der Apps, auf deinem Bildschirm siehst du sie weiterhin: In dieser macOS-Version lassen sich die Symbole nicht allein weglassen. „Schreibtischsymbole ausblenden“ verdeckt die Dateien, Ordner und Widgets auf dem aufgezeichneten Bildschirm, bis die Aufzeichnung endet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Masquer les icônes de la barre des menus » laisse toute la barre des menus hors de la vidéo, menus des apps compris, mais vous la voyez toujours à l’écran : dans cette version de macOS, les icônes ne peuvent pas être retirées seules. « Masquer les icônes du bureau » recouvre les fichiers, dossiers et widgets de l’écran enregistré jusqu’à la fin de l’enregistrement."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“メニューバーのアイコンを非表示”をオンにすると、アプリのメニューも含めてメニューバー全体がビデオに写らなくなります（画面上には引き続き表示されます）。このバージョンのmacOSでは、アイコンだけを隠すことはできません。“デスクトップのアイコンを非表示”をオンにすると、収録が終わるまで、収録するディスプレイ上のファイル、フォルダ、ウィジェットが隠されます。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Скрывать значки в строке меню» убирает из видео всю строку меню вместе с меню приложений, а на экране вы по-прежнему её видите: в этой версии macOS значки нельзя убрать отдельно. «Скрывать значки рабочего стола» закрывает файлы, папки и виджеты на записываемом дисплее, пока запись не закончится."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Ховати значки у смузі меню» прибирає з відео всю смугу меню разом із меню програм, а на екрані ви бачите її і далі: у цій версії macOS значки не можна прибрати окремо. «Ховати значки робочого столу» закриває файли, папки й віджети на дисплеї, який записується, доки запис не закінчиться."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“隐藏菜单栏图标”会让整个菜单栏（包括 App 菜单）不出现在视频中，但你仍能在屏幕上看到它：在此版本的 macOS 中，无法单独隐藏图标。“隐藏桌面图标”会遮住所录制显示器上的文件、文件夹和小组件，直到录制结束。"
+          }
+        }
+      }
+    },
     "Hide the Menu Bar Icon?" : {
       "localizations" : {
         "de" : {
@@ -33123,6 +33163,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "让菜单栏右侧的图标和时钟不出现在视频中。你仍能看到它们。"
+          }
+        }
+      }
+    },
+    "Leaves the whole menu bar out of the video, app menus included: on this version of macOS the icons can't be left out on their own. You still see it." : {
+      "comment" : "Tooltip of Menu Bar Icons in the recording bar's options, where macOS draws the icons into the menu bar",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lässt die ganze Menüleiste im Video weg, samt den Menüs der Apps: In dieser macOS-Version lassen sich die Symbole nicht allein weglassen. Du siehst sie weiterhin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laisse toute la barre des menus hors de la vidéo, menus des apps compris : dans cette version de macOS, les icônes ne peuvent pas être retirées seules. Vous la voyez toujours."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリのメニューも含めてメニューバー全体がビデオに写らなくなります。このバージョンのmacOSでは、アイコンだけを隠すことはできません。画面上には引き続き表示されます。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убирает из видео всю строку меню вместе с меню приложений: в этой версии macOS значки нельзя убрать отдельно. Вы по-прежнему её видите."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прибирає з відео всю смугу меню разом із меню програм: у цій версії macOS значки не можна прибрати окремо. Ви бачите її і далі."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "让整个菜单栏（包括 App 菜单）不出现在视频中：在此版本的 macOS 中，无法单独隐藏图标。你仍能看到它。"
           }
         }
       }

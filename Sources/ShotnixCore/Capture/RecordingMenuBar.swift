@@ -13,6 +13,13 @@ import AppKit
 /// "Hide menu bar icons" on, Control Center itself is left out, with
 /// everything it shows and opens later. Both are in place before the first
 /// frame: RecordingIndicatorWarmUp has macOS show its indicators first.
+///
+/// macOS 27 draws the icons, the clock and its indicator into the menu bar
+/// itself, one window of the Window Server's with the app menus. Control
+/// Center has no windows there, so none of them can be left out on its own
+/// (seen on macOS 27.2.1). "Hide menu bar icons" then leaves the whole menu
+/// bar out of the video, app menus included; by default it's recorded as
+/// it is, Shotnix's timer and macOS's indicator with it.
 enum RecordingMenuBar {
 
     static let controlCenterBundleID = "com.apple.controlcenter"
@@ -46,6 +53,21 @@ enum RecordingMenuBar {
         let name: String
         /// CG space (top-left origin).
         let frame: CGRect
+    }
+
+    /// Whether the menu bar's icons are windows of their own (macOS 26), as
+    /// opposed to drawn into the bar itself (macOS 27). `windows`: Control
+    /// Center's, on screen now.
+    nonisolated static func itemsAreWindows(_ windows: [Window]) -> Bool {
+        windows.contains { $0.layer == itemLayer }
+    }
+
+    /// Whether this Mac's menu bar icons can be left out of a video on their
+    /// own, without the app menus. For what Settings and the recording bar say.
+    @MainActor
+    static var iconsCanBeLeftOutOnTheirOwn: Bool {
+        guard let controlCenter = controlCenterProcessID() else { return false }
+        return itemsAreWindows(windowsOnScreen(controlCenter: controlCenter))
     }
 
     /// Whether Control Center hosts every menu bar item on this macOS. Before
@@ -178,6 +200,9 @@ enum RecordingMenuBar {
         var letIn: Set<CGWindowID> = []
         /// Left out one by one: windows of apps that are in the video.
         var leftOut: Set<CGWindowID> = []
+        /// The whole menu bar is left out, app menus included, and macOS's
+        /// dots with it: where the icons are drawn into the bar itself.
+        var leavesOutWholeBar = false
     }
 
     /// A recording that keeps the recorder's items out opens with Control
@@ -198,19 +223,25 @@ enum RecordingMenuBar {
     /// The filter a recording wants for what's on screen now.
     /// `canLeaveOutControlCenter`: as an app, which takes the window list
     /// naming it (RecordingCaptureFilter). `onScreen`: Control Center's
-    /// windows on screen.
+    /// windows on screen. `itemsAreWindows`: the icons are windows of their
+    /// own (macOS 26), not drawn into the bar (macOS 27).
     nonisolated static func filter(
         for treatment: Treatment,
         phase: Phase,
         canLeaveOutControlCenter: Bool,
         onScreen: Set<CGWindowID>,
         recorderItems: Set<CGWindowID>,
-        dots: Set<CGWindowID>
+        dots: Set<CGWindowID>,
+        itemsAreWindows: Bool = true
     ) -> Filter {
         switch treatment {
         case .shown:
             return Filter()
         case .withoutIcons:
+            if !itemsAreWindows {
+                // No window holds just the icons: the bar goes as a whole.
+                return Filter(leavesOutWholeBar: true)
+            }
             if canLeaveOutControlCenter {
                 return Filter(leavesOutControlCenter: true, leftOut: dots)
             }
@@ -235,9 +266,16 @@ enum RecordingMenuBar {
         onScreen: Set<CGWindowID>,
         recorderItems: Set<CGWindowID>,
         dots: Set<CGWindowID>,
-        givenUp: Set<CGWindowID> = []
+        givenUp: Set<CGWindowID> = [],
+        itemsAreWindows: Bool = true
     ) -> Bool {
         guard treatment != .shown else { return false }
+        if inEffect.leavesOutWholeBar {
+            // Everything in the bar is out, the dots too: in step for as
+            // long as the icons are drawn into it.
+            return treatment != .withoutIcons || itemsAreWindows
+        }
+        if treatment == .withoutIcons, !itemsAreWindows { return true }
         if !dots.subtracting(givenUp).isSubset(of: inEffect.leftOut) { return true }
         switch treatment {
         case .shown:

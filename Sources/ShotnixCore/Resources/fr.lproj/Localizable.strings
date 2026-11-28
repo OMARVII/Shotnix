@@ -1218,6 +1218,8 @@
 	<string>Masquer les icônes de la barre des menus</string>
 	<key>Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out.</key>
 	<string>« Masquer les icônes de la barre des menus » laisse les icônes et l’horloge à droite de la barre des menus hors de la vidéo, mais vous les voyez toujours à l’écran. « Masquer les icônes du bureau » recouvre les fichiers, dossiers et widgets de l’écran enregistré jusqu’à la fin de l’enregistrement. Le minuteur d’enregistrement de la barre des menus et l’indicateur violet à côté n’apparaissent jamais dans la vidéo.</string>
+	<key>Hide menu bar icons leaves the whole menu bar out of the video, app menus included, while you still see it on your screen: on this version of macOS the icons can't be left out on their own. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops.</key>
+	<string>« Masquer les icônes de la barre des menus » laisse toute la barre des menus hors de la vidéo, menus des apps compris, mais vous la voyez toujours à l’écran : dans cette version de macOS, les icônes ne peuvent pas être retirées seules. « Masquer les icônes du bureau » recouvre les fichiers, dossiers et widgets de l’écran enregistré jusqu’à la fin de l’enregistrement.</string>
 	<key>Hide the Menu Bar Icon?</key>
 	<string>Masquer l’icône de la barre des menus ?</string>
 	<key>Hide the move to Stop</key>
@@ -1350,6 +1352,8 @@
 	<string>Dispositions</string>
 	<key>Leaves the icons and the clock on the right of the menu bar out of the video. You still see them.</key>
 	<string>Laisse les icônes et l’horloge à droite de la barre des menus hors de la vidéo. Vous les voyez toujours.</string>
+	<key>Leaves the whole menu bar out of the video, app menus included: on this version of macOS the icons can't be left out on their own. You still see it.</key>
+	<string>Laisse toute la barre des menus hors de la vidéo, menus des apps compris : dans cette version de macOS, les icônes ne peuvent pas être retirées seules. Vous la voyez toujours.</string>
 	<key>Left</key>
 	<string>Gauche</string>
 	<key>Length</key>

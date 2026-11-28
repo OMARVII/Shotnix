@@ -1224,6 +1224,8 @@
 	<string>Symbole in der Menüleiste ausblenden</string>
 	<key>Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out.</key>
 	<string>„Symbole in der Menüleiste ausblenden“ lässt die Symbole und die Uhr rechts in der Menüleiste im Video weg, auf deinem Bildschirm siehst du sie weiterhin. „Schreibtischsymbole ausblenden“ verdeckt die Dateien, Ordner und Widgets auf dem aufgezeichneten Bildschirm, bis die Aufzeichnung endet. Der Aufzeichnungstimer in der Menüleiste und die violette Anzeige daneben sind nie im Video.</string>
+	<key>Hide menu bar icons leaves the whole menu bar out of the video, app menus included, while you still see it on your screen: on this version of macOS the icons can't be left out on their own. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops.</key>
+	<string>„Symbole in der Menüleiste ausblenden“ lässt die ganze Menüleiste im Video weg, samt den Menüs der Apps, auf deinem Bildschirm siehst du sie weiterhin: In dieser macOS-Version lassen sich die Symbole nicht allein weglassen. „Schreibtischsymbole ausblenden“ verdeckt die Dateien, Ordner und Widgets auf dem aufgezeichneten Bildschirm, bis die Aufzeichnung endet.</string>
 	<key>Hide the Menu Bar Icon?</key>
 	<string>Symbol in der Menüleiste ausblenden?</string>
 	<key>Hide the move to Stop</key>
@@ -1356,6 +1358,8 @@
 	<string>Layouts</string>
 	<key>Leaves the icons and the clock on the right of the menu bar out of the video. You still see them.</key>
 	<string>Lässt die Symbole und die Uhr rechts in der Menüleiste im Video weg. Du siehst sie weiterhin.</string>
+	<key>Leaves the whole menu bar out of the video, app menus included: on this version of macOS the icons can't be left out on their own. You still see it.</key>
+	<string>Lässt die ganze Menüleiste im Video weg, samt den Menüs der Apps: In dieser macOS-Version lassen sich die Symbole nicht allein weglassen. Du siehst sie weiterhin.</string>
 	<key>Left</key>
 	<string>Links</string>
 	<key>Length</key>

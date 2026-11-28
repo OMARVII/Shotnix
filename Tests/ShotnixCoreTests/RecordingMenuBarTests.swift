@@ -400,6 +400,68 @@ final class RecordingMenuBarTests: XCTestCase {
         XCTAssertTrue(up(bar, at: 20.0 + RecordingIndicatorWarmUp.settlesAfter + 0.001))
     }
 
+    // MARK: macOS 27: the icons are drawn into the menu bar itself
+
+    /// What macOS 27.2.1 shows: no window of Control Center's in the bar,
+    /// the dots of the Window Server's beside it.
+    private let barOf27 = RecordingMenuBar.Look(controlCenter: [], dots: [62231, 62232])
+
+    func testOnlyIconsThatAreWindowsCountAsWindows() {
+        XCTAssertTrue(RecordingMenuBar.itemsAreWindows([item(47, "Battery", x: 2216, width: 42)]), "macOS 26")
+        XCTAssertFalse(RecordingMenuBar.itemsAreWindows([]), "macOS 27: Control Center has no windows in the bar")
+        XCTAssertFalse(RecordingMenuBar.itemsAreWindows([item(61000, "", x: 2200, width: 340, layer: 101)]), "a panel open from it is not an icon")
+    }
+
+    func testOnMacOS27HidingTheIconsLeavesOutTheWholeBar() {
+        for phase in [RecordingMenuBar.Phase.launch, .steady] {
+            for canLeaveOut in [true, false] {
+                let filter = RecordingMenuBar.filter(for: .withoutIcons, phase: phase, canLeaveOutControlCenter: canLeaveOut, onScreen: [], recorderItems: [], dots: barOf27.dots, itemsAreWindows: false)
+                XCTAssertEqual(filter, RecordingMenuBar.Filter(leavesOutWholeBar: true), "the only way to leave the icons out is with the bar they're drawn into")
+            }
+        }
+        XCTAssertFalse(
+            RecordingMenuBar.filter(for: .withoutIcons, phase: .steady, canLeaveOutControlCenter: true, onScreen: [47], recorderItems: [], dots: [62231]).leavesOutWholeBar,
+            "on macOS 26 the app menus stay in"
+        )
+    }
+
+    func testOnMacOS27TheDefaultLeavesTheBarAsItIs() {
+        let filter = RecordingMenuBar.filter(for: .withoutRecorderItems, phase: .steady, canLeaveOutControlCenter: false, onScreen: [], recorderItems: [], dots: barOf27.dots, itemsAreWindows: false)
+        XCTAssertFalse(filter.leavesOutWholeBar, "by default the menu bar is in the video, app menus and all")
+        XCTAssertFalse(filter.leavesOutControlCenter)
+    }
+
+    func testTheWholeBarFilterStaysInStepWhileTheIconsAreDrawnIntoTheBar() {
+        let whole = RecordingMenuBar.Filter(leavesOutWholeBar: true)
+        for phase in [RecordingMenuBar.Phase.launch, .steady] {
+            XCTAssertFalse(
+                RecordingMenuBar.isOutOfStep(whole, treatment: .withoutIcons, phase: phase, onScreen: [], recorderItems: [], dots: barOf27.dots, itemsAreWindows: false),
+                "the dots go with the bar: no rebuild every tenth of a second for windows the list never names"
+            )
+        }
+        XCTAssertTrue(
+            RecordingMenuBar.isOutOfStep(whole, treatment: .withoutIcons, phase: .steady, onScreen: [47], recorderItems: [], dots: [62231], itemsAreWindows: true),
+            "icons that are windows again are left out one by one, with the app menus back"
+        )
+        XCTAssertTrue(
+            RecordingMenuBar.isOutOfStep(RecordingMenuBar.Filter(leftOut: [62231]), treatment: .withoutIcons, phase: .steady, onScreen: [], recorderItems: [], dots: [62231], itemsAreWindows: false),
+            "a filter built window by window leaves the icons in: rebuilt"
+        )
+    }
+
+    func testOnMacOS27TheStartWaitsForTheDotsOnly() {
+        var frames: [CGRect]?
+        var stableSince: CFTimeInterval = 0
+        XCTAssertFalse(RecordingIndicatorWarmUp.indicatorsAreUp(RecordingMenuBar.Look(controlCenter: [], dots: []), settled: false, lastFrames: &frames, stableSince: &stableSince, now: 10))
+        XCTAssertTrue(
+            RecordingIndicatorWarmUp.indicatorsAreUp(barOf27, settled: false, lastFrames: &frames, stableSince: &stableSince, now: 10.05),
+            "there's no indicator window to wait for: waiting for one held every recording back half a second"
+        )
+        frames = nil
+        XCTAssertFalse(RecordingIndicatorWarmUp.indicatorsAreUp(barOf27, settled: true, lastFrames: &frames, stableSince: &stableSince, since: 20, now: 20.05))
+        XCTAssertTrue(RecordingIndicatorWarmUp.indicatorsAreUp(barOf27, settled: true, lastFrames: &frames, stableSince: &stableSince, since: 20, now: 20 + RecordingIndicatorWarmUp.settlesAfter + 0.01))
+    }
+
     // MARK: What a recording gets
 
     func testTreatment() {

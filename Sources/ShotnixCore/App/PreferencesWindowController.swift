@@ -1198,9 +1198,11 @@ struct RecordingSettingsView: View {
                 }
             }
 
-            PreferenceFootnote(text: RecordingMenuBar.controlCenterHostsEveryItem
-                ? L("Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out.")
-                : L("Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops."))
+            PreferenceFootnote(text: !RecordingMenuBar.controlCenterHostsEveryItem
+                ? L("Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops.")
+                : !RecordingMenuBar.iconsCanBeLeftOutOnTheirOwn
+                ? L("Hide menu bar icons leaves the whole menu bar out of the video, app menus included, while you still see it on your screen: on this version of macOS the icons can't be left out on their own. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops.")
+                : L("Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out."))
 
             // Leftover video data (VideoDataCleanup.swift).
             PreferenceSection(L("Storage")) {

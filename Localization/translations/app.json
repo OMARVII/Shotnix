@@ -976,6 +976,11 @@
     "fr" : "« Masquer les icônes de la barre des menus » laisse les icônes et l’horloge à droite de la barre des menus hors de la vidéo, mais vous les voyez toujours à l’écran. « Masquer les icônes du bureau » recouvre les fichiers, dossiers et widgets de l’écran enregistré jusqu’à la fin de l’enregistrement. Le minuteur d’enregistrement de la barre des menus et l’indicateur violet à côté n’apparaissent jamais dans la vidéo.",
     "zh-Hans" : "“隐藏菜单栏图标”会让菜单栏右侧的图标和时钟不出现在视频中，但你仍能在屏幕上看到它们。“隐藏桌面图标”会遮住所录制显示器上的文件、文件夹和小组件，直到录制结束。菜单栏中的录制计时器及其旁边的紫色指示器始终不会出现在视频中。"
   },
+  "Hide menu bar icons leaves the whole menu bar out of the video, app menus included, while you still see it on your screen: on this version of macOS the icons can't be left out on their own. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops." : {
+    "de" : "„Symbole in der Menüleiste ausblenden“ lässt die ganze Menüleiste im Video weg, samt den Menüs der Apps, auf deinem Bildschirm siehst du sie weiterhin: In dieser macOS-Version lassen sich die Symbole nicht allein weglassen. „Schreibtischsymbole ausblenden“ verdeckt die Dateien, Ordner und Widgets auf dem aufgezeichneten Bildschirm, bis die Aufzeichnung endet.",
+    "fr" : "« Masquer les icônes de la barre des menus » laisse toute la barre des menus hors de la vidéo, menus des apps compris, mais vous la voyez toujours à l’écran : dans cette version de macOS, les icônes ne peuvent pas être retirées seules. « Masquer les icônes du bureau » recouvre les fichiers, dossiers et widgets de l’écran enregistré jusqu’à la fin de l’enregistrement.",
+    "zh-Hans" : "“隐藏菜单栏图标”会让整个菜单栏（包括 App 菜单）不出现在视频中，但你仍能在屏幕上看到它：在此版本的 macOS 中，无法单独隐藏图标。“隐藏桌面图标”会遮住所录制显示器上的文件、文件夹和小组件，直到录制结束。"
+  },
   "Hide the Menu Bar Icon?" : {
     "de" : "Symbol in der Menüleiste ausblenden?",
     "fr" : "Masquer l’icône de la barre des menus ?",

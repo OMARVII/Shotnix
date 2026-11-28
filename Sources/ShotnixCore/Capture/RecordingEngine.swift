@@ -1045,7 +1045,8 @@ final class RecordingEngine: NSObject {
             onScreen: Set(look.controlCenter.map(\.id)),
             recorderItems: recorderItems.all,
             dots: look.dots,
-            givenUp: menuBarUnlisted.givenUp(at: now)
+            givenUp: menuBarUnlisted.givenUp(at: now),
+            itemsAreWindows: RecordingMenuBar.itemsAreWindows(look.controlCenter)
         )
         if outOfStep { rebuildDisplayFilter(forMenuBar: true) }
     }
@@ -1089,6 +1090,7 @@ final class RecordingEngine: NSObject {
             }
             let look = lookAtMenuBar()
             let onScreen = Set(look.controlCenter.map(\.id))
+            let itemsAreWindows = RecordingMenuBar.itemsAreWindows(look.controlCenter)
             // The list also names windows that are out of sight for now:
             // the indicator's outlasts a capture and comes back with the next.
             let recorder = recorderItems.all.union(RecordingMenuBar.indicators(among: RecordingCaptureFilter.controlCenterWindows(in: content)))
@@ -1102,7 +1104,8 @@ final class RecordingEngine: NSObject {
                     canLeaveOutControlCenter: canLeaveOutControlCenter,
                     onScreen: onScreen,
                     recorderItems: recorder,
-                    dots: dots
+                    dots: dots,
+                    itemsAreWindows: itemsAreWindows
                 )
                 unlisted = wanted.letIn.union(wanted.leftOut)
                     .intersection(onScreen.union(look.dots))
@@ -1111,7 +1114,8 @@ final class RecordingEngine: NSObject {
                 return RecordingMenuBar.Filter(
                     leavesOutControlCenter: wanted.leavesOutControlCenter,
                     letIn: wanted.letIn.intersection(listed),
-                    leftOut: wanted.leftOut.intersection(listed)
+                    leftOut: wanted.leftOut.intersection(listed),
+                    leavesOutWholeBar: wanted.leavesOutWholeBar
                 )
             }
             state = plan(canLeaveOutControlCenter: controlCenter != nil)

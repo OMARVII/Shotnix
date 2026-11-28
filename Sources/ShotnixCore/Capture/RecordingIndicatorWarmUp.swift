@@ -101,7 +101,10 @@ final class RecordingIndicatorWarmUp {
             lastFrames = frames
             stableSince = now
         }
-        guard !look.dots.isEmpty, !RecordingMenuBar.indicators(among: look.controlCenter).isEmpty else { return false }
+        guard !look.dots.isEmpty else { return false }
+        // Where the icons are drawn into the bar itself (macOS 27), its
+        // indicator has no window of its own to wait for.
+        if RecordingMenuBar.itemsAreWindows(look.controlCenter), RecordingMenuBar.indicators(among: look.controlCenter).isEmpty { return false }
         return !settled || (now - since >= settlesAfter && now - stableSince >= settledFor)
     }
 

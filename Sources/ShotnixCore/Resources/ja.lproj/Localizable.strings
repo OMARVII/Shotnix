@@ -1294,6 +1294,8 @@
 	<string>メニューバーのアイコンを非表示</string>
 	<key>Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out.</key>
 	<string>“メニューバーのアイコンを非表示”をオンにすると、メニューバー右側のアイコンと時計がビデオに写らなくなります（画面上には引き続き表示されます）。“デスクトップのアイコンを非表示”をオンにすると、収録が終わるまで、収録するディスプレイ上のファイル、フォルダ、ウィジェットが隠されます。メニューバーの収録タイマーとその隣の紫色のインジケータは、ビデオには写りません。</string>
+	<key>Hide menu bar icons leaves the whole menu bar out of the video, app menus included, while you still see it on your screen: on this version of macOS the icons can't be left out on their own. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops.</key>
+	<string>“メニューバーのアイコンを非表示”をオンにすると、アプリのメニューも含めてメニューバー全体がビデオに写らなくなります（画面上には引き続き表示されます）。このバージョンのmacOSでは、アイコンだけを隠すことはできません。“デスクトップのアイコンを非表示”をオンにすると、収録が終わるまで、収録するディスプレイ上のファイル、フォルダ、ウィジェットが隠されます。</string>
 	<key>Hide the Menu Bar Icon?</key>
 	<string>メニューバーのアイコンを非表示にしますか?</string>
 	<key>Hide the move to Stop</key>
@@ -1444,6 +1446,8 @@
 	<string>レイアウト</string>
 	<key>Leaves the icons and the clock on the right of the menu bar out of the video. You still see them.</key>
 	<string>メニューバー右側のアイコンと時計がビデオに写らなくなります。画面上には引き続き表示されます。</string>
+	<key>Leaves the whole menu bar out of the video, app menus included: on this version of macOS the icons can't be left out on their own. You still see it.</key>
+	<string>アプリのメニューも含めてメニューバー全体がビデオに写らなくなります。このバージョンのmacOSでは、アイコンだけを隠すことはできません。画面上には引き続き表示されます。</string>
 	<key>Left</key>
 	<string>左</string>
 	<key>Length</key>

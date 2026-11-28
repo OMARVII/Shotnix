@@ -1462,6 +1462,12 @@
     "fr": "Laisse les icônes et l’horloge à droite de la barre des menus hors de la vidéo. Vous les voyez toujours.",
     "zh-Hans": "让菜单栏右侧的图标和时钟不出现在视频中。你仍能看到它们。"
   },
+  "Leaves the whole menu bar out of the video, app menus included: on this version of macOS the icons can't be left out on their own. You still see it.": {
+    "comment": "Tooltip of Menu Bar Icons in the recording bar's options, where macOS draws the icons into the menu bar",
+    "de": "Lässt die ganze Menüleiste im Video weg, samt den Menüs der Apps: In dieser macOS-Version lassen sich die Symbole nicht allein weglassen. Du siehst sie weiterhin.",
+    "fr": "Laisse toute la barre des menus hors de la vidéo, menus des apps compris : dans cette version de macOS, les icônes ne peuvent pas être retirées seules. Vous la voyez toujours.",
+    "zh-Hans": "让整个菜单栏（包括 App 菜单）不出现在视频中：在此版本的 macOS 中，无法单独隐藏图标。你仍能看到它。"
+  },
   "Covers the files, folders and widgets on this display until the recording stops.": {
     "comment": "Tooltip of Desktop Icons in the recording bar's options menu",
     "de": "Verdeckt die Dateien, Ordner und Widgets auf diesem Bildschirm, bis die Aufzeichnung endet.",

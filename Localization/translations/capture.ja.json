@@ -272,6 +272,9 @@
   "Leaves the icons and the clock on the right of the menu bar out of the video. You still see them." : {
     "ja" : "メニューバー右側のアイコンと時計がビデオに写らなくなります。画面上には引き続き表示されます。"
   },
+  "Leaves the whole menu bar out of the video, app menus included: on this version of macOS the icons can't be left out on their own. You still see it." : {
+    "ja" : "アプリのメニューも含めてメニューバー全体がビデオに写らなくなります。このバージョンのmacOSでは、アイコンだけを隠すことはできません。画面上には引き続き表示されます。"
+  },
   "Link" : {
     "ja" : "リンク"
   },

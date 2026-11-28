@@ -1220,6 +1220,8 @@
 	<string>Ховати значки у смузі меню</string>
 	<key>Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out.</key>
 	<string>«Ховати значки у смузі меню» прибирає з відео значки й годинник у правій частині смуги меню, а на екрані ви бачите їх і далі. «Ховати значки робочого столу» закриває файли, папки й віджети на дисплеї, який записується, доки запис не закінчиться. Таймер запису в смузі меню й фіолетовий індикатор поруч із ним ніколи не потрапляють у відео.</string>
+	<key>Hide menu bar icons leaves the whole menu bar out of the video, app menus included, while you still see it on your screen: on this version of macOS the icons can't be left out on their own. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops.</key>
+	<string>«Ховати значки у смузі меню» прибирає з відео всю смугу меню разом із меню програм, а на екрані ви бачите її і далі: у цій версії macOS значки не можна прибрати окремо. «Ховати значки робочого столу» закриває файли, папки й віджети на дисплеї, який записується, доки запис не закінчиться.</string>
 	<key>Hide the Menu Bar Icon?</key>
 	<string>Сховати значок у смузі меню?</string>
 	<key>Hide the move to Stop</key>
@@ -1352,6 +1354,8 @@
 	<string>Макети</string>
 	<key>Leaves the icons and the clock on the right of the menu bar out of the video. You still see them.</key>
 	<string>Прибирає з відео значки й годинник у правій частині смуги меню. Ви бачите їх і далі.</string>
+	<key>Leaves the whole menu bar out of the video, app menus included: on this version of macOS the icons can't be left out on their own. You still see it.</key>
+	<string>Прибирає з відео всю смугу меню разом із меню програм: у цій версії macOS значки не можна прибрати окремо. Ви бачите її і далі.</string>
 	<key>Left</key>
 	<string>Ліворуч</string>
 	<key>Length</key>

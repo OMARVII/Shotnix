@@ -83,24 +83,32 @@ enum RecordingCaptureFilter {
             let owner = window.owningApplication?.processID
             return owner != processID && (controlCenter == nil || owner != controlCenter?.processID)
         }
+        let filter: SCContentFilter
         if let app = ownApplication ?? content.applications.first(where: { $0.processID == processID }),
            leavesOutApplications(content: content, ownApplication: app, naming: menuBar.leftOut) {
             // A window named as an exception is shown when its app is left
             // out and left out when its app is shown. Leaving out all of
             // Control Center also leaves out what it opens later.
-            return SCContentFilter(
+            filter = SCContentFilter(
                 display: display,
                 excludingApplications: [app] + (controlCenter.map { [$0] } ?? []),
                 exceptingWindows: ownWindows.filter { keep.contains($0.windowID) } + letBackIn + leftOut
             )
+        } else {
+            let letBackInIDs = Set(letBackIn.map(\.windowID))
+            filter = SCContentFilter(
+                display: display,
+                excludingWindows: ownWindows.filter { !keep.contains($0.windowID) }
+                    + controlCenterWindows.filter { !letBackInIDs.contains($0.windowID) }
+                    + leftOut
+            )
         }
-        let letBackInIDs = Set(letBackIn.map(\.windowID))
-        return SCContentFilter(
-            display: display,
-            excludingWindows: ownWindows.filter { !keep.contains($0.windowID) }
-                + controlCenterWindows.filter { !letBackInIDs.contains($0.windowID) }
-                + leftOut
-        )
+        if menuBar.leavesOutWholeBar {
+            if #available(macOS 14.2, *) {
+                filter.includeMenuBar = false
+            }
+        }
+        return filter
     }
 
     /// Whether a display filter that names `windows` leaves apps out as

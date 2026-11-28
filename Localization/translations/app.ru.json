@@ -550,6 +550,9 @@
   "Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out." : {
     "ru" : "«Скрывать значки в строке меню» убирает из видео значки и часы в правой части строки меню, а на экране вы по-прежнему их видите. «Скрывать значки рабочего стола» закрывает файлы, папки и виджеты на записываемом дисплее, пока запись не закончится. Таймер записи в строке меню и фиолетовый индикатор рядом с ним никогда не попадают в видео."
   },
+  "Hide menu bar icons leaves the whole menu bar out of the video, app menus included, while you still see it on your screen: on this version of macOS the icons can't be left out on their own. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops." : {
+    "ru" : "«Скрывать значки в строке меню» убирает из видео всю строку меню вместе с меню приложений, а на экране вы по-прежнему её видите: в этой версии macOS значки нельзя убрать отдельно. «Скрывать значки рабочего стола» закрывает файлы, папки и виджеты на записываемом дисплее, пока запись не закончится."
+  },
   "Hide the Menu Bar Icon?" : {
     "ru" : "Скрыть значок в строке меню?"
   },
