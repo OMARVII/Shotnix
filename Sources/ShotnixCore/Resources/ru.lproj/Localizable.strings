@@ -156,6 +156,8 @@
 	<string>Добавить прожектор (затемнить все вокруг)</string>
 	<key>Add Text</key>
 	<string>Добавить текст</string>
+	<key>Add Videos…</key>
+	<string>Добавить видео…</string>
 	<key>Add Zoom at Playhead</key>
 	<string>Добавить увеличение у указателя воспроизведения</string>
 	<key>Add a caption at the playhead</key>
@@ -440,6 +442,8 @@
 	<string>Вкладка «Субтитры»</string>
 	<key>Captions translated to %@</key>
 	<string>Субтитры переведены на %@</string>
+	<key>Captions, subtitle files and sound files follow your last export from the editor.</key>
+	<string>Субтитры, файлы субтитров и звуковые файлы будут как при последнем экспорте из редактора.</string>
 	<key>Capture</key>
 	<string>Снимок</string>
 	<key>Capture  ⏎</key>
@@ -492,6 +496,8 @@
 	<string>Проверить</string>
 	<key>Check for Updates</key>
 	<string>Проверить обновления</string>
+	<key>Checking…</key>
+	<string>Проверка…</string>
 	<key>Choose</key>
 	<string>Выбрать</string>
 	<key>Choose Capture Area in the Shotnix menu to start</key>
@@ -514,6 +520,8 @@
 	<string>Выбрать папку</string>
 	<key>Choose other keys for Shotnix below, or turn the macOS shortcuts off.</key>
 	<string>Выберите ниже другие клавиши для Shotnix или отключите сочетания клавиш macOS.</string>
+	<key>Choose recordings, or folders of them.</key>
+	<string>Выберите записи или папки с ними.</string>
 	<key>Choose screen</key>
 	<string>Выбрать экран</string>
 	<key>Choose what happens immediately after taking a screenshot.</key>
@@ -556,6 +564,8 @@
 	<string>Очистить историю</string>
 	<key>Clear History?</key>
 	<string>Очистить историю?</string>
+	<key>Clear List</key>
+	<string>Очистить список</string>
 	<key>Click</key>
 	<string>Нажатие</string>
 	<key>Click a window to capture it  ·  Esc cancels</key>
@@ -924,6 +934,8 @@
 	<string>Рисуйте выбранным инструментом. Клавиши инструментов: V — выбор, A — стрелка, R — прямоугольник, T — текст, O — выноска, H — маркер, B — размытие, P — пикселизация, S — прожектор, C — обрезка.</string>
 	<key>Drawing</key>
 	<string>Рисунок</string>
+	<key>Drop recordings or folders here</key>
+	<string>Перетащите сюда записи или папки</string>
 	<key>Duplicate</key>
 	<string>Дублировать</string>
 	<key>Duplicate zoom or annotation</key>
@@ -1024,6 +1036,12 @@
 	<string>Экспорт (⌘E)</string>
 	<key>Export Format</key>
 	<string>Формат экспорта</string>
+	<key>Export Settings</key>
+	<string>Настройки экспорта</string>
+	<key>Export Several Videos</key>
+	<string>Экспортировать несколько видео</string>
+	<key>Export Several Videos…</key>
+	<string>Экспортировать несколько видео…</string>
 	<key>Export Video…</key>
 	<string>Экспортировать видео…</string>
 	<key>Export and put the file on the clipboard — paste it into Slack, Mail, or Finder</key>
@@ -1036,6 +1054,8 @@
 	<string>Экспорт завершен</string>
 	<key>Export failed</key>
 	<string>Не удалось экспортировать</string>
+	<key>Export the recordings you've edited one after another, each with its own edit and all with the same settings.</key>
+	<string>Экспортируйте отредактированные записи одну за другой: у каждой свои изменения, а настройки у всех одинаковые.</string>
 	<key>Export: %@</key>
 	<string>Экспорт: %@</string>
 	<key>Exported</key>
@@ -1044,10 +1064,14 @@
 	<string>Экспортировано без улучшения голоса — обработка не завершилась.</string>
 	<key>Exported · %@</key>
 	<string>Экспортировано · %@</string>
+	<key>Exported: %lld</key>
+	<string>Экспортировано: %lld</string>
 	<key>Exporting %lld%%</key>
 	<string>Экспорт %lld %%</string>
 	<key>Exporting a video for the clipboard</key>
 	<string>Экспорт видео для буфера обмена</string>
+	<key>Exporting video %lld of %lld</key>
+	<string>Экспорт видео %lld из %lld</string>
 	<key>Exporting “%@”</key>
 	<string>Экспорт «%@»</string>
 	<key>Exporting…</key>
@@ -1072,6 +1096,8 @@
 	<string>Уход в черный</string>
 	<key>Fades out after a moment without movement</key>
 	<string>Исчезает, если какое-то время не двигается</string>
+	<key>Failed: %lld</key>
+	<string>Не удалось: %lld</string>
 	<key>Fast</key>
 	<string>Быстрый</string>
 	<key>Fast-forward moments where nothing happens</key>
@@ -1106,6 +1132,8 @@
 	<string>Фламинго</string>
 	<key>Flip like a selfie</key>
 	<string>Отразить, как на селфи</string>
+	<key>Folder</key>
+	<string>Папка</string>
 	<key>Follow Cursor</key>
 	<string>Следовать за указателем</string>
 	<key>Follow cursor</key>
@@ -1256,6 +1284,8 @@
 	<string>Наведите указатель на дорожку «Масштаб» и нажмите, чтобы добавить увеличение, или нажмите Z у указателя воспроизведения. Перетяните увеличение, чтобы переместить его; тяните за края, чтобы изменить длительность.</string>
 	<key>How strongly blur and pixelate hide what's under them</key>
 	<string>Насколько сильно размытие и пикселизация скрывают содержимое</string>
+	<key>If the name is taken</key>
+	<string>Если имя занято</string>
 	<key>Image</key>
 	<string>Изображение</string>
 	<key>In</key>
@@ -1296,6 +1326,8 @@
 	<string>Файл был перемещен, переименован или удален. Откройте его из нового места.</string>
 	<key>It was recorded into the pixels, so it can't be resized or smoothed. New recordings capture an editable cursor by default (Settings → Recording).</key>
 	<string>Он записан прямо в изображение, поэтому нельзя изменить его размер или сгладить его. Новые записи по умолчанию сохраняют редактируемый указатель (Настройки → Запись).</string>
+	<key>Its edit can't be found anymore. Open it in the video editor, then export again.</key>
+	<string>Изменения этого видео не найдены. Откройте его в видеоредакторе и экспортируйте снова.</string>
 	<key>JPEG Quality</key>
 	<string>Качество JPEG</string>
 	<key>Jump here</key>
@@ -1308,6 +1340,8 @@
 	<string>Продолжить работу</string>
 	<key>Keep Working</key>
 	<string>Продолжить работу</string>
+	<key>Keep both</key>
+	<string>Оставить оба</string>
 	<key>Keep captures</key>
 	<string>Хранить снимки</string>
 	<key>Keep editing — the words appear here when Shotnix is done listening.</key>
@@ -1340,6 +1374,8 @@
 	<string>Большой</string>
 	<key>Larger than the recording — text may look softer than at a lower resolution.</key>
 	<string>Больше, чем запись, — текст может выглядеть мягче, чем при более низком разрешении.</string>
+	<key>Last edited %@</key>
+	<string>Изменено: %@</string>
 	<key>Later</key>
 	<string>Позже</string>
 	<key>Launch Shotnix at login</key>
@@ -1540,6 +1576,8 @@
 	<string>Сеть</string>
 	<key>Never</key>
 	<string>Никогда</string>
+	<key>Never edited, so it's skipped</key>
+	<string>Не редактировалось, поэтому пропускается</string>
 	<key>Never switch to the text beam or the hand</key>
 	<string>Не превращаться в текстовый курсор или руку</string>
 	<key>New caption</key>
@@ -1702,6 +1740,8 @@
 	<string>Открывать редактор после записи</string>
 	<key>Open in Audio</key>
 	<string>Открыть во вкладке «Аудио»</string>
+	<key>Open in Editor</key>
+	<string>Открыть в редакторе</string>
 	<key>Open in annotation editor</key>
 	<string>Открыть в редакторе снимков</string>
 	<key>Opens its title and length in Style</key>
@@ -1962,6 +2002,8 @@
 	<string>Записи в Корзине или на неподключенном диске сохранят свои данные. Это действие нельзя отменить.</string>
 	<key>Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden.</key>
 	<string>Записи, сделанные в Shotnix, сохраняют указатель отдельно, чтобы его можно было сгладить, увеличить или скрыть.</string>
+	<key>Recordings you've never opened in the editor have no edit and are skipped.</key>
+	<string>Записи, которые вы ни разу не открывали в редакторе, не имеют изменений и пропускаются.</string>
 	<key>Records %@ × %@ pixels (%@ × %@ points)</key>
 	<string>Запись %@ × %@ пикс. (%@ × %@ пт)</string>
 	<key>Records the pointer separately, so the editor can smooth it, resize it, and keep it crisp when zoomed.</key>
@@ -2236,6 +2278,8 @@
 	<string>Удалить все увеличения</string>
 	<key>Remove caption</key>
 	<string>Удалить субтитр</string>
+	<key>Remove from the list</key>
+	<string>Убрать из списка</string>
 	<key>Remove from this video</key>
 	<string>Удалить из этого видео</string>
 	<key>Remove this caption</key>
@@ -2262,6 +2306,8 @@
 	<string>Рендеринг для буфера обмена… %lld %%</string>
 	<key>Rendering, then copying to your clipboard</key>
 	<string>Рендеринг, затем копирование в буфер обмена</string>
+	<key>Replace</key>
+	<string>Заменить</string>
 	<key>Replace Music…</key>
 	<string>Заменить музыку…</string>
 	<key>Replace…</key>
@@ -2374,6 +2420,8 @@
 	<string>Сохранить субтитры (.srt)…</string>
 	<key>Save Subtitles (.vtt)…</key>
 	<string>Сохранить субтитры (.vtt)…</string>
+	<key>Save To</key>
+	<string>Сохранить в</string>
 	<key>Save automatically</key>
 	<string>Сохранять автоматически</string>
 	<key>Save changes to this screenshot?</key>
@@ -2388,6 +2436,8 @@
 	<string>Сохранено: %@</string>
 	<key>Saved %@ to %@ — click to reveal in Finder</key>
 	<string>Файл «%@» сохранен в папку «%@» — нажмите, чтобы показать в Finder</string>
+	<key>Saved as “%@” · %@</key>
+	<string>Сохранено как «%@» · %@</string>
 	<key>Saved capture</key>
 	<string>Сохраненный снимок</string>
 	<key>Saved to %@: %@</key>
@@ -2652,8 +2702,14 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Серебристый</string>
 	<key>Size</key>
 	<string>Размер</string>
+	<key>Skip</key>
+	<string>Пропустить</string>
 	<key>Skip Setup</key>
 	<string>Пропустить настройку</string>
+	<key>Skipped: %lld</key>
+	<string>Пропущено: %lld</string>
+	<key>Skipped: “%@” is already there</key>
+	<string>Пропущено: «%@» уже есть</string>
 	<key>Skipping frames</key>
 	<string>Пропуск кадров</string>
 	<key>Skips the dash to the Stop button at the end</key>
@@ -2724,6 +2780,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Поставить звезду</string>
 	<key>Start / end</key>
 	<string>Начало / конец</string>
+	<key>Start Export</key>
+	<string>Начать экспорт</string>
 	<key>Start Over</key>
 	<string>Начать заново</string>
 	<key>Start Over from the Original Recording…</key>
@@ -2748,6 +2806,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Запись еще сохраняется…</string>
 	<key>Stitching…</key>
 	<string>Склейка…</string>
+	<key>Stop</key>
+	<string>Остановить</string>
 	<key>Stop Enhancing Voice</key>
 	<string>Выключить улучшение голоса</string>
 	<key>Stop Recording</key>
@@ -2900,6 +2960,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Записываемое окно закрылось. Остановите запись, когда будете готовы, — она продолжается.</string>
 	<key>There are no captions to translate yet. Transcribe or add captions first.</key>
 	<string>Субтитров для перевода пока нет. Сначала расшифруйте речь или добавьте субтитры.</string>
+	<key>There are no videos in that folder.</key>
+	<string>В этой папке нет видео.</string>
 	<key>There isn't enough free space on this disk: this export needs about %@ and %@ is free. Free up some space (empty the Trash, delete old recordings) or export to another drive.</key>
 	<string>На этом диске недостаточно свободного места: для экспорта нужно около %@, а свободно %@. Освободите место (очистите Корзину, удалите старые записи) или экспортируйте на другой диск.</string>
 	<key>There isn't enough free space on “%@”: this export needs about %@ and %@ is free. Free up some space (empty the Trash, delete old recordings) or export to another drive.</key>
@@ -3310,6 +3372,18 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Видео экспортировано</string>
 	<key>Video preview</key>
 	<string>Предпросмотр видео</string>
+	<key>Videos</key>
+	<string>Видео</string>
+	<key>Videos are named as when you export from the editor, like “%@”.</key>
+	<string>Видео называются так же, как при экспорте из редактора, например «%@».</string>
+	<key>Videos are named as when you export from the editor.</key>
+	<string>Видео называются так же, как при экспорте из редактора.</string>
+	<key>Videos exported: %lld</key>
+	<string>Экспортировано видео: %lld</string>
+	<key>Videos still waiting: %lld. They won't be exported if you quit.</key>
+	<string>Видео в очереди: %lld. Если завершить Shotnix, они не будут экспортированы.</string>
+	<key>Videos to export: %lld</key>
+	<string>Видео для экспорта: %lld</string>
 	<key>Violet</key>
 	<string>Фиалка</string>
 	<key>Violet Bloom</key>
@@ -3384,6 +3458,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Ваш Mac не справляется с этой записью и пропускает кадры. Поможет качество «Среднее» или 30 fps.</string>
 	<key>Your Mac ran low on memory. Close some apps or pick a lower resolution, then export again.</key>
 	<string>На Mac не хватает памяти. Закройте некоторые приложения или выберите более низкое разрешение и экспортируйте снова.</string>
+	<key>Your Mac stays awake until the last one is done. You can close this window.</key>
+	<string>Mac не уснёт, пока не закончится последнее видео. Это окно можно закрыть.</string>
 	<key>Your camera is recorded as its own layer: a live bubble shows while you record (it never appears in the screen capture), and the editor lets you move, resize, and restyle it — or hide it — afterwards.</key>
 	<string>Камера записывается отдельным слоем: во время записи видно окошко с изображением камеры (оно никогда не попадает в запись экрана), а в редакторе его потом можно переместить, изменить его размер и стиль — или скрыть.</string>
 	<key>Your disk filled up — saved the first %@.</key>

@@ -211,6 +211,36 @@
     },
     "zh-Hans": "%lld 个快捷键"
   },
+  "%lld videos in these folders were never edited, so they aren't listed.": {
+    "en": {
+      "one": "%lld video in these folders was never edited, so it isn't listed.",
+      "other": "%lld videos in these folders were never edited, so they aren't listed."
+    },
+    "de": {
+      "one": "%lld Video in diesen Ordnern wurde nie bearbeitet und ist deshalb nicht aufgeführt.",
+      "other": "%lld Videos in diesen Ordnern wurden nie bearbeitet und sind deshalb nicht aufgeführt."
+    },
+    "fr": {
+      "one": "%lld vidéo de ces dossiers n’a jamais été modifiée, elle n’est donc pas listée.",
+      "other": "%lld vidéos de ces dossiers n’ont jamais été modifiées, elles ne sont donc pas listées."
+    },
+    "zh-Hans": "这些文件夹中有 %lld 个视频从未编辑过，因此未列出。"
+  },
+  "%lld videos in “%@” were never edited, so they aren't listed.": {
+    "en": {
+      "one": "%lld video in “%@” was never edited, so it isn't listed.",
+      "other": "%lld videos in “%@” were never edited, so they aren't listed."
+    },
+    "de": {
+      "one": "%lld Video in „%@“ wurde nie bearbeitet und ist deshalb nicht aufgeführt.",
+      "other": "%lld Videos in „%@“ wurden nie bearbeitet und sind deshalb nicht aufgeführt."
+    },
+    "fr": {
+      "one": "%lld vidéo de « %@ » n’a jamais été modifiée, elle n’est donc pas listée.",
+      "other": "%lld vidéos de « %@ » n’ont jamais été modifiées, elles ne sont donc pas listées."
+    },
+    "zh-Hans": "“%2$@”中有 %1$lld 个视频从未编辑过，因此未列出。"
+  },
   "%lld zooms": {
     "de": {
       "one": "%lld Zoom",
@@ -299,6 +329,11 @@
     "de": "Text hinzufügen",
     "fr": "Ajouter du texte",
     "zh-Hans": "添加文字"
+  },
+  "Add Videos…": {
+    "de": "Videos hinzufügen …",
+    "fr": "Ajouter des vidéos…",
+    "zh-Hans": "添加视频…"
   },
   "Add Zoom at Playhead": {
     "de": "Zoom an der Abspielposition hinzufügen",
@@ -571,20 +606,40 @@
     "fr": "Onglet Sous-titres",
     "zh-Hans": "“字幕”标签页"
   },
+  "Captions, subtitle files and sound files follow your last export from the editor.": {
+    "de": "Untertitel, Untertiteldateien und Tondateien folgen deinem letzten Export aus dem Editor.",
+    "fr": "Les sous-titres, les fichiers de sous-titres et les fichiers audio suivent votre dernière exportation depuis l’éditeur.",
+    "zh-Hans": "字幕、字幕文件和声音文件沿用你上次从编辑器导出时的设置。"
+  },
   "Center": {
     "de": "Zentrieren",
     "fr": "Centrer",
     "zh-Hans": "居中"
+  },
+  "Checking…": {
+    "de": "Wird geprüft …",
+    "fr": "Vérification…",
+    "zh-Hans": "正在检查…"
   },
   "Choose Image…": {
     "de": "Bild auswählen …",
     "fr": "Choisir une image…",
     "zh-Hans": "选择图像…"
   },
+  "Choose recordings, or folders of them.": {
+    "de": "Wähle Aufnahmen oder Ordner mit Aufnahmen.",
+    "fr": "Choisissez des enregistrements ou des dossiers qui en contiennent.",
+    "zh-Hans": "选择录制内容，或包含录制内容的文件夹。"
+  },
   "Cleaning up your voice…": {
     "de": "Deine Stimme wird bereinigt …",
     "fr": "Nettoyage de votre voix…",
     "zh-Hans": "正在清理你的人声…"
+  },
+  "Clear List": {
+    "de": "Liste leeren",
+    "fr": "Vider la liste",
+    "zh-Hans": "清空列表"
   },
   "Click": {
     "comment": "A recorded mouse click",
@@ -872,6 +927,11 @@
     "fr": "Faites glisser pour orienter la flèche",
     "zh-Hans": "拖移以调整箭头指向"
   },
+  "Drop recordings or folders here": {
+    "de": "Aufnahmen oder Ordner hier ablegen",
+    "fr": "Déposez des enregistrements ou des dossiers ici",
+    "zh-Hans": "将录制内容或文件夹拖到这里"
+  },
   "Duplicate": {
     "de": "Duplizieren",
     "fr": "Dupliquer",
@@ -944,10 +1004,40 @@
     "fr": "Exporter (⌘E)",
     "zh-Hans": "导出（⌘E）"
   },
+  "Export Settings": {
+    "de": "Exporteinstellungen",
+    "fr": "Réglages d’exportation",
+    "zh-Hans": "导出设置"
+  },
+  "Export Several Videos": {
+    "de": "Mehrere Videos exportieren",
+    "fr": "Exporter plusieurs vidéos",
+    "zh-Hans": "导出多个视频"
+  },
+  "Export Several Videos…": {
+    "de": "Mehrere Videos exportieren …",
+    "fr": "Exporter plusieurs vidéos…",
+    "zh-Hans": "导出多个视频…"
+  },
   "Export Video…": {
     "de": "Video exportieren …",
     "fr": "Exporter la vidéo…",
     "zh-Hans": "导出视频…"
+  },
+  "Export the recordings you've edited one after another, each with its own edit and all with the same settings.": {
+    "de": "Exportiere deine bearbeiteten Aufnahmen nacheinander, jede mit ihrer eigenen Bearbeitung und alle mit denselben Einstellungen.",
+    "fr": "Exportez vos enregistrements modifiés l’un après l’autre, chacun avec ses propres modifications et tous avec les mêmes réglages.",
+    "zh-Hans": "依次导出你编辑过的录制内容，每段使用各自的编辑，全部采用相同的设置。"
+  },
+  "Exported: %lld": {
+    "de": "Exportiert: %lld",
+    "fr": "Exportées : %lld",
+    "zh-Hans": "已导出：%lld"
+  },
+  "Exporting video %lld of %lld": {
+    "de": "Video %lld von %lld wird exportiert",
+    "fr": "Exportation de la vidéo %lld sur %lld",
+    "zh-Hans": "正在导出第 %lld 个视频，共 %lld 个"
   },
   "Exports at the level video sites expect (−16 LUFS) without clipping": {
     "de": "Exportiert mit dem Pegel, den Videoportale erwarten (−16 LUFS), ohne Übersteuerung",
@@ -984,6 +1074,11 @@
     "fr": "Disparaît après un moment sans mouvement",
     "zh-Hans": "片刻不移动后淡出"
   },
+  "Failed: %lld": {
+    "de": "Fehlgeschlagen: %lld",
+    "fr": "Échecs : %lld",
+    "zh-Hans": "失败：%lld"
+  },
   "Fast-forward moments where nothing happens": {
     "de": "Momente, in denen nichts passiert, im Zeitraffer zeigen",
     "fr": "Accélérer les moments où rien ne se passe",
@@ -1008,6 +1103,11 @@
     "de": "Wie ein Selfie umdrehen",
     "fr": "Inverser comme un selfie",
     "zh-Hans": "像自拍一样翻转"
+  },
+  "Folder": {
+    "de": "Ordner",
+    "fr": "Dossier",
+    "zh-Hans": "文件夹"
   },
   "Follow Cursor": {
     "de": "Zeiger folgen",
@@ -1142,6 +1242,11 @@
     "fr": "Survolez la piste de zoom et cliquez pour ajouter un zoom, ou appuyez sur Z à la tête de lecture. Faites glisser un zoom pour le déplacer ; faites glisser ses bords pour modifier sa durée.",
     "zh-Hans": "将指针悬停在缩放轨道上并点按即可添加缩放，或在播放头处按下 Z。拖移缩放可移动它；拖移其边缘可更改持续时间。"
   },
+  "If the name is taken": {
+    "de": "Wenn der Name vergeben ist",
+    "fr": "Si le nom est déjà pris",
+    "zh-Hans": "如果名称已被占用"
+  },
   "Image": {
     "comment": "Background kind (your own picture), and the image annotation",
     "de": "Bild",
@@ -1180,6 +1285,11 @@
     "fr": "Il a été enregistré dans l’image : impossible de le redimensionner ou de le lisser. Les nouveaux enregistrements capturent par défaut un pointeur modifiable (Réglages → Enregistrement).",
     "zh-Hans": "指针已录入画面像素中，因此无法调整大小或平滑处理。新录制内容默认会捕捉可编辑的指针（“设置”→“录制”）。"
   },
+  "Its edit can't be found anymore. Open it in the video editor, then export again.": {
+    "de": "Die Bearbeitung ist nicht mehr auffindbar. Öffne das Video im Video-Editor und exportiere es dann erneut.",
+    "fr": "Ses modifications sont introuvables. Ouvrez la vidéo dans l’éditeur vidéo, puis exportez-la à nouveau.",
+    "zh-Hans": "找不到它的编辑内容。请在视频编辑器中打开它，然后重新导出。"
+  },
   "Jump here": {
     "de": "Hierher springen",
     "fr": "Aller ici",
@@ -1194,6 +1304,11 @@
     "de": "Weiter bearbeiten",
     "fr": "Continuer l’édition",
     "zh-Hans": "继续编辑"
+  },
+  "Keep both": {
+    "de": "Beide behalten",
+    "fr": "Garder les deux",
+    "zh-Hans": "保留两者"
   },
   "Keep editing — the words appear here when Shotnix is done listening.": {
     "de": "Bearbeite ruhig weiter – die Wörter erscheinen hier, sobald Shotnix fertig zugehört hat.",
@@ -1229,6 +1344,11 @@
     "de": "Sprache",
     "fr": "Langue",
     "zh-Hans": "语言"
+  },
+  "Last edited %@": {
+    "de": "Zuletzt bearbeitet: %@",
+    "fr": "Modifié le %@",
+    "zh-Hans": "上次编辑：%@"
   },
   "Layout": {
     "de": "Layout",
@@ -1365,6 +1485,11 @@
     "fr": "Couper le son de la vidéo",
     "zh-Hans": "视频静音"
   },
+  "Never edited, so it's skipped": {
+    "de": "Nie bearbeitet, wird übersprungen",
+    "fr": "Jamais modifié, donc ignoré",
+    "zh-Hans": "从未编辑过，将被跳过"
+  },
   "Never switch to the text beam or the hand": {
     "de": "Nie zum Textcursor oder zur Hand wechseln",
     "fr": "Ne jamais passer au curseur de texte ni à la main",
@@ -1449,6 +1574,11 @@
     "de": "Aufzeichnungseinstellungen öffnen …",
     "fr": "Ouvrir les réglages d’enregistrement…",
     "zh-Hans": "打开录制设置…"
+  },
+  "Open in Editor": {
+    "de": "Im Editor öffnen",
+    "fr": "Ouvrir dans l’éditeur",
+    "zh-Hans": "在编辑器中打开"
   },
   "Opens its title and length in Style": {
     "de": "Öffnet Titel und Länge in „Stil“",
@@ -1603,6 +1733,11 @@
     "de": "Mit Shotnix erstellte Aufnahmen zeichnen den Zeiger separat auf, damit er geglättet, vergrößert und ausgeblendet werden kann.",
     "fr": "Les enregistrements réalisés avec Shotnix capturent le pointeur pour qu’il puisse être lissé, redimensionné et masqué.",
     "zh-Hans": "使用 Shotnix 录制的内容会单独捕捉指针，以便平滑、调整大小和隐藏。"
+  },
+  "Recordings you've never opened in the editor have no edit and are skipped.": {
+    "de": "Aufnahmen, die du nie im Editor geöffnet hast, haben keine Bearbeitung und werden übersprungen.",
+    "fr": "Les enregistrements jamais ouverts dans l’éditeur n’ont pas de modifications et sont ignorés.",
+    "zh-Hans": "从未在编辑器中打开过的录制内容没有编辑，会被跳过。"
   },
   "Redo": {
     "comment": "The Redo command when there's nothing named to redo",
@@ -2270,6 +2405,11 @@
     "fr": "Supprimer le sous-titre",
     "zh-Hans": "移除字幕"
   },
+  "Remove from the list": {
+    "de": "Aus der Liste entfernen",
+    "fr": "Retirer de la liste",
+    "zh-Hans": "从列表中移除"
+  },
   "Remove this caption": {
     "de": "Diesen Untertitel entfernen",
     "fr": "Supprimer ce sous-titre",
@@ -2332,6 +2472,11 @@
     "fr": "Supprime les tremblements, reste réactif.",
     "zh-Hans": "去除抖动，保持灵敏。"
   },
+  "Replace": {
+    "de": "Ersetzen",
+    "fr": "Remplacer",
+    "zh-Hans": "替换"
+  },
   "Reset": {
     "de": "Zurücksetzen",
     "fr": "Réinitialiser",
@@ -2384,6 +2529,16 @@
     "de": "Untertitel sichern (.srt) …",
     "fr": "Enregistrer les sous-titres (.srt)…",
     "zh-Hans": "存储字幕（.srt）…"
+  },
+  "Save To": {
+    "de": "Sichern in",
+    "fr": "Enregistrer dans",
+    "zh-Hans": "存储到"
+  },
+  "Saved as “%@” · %@": {
+    "de": "Gesichert als „%@“ · %@",
+    "fr": "Enregistré sous « %@ » · %@",
+    "zh-Hans": "已存储为“%@” · %@"
   },
   "Saves %@ — only silences where nothing happens on screen": {
     "de": "Spart %@ – nur Stille, in der auf dem Bildschirm nichts passiert",
@@ -2627,6 +2782,21 @@
     "fr": "Taille",
     "zh-Hans": "大小"
   },
+  "Skip": {
+    "de": "Überspringen",
+    "fr": "Ignorer",
+    "zh-Hans": "跳过"
+  },
+  "Skipped: %lld": {
+    "de": "Übersprungen: %lld",
+    "fr": "Ignorées : %lld",
+    "zh-Hans": "已跳过：%lld"
+  },
+  "Skipped: “%@” is already there": {
+    "de": "Übersprungen: „%@“ ist schon vorhanden",
+    "fr": "Ignoré : « %@ » existe déjà",
+    "zh-Hans": "已跳过：“%@”已存在"
+  },
   "Skips the dash to the Stop button at the end": {
     "de": "Überspringt am Ende die schnelle Bewegung zur Stopptaste",
     "fr": "Ignore le déplacement rapide vers le bouton Arrêter à la fin",
@@ -2705,6 +2875,11 @@
     "fr": "Début/fin",
     "zh-Hans": "开头/结尾"
   },
+  "Start Export": {
+    "de": "Export starten",
+    "fr": "Lancer l’exportation",
+    "zh-Hans": "开始导出"
+  },
   "Start Over from the Original Recording…": {
     "de": "Mit der Originalaufnahme neu beginnen …",
     "fr": "Recommencer à partir de l’enregistrement d’origine…",
@@ -2724,6 +2899,11 @@
     "de": "Beginnt",
     "fr": "Début",
     "zh-Hans": "开始"
+  },
+  "Stop": {
+    "de": "Stoppen",
+    "fr": "Arrêter",
+    "zh-Hans": "停止"
   },
   "Stop Enhancing Voice": {
     "de": "Stimmverbesserung beenden",
@@ -2782,6 +2962,11 @@
     "de": "Der Zeiger ist Teil dieses Videos",
     "fr": "Le pointeur fait partie de cette vidéo",
     "zh-Hans": "指针已录入此视频"
+  },
+  "There are no videos in that folder.": {
+    "de": "In diesem Ordner sind keine Videos.",
+    "fr": "Ce dossier ne contient aucune vidéo.",
+    "zh-Hans": "该文件夹中没有视频。"
   },
   "Thickness": {
     "de": "Stärke",
@@ -3585,6 +3770,36 @@
     "fr": "Aperçu vidéo",
     "zh-Hans": "视频预览"
   },
+  "Videos": {
+    "de": "Videos",
+    "fr": "Vidéos",
+    "zh-Hans": "视频"
+  },
+  "Videos are named as when you export from the editor, like “%@”.": {
+    "de": "Die Videos werden benannt wie beim Export aus dem Editor, etwa „%@“.",
+    "fr": "Les vidéos sont nommées comme lors d’une exportation depuis l’éditeur, par exemple « %@ ».",
+    "zh-Hans": "视频的命名方式与从编辑器导出时相同，例如“%@”。"
+  },
+  "Videos are named as when you export from the editor.": {
+    "de": "Die Videos werden benannt wie beim Export aus dem Editor.",
+    "fr": "Les vidéos sont nommées comme lors d’une exportation depuis l’éditeur.",
+    "zh-Hans": "视频的命名方式与从编辑器导出时相同。"
+  },
+  "Videos exported: %lld": {
+    "de": "Exportierte Videos: %lld",
+    "fr": "Vidéos exportées : %lld",
+    "zh-Hans": "已导出的视频：%lld"
+  },
+  "Videos still waiting: %lld. They won't be exported if you quit.": {
+    "de": "Noch wartende Videos: %lld. Sie werden nicht exportiert, wenn du Shotnix beendest.",
+    "fr": "Vidéos en attente : %lld. Elles ne seront pas exportées si vous quittez.",
+    "zh-Hans": "仍在等待的视频：%lld。如果退出，它们将不会被导出。"
+  },
+  "Videos to export: %lld": {
+    "de": "Zu exportierende Videos: %lld",
+    "fr": "Vidéos à exporter : %lld",
+    "zh-Hans": "待导出视频：%lld"
+  },
   "Voice": {
     "de": "Stimme",
     "fr": "Voix",
@@ -3610,6 +3825,11 @@
     "de": "Wörter leuchten auf, während sie gesprochen werden",
     "fr": "Les mots s’allument au fil de la parole",
     "zh-Hans": "说到哪个词，哪个词就会亮起"
+  },
+  "Your Mac stays awake until the last one is done. You can close this window.": {
+    "de": "Dein Mac bleibt wach, bis das letzte fertig ist. Du kannst dieses Fenster schließen.",
+    "fr": "Votre Mac reste éveillé jusqu’à la fin de la dernière vidéo. Vous pouvez fermer cette fenêtre.",
+    "zh-Hans": "在最后一个完成之前，你的 Mac 会保持唤醒。你可以关闭此窗口。"
   },
   "Your look": {
     "comment": "Section: the background, frame, cursor, and zoom style saved for new recordings",

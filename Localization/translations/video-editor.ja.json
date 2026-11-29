@@ -62,6 +62,12 @@
   "%lld shortcuts" : {
     "ja" : "%lld個のショートカット"
   },
+  "%lld videos in these folders were never edited, so they aren't listed." : {
+    "ja" : "これらのフォルダの %lld 本のビデオは未編集のため、一覧に表示していません。"
+  },
+  "%lld videos in “%@” were never edited, so they aren't listed." : {
+    "ja" : "「%2$@」の %1$lld 本のビデオは未編集のため、一覧に表示していません。"
+  },
   "%lld zooms" : {
     "ja" : "%lld個のズーム"
   },
@@ -106,6 +112,9 @@
   },
   "Add Text" : {
     "ja" : "テキストを追加"
+  },
+  "Add Videos…" : {
+    "ja" : "ビデオを追加…"
   },
   "Add Zoom at Playhead" : {
     "ja" : "再生ヘッドの位置にズームを追加"
@@ -263,14 +272,26 @@
   "Captions tab" : {
     "ja" : "“字幕”タブ"
   },
+  "Captions, subtitle files and sound files follow your last export from the editor." : {
+    "ja" : "字幕、字幕ファイル、サウンドファイルは、エディタから最後に書き出したときの設定に従います。"
+  },
   "Center" : {
     "ja" : "中央"
+  },
+  "Checking…" : {
+    "ja" : "確認中…"
   },
   "Choose Image…" : {
     "ja" : "画像を選択…"
   },
+  "Choose recordings, or folders of them." : {
+    "ja" : "収録、または収録が入ったフォルダを選択してください。"
+  },
   "Cleaning up your voice…" : {
     "ja" : "声を補正中…"
+  },
+  "Clear List" : {
+    "ja" : "リストを消去"
   },
   "Click" : {
     "ja" : "クリック"
@@ -440,6 +461,9 @@
   "Drag to point the arrow" : {
     "ja" : "ドラッグして矢印の向きを変更"
   },
+  "Drop recordings or folders here" : {
+    "ja" : "収録またはフォルダをここにドロップ"
+  },
   "Duplicate" : {
     "ja" : "複製"
   },
@@ -482,8 +506,26 @@
   "Export (⌘E)" : {
     "ja" : "書き出す（⌘E）"
   },
+  "Export Settings" : {
+    "ja" : "書き出し設定"
+  },
+  "Export Several Videos" : {
+    "ja" : "複数のビデオを書き出す"
+  },
+  "Export Several Videos…" : {
+    "ja" : "複数のビデオを書き出す…"
+  },
   "Export Video…" : {
     "ja" : "ビデオを書き出す…"
+  },
+  "Export the recordings you've edited one after another, each with its own edit and all with the same settings." : {
+    "ja" : "編集した収録を1本ずつ順番に書き出します。それぞれの編集内容を使い、設定はすべて共通です。"
+  },
+  "Exported: %lld" : {
+    "ja" : "書き出し済み：%lld"
+  },
+  "Exporting video %lld of %lld" : {
+    "ja" : "%2$lld 本中 %1$lld 本目のビデオを書き出し中"
   },
   "Exports at the level video sites expect (−16 LUFS) without clipping" : {
     "ja" : "動画サイトが想定するレベル（−16 LUFS）で、音割れせずに書き出します"
@@ -506,6 +548,9 @@
   "Fades out after a moment without movement" : {
     "ja" : "しばらく動かないとフェードアウトします"
   },
+  "Failed: %lld" : {
+    "ja" : "失敗：%lld"
+  },
   "Fast-forward moments where nothing happens" : {
     "ja" : "動きのない区間を早送り"
   },
@@ -520,6 +565,9 @@
   },
   "Flip like a selfie" : {
     "ja" : "自撮りと同じ向きにします"
+  },
+  "Folder" : {
+    "ja" : "フォルダ"
   },
   "Follow Cursor" : {
     "ja" : "ポインタに追従"
@@ -599,6 +647,9 @@
   "Hover the zoom track and click to add a zoom, or press Z at the playhead. Drag a zoom to move it; drag its edges to change how long it lasts." : {
     "ja" : "ズームトラックにポインタを置いてクリックするか、再生ヘッドの位置でZキーを押すとズームを追加できます。ズームをドラッグすると移動、端をドラッグすると長さを変更できます。"
   },
+  "If the name is taken" : {
+    "ja" : "同じ名前がある場合"
+  },
   "Image" : {
     "ja" : "画像"
   },
@@ -620,6 +671,9 @@
   "It was recorded into the pixels, so it can't be resized or smoothed. New recordings capture an editable cursor by default (Settings → Recording)." : {
     "ja" : "ポインタが映像に焼き込まれているため、サイズの変更や滑らかにする処理はできません。新しい収録では、デフォルトで編集可能なポインタが記録されます（“設定”＞“収録”）。"
   },
+  "Its edit can't be found anymore. Open it in the video editor, then export again." : {
+    "ja" : "編集内容が見つかりません。ビデオエディタで開いてから、もう一度書き出してください。"
+  },
   "Jump here" : {
     "ja" : "ここに移動"
   },
@@ -628,6 +682,9 @@
   },
   "Keep Editing" : {
     "ja" : "編集を続ける"
+  },
+  "Keep both" : {
+    "ja" : "両方を残す"
   },
   "Keep editing — the words appear here when Shotnix is done listening." : {
     "ja" : "編集を続けられます。Shotnixが聞き取りを終えると、ここにテキストが表示されます。"
@@ -649,6 +706,9 @@
   },
   "Language" : {
     "ja" : "言語"
+  },
+  "Last edited %@" : {
+    "ja" : "最終編集：%@"
   },
   "Layout" : {
     "ja" : "レイアウト"
@@ -728,6 +788,9 @@
   "Mute video" : {
     "ja" : "ビデオを消音"
   },
+  "Never edited, so it's skipped" : {
+    "ja" : "未編集のためスキップします"
+  },
   "Never switch to the text beam or the hand" : {
     "ja" : "Iビームや手の形のポインタに切り替えません"
   },
@@ -778,6 +841,9 @@
   },
   "Open Recording Settings…" : {
     "ja" : "収録設定を開く…"
+  },
+  "Open in Editor" : {
+    "ja" : "エディタで開く"
   },
   "Opens its title and length in Style" : {
     "ja" : "“スタイル”にタイトルと長さの設定を表示します"
@@ -862,6 +928,9 @@
   },
   "Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden." : {
     "ja" : "Shotnixで収録したビデオではポインタが別に記録されるため、滑らかにしたり、サイズを変えたり、非表示にしたりできます。"
+  },
+  "Recordings you've never opened in the editor have no edit and are skipped." : {
+    "ja" : "エディタで一度も開いていない収録には編集内容がないため、スキップされます。"
   },
   "Redo" : {
     "ja" : "やり直す"
@@ -1241,6 +1310,9 @@
   "Remove caption" : {
     "ja" : "字幕を削除"
   },
+  "Remove from the list" : {
+    "ja" : "リストから取り除く"
+  },
   "Remove this caption" : {
     "ja" : "この字幕を削除"
   },
@@ -1264,6 +1336,9 @@
   },
   "Removes jitter, keeps it snappy." : {
     "ja" : "ぶれを取り除き、きびきびとした動きを保ちます。"
+  },
+  "Replace" : {
+    "ja" : "置き換える"
   },
   "Reset" : {
     "ja" : "リセット"
@@ -1294,6 +1369,12 @@
   },
   "Save Subtitles (.srt)…" : {
     "ja" : "字幕を保存（.srt）…"
+  },
+  "Save To" : {
+    "ja" : "保存先"
+  },
+  "Saved as “%@” · %@" : {
+    "ja" : "「%@」として保存しました · %@"
   },
   "Saves %@ — only silences where nothing happens on screen" : {
     "ja" : "%@短縮。画面上で何も起きていない無音部分だけが対象です"
@@ -1430,6 +1511,15 @@
   "Size" : {
     "ja" : "サイズ"
   },
+  "Skip" : {
+    "ja" : "スキップ"
+  },
+  "Skipped: %lld" : {
+    "ja" : "スキップ：%lld"
+  },
+  "Skipped: “%@” is already there" : {
+    "ja" : "スキップしました：「%@」はすでにあります"
+  },
   "Skips the dash to the Stop button at the end" : {
     "ja" : "最後の“停止”ボタンへの素早い移動を省きます"
   },
@@ -1475,6 +1565,9 @@
   "Start / end" : {
     "ja" : "最初/最後"
   },
+  "Start Export" : {
+    "ja" : "書き出しを開始"
+  },
   "Start Over from the Original Recording…" : {
     "ja" : "元の収録に戻す…"
   },
@@ -1486,6 +1579,9 @@
   },
   "Starts" : {
     "ja" : "開始"
+  },
+  "Stop" : {
+    "ja" : "停止"
   },
   "Stop Enhancing Voice" : {
     "ja" : "声の補正を停止"
@@ -1519,6 +1615,9 @@
   },
   "The cursor is part of this video" : {
     "ja" : "このビデオではポインタが映像に焼き込まれています"
+  },
+  "There are no videos in that folder." : {
+    "ja" : "そのフォルダにはビデオがありません。"
   },
   "Thickness" : {
     "ja" : "太さ"
@@ -1985,6 +2084,24 @@
   "Video preview" : {
     "ja" : "ビデオのプレビュー"
   },
+  "Videos" : {
+    "ja" : "ビデオ"
+  },
+  "Videos are named as when you export from the editor, like “%@”." : {
+    "ja" : "ビデオの名前は、エディタから書き出すときと同じです（例：「%@」）。"
+  },
+  "Videos are named as when you export from the editor." : {
+    "ja" : "ビデオの名前は、エディタから書き出すときと同じです。"
+  },
+  "Videos exported: %lld" : {
+    "ja" : "書き出したビデオ：%lld"
+  },
+  "Videos still waiting: %lld. They won't be exported if you quit." : {
+    "ja" : "待機中のビデオ：%lld。終了すると、これらは書き出されません。"
+  },
+  "Videos to export: %lld" : {
+    "ja" : "書き出すビデオ：%lld"
+  },
   "Voice" : {
     "ja" : "声"
   },
@@ -1999,6 +2116,9 @@
   },
   "Words light up as they're spoken" : {
     "ja" : "話している単語がハイライトされます"
+  },
+  "Your Mac stays awake until the last one is done. You can close this window." : {
+    "ja" : "最後のビデオが終わるまでMacはスリープしません。このウインドウは閉じてもかまいません。"
   },
   "Your look" : {
     "ja" : "自分のスタイル"

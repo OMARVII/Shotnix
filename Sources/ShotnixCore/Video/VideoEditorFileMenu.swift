@@ -18,6 +18,9 @@ final class VideoEditorFileMenu: NSObject, NSMenuDelegate, NSMenuItemValidation 
         export.target = self
         menu.addItem(export)
         exportItem = export
+        let several = NSMenuItem(title: L("Export Several Videos…"), action: #selector(exportSeveralVideos(_:)), keyEquivalent: "")
+        several.target = self
+        menu.addItem(several)
         let subtitles = NSMenuItem(title: L("Save Subtitles (.srt)…"), action: #selector(saveSubtitles(_:)), keyEquivalent: "")
         subtitles.target = self
         menu.addItem(subtitles)
@@ -43,6 +46,10 @@ final class VideoEditorFileMenu: NSObject, NSMenuDelegate, NSMenuItemValidation 
 
     @objc func exportVideo(_ sender: Any?) {
         VideoDemoEditorWindowController.exportActive()
+    }
+
+    @objc func exportSeveralVideos(_ sender: Any?) {
+        VideoBatchExportWindowController.shared.show()
     }
 
     @objc func saveSubtitles(_ sender: Any?) {

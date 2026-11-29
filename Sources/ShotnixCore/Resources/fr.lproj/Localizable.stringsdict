@@ -466,6 +466,38 @@
 			<string>%lld raccourcis</string>
 		</dict>
 	</dict>
+	<key>%lld videos in these folders were never edited, so they aren't listed.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld vidéo de ces dossiers n’a jamais été modifiée, elle n’est donc pas listée.</string>
+			<key>other</key>
+			<string>%lld vidéos de ces dossiers n’ont jamais été modifiées, elles ne sont donc pas listées.</string>
+		</dict>
+	</dict>
+	<key>%lld videos in “%@” were never edited, so they aren't listed.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld vidéo de « %@ » n’a jamais été modifiée, elle n’est donc pas listée.</string>
+			<key>other</key>
+			<string>%lld vidéos de « %@ » n’ont jamais été modifiées, elles ne sont donc pas listées.</string>
+		</dict>
+	</dict>
 	<key>%lld zooms</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

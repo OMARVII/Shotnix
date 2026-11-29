@@ -162,6 +162,8 @@
 	<string>Fokus hinzufügen (Umgebung abdunkeln)</string>
 	<key>Add Text</key>
 	<string>Text hinzufügen</string>
+	<key>Add Videos…</key>
+	<string>Videos hinzufügen …</string>
 	<key>Add Zoom at Playhead</key>
 	<string>Zoom an der Abspielposition hinzufügen</string>
 	<key>Add a caption at the playhead</key>
@@ -446,6 +448,8 @@
 	<string>Tab „Untertitel“</string>
 	<key>Captions translated to %@</key>
 	<string>Untertitel übersetzt: %@</string>
+	<key>Captions, subtitle files and sound files follow your last export from the editor.</key>
+	<string>Untertitel, Untertiteldateien und Tondateien folgen deinem letzten Export aus dem Editor.</string>
 	<key>Capture</key>
 	<string>Bildschirmfoto</string>
 	<key>Capture  ⏎</key>
@@ -498,6 +502,8 @@
 	<string>Prüfen</string>
 	<key>Check for Updates</key>
 	<string>Nach Updates suchen</string>
+	<key>Checking…</key>
+	<string>Wird geprüft …</string>
 	<key>Choose</key>
 	<string>Auswählen</string>
 	<key>Choose Capture Area in the Shotnix menu to start</key>
@@ -520,6 +526,8 @@
 	<string>Ordner wählen</string>
 	<key>Choose other keys for Shotnix below, or turn the macOS shortcuts off.</key>
 	<string>Wähle unten andere Tasten für Shotnix oder schalte die macOS-Kurzbefehle aus.</string>
+	<key>Choose recordings, or folders of them.</key>
+	<string>Wähle Aufnahmen oder Ordner mit Aufnahmen.</string>
 	<key>Choose screen</key>
 	<string>Bildschirm wählen</string>
 	<key>Choose what happens immediately after taking a screenshot.</key>
@@ -562,6 +570,8 @@
 	<string>Verlauf löschen</string>
 	<key>Clear History?</key>
 	<string>Verlauf löschen?</string>
+	<key>Clear List</key>
+	<string>Liste leeren</string>
 	<key>Click</key>
 	<string>Klick</string>
 	<key>Click a window to capture it  ·  Esc cancels</key>
@@ -930,6 +940,8 @@
 	<string>Mit dem ausgewählten Werkzeug zeichnen. Kurzbefehle: V Auswählen, A Pfeil, R Rechteck, T Text, O Sprechblase, H Textmarker, B Weichzeichnen, P Verpixeln, S Fokus, C Beschneiden.</string>
 	<key>Drawing</key>
 	<string>Zeichnung</string>
+	<key>Drop recordings or folders here</key>
+	<string>Aufnahmen oder Ordner hier ablegen</string>
 	<key>Duplicate</key>
 	<string>Duplizieren</string>
 	<key>Duplicate zoom or annotation</key>
@@ -1030,6 +1042,12 @@
 	<string>Exportieren (⌘E)</string>
 	<key>Export Format</key>
 	<string>Exportformat</string>
+	<key>Export Settings</key>
+	<string>Exporteinstellungen</string>
+	<key>Export Several Videos</key>
+	<string>Mehrere Videos exportieren</string>
+	<key>Export Several Videos…</key>
+	<string>Mehrere Videos exportieren …</string>
 	<key>Export Video…</key>
 	<string>Video exportieren …</string>
 	<key>Export and put the file on the clipboard — paste it into Slack, Mail, or Finder</key>
@@ -1042,6 +1060,8 @@
 	<string>Export abgeschlossen</string>
 	<key>Export failed</key>
 	<string>Export fehlgeschlagen</string>
+	<key>Export the recordings you've edited one after another, each with its own edit and all with the same settings.</key>
+	<string>Exportiere deine bearbeiteten Aufnahmen nacheinander, jede mit ihrer eigenen Bearbeitung und alle mit denselben Einstellungen.</string>
 	<key>Export: %@</key>
 	<string>Export: %@</string>
 	<key>Exported</key>
@@ -1050,10 +1070,14 @@
 	<string>Ohne „Stimme verbessern“ exportiert – die Bereinigung wurde nicht fertig.</string>
 	<key>Exported · %@</key>
 	<string>Exportiert · %@</string>
+	<key>Exported: %lld</key>
+	<string>Exportiert: %lld</string>
 	<key>Exporting %lld%%</key>
 	<string>Export %lld %%</string>
 	<key>Exporting a video for the clipboard</key>
 	<string>Video für die Zwischenablage wird exportiert</string>
+	<key>Exporting video %lld of %lld</key>
+	<string>Video %lld von %lld wird exportiert</string>
 	<key>Exporting “%@”</key>
 	<string>„%@“ wird exportiert</string>
 	<key>Exporting…</key>
@@ -1078,6 +1102,8 @@
 	<string>Zu Schwarz ausblenden</string>
 	<key>Fades out after a moment without movement</key>
 	<string>Blendet nach kurzer Zeit ohne Bewegung aus</string>
+	<key>Failed: %lld</key>
+	<string>Fehlgeschlagen: %lld</string>
 	<key>Fast</key>
 	<string>Schnell</string>
 	<key>Fast-forward moments where nothing happens</key>
@@ -1112,6 +1138,8 @@
 	<string>Flamingo</string>
 	<key>Flip like a selfie</key>
 	<string>Wie ein Selfie umdrehen</string>
+	<key>Folder</key>
+	<string>Ordner</string>
 	<key>Follow Cursor</key>
 	<string>Zeiger folgen</string>
 	<key>Follow cursor</key>
@@ -1262,6 +1290,8 @@
 	<string>Zeige auf die Zoomspur und klicke, um einen Zoom hinzuzufügen, oder drücke Z an der Abspielposition. Ziehe einen Zoom, um ihn zu bewegen; ziehe an seinen Rändern, um seine Dauer zu ändern.</string>
 	<key>How strongly blur and pixelate hide what's under them</key>
 	<string>Wie stark Weichzeichnen und Verpixeln den Inhalt darunter verbergen</string>
+	<key>If the name is taken</key>
+	<string>Wenn der Name vergeben ist</string>
 	<key>Image</key>
 	<string>Bild</string>
 	<key>In</key>
@@ -1302,6 +1332,8 @@
 	<string>Es wurde bewegt, umbenannt oder gelöscht. Öffne es an seinem aktuellen Ort.</string>
 	<key>It was recorded into the pixels, so it can't be resized or smoothed. New recordings capture an editable cursor by default (Settings → Recording).</key>
 	<string>Er wurde direkt ins Bild aufgezeichnet und lässt sich daher nicht vergrößern oder glätten. Neue Aufnahmen zeichnen standardmäßig einen bearbeitbaren Zeiger auf („Einstellungen“ → „Aufzeichnung“).</string>
+	<key>Its edit can't be found anymore. Open it in the video editor, then export again.</key>
+	<string>Die Bearbeitung ist nicht mehr auffindbar. Öffne das Video im Video-Editor und exportiere es dann erneut.</string>
 	<key>JPEG Quality</key>
 	<string>JPEG-Qualität</string>
 	<key>Jump here</key>
@@ -1314,6 +1346,8 @@
 	<string>Weiter bearbeiten</string>
 	<key>Keep Working</key>
 	<string>Weiterarbeiten</string>
+	<key>Keep both</key>
+	<string>Beide behalten</string>
 	<key>Keep captures</key>
 	<string>Bildschirmfotos behalten</string>
 	<key>Keep editing — the words appear here when Shotnix is done listening.</key>
@@ -1346,6 +1380,8 @@
 	<string>Groß</string>
 	<key>Larger than the recording — text may look softer than at a lower resolution.</key>
 	<string>Größer als die Aufnahme – Text wirkt eventuell weicher als bei einer niedrigeren Auflösung.</string>
+	<key>Last edited %@</key>
+	<string>Zuletzt bearbeitet: %@</string>
 	<key>Later</key>
 	<string>Später</string>
 	<key>Launch Shotnix at login</key>
@@ -1546,6 +1582,8 @@
 	<string>Netzwerk</string>
 	<key>Never</key>
 	<string>Nie</string>
+	<key>Never edited, so it's skipped</key>
+	<string>Nie bearbeitet, wird übersprungen</string>
 	<key>Never switch to the text beam or the hand</key>
 	<string>Nie zum Textcursor oder zur Hand wechseln</string>
 	<key>New caption</key>
@@ -1708,6 +1746,8 @@
 	<string>Editor nach der Aufzeichnung öffnen</string>
 	<key>Open in Audio</key>
 	<string>Unter „Audio“ öffnen</string>
+	<key>Open in Editor</key>
+	<string>Im Editor öffnen</string>
 	<key>Open in annotation editor</key>
 	<string>Im Bildschirmfoto-Editor öffnen</string>
 	<key>Opens its title and length in Style</key>
@@ -1968,6 +2008,8 @@
 	<string>Aufnahmen im Papierkorb oder auf einem nicht angeschlossenen Laufwerk behalten ihre Daten. Dies kann nicht widerrufen werden.</string>
 	<key>Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden.</key>
 	<string>Mit Shotnix erstellte Aufnahmen zeichnen den Zeiger separat auf, damit er geglättet, vergrößert und ausgeblendet werden kann.</string>
+	<key>Recordings you've never opened in the editor have no edit and are skipped.</key>
+	<string>Aufnahmen, die du nie im Editor geöffnet hast, haben keine Bearbeitung und werden übersprungen.</string>
 	<key>Records %@ × %@ pixels (%@ × %@ points)</key>
 	<string>Zeichnet %@ × %@ Pixel auf (%@ × %@ Punkte)</string>
 	<key>Records the pointer separately, so the editor can smooth it, resize it, and keep it crisp when zoomed.</key>
@@ -2242,6 +2284,8 @@
 	<string>Alle Zooms entfernen</string>
 	<key>Remove caption</key>
 	<string>Untertitel entfernen</string>
+	<key>Remove from the list</key>
+	<string>Aus der Liste entfernen</string>
 	<key>Remove from this video</key>
 	<string>Aus diesem Video entfernen</string>
 	<key>Remove this caption</key>
@@ -2268,6 +2312,8 @@
 	<string>Wird für die Zwischenablage gerendert … %lld %%</string>
 	<key>Rendering, then copying to your clipboard</key>
 	<string>Wird gerendert und dann in die Zwischenablage kopiert</string>
+	<key>Replace</key>
+	<string>Ersetzen</string>
 	<key>Replace Music…</key>
 	<string>Musik ersetzen …</string>
 	<key>Replace…</key>
@@ -2380,6 +2426,8 @@
 	<string>Untertitel sichern (.srt) …</string>
 	<key>Save Subtitles (.vtt)…</key>
 	<string>Untertitel sichern (.vtt) …</string>
+	<key>Save To</key>
+	<string>Sichern in</string>
 	<key>Save automatically</key>
 	<string>Automatisch sichern</string>
 	<key>Save changes to this screenshot?</key>
@@ -2394,6 +2442,8 @@
 	<string>%@ gesichert</string>
 	<key>Saved %@ to %@ — click to reveal in Finder</key>
 	<string>„%1$@“ in „%2$@“ gesichert – zum Anzeigen im Finder klicken</string>
+	<key>Saved as “%@” · %@</key>
+	<string>Gesichert als „%@“ · %@</string>
 	<key>Saved capture</key>
 	<string>Gesichertes Bildschirmfoto</string>
 	<key>Saved to %@: %@</key>
@@ -2658,8 +2708,14 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Silber</string>
 	<key>Size</key>
 	<string>Größe</string>
+	<key>Skip</key>
+	<string>Überspringen</string>
 	<key>Skip Setup</key>
 	<string>Einrichtung überspringen</string>
+	<key>Skipped: %lld</key>
+	<string>Übersprungen: %lld</string>
+	<key>Skipped: “%@” is already there</key>
+	<string>Übersprungen: „%@“ ist schon vorhanden</string>
 	<key>Skipping frames</key>
 	<string>Bilder fallen aus</string>
 	<key>Skips the dash to the Stop button at the end</key>
@@ -2730,6 +2786,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Stern vergeben</string>
 	<key>Start / end</key>
 	<string>Anfang/Ende</string>
+	<key>Start Export</key>
+	<string>Export starten</string>
 	<key>Start Over</key>
 	<string>Neu beginnen</string>
 	<key>Start Over from the Original Recording…</key>
@@ -2754,6 +2812,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Aufnahme wird noch gesichert …</string>
 	<key>Stitching…</key>
 	<string>Wird zusammengefügt …</string>
+	<key>Stop</key>
+	<string>Stoppen</string>
 	<key>Stop Enhancing Voice</key>
 	<string>Stimmverbesserung beenden</string>
 	<key>Stop Recording</key>
@@ -2906,6 +2966,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Das aufgezeichnete Fenster wurde geschlossen. Stoppe, wenn du so weit bist – die Aufzeichnung läuft weiter.</string>
 	<key>There are no captions to translate yet. Transcribe or add captions first.</key>
 	<string>Es gibt noch keine Untertitel zum Übersetzen. Transkribiere zuerst oder füge Untertitel hinzu.</string>
+	<key>There are no videos in that folder.</key>
+	<string>In diesem Ordner sind keine Videos.</string>
 	<key>There isn't enough free space on this disk: this export needs about %@ and %@ is free. Free up some space (empty the Trash, delete old recordings) or export to another drive.</key>
 	<string>Auf dieser Festplatte ist nicht genug Speicherplatz frei: Dieser Export braucht etwa %@, frei sind %@. Gib Speicherplatz frei (Papierkorb leeren, alte Aufnahmen löschen) oder exportiere auf ein anderes Laufwerk.</string>
 	<key>There isn't enough free space on “%@”: this export needs about %@ and %@ is free. Free up some space (empty the Trash, delete old recordings) or export to another drive.</key>
@@ -3316,6 +3378,18 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Video exportiert</string>
 	<key>Video preview</key>
 	<string>Videovorschau</string>
+	<key>Videos</key>
+	<string>Videos</string>
+	<key>Videos are named as when you export from the editor, like “%@”.</key>
+	<string>Die Videos werden benannt wie beim Export aus dem Editor, etwa „%@“.</string>
+	<key>Videos are named as when you export from the editor.</key>
+	<string>Die Videos werden benannt wie beim Export aus dem Editor.</string>
+	<key>Videos exported: %lld</key>
+	<string>Exportierte Videos: %lld</string>
+	<key>Videos still waiting: %lld. They won't be exported if you quit.</key>
+	<string>Noch wartende Videos: %lld. Sie werden nicht exportiert, wenn du Shotnix beendest.</string>
+	<key>Videos to export: %lld</key>
+	<string>Zu exportierende Videos: %lld</string>
 	<key>Violet</key>
 	<string>Violett</string>
 	<key>Violet Bloom</key>
@@ -3390,6 +3464,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Dein Mac kommt bei dieser Aufzeichnung nicht mit und lässt Bilder aus. Die Qualität „Ausgewogen“ oder 30 fps helfen.</string>
 	<key>Your Mac ran low on memory. Close some apps or pick a lower resolution, then export again.</key>
 	<string>Dein Mac hat zu wenig Arbeitsspeicher. Schließe einige Apps oder wähle eine niedrigere Auflösung und exportiere erneut.</string>
+	<key>Your Mac stays awake until the last one is done. You can close this window.</key>
+	<string>Dein Mac bleibt wach, bis das letzte fertig ist. Du kannst dieses Fenster schließen.</string>
 	<key>Your camera is recorded as its own layer: a live bubble shows while you record (it never appears in the screen capture), and the editor lets you move, resize, and restyle it — or hide it — afterwards.</key>
 	<string>Deine Kamera wird als eigene Ebene aufgezeichnet: Während der Aufzeichnung siehst du eine Live-Blase (sie erscheint nie in der Bildschirmaufnahme), und im Editor kannst du sie danach verschieben, skalieren und neu gestalten – oder ausblenden.</string>
 	<key>Your disk filled up — saved the first %@.</key>

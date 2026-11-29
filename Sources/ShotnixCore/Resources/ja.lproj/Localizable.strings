@@ -142,6 +142,10 @@
 	<string>%lld箇所をタイムラインで手動調整済み</string>
 	<key>%lld shortcuts</key>
 	<string>%lld個のショートカット</string>
+	<key>%lld videos in these folders were never edited, so they aren't listed.</key>
+	<string>これらのフォルダの %lld 本のビデオは未編集のため、一覧に表示していません。</string>
+	<key>%lld videos in “%@” were never edited, so they aren't listed.</key>
+	<string>「%2$@」の %1$lld 本のビデオは未編集のため、一覧に表示していません。</string>
 	<key>%lld zooms</key>
 	<string>%lld個のズーム</string>
 	<key>%lld%%</key>
@@ -216,6 +220,8 @@
 	<string>スポットライトを追加（周囲を暗くする）</string>
 	<key>Add Text</key>
 	<string>テキストを追加</string>
+	<key>Add Videos…</key>
+	<string>ビデオを追加…</string>
 	<key>Add Zoom at Playhead</key>
 	<string>再生ヘッドの位置にズームを追加</string>
 	<key>Add a caption at the playhead</key>
@@ -506,6 +512,8 @@
 	<string>“字幕”タブ</string>
 	<key>Captions translated to %@</key>
 	<string>字幕を%@に翻訳しました</string>
+	<key>Captions, subtitle files and sound files follow your last export from the editor.</key>
+	<string>字幕、字幕ファイル、サウンドファイルは、エディタから最後に書き出したときの設定に従います。</string>
 	<key>Capture</key>
 	<string>スクリーンショット</string>
 	<key>Capture  ⏎</key>
@@ -558,6 +566,8 @@
 	<string>確認</string>
 	<key>Check for Updates</key>
 	<string>アップデートを確認</string>
+	<key>Checking…</key>
+	<string>確認中…</string>
 	<key>Choose</key>
 	<string>選択</string>
 	<key>Choose Capture Area in the Shotnix menu to start</key>
@@ -580,6 +590,8 @@
 	<string>フォルダを選択</string>
 	<key>Choose other keys for Shotnix below, or turn the macOS shortcuts off.</key>
 	<string>下でShotnixに別のキーを選ぶか、macOSのショートカットを無効にしてください。</string>
+	<key>Choose recordings, or folders of them.</key>
+	<string>収録、または収録が入ったフォルダを選択してください。</string>
 	<key>Choose screen</key>
 	<string>ディスプレイを選択</string>
 	<key>Choose what happens immediately after taking a screenshot.</key>
@@ -622,6 +634,8 @@
 	<string>履歴を消去</string>
 	<key>Clear History?</key>
 	<string>履歴を消去しますか?</string>
+	<key>Clear List</key>
+	<string>リストを消去</string>
 	<key>Click</key>
 	<string>クリック</string>
 	<key>Click a window to capture it  ·  Esc cancels</key>
@@ -998,6 +1012,8 @@
 	<string>選択したツールで描画します。ツールのショートカット: V（選択）、A（矢印）、R（長方形）、T（テキスト）、O（吹き出し）、H（蛍光ペン）、B（ぼかし）、P（モザイク）、S（スポットライト）、C（切り取り）。</string>
 	<key>Drawing</key>
 	<string>描画</string>
+	<key>Drop recordings or folders here</key>
+	<string>収録またはフォルダをここにドロップ</string>
 	<key>Duplicate</key>
 	<string>複製</string>
 	<key>Duplicate zoom or annotation</key>
@@ -1098,6 +1114,12 @@
 	<string>書き出す（⌘E）</string>
 	<key>Export Format</key>
 	<string>書き出しフォーマット</string>
+	<key>Export Settings</key>
+	<string>書き出し設定</string>
+	<key>Export Several Videos</key>
+	<string>複数のビデオを書き出す</string>
+	<key>Export Several Videos…</key>
+	<string>複数のビデオを書き出す…</string>
 	<key>Export Video…</key>
 	<string>ビデオを書き出す…</string>
 	<key>Export and put the file on the clipboard — paste it into Slack, Mail, or Finder</key>
@@ -1110,6 +1132,8 @@
 	<string>書き出しが完了しました</string>
 	<key>Export failed</key>
 	<string>書き出せませんでした</string>
+	<key>Export the recordings you've edited one after another, each with its own edit and all with the same settings.</key>
+	<string>編集した収録を1本ずつ順番に書き出します。それぞれの編集内容を使い、設定はすべて共通です。</string>
 	<key>Export: %@</key>
 	<string>書き出し: %@</string>
 	<key>Exported</key>
@@ -1118,10 +1142,14 @@
 	<string>“声を補正”を完了できなかったため、補正なしで書き出しました。</string>
 	<key>Exported · %@</key>
 	<string>書き出しました · %@</string>
+	<key>Exported: %lld</key>
+	<string>書き出し済み：%lld</string>
 	<key>Exporting %lld%%</key>
 	<string>書き出し中…%lld%%</string>
 	<key>Exporting a video for the clipboard</key>
 	<string>クリップボード用のビデオを書き出しています</string>
+	<key>Exporting video %lld of %lld</key>
+	<string>%2$lld 本中 %1$lld 本目のビデオを書き出し中</string>
 	<key>Exporting “%@”</key>
 	<string>“%@”を書き出しています</string>
 	<key>Exporting…</key>
@@ -1146,6 +1174,8 @@
 	<string>黒へフェードアウト</string>
 	<key>Fades out after a moment without movement</key>
 	<string>しばらく動かないとフェードアウトします</string>
+	<key>Failed: %lld</key>
+	<string>失敗：%lld</string>
 	<key>Fast</key>
 	<string>高速</string>
 	<key>Fast-forward moments where nothing happens</key>
@@ -1180,6 +1210,8 @@
 	<string>フラミンゴ</string>
 	<key>Flip like a selfie</key>
 	<string>自撮りと同じ向きにします</string>
+	<key>Folder</key>
+	<string>フォルダ</string>
 	<key>Follow Cursor</key>
 	<string>ポインタに追従</string>
 	<key>Follow cursor</key>
@@ -1336,6 +1368,8 @@
 	<string>ズームトラックにポインタを置いてクリックするか、再生ヘッドの位置でZキーを押すとズームを追加できます。ズームをドラッグすると移動、端をドラッグすると長さを変更できます。</string>
 	<key>How strongly blur and pixelate hide what's under them</key>
 	<string>ぼかしとモザイクで下の内容を隠す強さ</string>
+	<key>If the name is taken</key>
+	<string>同じ名前がある場合</string>
 	<key>Image</key>
 	<string>画像</string>
 	<key>In</key>
@@ -1376,6 +1410,8 @@
 	<string>移動、名前変更、または削除された可能性があります。現在の場所から開いてください。</string>
 	<key>It was recorded into the pixels, so it can't be resized or smoothed. New recordings capture an editable cursor by default (Settings → Recording).</key>
 	<string>ポインタが映像に焼き込まれているため、サイズの変更や滑らかにする処理はできません。新しい収録では、デフォルトで編集可能なポインタが記録されます（“設定”＞“収録”）。</string>
+	<key>Its edit can't be found anymore. Open it in the video editor, then export again.</key>
+	<string>編集内容が見つかりません。ビデオエディタで開いてから、もう一度書き出してください。</string>
 	<key>JPEG Quality</key>
 	<string>JPEGの品質</string>
 	<key>Jump here</key>
@@ -1388,6 +1424,8 @@
 	<string>編集を続ける</string>
 	<key>Keep Working</key>
 	<string>作業を続ける</string>
+	<key>Keep both</key>
+	<string>両方を残す</string>
 	<key>Keep captures</key>
 	<string>スクリーンショットの保存期間</string>
 	<key>Keep editing — the words appear here when Shotnix is done listening.</key>
@@ -1434,6 +1472,8 @@
 	<string>収録より大きいサイズです。低い解像度のときよりテキストがぼやけて見えることがあります。</string>
 	<key>Last %lld captures</key>
 	<string>最新%lld件</string>
+	<key>Last edited %@</key>
+	<string>最終編集：%@</string>
 	<key>Later</key>
 	<string>あとで</string>
 	<key>Launch Shotnix at login</key>
@@ -1636,6 +1676,8 @@
 	<string>ネットワーク</string>
 	<key>Never</key>
 	<string>しない</string>
+	<key>Never edited, so it's skipped</key>
+	<string>未編集のためスキップします</string>
 	<key>Never switch to the text beam or the hand</key>
 	<string>Iビームや手の形のポインタに切り替えません</string>
 	<key>New caption</key>
@@ -1798,6 +1840,8 @@
 	<string>収録後にエディタを開く</string>
 	<key>Open in Audio</key>
 	<string>“オーディオ”で開く</string>
+	<key>Open in Editor</key>
+	<string>エディタで開く</string>
 	<key>Open in annotation editor</key>
 	<string>スクリーンショットエディタで開く</string>
 	<key>Opens its title and length in Style</key>
@@ -2062,6 +2106,8 @@
 	<string>ゴミ箱内の収録や、接続されていないドライブ上の収録のデータは残ります。この操作は取り消せません。</string>
 	<key>Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden.</key>
 	<string>Shotnixで収録したビデオではポインタが別に記録されるため、滑らかにしたり、サイズを変えたり、非表示にしたりできます。</string>
+	<key>Recordings you've never opened in the editor have no edit and are skipped.</key>
+	<string>エディタで一度も開いていない収録には編集内容がないため、スキップされます。</string>
 	<key>Records %@ × %@ pixels (%@ × %@ points)</key>
 	<string>%@ × %@ピクセル（%@ × %@ポイント）を収録します</string>
 	<key>Records the pointer separately, so the editor can smooth it, resize it, and keep it crisp when zoomed.</key>
@@ -2342,6 +2388,8 @@
 	<string>すべてのズームを削除</string>
 	<key>Remove caption</key>
 	<string>字幕を削除</string>
+	<key>Remove from the list</key>
+	<string>リストから取り除く</string>
 	<key>Remove from this video</key>
 	<string>このビデオから削除</string>
 	<key>Remove this caption</key>
@@ -2376,6 +2424,8 @@
 	<string>クリップボード用にレンダリング中…%lld%%</string>
 	<key>Rendering, then copying to your clipboard</key>
 	<string>レンダリング後にクリップボードにコピーします</string>
+	<key>Replace</key>
+	<string>置き換える</string>
 	<key>Replace Music…</key>
 	<string>音楽を置き換える…</string>
 	<key>Replace…</key>
@@ -2492,6 +2542,8 @@
 	<string>字幕を保存（.srt）…</string>
 	<key>Save Subtitles (.vtt)…</key>
 	<string>字幕を保存（.vtt）…</string>
+	<key>Save To</key>
+	<string>保存先</string>
 	<key>Save automatically</key>
 	<string>自動的に保存</string>
 	<key>Save changes to this screenshot?</key>
@@ -2506,6 +2558,8 @@
 	<string>“%@”を保存しました</string>
 	<key>Saved %@ to %@ — click to reveal in Finder</key>
 	<string>“%1$@”を“%2$@”に保存しました。クリックするとFinderに表示します</string>
+	<key>Saved as “%@” · %@</key>
+	<string>「%@」として保存しました · %@</string>
 	<key>Saved capture</key>
 	<string>保存済みのスクリーンショット</string>
 	<key>Saved to %@: %@</key>
@@ -2778,8 +2832,14 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>シルバー</string>
 	<key>Size</key>
 	<string>サイズ</string>
+	<key>Skip</key>
+	<string>スキップ</string>
 	<key>Skip Setup</key>
 	<string>設定をスキップ</string>
+	<key>Skipped: %lld</key>
+	<string>スキップ：%lld</string>
+	<key>Skipped: “%@” is already there</key>
+	<string>スキップしました：「%@」はすでにあります</string>
 	<key>Skipping frames</key>
 	<string>フレーム落ち発生中</string>
 	<key>Skips the dash to the Stop button at the end</key>
@@ -2854,6 +2914,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>GitHubでスターを付ける</string>
 	<key>Start / end</key>
 	<string>最初/最後</string>
+	<key>Start Export</key>
+	<string>書き出しを開始</string>
 	<key>Start Over</key>
 	<string>元の収録に戻す</string>
 	<key>Start Over from the Original Recording…</key>
@@ -2878,6 +2940,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>収録をまだ保存しています…</string>
 	<key>Stitching…</key>
 	<string>結合中…</string>
+	<key>Stop</key>
+	<string>停止</string>
 	<key>Stop Enhancing Voice</key>
 	<string>声の補正を停止</string>
 	<key>Stop Recording</key>
@@ -3030,6 +3094,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>収録中のウインドウが閉じられました。収録は続いています。準備ができたら停止してください。</string>
 	<key>There are no captions to translate yet. Transcribe or add captions first.</key>
 	<string>翻訳する字幕がまだありません。先に文字起こしするか、字幕を追加してください。</string>
+	<key>There are no videos in that folder.</key>
+	<string>そのフォルダにはビデオがありません。</string>
 	<key>There isn't enough free space on this disk: this export needs about %@ and %@ is free. Free up some space (empty the Trash, delete old recordings) or export to another drive.</key>
 	<string>このディスクの空き容量が足りません。この書き出しには約%@必要ですが、空きは%@です。空き容量を増やす（ゴミ箱を空にする、古い収録を削除するなど）か、別のドライブに書き出してください。</string>
 	<key>There isn't enough free space on “%@”: this export needs about %@ and %@ is free. Free up some space (empty the Trash, delete old recordings) or export to another drive.</key>
@@ -3446,6 +3512,18 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>ビデオを書き出しました</string>
 	<key>Video preview</key>
 	<string>ビデオのプレビュー</string>
+	<key>Videos</key>
+	<string>ビデオ</string>
+	<key>Videos are named as when you export from the editor, like “%@”.</key>
+	<string>ビデオの名前は、エディタから書き出すときと同じです（例：「%@」）。</string>
+	<key>Videos are named as when you export from the editor.</key>
+	<string>ビデオの名前は、エディタから書き出すときと同じです。</string>
+	<key>Videos exported: %lld</key>
+	<string>書き出したビデオ：%lld</string>
+	<key>Videos still waiting: %lld. They won't be exported if you quit.</key>
+	<string>待機中のビデオ：%lld。終了すると、これらは書き出されません。</string>
+	<key>Videos to export: %lld</key>
+	<string>書き出すビデオ：%lld</string>
 	<key>Violet</key>
 	<string>バイオレット</string>
 	<key>Violet Bloom</key>
@@ -3522,6 +3600,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Macの処理が収録に追いつかず、フレーム落ちが発生しています。品質“標準”または30 fpsにすると改善します。</string>
 	<key>Your Mac ran low on memory. Close some apps or pick a lower resolution, then export again.</key>
 	<string>Macのメモリが不足しました。いくつかのアプリを終了するか、低い解像度を選択してから、もう一度書き出してください。</string>
+	<key>Your Mac stays awake until the last one is done. You can close this window.</key>
+	<string>最後のビデオが終わるまでMacはスリープしません。このウインドウは閉じてもかまいません。</string>
 	<key>Your camera is recorded as its own layer: a live bubble shows while you record (it never appears in the screen capture), and the editor lets you move, resize, and restyle it — or hide it — afterwards.</key>
 	<string>カメラは独立したレイヤーとして収録されます。収録中はライブのワイプが表示され（画面の収録には写りません）、あとからエディタで移動、サイズ変更、スタイル変更、または非表示にできます。</string>
 	<key>Your disk filled up — saved the first %@.</key>

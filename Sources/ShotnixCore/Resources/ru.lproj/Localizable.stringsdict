@@ -582,6 +582,46 @@
 			<string>%lld сочетания</string>
 		</dict>
 	</dict>
+	<key>%lld videos in these folders were never edited, so they aren't listed.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>%lld видео в этих папках ни разу не редактировались, поэтому их нет в списке.</string>
+			<key>many</key>
+			<string>%lld видео в этих папках ни разу не редактировались, поэтому их нет в списке.</string>
+			<key>one</key>
+			<string>%lld видео в этих папках ни разу не редактировалось, поэтому его нет в списке.</string>
+			<key>other</key>
+			<string>%lld видео в этих папках ни разу не редактировались, поэтому их нет в списке.</string>
+		</dict>
+	</dict>
+	<key>%lld videos in “%@” were never edited, so they aren't listed.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>few</key>
+			<string>%lld видео в «%@» ни разу не редактировались, поэтому их нет в списке.</string>
+			<key>many</key>
+			<string>%lld видео в «%@» ни разу не редактировались, поэтому их нет в списке.</string>
+			<key>one</key>
+			<string>%lld видео в «%@» ни разу не редактировалось, поэтому его нет в списке.</string>
+			<key>other</key>
+			<string>%lld видео в «%@» ни разу не редактировались, поэтому их нет в списке.</string>
+		</dict>
+	</dict>
 	<key>%lld zooms</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

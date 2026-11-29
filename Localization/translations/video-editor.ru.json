@@ -117,6 +117,22 @@
       "other" : "%lld сочетания"
     }
   },
+  "%lld videos in these folders were never edited, so they aren't listed." : {
+    "ru" : {
+      "one" : "%lld видео в этих папках ни разу не редактировалось, поэтому его нет в списке.",
+      "few" : "%lld видео в этих папках ни разу не редактировались, поэтому их нет в списке.",
+      "many" : "%lld видео в этих папках ни разу не редактировались, поэтому их нет в списке.",
+      "other" : "%lld видео в этих папках ни разу не редактировались, поэтому их нет в списке."
+    }
+  },
+  "%lld videos in “%@” were never edited, so they aren't listed." : {
+    "ru" : {
+      "one" : "%lld видео в «%@» ни разу не редактировалось, поэтому его нет в списке.",
+      "few" : "%lld видео в «%@» ни разу не редактировались, поэтому их нет в списке.",
+      "many" : "%lld видео в «%@» ни разу не редактировались, поэтому их нет в списке.",
+      "other" : "%lld видео в «%@» ни разу не редактировались, поэтому их нет в списке."
+    }
+  },
   "%lld zooms" : {
     "ru" : {
       "few" : "%lld увеличения",
@@ -166,6 +182,9 @@
   },
   "Add Text" : {
     "ru" : "Добавить текст"
+  },
+  "Add Videos…" : {
+    "ru" : "Добавить видео…"
   },
   "Add Zoom at Playhead" : {
     "ru" : "Добавить увеличение у указателя воспроизведения"
@@ -323,14 +342,26 @@
   "Captions tab" : {
     "ru" : "Вкладка «Субтитры»"
   },
+  "Captions, subtitle files and sound files follow your last export from the editor." : {
+    "ru" : "Субтитры, файлы субтитров и звуковые файлы будут как при последнем экспорте из редактора."
+  },
   "Center" : {
     "ru" : "По центру"
+  },
+  "Checking…" : {
+    "ru" : "Проверка…"
   },
   "Choose Image…" : {
     "ru" : "Выбрать изображение…"
   },
+  "Choose recordings, or folders of them." : {
+    "ru" : "Выберите записи или папки с ними."
+  },
   "Cleaning up your voice…" : {
     "ru" : "Очистка голоса…"
+  },
+  "Clear List" : {
+    "ru" : "Очистить список"
   },
   "Click" : {
     "ru" : "Нажатие"
@@ -500,6 +531,9 @@
   "Drag to point the arrow" : {
     "ru" : "Перетяните, чтобы направить стрелку"
   },
+  "Drop recordings or folders here" : {
+    "ru" : "Перетащите сюда записи или папки"
+  },
   "Duplicate" : {
     "ru" : "Дублировать"
   },
@@ -542,8 +576,26 @@
   "Export (⌘E)" : {
     "ru" : "Экспорт (⌘E)"
   },
+  "Export Settings" : {
+    "ru" : "Настройки экспорта"
+  },
+  "Export Several Videos" : {
+    "ru" : "Экспортировать несколько видео"
+  },
+  "Export Several Videos…" : {
+    "ru" : "Экспортировать несколько видео…"
+  },
   "Export Video…" : {
     "ru" : "Экспортировать видео…"
+  },
+  "Export the recordings you've edited one after another, each with its own edit and all with the same settings." : {
+    "ru" : "Экспортируйте отредактированные записи одну за другой: у каждой свои изменения, а настройки у всех одинаковые."
+  },
+  "Exported: %lld" : {
+    "ru" : "Экспортировано: %lld"
+  },
+  "Exporting video %lld of %lld" : {
+    "ru" : "Экспорт видео %lld из %lld"
   },
   "Exports at the level video sites expect (−16 LUFS) without clipping" : {
     "ru" : "Экспорт с уровнем громкости для видеосайтов (−16 LUFS) без перегрузки"
@@ -566,6 +618,9 @@
   "Fades out after a moment without movement" : {
     "ru" : "Исчезает, если какое-то время не двигается"
   },
+  "Failed: %lld" : {
+    "ru" : "Не удалось: %lld"
+  },
   "Fast-forward moments where nothing happens" : {
     "ru" : "Ускорить моменты, где ничего не происходит"
   },
@@ -580,6 +635,9 @@
   },
   "Flip like a selfie" : {
     "ru" : "Отразить, как на селфи"
+  },
+  "Folder" : {
+    "ru" : "Папка"
   },
   "Follow Cursor" : {
     "ru" : "Следовать за указателем"
@@ -659,6 +717,9 @@
   "Hover the zoom track and click to add a zoom, or press Z at the playhead. Drag a zoom to move it; drag its edges to change how long it lasts." : {
     "ru" : "Наведите указатель на дорожку «Масштаб» и нажмите, чтобы добавить увеличение, или нажмите Z у указателя воспроизведения. Перетяните увеличение, чтобы переместить его; тяните за края, чтобы изменить длительность."
   },
+  "If the name is taken" : {
+    "ru" : "Если имя занято"
+  },
   "Image" : {
     "ru" : "Изображение"
   },
@@ -680,6 +741,9 @@
   "It was recorded into the pixels, so it can't be resized or smoothed. New recordings capture an editable cursor by default (Settings → Recording)." : {
     "ru" : "Он записан прямо в изображение, поэтому нельзя изменить его размер или сгладить его. Новые записи по умолчанию сохраняют редактируемый указатель (Настройки → Запись)."
   },
+  "Its edit can't be found anymore. Open it in the video editor, then export again." : {
+    "ru" : "Изменения этого видео не найдены. Откройте его в видеоредакторе и экспортируйте снова."
+  },
   "Jump here" : {
     "ru" : "Перейти сюда"
   },
@@ -688,6 +752,9 @@
   },
   "Keep Editing" : {
     "ru" : "Продолжить работу"
+  },
+  "Keep both" : {
+    "ru" : "Оставить оба"
   },
   "Keep editing — the words appear here when Shotnix is done listening." : {
     "ru" : "Продолжайте работу — слова появятся здесь, когда Shotnix закончит слушать."
@@ -709,6 +776,9 @@
   },
   "Language" : {
     "ru" : "Язык"
+  },
+  "Last edited %@" : {
+    "ru" : "Изменено: %@"
   },
   "Layout" : {
     "ru" : "Расположение"
@@ -788,6 +858,9 @@
   "Mute video" : {
     "ru" : "Выключить звук видео"
   },
+  "Never edited, so it's skipped" : {
+    "ru" : "Не редактировалось, поэтому пропускается"
+  },
   "Never switch to the text beam or the hand" : {
     "ru" : "Не превращаться в текстовый курсор или руку"
   },
@@ -838,6 +911,9 @@
   },
   "Open Recording Settings…" : {
     "ru" : "Открыть настройки записи…"
+  },
+  "Open in Editor" : {
+    "ru" : "Открыть в редакторе"
   },
   "Opens its title and length in Style" : {
     "ru" : "Открывает его название и длительность во вкладке «Стиль»"
@@ -927,6 +1003,9 @@
   },
   "Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden." : {
     "ru" : "Записи, сделанные в Shotnix, сохраняют указатель отдельно, чтобы его можно было сгладить, увеличить или скрыть."
+  },
+  "Recordings you've never opened in the editor have no edit and are skipped." : {
+    "ru" : "Записи, которые вы ни разу не открывали в редакторе, не имеют изменений и пропускаются."
   },
   "Redo" : {
     "ru" : "Повторить"
@@ -1321,6 +1400,9 @@
   "Remove caption" : {
     "ru" : "Удалить субтитр"
   },
+  "Remove from the list" : {
+    "ru" : "Убрать из списка"
+  },
   "Remove this caption" : {
     "ru" : "Удалить этот субтитр"
   },
@@ -1355,6 +1437,9 @@
   "Removes jitter, keeps it snappy." : {
     "ru" : "Убирает дрожание, сохраняя отзывчивость."
   },
+  "Replace" : {
+    "ru" : "Заменить"
+  },
   "Reset" : {
     "ru" : "Сбросить"
   },
@@ -1384,6 +1469,12 @@
   },
   "Save Subtitles (.srt)…" : {
     "ru" : "Сохранить субтитры (.srt)…"
+  },
+  "Save To" : {
+    "ru" : "Сохранить в"
+  },
+  "Saved as “%@” · %@" : {
+    "ru" : "Сохранено как «%@» · %@"
   },
   "Saves %@ — only silences where nothing happens on screen" : {
     "ru" : "Экономит %@ — только паузы, когда на экране ничего не происходит"
@@ -1525,6 +1616,15 @@
   "Size" : {
     "ru" : "Размер"
   },
+  "Skip" : {
+    "ru" : "Пропустить"
+  },
+  "Skipped: %lld" : {
+    "ru" : "Пропущено: %lld"
+  },
+  "Skipped: “%@” is already there" : {
+    "ru" : "Пропущено: «%@» уже есть"
+  },
   "Skips the dash to the Stop button at the end" : {
     "ru" : "Пропускает рывок к кнопке «Остановить» в конце"
   },
@@ -1570,6 +1670,9 @@
   "Start / end" : {
     "ru" : "Начало / конец"
   },
+  "Start Export" : {
+    "ru" : "Начать экспорт"
+  },
   "Start Over from the Original Recording…" : {
     "ru" : "Начать заново с исходной записи…"
   },
@@ -1581,6 +1684,9 @@
   },
   "Starts" : {
     "ru" : "Начало"
+  },
+  "Stop" : {
+    "ru" : "Остановить"
   },
   "Stop Enhancing Voice" : {
     "ru" : "Выключить улучшение голоса"
@@ -1614,6 +1720,9 @@
   },
   "The cursor is part of this video" : {
     "ru" : "Указатель — часть этого видео"
+  },
+  "There are no videos in that folder." : {
+    "ru" : "В этой папке нет видео."
   },
   "Thickness" : {
     "ru" : "Толщина"
@@ -2090,6 +2199,24 @@
   "Video preview" : {
     "ru" : "Предпросмотр видео"
   },
+  "Videos" : {
+    "ru" : "Видео"
+  },
+  "Videos are named as when you export from the editor, like “%@”." : {
+    "ru" : "Видео называются так же, как при экспорте из редактора, например «%@»."
+  },
+  "Videos are named as when you export from the editor." : {
+    "ru" : "Видео называются так же, как при экспорте из редактора."
+  },
+  "Videos exported: %lld" : {
+    "ru" : "Экспортировано видео: %lld"
+  },
+  "Videos still waiting: %lld. They won't be exported if you quit." : {
+    "ru" : "Видео в очереди: %lld. Если завершить Shotnix, они не будут экспортированы."
+  },
+  "Videos to export: %lld" : {
+    "ru" : "Видео для экспорта: %lld"
+  },
   "Voice" : {
     "ru" : "Голос"
   },
@@ -2104,6 +2231,9 @@
   },
   "Words light up as they're spoken" : {
     "ru" : "Слова подсвечиваются по мере произнесения"
+  },
+  "Your Mac stays awake until the last one is done. You can close this window." : {
+    "ru" : "Mac не уснёт, пока не закончится последнее видео. Это окно можно закрыть."
   },
   "Your look" : {
     "ru" : "Ваш стиль"

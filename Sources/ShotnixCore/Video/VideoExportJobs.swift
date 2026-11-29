@@ -289,6 +289,9 @@ final class VideoExportQueue: ObservableObject {
         let range: VideoExportRange
         let destination: URL
         let toClipboard: Bool
+        /// Says when it's done (the panel, the star question). A batch
+        /// export speaks for its videos instead.
+        let announces: Bool
         let queuedAt = Date()
         @Published fileprivate(set) var state: State = .queued
         @Published fileprivate(set) var startedAt: Date?
@@ -316,13 +319,14 @@ final class VideoExportQueue: ObservableObject {
         fileprivate var token: AppTermination.Token?
         fileprivate var quitWaiters: [@MainActor () -> Void] = []
 
-        init(project: VideoDemoProject, recording: VideoDemoRecordingMetadata?, settings: VideoExportSettings, range: VideoExportRange, destination: URL, toClipboard: Bool) {
+        init(project: VideoDemoProject, recording: VideoDemoRecordingMetadata?, settings: VideoExportSettings, range: VideoExportRange, destination: URL, toClipboard: Bool, announces: Bool = true) {
             self.project = project
             self.recording = recording
             self.settings = settings
             self.range = range
             self.destination = destination
             self.toClipboard = toClipboard
+            self.announces = announces
         }
 
         var sourcePath: String { project.sourcePath }
@@ -374,8 +378,8 @@ final class VideoExportQueue: ObservableObject {
     var isBusy: Bool { jobs.contains { !$0.isDone } }
 
     @discardableResult
-    func enqueue(project: VideoDemoProject, recording: VideoDemoRecordingMetadata?, settings: VideoExportSettings, range: VideoExportRange = .whole, destination: URL, toClipboard: Bool) -> Job {
-        let job = Job(project: project, recording: recording, settings: settings, range: range, destination: destination, toClipboard: toClipboard)
+    func enqueue(project: VideoDemoProject, recording: VideoDemoRecordingMetadata?, settings: VideoExportSettings, range: VideoExportRange = .whole, destination: URL, toClipboard: Bool, announces: Bool = true) -> Job {
+        let job = Job(project: project, recording: recording, settings: settings, range: range, destination: destination, toClipboard: toClipboard, announces: announces)
         let description = toClipboard ? L("Exporting a video for the clipboard") : L("Exporting “\(destination.lastPathComponent)”")
         job.token = AppTermination.begin(description, asksBeforeQuit: true) { [weak job] done in
             // "Finish and Quit": the export finishes first.
@@ -424,6 +428,7 @@ final class VideoExportQueue: ObservableObject {
         let waiters = job.quitWaiters
         job.quitWaiters.removeAll()
         waiters.forEach { $0() }
+        guard job.announces else { return }
         if case .finished = state { StarNudge.exportDidFinish() }
         if (openEditors[job.sourcePath] ?? 0) == 0, !isRunningTests {
             if case .finished = state { VideoExportCompletionPanel.show(for: job) }

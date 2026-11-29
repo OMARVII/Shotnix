@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **Export several videos in one go.** Export Several Videos… opens a window for exporting recordings you've already edited, all with the same settings: under Tools in the menu, or in the File menu while the video editor is open. Add recordings or whole folders (subfolders too), pick the resolution, frame rate, quality and encoding, choose the folder, and press Start Export. Shotnix exports them one after another, each with its own edit, exactly as its editor would, and names them as an export from the editor ("Lesson 1 (edited).mp4"). When a video with that name is already in the folder, Shotnix keeps both (the new one gets a number), replaces it, or skips it, as you choose; Skip also picks up a run you stopped earlier. A recording never opened in the editor has no edit and is skipped: a folder's are left out of the list, and one you add on its own says so, with a button that opens it in the editor. Captions, subtitle files and the separate sound files follow your last export from the editor. Your Mac stays awake until the last video is done, the window can be closed in the meantime, and quitting finishes the video in progress and leaves the rest.
+
 ## [0.33.3-beta] - 2026-11-28
 
 ### Changed

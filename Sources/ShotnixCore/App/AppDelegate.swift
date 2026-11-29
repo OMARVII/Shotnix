@@ -760,6 +760,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 action(id: "tools.qr", title: L("Scan QR Code"), symbol: "qrcode.viewfinder") { [weak self] in self?.scanQRCode() },
                 action(id: "tools.video-editor", title: L("Open Video Editor"), symbol: "film.stack", role: .primary) { [weak self] in self?.openVideoEditor() },
                 action(id: "tools.last-recording", title: L("Edit Last Recording"), symbol: "play.rectangle.on.rectangle") { [weak self] in self?.editLastRecording() },
+                action(id: "tools.batch-export", title: L("Export Several Videos…"), symbol: "square.stack.3d.down.right") { VideoBatchExportWindowController.shared.show() },
                 action(id: "tools.annotate-last", title: L("Annotate Last Screenshot"), symbol: "pencil.tip.crop.circle", isEnabled: !(historyManager?.items.isEmpty ?? true)) { [weak self] in self?.annotateLastScreenshot() },
             ]),
             ShotnixMenuSection(id: "utility", title: L("Utility"), actions: {

@@ -112,6 +112,22 @@
       "other" : "%lld скорочення"
     }
   },
+  "%lld videos in these folders were never edited, so they aren't listed." : {
+    "uk" : {
+      "one" : "%lld відео в цих папках жодного разу не редагувалося, тому його немає в списку.",
+      "few" : "%lld відео в цих папках жодного разу не редагувалися, тому їх немає в списку.",
+      "many" : "%lld відео в цих папках жодного разу не редагувалися, тому їх немає в списку.",
+      "other" : "%lld відео в цих папках жодного разу не редагувалися, тому їх немає в списку."
+    }
+  },
+  "%lld videos in “%@” were never edited, so they aren't listed." : {
+    "uk" : {
+      "one" : "%lld відео в «%@» жодного разу не редагувалося, тому його немає в списку.",
+      "few" : "%lld відео в «%@» жодного разу не редагувалися, тому їх немає в списку.",
+      "many" : "%lld відео в «%@» жодного разу не редагувалися, тому їх немає в списку.",
+      "other" : "%lld відео в «%@» жодного разу не редагувалися, тому їх немає в списку."
+    }
+  },
   "%lld zooms" : {
     "uk" : {
       "few" : "%lld наближення",
@@ -161,6 +177,9 @@
   },
   "Add Text" : {
     "uk" : "Додати текст"
+  },
+  "Add Videos…" : {
+    "uk" : "Додати відео…"
   },
   "Add Zoom at Playhead" : {
     "uk" : "Додати наближення на покажчику відтворення"
@@ -318,14 +337,26 @@
   "Captions tab" : {
     "uk" : "Вкладка «Субтитри»"
   },
+  "Captions, subtitle files and sound files follow your last export from the editor." : {
+    "uk" : "Субтитри, файли субтитрів і звукові файли будуть як під час останнього експорту з редактора."
+  },
   "Center" : {
     "uk" : "По центру"
+  },
+  "Checking…" : {
+    "uk" : "Перевірка…"
   },
   "Choose Image…" : {
     "uk" : "Вибрати зображення…"
   },
+  "Choose recordings, or folders of them." : {
+    "uk" : "Виберіть записи або папки з ними."
+  },
   "Cleaning up your voice…" : {
     "uk" : "Очищення голосу…"
+  },
+  "Clear List" : {
+    "uk" : "Очистити список"
   },
   "Click" : {
     "uk" : "Клацання"
@@ -495,6 +526,9 @@
   "Drag to point the arrow" : {
     "uk" : "Перетягніть, щоб спрямувати стрілку"
   },
+  "Drop recordings or folders here" : {
+    "uk" : "Перетягніть сюди записи або папки"
+  },
   "Duplicate" : {
     "uk" : "Дублювати"
   },
@@ -537,8 +571,26 @@
   "Export (⌘E)" : {
     "uk" : "Експортувати (⌘E)"
   },
+  "Export Settings" : {
+    "uk" : "Параметри експорту"
+  },
+  "Export Several Videos" : {
+    "uk" : "Експортувати кілька відео"
+  },
+  "Export Several Videos…" : {
+    "uk" : "Експортувати кілька відео…"
+  },
   "Export Video…" : {
     "uk" : "Експортувати відео…"
+  },
+  "Export the recordings you've edited one after another, each with its own edit and all with the same settings." : {
+    "uk" : "Експортуйте відредаговані записи один за одним: кожен зі своїми змінами, а параметри в усіх однакові."
+  },
+  "Exported: %lld" : {
+    "uk" : "Експортовано: %lld"
+  },
+  "Exporting video %lld of %lld" : {
+    "uk" : "Експорт відео %lld з %lld"
   },
   "Exports at the level video sites expect (−16 LUFS) without clipping" : {
     "uk" : "Експортує з рівнем, якого очікують відеосайти (−16 LUFS), без перевантаження"
@@ -561,6 +613,9 @@
   "Fades out after a moment without movement" : {
     "uk" : "Зникає, якщо якийсь час не рухається"
   },
+  "Failed: %lld" : {
+    "uk" : "Не вдалося: %lld"
+  },
   "Fast-forward moments where nothing happens" : {
     "uk" : "Прискорювати моменти, коли нічого не відбувається"
   },
@@ -575,6 +630,9 @@
   },
   "Flip like a selfie" : {
     "uk" : "Віддзеркалити, як селфі"
+  },
+  "Folder" : {
+    "uk" : "Папка"
   },
   "Follow Cursor" : {
     "uk" : "Стежити за курсором"
@@ -654,6 +712,9 @@
   "Hover the zoom track and click to add a zoom, or press Z at the playhead. Drag a zoom to move it; drag its edges to change how long it lasts." : {
     "uk" : "Наведіть курсор на доріжку «Масштаб» і клацніть, щоб додати наближення, або натисніть Z на покажчику відтворення. Перетягуйте наближення, щоб перемістити; тягніть його краї, щоб змінити тривалість."
   },
+  "If the name is taken" : {
+    "uk" : "Якщо назва зайнята"
+  },
   "Image" : {
     "uk" : "Зображення"
   },
@@ -675,6 +736,9 @@
   "It was recorded into the pixels, so it can't be resized or smoothed. New recordings capture an editable cursor by default (Settings → Recording)." : {
     "uk" : "Його записано просто в зображення, тому не можна змінити розмір чи згладити. Нові записи типово містять редагований курсор (Параметри → Запис)."
   },
+  "Its edit can't be found anymore. Open it in the video editor, then export again." : {
+    "uk" : "Зміни цього відео не знайдено. Відкрийте його у відеоредакторі й експортуйте ще раз."
+  },
   "Jump here" : {
     "uk" : "Перейти сюди"
   },
@@ -683,6 +747,9 @@
   },
   "Keep Editing" : {
     "uk" : "Продовжити редагування"
+  },
+  "Keep both" : {
+    "uk" : "Залишити обидва"
   },
   "Keep editing — the words appear here when Shotnix is done listening." : {
     "uk" : "Редагуйте далі — слова з’являться тут, щойно Shotnix закінчить слухати."
@@ -704,6 +771,9 @@
   },
   "Language" : {
     "uk" : "Мова"
+  },
+  "Last edited %@" : {
+    "uk" : "Змінено: %@"
   },
   "Layout" : {
     "uk" : "Макет"
@@ -783,6 +853,9 @@
   "Mute video" : {
     "uk" : "Вимкнути звук відео"
   },
+  "Never edited, so it's skipped" : {
+    "uk" : "Не редагувалося, тому пропускається"
+  },
   "Never switch to the text beam or the hand" : {
     "uk" : "Ніколи не перемикати на текстовий курсор чи руку"
   },
@@ -833,6 +906,9 @@
   },
   "Open Recording Settings…" : {
     "uk" : "Відкрити параметри запису…"
+  },
+  "Open in Editor" : {
+    "uk" : "Відкрити в редакторі"
   },
   "Opens its title and length in Style" : {
     "uk" : "Відкриває назву й тривалість у вкладці «Стиль»"
@@ -922,6 +998,9 @@
   },
   "Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden." : {
     "uk" : "Записи, зроблені в Shotnix, зберігають курсор окремо, тож його можна згладити, змінити розмір чи сховати."
+  },
+  "Recordings you've never opened in the editor have no edit and are skipped." : {
+    "uk" : "Записи, які ви жодного разу не відкривали в редакторі, не мають змін і пропускаються."
   },
   "Redo" : {
     "uk" : "Повторити"
@@ -1316,6 +1395,9 @@
   "Remove caption" : {
     "uk" : "Вилучити субтитр"
   },
+  "Remove from the list" : {
+    "uk" : "Прибрати зі списку"
+  },
   "Remove this caption" : {
     "uk" : "Вилучити цей субтитр"
   },
@@ -1350,6 +1432,9 @@
   "Removes jitter, keeps it snappy." : {
     "uk" : "Прибирає тремтіння, зберігаючи жвавість."
   },
+  "Replace" : {
+    "uk" : "Замінити"
+  },
   "Reset" : {
     "uk" : "Скинути"
   },
@@ -1379,6 +1464,12 @@
   },
   "Save Subtitles (.srt)…" : {
     "uk" : "Зберегти субтитри (.srt)…"
+  },
+  "Save To" : {
+    "uk" : "Зберегти в"
+  },
+  "Saved as “%@” · %@" : {
+    "uk" : "Збережено як «%@» · %@"
   },
   "Saves %@ — only silences where nothing happens on screen" : {
     "uk" : "Заощаджує %@ — лише тиша, коли на екрані нічого не відбувається"
@@ -1520,6 +1611,15 @@
   "Size" : {
     "uk" : "Розмір"
   },
+  "Skip" : {
+    "uk" : "Пропустити"
+  },
+  "Skipped: %lld" : {
+    "uk" : "Пропущено: %lld"
+  },
+  "Skipped: “%@” is already there" : {
+    "uk" : "Пропущено: «%@» вже є"
+  },
   "Skips the dash to the Stop button at the end" : {
     "uk" : "Пропускає ривок до кнопки «Зупинити» наприкінці"
   },
@@ -1565,6 +1665,9 @@
   "Start / end" : {
     "uk" : "Початок/кінець"
   },
+  "Start Export" : {
+    "uk" : "Почати експорт"
+  },
   "Start Over from the Original Recording…" : {
     "uk" : "Почати заново з оригінального запису…"
   },
@@ -1576,6 +1679,9 @@
   },
   "Starts" : {
     "uk" : "Початок"
+  },
+  "Stop" : {
+    "uk" : "Зупинити"
   },
   "Stop Enhancing Voice" : {
     "uk" : "Зупинити покращення голосу"
@@ -1609,6 +1715,9 @@
   },
   "The cursor is part of this video" : {
     "uk" : "Курсор — частина цього відео"
+  },
+  "There are no videos in that folder." : {
+    "uk" : "У цій папці немає відео."
   },
   "Thickness" : {
     "uk" : "Товщина"
@@ -2085,6 +2194,24 @@
   "Video preview" : {
     "uk" : "Перегляд відео"
   },
+  "Videos" : {
+    "uk" : "Відео"
+  },
+  "Videos are named as when you export from the editor, like “%@”." : {
+    "uk" : "Відео отримують такі самі назви, як під час експорту з редактора, наприклад «%@»."
+  },
+  "Videos are named as when you export from the editor." : {
+    "uk" : "Відео отримують такі самі назви, як під час експорту з редактора."
+  },
+  "Videos exported: %lld" : {
+    "uk" : "Експортовано відео: %lld"
+  },
+  "Videos still waiting: %lld. They won't be exported if you quit." : {
+    "uk" : "Відео в черзі: %lld. Якщо вийти з Shotnix, їх не буде експортовано."
+  },
+  "Videos to export: %lld" : {
+    "uk" : "Відео для експорту: %lld"
+  },
   "Voice" : {
     "uk" : "Голос"
   },
@@ -2099,6 +2226,9 @@
   },
   "Words light up as they're spoken" : {
     "uk" : "Слова підсвічуються, коли їх вимовляють"
+  },
+  "Your Mac stays awake until the last one is done. You can close this window." : {
+    "uk" : "Mac не засне, доки не завершиться останнє відео. Це вікно можна закрити."
   },
   "Your look" : {
     "uk" : "Ваш стиль"

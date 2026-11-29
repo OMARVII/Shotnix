@@ -165,6 +165,20 @@ struct VideoDemoDraftRecord: Codable, Equatable {
     var sourceBookmark: Data? = nil
 }
 
+extension VideoDemoDraftRecord {
+    /// The draft's project for the video where it is now (it may have
+    /// moved since), with the pointer path drafts leave in the recording's
+    /// (read-only) sidecar.
+    func project(sourcePath: String, recording: VideoDemoRecordingMetadata?) -> VideoDemoProject {
+        var project = self.project
+        project.sourcePath = sourcePath
+        if project.cursorSamples.isEmpty, let recording {
+            project.cursorSamples = recording.cursorSamples
+        }
+        return project
+    }
+}
+
 enum VideoDemoDraftStore {
     /// Just who a draft belongs to (without decoding the whole project).
     private struct Owner: Decodable {

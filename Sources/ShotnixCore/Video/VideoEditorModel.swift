@@ -489,13 +489,8 @@ final class VideoEditorModel: ObservableObject {
             // The store only hands back this file's own draft (moved or
             // renamed files included; copies and replaced files excluded).
             if let draft = VideoDemoDraftStore.load(for: project.sourceURL) {
-                loaded = draft.project
                 // The file may have moved since: this is where it is now.
-                loaded.sourcePath = project.sourcePath
-                // Drafts leave the (read-only) pointer path in the sidecar.
-                if loaded.cursorSamples.isEmpty, let recording {
-                    loaded.cursorSamples = recording.cursorSamples
-                }
+                loaded = draft.project(sourcePath: project.sourcePath, recording: recording)
                 restoredDraft = true
             } else {
                 isFresh = recording != nil
@@ -2039,7 +2034,9 @@ final class VideoEditorModel: ObservableObject {
     /// One name for everything made from this recording — the video and
     /// its subtitles side by side ("Demo (edited).mp4", "Demo (edited).srt",
     /// which players pair up) — never the recording's own file name.
-    var exportBaseName: String { L("\(recordingName) (edited)") }
+    var exportBaseName: String { Self.exportBaseName(recordingName: recordingName) }
+
+    static func exportBaseName(recordingName: String) -> String { L("\(recordingName) (edited)") }
 
     /// Where the recording is now: a bookmark follows it through renames
     /// and moves.
