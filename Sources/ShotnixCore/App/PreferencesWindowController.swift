@@ -1215,7 +1215,7 @@ struct RecordingSettingsView: View {
 }
 
 struct AboutSettingsView: View {
-    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.33.3"
+    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.34.0"
     
     var body: some View {
         PreferencesPane {
@@ -1259,6 +1259,9 @@ struct AboutSettingsView: View {
                 ScrollView {
                     // The release notes stay in English (l10n-ignore); everything around them is localized.
                     Text(verbatim: """
+                    Version 0.34.0
+                    • Export Several Videos: export your edited recordings one after another, all with the same settings
+
                     Version 0.33.3
                     • Shotnix asks about macOS's screenshot shortcuts only when the keys really clash, and lets you keep both
                     • A prompt Shotnix opens by itself no longer leaves the menu and Settings dead until a restart
