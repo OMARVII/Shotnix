@@ -1215,7 +1215,7 @@ struct RecordingSettingsView: View {
 }
 
 struct AboutSettingsView: View {
-    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.34.0"
+    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.34.1"
     
     var body: some View {
         PreferencesPane {
@@ -1259,6 +1259,9 @@ struct AboutSettingsView: View {
                 ScrollView {
                     // The release notes stay in English (l10n-ignore); everything around them is localized.
                     Text(verbatim: """
+                    Version 0.34.1
+                    • The picture's fades are in the clip panel, next to the sound's
+
                     Version 0.34.0
                     • Export Several Videos: export your edited recordings one after another, all with the same settings
 
