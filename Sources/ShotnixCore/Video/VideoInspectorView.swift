@@ -1325,6 +1325,10 @@ struct VideoSelectionInspector: View {
             .buttonStyle(.link)
         }
 
+        // The picture's fades and transitions, right above the sound's: one
+        // place to look for a fade (VideoTransitions.swift).
+        VideoClipPictureSection(model: model, segment: segment)
+
         VideoInspectorSection(L("Sound")) {
             VideoToggleRow(title: L("Mute this clip"), isOn: Binding(get: { segment.clip.muted }, set: { model.setClipMuted(segment.id, $0) }))
             if model.hasAudio {
@@ -1332,25 +1336,24 @@ struct VideoSelectionInspector: View {
                     .disabled(segment.clip.muted)
             }
             VideoSliderRow(
-                title: L("Fade in"),
+                title: L("Sound fade in"),
                 value: Binding(get: { segment.clip.fadeIn }, set: { model.setClipFade(segment.id, fadeIn: $0) }),
                 range: 0...max(min(segment.duration / 2, 3), 0.1),
                 defaultValue: 0,
-                format: { VideoEditorModel.format($0) },
+                // "Off" at zero, like the picture's fades above.
+                format: { $0 < 0.05 ? L("Off") : VideoEditorModel.format($0) },
                 onEditingEnded: { model.endGesture() }
             )
             VideoSliderRow(
-                title: L("Fade out"),
+                title: L("Sound fade out"),
                 value: Binding(get: { segment.clip.fadeOut }, set: { model.setClipFade(segment.id, fadeOut: $0) }),
                 range: 0...max(min(segment.duration / 2, 3), 0.1),
                 defaultValue: 0,
-                format: { VideoEditorModel.format($0) },
+                // "Off" at zero, like the picture's fades above.
+                format: { $0 < 0.05 ? L("Off") : VideoEditorModel.format($0) },
                 onEditingEnded: { model.endGesture() }
             )
         }
-
-        // How the cut into this clip plays (VideoTransitions.swift).
-        VideoClipTransitionSection(model: model, segment: segment)
 
         VideoInspectorSection(L("Edit")) {
             HStack(spacing: 8) {

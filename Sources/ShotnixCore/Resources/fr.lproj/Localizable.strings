@@ -1094,6 +1094,8 @@
 	<string>Fondu de sortie</string>
 	<key>Fade out to black</key>
 	<string>Fondu vers le noir</string>
+	<key>Fades and transitions</key>
+	<string>Fondus et transitions</string>
 	<key>Fades out after a moment without movement</key>
 	<string>Disparaît après un moment sans mouvement</string>
 	<key>Failed: %lld</key>
@@ -1822,6 +1824,8 @@
 	<string>Code QR avec téléphone détecté</string>
 	<key>Picked up where you left off</key>
 	<string>Reprise là où vous en étiez</string>
+	<key>Picture</key>
+	<string>Image</string>
 	<key>Pin</key>
 	<string>Épingler</string>
 	<key>Pin to Screen</key>
@@ -2738,6 +2742,10 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>Couleur unie</string>
 	<key>Sound</key>
 	<string>Son</string>
+	<key>Sound fade in</key>
+	<string>Fondu d’entrée du son</string>
+	<key>Sound fade out</key>
+	<string>Fondu de sortie du son</string>
 	<key>Sounds</key>
 	<string>Sons</string>
 	<key>Space</key>
@@ -3062,8 +3070,8 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>Transcription et sous-titres supprimés — ⌘Z pour annuler</string>
 	<key>Transition in</key>
 	<string>Transition d’entrée</string>
-	<key>Transitions</key>
-	<string>Transitions</string>
+	<key>Transition out</key>
+	<string>Transition de sortie</string>
 	<key>Translate</key>
 	<string>Traduire</string>
 	<key>Trim the clip's end to the playhead (O)</key>

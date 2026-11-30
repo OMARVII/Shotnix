@@ -998,6 +998,11 @@
     "fr" : "Fondu vers le noir",
     "zh-Hans" : "淡出到黑色"
   },
+  "Fades and transitions" : {
+    "de" : "Blenden und Übergänge",
+    "fr" : "Fondus et transitions",
+    "zh-Hans" : "淡入淡出和转场"
+  },
   "File not found" : {
     "de" : "Datei nicht gefunden",
     "fr" : "Fichier introuvable",
@@ -1590,6 +1595,11 @@
     "fr" : "Reprise là où vous en étiez",
     "zh-Hans" : "已从你上次停下的地方继续"
   },
+  "Picture" : {
+    "de" : "Bild",
+    "fr" : "Image",
+    "zh-Hans" : "画面"
+  },
   "Play" : {
     "de" : "Abspielen",
     "fr" : "Lire",
@@ -2096,6 +2106,16 @@
     "fr" : "Fils des réseaux sociaux",
     "zh-Hans" : "社交媒体信息流"
   },
+  "Sound fade in" : {
+    "de" : "Ton einblenden",
+    "fr" : "Fondu d’entrée du son",
+    "zh-Hans" : "声音淡入"
+  },
+  "Sound fade out" : {
+    "de" : "Ton ausblenden",
+    "fr" : "Fondu de sortie du son",
+    "zh-Hans" : "声音淡出"
+  },
   "Sped up %lld idle moments — saved %@" : {
     "de" : {
       "one" : "%lld Leerlaufphase beschleunigt – %@ gespart",
@@ -2441,6 +2461,11 @@
     "de" : "Übergang davor",
     "fr" : "Transition d’entrée",
     "zh-Hans" : "入场转场"
+  },
+  "Transition out" : {
+    "de" : "Übergang danach",
+    "fr" : "Transition de sortie",
+    "zh-Hans" : "出场转场"
   },
   "Transitions" : {
     "de" : "Übergänge",

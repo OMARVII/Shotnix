@@ -1094,6 +1094,8 @@
 	<string>Затухание</string>
 	<key>Fade out to black</key>
 	<string>Уход в черный</string>
+	<key>Fades and transitions</key>
+	<string>Затемнения и переходы</string>
 	<key>Fades out after a moment without movement</key>
 	<string>Исчезает, если какое-то время не двигается</string>
 	<key>Failed: %lld</key>
@@ -1822,6 +1824,8 @@
 	<string>Найден QR-код с номером телефона</string>
 	<key>Picked up where you left off</key>
 	<string>Продолжаем с того места, где вы остановились</string>
+	<key>Picture</key>
+	<string>Изображение</string>
 	<key>Pin</key>
 	<string>Закрепить</string>
 	<key>Pin to Screen</key>
@@ -2738,6 +2742,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Сплошной цвет</string>
 	<key>Sound</key>
 	<string>Звук</string>
+	<key>Sound fade in</key>
+	<string>Нарастание звука</string>
+	<key>Sound fade out</key>
+	<string>Затухание звука</string>
 	<key>Sounds</key>
 	<string>Звуки</string>
 	<key>Space</key>
@@ -3062,8 +3070,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Расшифровка и субтитры удалены — ⌘Z, чтобы отменить</string>
 	<key>Transition in</key>
 	<string>Переход в начале</string>
-	<key>Transitions</key>
-	<string>Переходы</string>
+	<key>Transition out</key>
+	<string>Переход в конце</string>
 	<key>Translate</key>
 	<string>Перевести</string>
 	<key>Trim the clip's end to the playhead (O)</key>

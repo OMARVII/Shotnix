@@ -1172,6 +1172,8 @@
 	<string>淡出</string>
 	<key>Fade out to black</key>
 	<string>淡出到黑色</string>
+	<key>Fades and transitions</key>
+	<string>淡入淡出和转场</string>
 	<key>Fades out after a moment without movement</key>
 	<string>片刻不移动后淡出</string>
 	<key>Failed: %lld</key>
@@ -1922,6 +1924,8 @@
 	<string>找到电话二维码</string>
 	<key>Picked up where you left off</key>
 	<string>已从你上次停下的地方继续</string>
+	<key>Picture</key>
+	<string>画面</string>
 	<key>Pin</key>
 	<string>贴到屏幕</string>
 	<key>Pin to Screen</key>
@@ -2868,6 +2872,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>纯色</string>
 	<key>Sound</key>
 	<string>声音</string>
+	<key>Sound fade in</key>
+	<string>声音淡入</string>
+	<key>Sound fade out</key>
+	<string>声音淡出</string>
 	<key>Sounds</key>
 	<string>声音</string>
 	<key>Space</key>
@@ -3198,8 +3206,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>已移除文字稿和字幕 — 按 ⌘Z 撤销</string>
 	<key>Transition in</key>
 	<string>入场转场</string>
-	<key>Transitions</key>
-	<string>转场</string>
+	<key>Transition out</key>
+	<string>出场转场</string>
 	<key>Translate</key>
 	<string>翻译</string>
 	<key>Trim the clip's end to the playhead (O)</key>

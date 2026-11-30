@@ -1585,5 +1585,20 @@
   },
   "voice and computer sound as their own files" : {
     "uk" : "голос і звук комп’ютера окремими файлами"
+  },
+  "Picture" : {
+    "uk" : "Зображення"
+  },
+  "Sound fade in" : {
+    "uk" : "Поява звуку"
+  },
+  "Sound fade out" : {
+    "uk" : "Зникнення звуку"
+  },
+  "Fades and transitions" : {
+    "uk" : "Затемнення й переходи"
+  },
+  "Transition out" : {
+    "uk" : "Перехід у кінці"
   }
 }

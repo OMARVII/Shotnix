@@ -1096,6 +1096,8 @@
 	<string>Зникнення</string>
 	<key>Fade out to black</key>
 	<string>Зникнення в чорне</string>
+	<key>Fades and transitions</key>
+	<string>Затемнення й переходи</string>
 	<key>Fades out after a moment without movement</key>
 	<string>Зникає, якщо якийсь час не рухається</string>
 	<key>Failed: %lld</key>
@@ -1824,6 +1826,8 @@
 	<string>Знайдено QR-код із номером телефону</string>
 	<key>Picked up where you left off</key>
 	<string>Продовжено з того місця, де ви зупинилися</string>
+	<key>Picture</key>
+	<string>Зображення</string>
 	<key>Pin</key>
 	<string>Закріпити</string>
 	<key>Pin to Screen</key>
@@ -2740,6 +2744,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Суцільний колір</string>
 	<key>Sound</key>
 	<string>Звук</string>
+	<key>Sound fade in</key>
+	<string>Поява звуку</string>
+	<key>Sound fade out</key>
+	<string>Зникнення звуку</string>
 	<key>Sounds</key>
 	<string>Звуки</string>
 	<key>Space</key>
@@ -3064,8 +3072,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Розшифровку й субтитри вилучено — ⌘Z, щоб відмінити</string>
 	<key>Transition in</key>
 	<string>Перехід на початку</string>
-	<key>Transitions</key>
-	<string>Переходи</string>
+	<key>Transition out</key>
+	<string>Перехід у кінці</string>
 	<key>Translate</key>
 	<string>Перекласти</string>
 	<key>Trim the clip's end to the playhead (O)</key>

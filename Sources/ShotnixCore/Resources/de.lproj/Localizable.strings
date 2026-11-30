@@ -1100,6 +1100,8 @@
 	<string>Ausblenden</string>
 	<key>Fade out to black</key>
 	<string>Zu Schwarz ausblenden</string>
+	<key>Fades and transitions</key>
+	<string>Blenden und Übergänge</string>
 	<key>Fades out after a moment without movement</key>
 	<string>Blendet nach kurzer Zeit ohne Bewegung aus</string>
 	<key>Failed: %lld</key>
@@ -1828,6 +1830,8 @@
 	<string>QR-Code mit Telefonnummer gefunden</string>
 	<key>Picked up where you left off</key>
 	<string>Weiter, wo du aufgehört hast</string>
+	<key>Picture</key>
+	<string>Bild</string>
 	<key>Pin</key>
 	<string>Anheften</string>
 	<key>Pin to Screen</key>
@@ -2744,6 +2748,10 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Einfarbig</string>
 	<key>Sound</key>
 	<string>Ton</string>
+	<key>Sound fade in</key>
+	<string>Ton einblenden</string>
+	<key>Sound fade out</key>
+	<string>Ton ausblenden</string>
 	<key>Sounds</key>
 	<string>Töne</string>
 	<key>Space</key>
@@ -3068,8 +3076,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Transkript und Untertitel entfernt – ⌘Z zum Widerrufen</string>
 	<key>Transition in</key>
 	<string>Übergang davor</string>
-	<key>Transitions</key>
-	<string>Übergänge</string>
+	<key>Transition out</key>
+	<string>Übergang danach</string>
 	<key>Translate</key>
 	<string>Übersetzen</string>
 	<key>Trim the clip's end to the playhead (O)</key>

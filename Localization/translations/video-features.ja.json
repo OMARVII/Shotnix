@@ -536,6 +536,9 @@
   "Fade out to black" : {
     "ja" : "黒へフェードアウト"
   },
+  "Fades and transitions" : {
+    "ja" : "フェードとトランジション"
+  },
   "File not found" : {
     "ja" : "ファイルが見つかりません"
   },
@@ -869,6 +872,9 @@
   "Picked up where you left off" : {
     "ja" : "前回の続きから再開しました"
   },
+  "Picture" : {
+    "ja" : "映像"
+  },
   "Play" : {
     "ja" : "再生"
   },
@@ -1136,6 +1142,12 @@
   "Social feeds" : {
     "ja" : "SNSのフィード"
   },
+  "Sound fade in" : {
+    "ja" : "サウンドのフェードイン"
+  },
+  "Sound fade out" : {
+    "ja" : "サウンドのフェードアウト"
+  },
   "Sped up %lld idle moments — saved %@" : {
     "ja" : "動きのない区間を%lld箇所早送りし、%@短くなりました"
   },
@@ -1321,6 +1333,9 @@
   },
   "Transition in" : {
     "ja" : "このクリップへのトランジション"
+  },
+  "Transition out" : {
+    "ja" : "次のクリップへのトランジション"
   },
   "Transitions" : {
     "ja" : "トランジション"

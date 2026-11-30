@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- **The picture's fades are in the clip panel, next to the sound's.** Selecting a clip showed "Fade in" and "Fade out" for its sound only, and the fade to black for the picture sat in the Style tab, so it looked like there was none. Now a Picture section above Sound offers what fits each end of the clip: Fade in from black where the clip starts the video, Fade out to black where it ends it, and the transition into the clip before or after it (Hard cut, Dissolve or Dip to black) where there's a cut. A recording you haven't cut shows both fades right there. These are the same settings as in the Style tab, now called Fades and transitions. The clip's own sound fades are called Sound fade in and Sound fade out, and read Off when they are.
+
 ## [0.34.0-beta] - 2026-11-29
 
 ### Added

@@ -195,6 +195,18 @@ extension VideoEditorModel {
         }
     }
 
+    /// The whole video's fade from black at its start (Style, and the
+    /// first clip's panel). Tenths of a second.
+    func setVideoFadeIn(_ value: Double) {
+        setStyle(coalesce: "fade-in-video") { $0.transitions.fadeIn = (value * 10).rounded() / 10 }
+    }
+
+    /// The whole video's fade to black at its end (Style, and the last
+    /// clip's panel).
+    func setVideoFadeOut(_ value: Double) {
+        setStyle(coalesce: "fade-out-video") { $0.transitions.fadeOut = (value * 10).rounded() / 10 }
+    }
+
     /// Timeline moments of every cut, with what plays there.
     var transitionCuts: [(time: Double, clipID: UUID, kind: VideoTransitionKind)] {
         guard segments.count > 1 else { return [] }
@@ -212,10 +224,10 @@ struct VideoTransitionsSection: View {
     private var settings: VideoTransitionSettings { model.project.transitions }
 
     var body: some View {
-        VideoInspectorSection(L("Transitions")) {
+        VideoInspectorSection(L("Fades and transitions")) {
             VideoSliderRow(
                 title: L("Fade in from black"),
-                value: Binding(get: { settings.fadeIn }, set: { value in model.setStyle(coalesce: "fade-in-video") { $0.transitions.fadeIn = (value * 10).rounded() / 10 } }),
+                value: Binding(get: { settings.fadeIn }, set: { model.setVideoFadeIn($0) }),
                 range: VideoTransitionSettings.fadeRange,
                 defaultValue: 0,
                 format: { $0 < 0.05 ? L("Off") : VideoEditorModel.formatTenths($0) },
@@ -223,7 +235,7 @@ struct VideoTransitionsSection: View {
             )
             VideoSliderRow(
                 title: L("Fade out to black"),
-                value: Binding(get: { settings.fadeOut }, set: { value in model.setStyle(coalesce: "fade-out-video") { $0.transitions.fadeOut = (value * 10).rounded() / 10 } }),
+                value: Binding(get: { settings.fadeOut }, set: { model.setVideoFadeOut($0) }),
                 range: VideoTransitionSettings.fadeRange,
                 defaultValue: 0,
                 format: { $0 < 0.05 ? L("Off") : VideoEditorModel.formatTenths($0) },
@@ -258,30 +270,104 @@ struct VideoTransitionsSection: View {
     }
 }
 
-/// The transition into the selected clip, in the clip inspector.
-struct VideoClipTransitionSection: View {
+/// What the clip panel offers for the picture at each end of a clip:
+/// the video's own fade where the clip starts or ends the video, the cut's
+/// transition where another clip is next to it. A title card at that end
+/// takes the video's fade, so the clip offers none there.
+struct VideoClipPictureEdges: Equatable {
+    enum Start: Equatable {
+        case fadeFromBlack
+        case transitionIn
+        case none
+    }
+
+    enum End: Equatable {
+        case fadeToBlack
+        /// The cut into the next clip (its "Transition in").
+        case transitionOut(UUID)
+        case none
+    }
+
+    let start: Start
+    let end: End
+
+    static func of(_ clipID: UUID, segments: [VideoDemoTimelineSegment], cards: VideoTitleCards) -> VideoClipPictureEdges? {
+        guard let index = segments.firstIndex(where: { $0.id == clipID }) else { return nil }
+        let start: Start = index > 0 ? .transitionIn : (cards.intro.enabled ? .none : .fadeFromBlack)
+        let end: End = index < segments.count - 1 ? .transitionOut(segments[index + 1].id) : (cards.outro.enabled ? .none : .fadeToBlack)
+        return VideoClipPictureEdges(start: start, end: end)
+    }
+
+    var isEmpty: Bool { start == .none && end == .none }
+}
+
+/// The picture at both ends of the selected clip, in the clip inspector,
+/// next to the clip's sound fades: where a fade gets looked for.
+struct VideoClipPictureSection: View {
     @ObservedObject var model: VideoEditorModel
     let segment: VideoDemoTimelineSegment
 
+    private var settings: VideoTransitionSettings { model.project.transitions }
+
     var body: some View {
-        if let index = model.segments.firstIndex(where: { $0.id == segment.id }), index > 0 {
-            let current = model.project.transitions.transition(into: segment.id)
-            VideoInspectorSection(L("Transition in")) {
-                VideoSegmented(options: VideoTransitionKind.allCases.map { ($0, $0.title) }, selection: Binding(
-                    get: { current.kind },
-                    set: { value in model.setTransition(into: segment.id, kind: value) }
-                ))
-                if current.kind != .none {
+        if let edges = VideoClipPictureEdges.of(segment.id, segments: model.segments, cards: model.project.cards), !edges.isEmpty {
+            VideoInspectorSection(L("Picture")) {
+                switch edges.start {
+                case .fadeFromBlack:
                     VideoSliderRow(
-                        title: L("Length"),
-                        value: Binding(get: { current.duration }, set: { value in model.setTransition(into: segment.id, kind: nil, duration: (value * 10).rounded() / 10) }),
-                        range: VideoTransitionSettings.durationRange,
-                        defaultValue: model.project.transitions.duration,
-                        format: { VideoEditorModel.formatTenths($0) },
+                        title: L("Fade in from black"),
+                        value: Binding(get: { settings.fadeIn }, set: { model.setVideoFadeIn($0) }),
+                        range: VideoTransitionSettings.fadeRange,
+                        defaultValue: 0,
+                        format: { $0 < 0.05 ? L("Off") : VideoEditorModel.formatTenths($0) },
                         onEditingEnded: { model.endGesture() }
                     )
+                case .transitionIn:
+                    transition(L("Transition in"), into: segment.id)
+                case .none:
+                    EmptyView()
+                }
+                switch edges.end {
+                case .fadeToBlack:
+                    VideoSliderRow(
+                        title: L("Fade out to black"),
+                        value: Binding(get: { settings.fadeOut }, set: { model.setVideoFadeOut($0) }),
+                        range: VideoTransitionSettings.fadeRange,
+                        defaultValue: 0,
+                        format: { $0 < 0.05 ? L("Off") : VideoEditorModel.formatTenths($0) },
+                        onEditingEnded: { model.endGesture() }
+                    )
+                case .transitionOut(let next):
+                    transition(L("Transition out"), into: next)
+                case .none:
+                    EmptyView()
                 }
             }
+        }
+    }
+
+    /// One cut's transition: a hard cut, a dissolve, or a dip to black.
+    @ViewBuilder
+    private func transition(_ title: String, into clipID: UUID) -> some View {
+        let current = settings.transition(into: clipID)
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(VideoEditorTheme.textPrimary)
+            VideoSegmented(options: VideoTransitionKind.allCases.map { ($0, $0.title) }, selection: Binding(
+                get: { current.kind },
+                set: { value in model.setTransition(into: clipID, kind: value) }
+            ))
+        }
+        if current.kind != .none {
+            VideoSliderRow(
+                title: L("Length"),
+                value: Binding(get: { current.duration }, set: { value in model.setTransition(into: clipID, kind: nil, duration: (value * 10).rounded() / 10) }),
+                range: VideoTransitionSettings.durationRange,
+                defaultValue: settings.duration,
+                format: { VideoEditorModel.formatTenths($0) },
+                onEditingEnded: { model.endGesture() }
+            )
         }
     }
 }

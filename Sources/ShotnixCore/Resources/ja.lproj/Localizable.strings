@@ -1172,6 +1172,8 @@
 	<string>フェードアウト</string>
 	<key>Fade out to black</key>
 	<string>黒へフェードアウト</string>
+	<key>Fades and transitions</key>
+	<string>フェードとトランジション</string>
 	<key>Fades out after a moment without movement</key>
 	<string>しばらく動かないとフェードアウトします</string>
 	<key>Failed: %lld</key>
@@ -1922,6 +1924,8 @@
 	<string>電話番号のQRコードが見つかりました</string>
 	<key>Picked up where you left off</key>
 	<string>前回の続きから再開しました</string>
+	<key>Picture</key>
+	<string>映像</string>
 	<key>Pin</key>
 	<string>画面に固定</string>
 	<key>Pin to Screen</key>
@@ -2868,6 +2872,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>単色</string>
 	<key>Sound</key>
 	<string>サウンド</string>
+	<key>Sound fade in</key>
+	<string>サウンドのフェードイン</string>
+	<key>Sound fade out</key>
+	<string>サウンドのフェードアウト</string>
 	<key>Sounds</key>
 	<string>サウンド</string>
 	<key>Space</key>
@@ -3198,8 +3206,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>文字起こしと字幕を削除しました。⌘Zで取り消せます</string>
 	<key>Transition in</key>
 	<string>このクリップへのトランジション</string>
-	<key>Transitions</key>
-	<string>トランジション</string>
+	<key>Transition out</key>
+	<string>次のクリップへのトランジション</string>
 	<key>Translate</key>
 	<string>翻訳</string>
 	<key>Trim the clip's end to the playhead (O)</key>

@@ -1590,5 +1590,20 @@
   },
   "voice and computer sound as their own files" : {
     "ru" : "голос и звук компьютера отдельными файлами"
+  },
+  "Picture" : {
+    "ru" : "Изображение"
+  },
+  "Sound fade in" : {
+    "ru" : "Нарастание звука"
+  },
+  "Sound fade out" : {
+    "ru" : "Затухание звука"
+  },
+  "Fades and transitions" : {
+    "ru" : "Затемнения и переходы"
+  },
+  "Transition out" : {
+    "ru" : "Переход в конце"
   }
 }
