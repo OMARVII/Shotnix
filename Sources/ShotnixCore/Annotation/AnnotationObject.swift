@@ -934,8 +934,13 @@ final class CalloutAnnotation: AnnotationObject {
         ctx.beginTransparencyLayer(auxiliaryInfo: nil)
         ctx.setFillColor(color.cgColor)
         ctx.addPath(CGPath(roundedRect: bubble, cornerWidth: cornerRadius, cornerHeight: cornerRadius, transform: nil))
-        if let tailPath { ctx.addPath(tailPath) }
         ctx.fillPath()
+        // A fill of its own: in one path, a tail wound against the bubble
+        // would leave their overlap empty under the nonzero rule.
+        if let tailPath {
+            ctx.addPath(tailPath)
+            ctx.fillPath()
+        }
         ctx.endTransparencyLayer()
         ctx.restoreGState()
 
