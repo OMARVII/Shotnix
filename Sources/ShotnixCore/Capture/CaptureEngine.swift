@@ -99,13 +99,23 @@ final class CaptureEngine {
 
     // MARK: – Area Capture
 
+    /// Whether an area selection starting now is made on a still of the
+    /// screen: always with "Freeze the screen while selecting", and
+    /// whenever another app has a menu open, which Shotnix taking the
+    /// foreground would close (#47). Otherwise live, the crosshair at once.
+    static var freezesSelection: Bool {
+        Settings.freezeScreenWhileSelecting || OpenMenus.anotherAppHasOneOpen()
+    }
+
     func startAreaCapture(historyManager: HistoryManager) async {
         guard PermissionsManager.hasScreenRecordingPermission else {
             PermissionsManager.showPermissionDeniedAlert(); return
         }
         guard !selectionInProgress else { return } // already selecting
+        // Before anything of Shotnix's can close another app's open menu.
+        let freezes = Self.freezesSelection
         let hiddenByCapture = await hideDesktopIconsBeforeSelecting()
-        areaSelectionWindow = AreaSelectionWindow(mode: .area, freezesScreen: Settings.freezeScreenWhileSelecting) { [weak self] rect, screen in
+        areaSelectionWindow = AreaSelectionWindow(mode: .area, freezesScreen: freezes) { [weak self] rect, screen in
             guard let self else { return }
             // Read before releasing the selection window.
             let frozen = self.areaSelectionWindow?.selectedFrozenScreen
@@ -718,8 +728,9 @@ final class CaptureEngine {
             PermissionsManager.showPermissionDeniedAlert(); return
         }
         guard !selectionInProgress else { return }
+        let freezes = Self.freezesSelection
         let hiddenByCapture = await hideDesktopIconsBeforeSelecting()
-        areaSelectionWindow = AreaSelectionWindow(mode: .area, freezesScreen: Settings.freezeScreenWhileSelecting) { [weak self] rect, screen in
+        areaSelectionWindow = AreaSelectionWindow(mode: .area, freezesScreen: freezes) { [weak self] rect, screen in
             guard let self else { return }
             let frozen = self.areaSelectionWindow?.selectedFrozenScreen
             self.areaSelectionWindow = nil
@@ -767,9 +778,10 @@ final class CaptureEngine {
             PermissionsManager.showPermissionDeniedAlert(); return
         }
         guard !selectionInProgress else { return }
+        let freezes = Self.freezesSelection
         let hiddenByCapture = await hideDesktopIconsBeforeSelecting()
         // The result window follows the selection and takes the keyboard.
-        areaSelectionWindow = AreaSelectionWindow(mode: .area, freezesScreen: Settings.freezeScreenWhileSelecting, leadsToAnotherWindow: true) { [weak self] rect, screen in
+        areaSelectionWindow = AreaSelectionWindow(mode: .area, freezesScreen: freezes, leadsToAnotherWindow: true) { [weak self] rect, screen in
             guard let self else { return }
             let frozen = self.areaSelectionWindow?.selectedFrozenScreen
             self.areaSelectionWindow = nil
