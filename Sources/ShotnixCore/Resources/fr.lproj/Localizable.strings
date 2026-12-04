@@ -144,8 +144,8 @@
 	<string>Ajouter une ligne de sous-titre à la tête de lecture</string>
 	<key>Add Highlight</key>
 	<string>Ajouter un surlignage</string>
-	<key>Add Image or Logo…</key>
-	<string>Ajouter une image ou un logo…</string>
+	<key>Add Image, Logo or GIF…</key>
+	<string>Ajouter une image, un logo ou un GIF…</string>
 	<key>Add Intro Card</key>
 	<string>Ajouter un carton d’intro</string>
 	<key>Add Music…</key>
@@ -164,6 +164,8 @@
 	<string>Ajouter un sous-titre à la tête de lecture</string>
 	<key>Add a zoom at the playhead (Z)</key>
 	<string>Ajouter un zoom à la tête de lecture (Z)</string>
+	<key>Add an image or GIF at the playhead (or drop one on the picture)</key>
+	<string>Ajouter une image ou un GIF à la tête de lecture (ou en déposer un sur l’image)</string>
 	<key>Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts.</key>
 	<string>Ajoutez un autre enregistrement ou une autre vidéo après celui-ci — les enregistrements Shotnix conservent leur pointeur, leurs clics et leurs raccourcis.</string>
 	<key>Add arrow at the playhead (A)</key>
@@ -172,8 +174,6 @@
 	<string>Ajouter un flou à la tête de lecture (B)</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>Ajouter un surlignage à la tête de lecture (H)</string>
-	<key>Add image at the playhead</key>
-	<string>Ajouter une image à la tête de lecture</string>
 	<key>Add spotlight at the playhead</key>
 	<string>Ajouter un projecteur à la tête de lecture</string>
 	<key>Add text at the playhead (T)</key>
@@ -222,6 +222,8 @@
 	<string>Toujours afficher la flèche</string>
 	<key>Amber Fold</key>
 	<string>Pli d’ambre</string>
+	<key>Animated · one play takes %@</key>
+	<string>Animé · une lecture dure %@</string>
 	<key>Annotate Last Screenshot</key>
 	<string>Annoter la dernière capture</string>
 	<key>Annotation</key>
@@ -506,8 +508,8 @@
 	<string>Choisir une image…</string>
 	<key>Choose a language</key>
 	<string>Choisir une langue</string>
-	<key>Choose a logo, watermark, or screenshot to place on the video</key>
-	<string>Choisissez un logo, un filigrane ou une capture d’écran à placer sur la vidéo</string>
+	<key>Choose a logo, watermark, screenshot, or GIF to place on the video</key>
+	<string>Choisissez un logo, un filigrane, une capture d’écran ou un GIF à placer sur la vidéo</string>
 	<key>Choose a recording or video to add after this one</key>
 	<string>Choisissez un enregistrement ou une vidéo à ajouter après celui-ci</string>
 	<key>Choose a song to play under the video</key>
@@ -1432,6 +1434,8 @@
 	<string>L’écoute se fait sur ce Mac — rien n’est envoyé</string>
 	<key>Look</key>
 	<string>Apparence</string>
+	<key>Loop</key>
+	<string>En boucle</string>
 	<key>Loop to fill</key>
 	<string>Boucler pour remplir</string>
 	<key>Low cut</key>
@@ -1868,8 +1872,12 @@
 	<string>Avant le premier clip</string>
 	<key>Plays everywhere</key>
 	<string>Lisible partout</string>
+	<key>Plays from the start again while it's on screen.</key>
+	<string>Repart du début tant qu’il reste à l’écran.</string>
 	<key>Plays louder than recorded, without crackling</key>
 	<string>Plus fort que l’enregistrement, sans saturer</string>
+	<key>Plays once, then stays on its last frame.</key>
+	<string>Se lit une fois, puis reste sur sa dernière image.</string>
 	<key>Plays or pauses. Use Option-arrow keys to select what's on the timeline.</key>
 	<string>Lance ou met en pause la lecture. Utilisez Option et les touches fléchées pour sélectionner les éléments de la timeline.</string>
 	<key>Plum</key>

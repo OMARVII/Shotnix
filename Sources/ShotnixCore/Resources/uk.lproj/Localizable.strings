@@ -148,8 +148,8 @@
 	<string>Додати рядок субтитрів на покажчику відтворення</string>
 	<key>Add Highlight</key>
 	<string>Додати виділення</string>
-	<key>Add Image or Logo…</key>
-	<string>Додати зображення чи логотип…</string>
+	<key>Add Image, Logo or GIF…</key>
+	<string>Додати зображення, логотип чи GIF…</string>
 	<key>Add Intro Card</key>
 	<string>Додати вступну заставку</string>
 	<key>Add Music…</key>
@@ -168,6 +168,8 @@
 	<string>Додати субтитр на покажчику відтворення</string>
 	<key>Add a zoom at the playhead (Z)</key>
 	<string>Додати наближення на покажчику відтворення (Z)</string>
+	<key>Add an image or GIF at the playhead (or drop one on the picture)</key>
+	<string>Додати зображення чи GIF на покажчику відтворення (або перетягнути на кадр)</string>
 	<key>Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts.</key>
 	<string>Додайте після цього ще один запис чи відео — записи Shotnix зберігають свій курсор, клацання й скорочення.</string>
 	<key>Add arrow at the playhead (A)</key>
@@ -176,8 +178,6 @@
 	<string>Додати розмиття на покажчику відтворення (B)</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>Додати виділення на покажчику відтворення (H)</string>
-	<key>Add image at the playhead</key>
-	<string>Додати зображення на покажчику відтворення</string>
 	<key>Add spotlight at the playhead</key>
 	<string>Додати прожектор на покажчику відтворення</string>
 	<key>Add text at the playhead (T)</key>
@@ -224,6 +224,8 @@
 	<string>Завжди показувати стрілку</string>
 	<key>Amber Fold</key>
 	<string>Бурштинова складка</string>
+	<key>Animated · one play takes %@</key>
+	<string>Анімація · один показ триває %@</string>
 	<key>Annotate Last Screenshot</key>
 	<string>Розмітити останній знімок</string>
 	<key>Annotation</key>
@@ -508,8 +510,8 @@
 	<string>Вибрати зображення…</string>
 	<key>Choose a language</key>
 	<string>Виберіть мову</string>
-	<key>Choose a logo, watermark, or screenshot to place on the video</key>
-	<string>Виберіть логотип, водяний знак чи знімок екрана, щоб розмістити на відео</string>
+	<key>Choose a logo, watermark, screenshot, or GIF to place on the video</key>
+	<string>Виберіть логотип, водяний знак, знімок екрана чи GIF, щоб розмістити на відео</string>
 	<key>Choose a recording or video to add after this one</key>
 	<string>Виберіть запис чи відео, щоб додати після цього</string>
 	<key>Choose a song to play under the video</key>
@@ -1434,6 +1436,8 @@
 	<string>Слухає на цьому Mac — нічого не вивантажується</string>
 	<key>Look</key>
 	<string>Вигляд</string>
+	<key>Loop</key>
+	<string>Повторювати</string>
 	<key>Loop to fill</key>
 	<string>Повторювати до кінця</string>
 	<key>Low cut</key>
@@ -1870,8 +1874,12 @@
 	<string>Перед першим кліпом</string>
 	<key>Plays everywhere</key>
 	<string>Відтворюється всюди</string>
+	<key>Plays from the start again while it's on screen.</key>
+	<string>Поки зображення на екрані, воно відтворюється знову з початку.</string>
 	<key>Plays louder than recorded, without crackling</key>
 	<string>Гучніше, ніж було записано, без спотворень</string>
+	<key>Plays once, then stays on its last frame.</key>
+	<string>Відтворюється один раз і зупиняється на останньому кадрі.</string>
 	<key>Plays or pauses. Use Option-arrow keys to select what's on the timeline.</key>
 	<string>Відтворює або призупиняє. Щоб вибирати елементи на шкалі часу, використовуйте Option і клавіші зі стрілками.</string>
 	<key>Plum</key>

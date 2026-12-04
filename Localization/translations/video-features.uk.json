@@ -1600,5 +1600,26 @@
   },
   "Transition out" : {
     "uk" : "Перехід у кінці"
+  },
+  "Choose a logo, watermark, screenshot, or GIF to place on the video" : {
+    "uk" : "Виберіть логотип, водяний знак, знімок екрана чи GIF, щоб розмістити на відео"
+  },
+  "Animated · one play takes %@" : {
+    "uk" : "Анімація · один показ триває %@"
+  },
+  "Loop" : {
+    "uk" : "Повторювати"
+  },
+  "Plays from the start again while it's on screen." : {
+    "uk" : "Поки зображення на екрані, воно відтворюється знову з початку."
+  },
+  "Plays once, then stays on its last frame." : {
+    "uk" : "Відтворюється один раз і зупиняється на останньому кадрі."
+  },
+  "Add Image, Logo or GIF…" : {
+    "uk" : "Додати зображення, логотип чи GIF…"
+  },
+  "Add an image or GIF at the playhead (or drop one on the picture)" : {
+    "uk" : "Додати зображення чи GIF на покажчику відтворення (або перетягнути на кадр)"
   }
 }

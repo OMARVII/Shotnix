@@ -18,15 +18,19 @@ struct VideoOverlayImage: Codable, Equatable {
     /// Width / height.
     var aspect: Double
     var opacity: Double = 1
+    /// An animated picture (a GIF) starts over while it's on screen; off,
+    /// it plays once and stays on its last frame. Stills ignore it.
+    var loops: Bool = true
 
-    init(path: String, name: String, aspect: Double, opacity: Double = 1) {
+    init(path: String, name: String, aspect: Double, opacity: Double = 1, loops: Bool = true) {
         self.path = path
         self.name = name
         self.aspect = aspect
         self.opacity = opacity
+        self.loops = loops
     }
 
-    private enum CodingKeys: String, CodingKey { case path, name, aspect, opacity }
+    private enum CodingKeys: String, CodingKey { case path, name, aspect, opacity, loops }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -34,6 +38,7 @@ struct VideoOverlayImage: Codable, Equatable {
         name = try c.decodeIfPresent(String.self, forKey: .name) ?? URL(fileURLWithPath: path).lastPathComponent
         aspect = try c.decodeIfPresent(Double.self, forKey: .aspect) ?? 1
         opacity = try c.decodeIfPresent(Double.self, forKey: .opacity) ?? 1
+        loops = try c.decodeIfPresent(Bool.self, forKey: .loops) ?? true
     }
 }
 
@@ -209,29 +214,36 @@ extension VideoEditorModel {
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
         panel.allowedContentTypes = [.image]
-        panel.message = L("Choose a logo, watermark, or screenshot to place on the video")
+        panel.message = L("Choose a logo, watermark, screenshot, or GIF to place on the video")
         guard panel.runModal() == .OK, let url = panel.url else { return }
         addImageOverlay(from: url)
     }
 
     @discardableResult
-    func addImageOverlay(from url: URL, at time: Double? = nil) -> UUID? {
+    func addImageOverlay(from url: URL, at time: Double? = nil, center dropPoint: CGPoint? = nil) -> UUID? {
         guard let size = VideoImageOverlayRenderer.pixelSize(of: url),
               let stored = try? VideoAssetStore.importFile(url) else {
             showNotice(L("Couldn't open that image"), symbol: "exclamationmark.triangle.fill")
             return nil
         }
         let aspect = Double(size.width / size.height)
+        let animation = VideoImageOverlayRenderer.animation(path: stored.path)
+        // A GIF that plays once shows for as long as it plays; the rest for 5 s.
+        let loops = !(animation?.playsOnceByDefault ?? false)
+        let length = animation.map { loops ? 5 : max($0.duration, 0.5) } ?? 5
         let at = time ?? clock.time
-        let window = sourceWindow(timelineStart: at, timelineEnd: min(at + 5, timelineDuration))
+        let window = sourceWindow(timelineStart: at, timelineEnd: min(at + length, timelineDuration))
         let sourceStart = window.lowerBound
         let sourceEnd = window.upperBound
         let canvas = project.canvasSize()
-        // Small pictures are logos (a corner); big ones are screenshots (centered).
-        let isLogo = size.width <= 900 && size.height <= 900
-        let width = isLogo ? 0.14 : 0.5
-        let placement: VideoImagePlacement = isLogo ? .topRight : .center
-        let center = placement.center(width: width, aspect: aspect, canvas: canvas)
+        // Small pictures are logos (a corner), small GIFs stickers (a bigger
+        // corner); big ones are screenshots (centered).
+        let isSmall = size.width <= 900 && size.height <= 900
+        let width = isSmall ? (animation == nil ? 0.14 : 0.28) : 0.5
+        let placement: VideoImagePlacement = isSmall ? (animation == nil ? .topRight : .bottomRight) : .center
+        // Dropped on the preview: centered where it landed.
+        let center = dropPoint.map { CGPoint(x: min(max($0.x, 0.02), 0.98), y: min(max($0.y, 0.02), 0.98)) }
+            ?? placement.center(width: width, aspect: aspect, canvas: canvas)
         var effect = VideoDemoOverlayEffect(
             kind: .image,
             time: sourceStart,
@@ -242,7 +254,7 @@ extension VideoEditorModel {
             height: width * Double(canvas.width) / aspect / Double(max(canvas.height, 1)),
             text: url.deletingPathExtension().lastPathComponent
         )
-        effect.image = VideoOverlayImage(path: stored.path, name: url.lastPathComponent, aspect: aspect)
+        effect.image = VideoOverlayImage(path: stored.path, name: url.lastPathComponent, aspect: aspect, loops: loops)
         let overlapping = project.overlayEffects.filter { $0.time < effect.time + effect.duration && $0.time + $0.duration > effect.time }
         effect.layer = (overlapping.map(\.layer).max() ?? -1) + 1
         mutate { project in
@@ -256,6 +268,12 @@ extension VideoEditorModel {
     func setImageOpacity(_ id: UUID, _ opacity: Double) {
         updateOverlay(id, coalesce: "image-opacity-\(id)") { effect in
             effect.image?.opacity = min(max(opacity, 0.05), 1)
+        }
+    }
+
+    func setImageLoops(_ id: UUID, _ loops: Bool) {
+        updateOverlay(id) { effect in
+            effect.image?.loops = loops
         }
     }
 
@@ -290,9 +308,10 @@ extension VideoEditorModel {
         guard panel.runModal() == .OK, let url = panel.url,
               let size = VideoImageOverlayRenderer.pixelSize(of: url),
               let stored = try? VideoAssetStore.importFile(url) else { return }
+        let loops = !(VideoImageOverlayRenderer.animation(path: stored.path)?.playsOnceByDefault ?? false)
         updateOverlay(id) { effect in
             let opacity = effect.image?.opacity ?? 1
-            effect.image = VideoOverlayImage(path: stored.path, name: url.lastPathComponent, aspect: Double(size.width / size.height), opacity: opacity)
+            effect.image = VideoOverlayImage(path: stored.path, name: url.lastPathComponent, aspect: Double(size.width / size.height), opacity: opacity, loops: loops)
             effect.text = url.deletingPathExtension().lastPathComponent
         }
     }
@@ -413,6 +432,16 @@ struct VideoImageOverlayInspector: View {
                             .foregroundStyle(Color.accentColor)
                     }
                     Spacer(minLength: 0)
+                }
+                if let animation = VideoImageOverlayRenderer.animation(path: image.path) {
+                    Text(L("Animated · one play takes \(VideoEditorModel.format(animation.duration))"))
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(VideoEditorTheme.textTertiary)
+                    VideoToggleRow(
+                        title: L("Loop"),
+                        detail: image.loops ? L("Plays from the start again while it's on screen.") : L("Plays once, then stays on its last frame."),
+                        isOn: Binding(get: { image.loops }, set: { model.setImageLoops(overlay.id, $0) })
+                    )
                 }
                 if !FileManager.default.fileExists(atPath: image.path) {
                     Label(L("The picture's file is gone — choose it again with Replace."), systemImage: "exclamationmark.triangle.fill")

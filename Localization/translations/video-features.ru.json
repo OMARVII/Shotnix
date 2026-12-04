@@ -1605,5 +1605,26 @@
   },
   "Transition out" : {
     "ru" : "Переход в конце"
+  },
+  "Choose a logo, watermark, screenshot, or GIF to place on the video" : {
+    "ru" : "Выберите логотип, водяной знак, снимок экрана или GIF, чтобы разместить его на видео"
+  },
+  "Animated · one play takes %@" : {
+    "ru" : "Анимация · один показ длится %@"
+  },
+  "Loop" : {
+    "ru" : "Повторять"
+  },
+  "Plays from the start again while it's on screen." : {
+    "ru" : "Пока изображение на экране, оно проигрывается заново с начала."
+  },
+  "Plays once, then stays on its last frame." : {
+    "ru" : "Проигрывается один раз и остается на последнем кадре."
+  },
+  "Add Image, Logo or GIF…" : {
+    "ru" : "Добавить изображение, логотип или GIF…"
+  },
+  "Add an image or GIF at the playhead (or drop one on the picture)" : {
+    "ru" : "Добавить изображение или GIF у указателя воспроизведения (или перетащить на кадр)"
   }
 }

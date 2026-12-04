@@ -92,6 +92,9 @@
   "Add Image or Logo…" : {
     "ja" : "画像またはロゴを追加…"
   },
+  "Add Image, Logo or GIF…" : {
+    "ja" : "画像、ロゴ、またはGIFを追加…"
+  },
   "Add Intro Card" : {
     "ja" : "オープニングカードを追加"
   },
@@ -100,6 +103,9 @@
   },
   "Add Outro Card" : {
     "ja" : "エンディングカードを追加"
+  },
+  "Add an image or GIF at the playhead (or drop one on the picture)" : {
+    "ja" : "再生ヘッドの位置に画像またはGIFを追加（画面にドロップしても追加できます）"
   },
   "Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts." : {
     "ja" : "このビデオの後ろに別の収録やビデオを追加できます。Shotnixで収録したビデオは、ポインタ、クリック、ショートカットを保持します。"
@@ -115,6 +121,9 @@
   },
   "Also saves the voice and the computer sound as their own files next to the video, to mix somewhere else" : {
     "ja" : "声とシステムオーディオも、ビデオの横に個別のファイルとして保存します（ほかのアプリでミックスする場合に）"
+  },
+  "Animated · one play takes %@" : {
+    "ja" : "アニメーション · 1回の再生は%@"
   },
   "Append Video…" : {
     "ja" : "ビデオを末尾に追加…"
@@ -238,6 +247,9 @@
   },
   "Choose a logo, watermark, or screenshot to place on the video" : {
     "ja" : "ビデオに配置するロゴ、透かし、またはスクリーンショットを選択してください"
+  },
+  "Choose a logo, watermark, screenshot, or GIF to place on the video" : {
+    "ja" : "ビデオに配置するロゴ、透かし、スクリーンショット、またはGIFを選択してください"
   },
   "Choose a recording or video to add after this one" : {
     "ja" : "このビデオの後ろに追加する収録またはビデオを選択してください"
@@ -677,6 +689,9 @@
   "Listening…" : {
     "ja" : "聞き取り中…"
   },
+  "Loop" : {
+    "ja" : "ループ"
+  },
   "Loop to fill" : {
     "ja" : "ループして最後まで再生"
   },
@@ -895,6 +910,12 @@
   },
   "Plays everywhere" : {
     "ja" : "どこでも再生できます"
+  },
+  "Plays from the start again while it's on screen." : {
+    "ja" : "画面に表示されている間、最初から繰り返し再生します。"
+  },
+  "Plays once, then stays on its last frame." : {
+    "ja" : "1回再生したあと、最後のフレームで止まります。"
   },
   "Plum" : {
     "ja" : "プラム"

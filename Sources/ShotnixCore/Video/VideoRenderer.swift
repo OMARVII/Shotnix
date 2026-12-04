@@ -808,8 +808,10 @@ final class VideoFrameRenderer {
     private func drawImages(on input: CIImage, plan: VideoRenderPlan, outputSize: CGSize, time: Double, options: Options) -> CIImage {
         var scene = input
         for overlay in plan.overlays where overlay.effect.kind == .image {
+            // A GIF's frame follows the finished video's time since it appeared.
             guard let range = overlay.range(at: time),
-                  let image = overlay.effect.image, let picture = VideoImageOverlayRenderer.picture(path: image.path) else { continue }
+                  let image = overlay.effect.image,
+                  let picture = VideoImageOverlayRenderer.picture(path: image.path, elapsed: time - range.lowerBound, loops: image.loops) else { continue }
             let fade = min(0.18, (range.upperBound - range.lowerBound) / 3)
             var opacity = 1.0
             if fade > 0, overlay.effect.id != options.solidOverlay {

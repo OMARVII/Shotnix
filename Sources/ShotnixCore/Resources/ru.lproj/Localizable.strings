@@ -144,8 +144,8 @@
 	<string>Добавить строку субтитров у указателя воспроизведения</string>
 	<key>Add Highlight</key>
 	<string>Добавить выделение</string>
-	<key>Add Image or Logo…</key>
-	<string>Добавить изображение или логотип…</string>
+	<key>Add Image, Logo or GIF…</key>
+	<string>Добавить изображение, логотип или GIF…</string>
 	<key>Add Intro Card</key>
 	<string>Добавить начальный титр</string>
 	<key>Add Music…</key>
@@ -164,6 +164,8 @@
 	<string>Добавить субтитр у указателя воспроизведения</string>
 	<key>Add a zoom at the playhead (Z)</key>
 	<string>Добавить увеличение у указателя воспроизведения (Z)</string>
+	<key>Add an image or GIF at the playhead (or drop one on the picture)</key>
+	<string>Добавить изображение или GIF у указателя воспроизведения (или перетащить на кадр)</string>
 	<key>Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts.</key>
 	<string>Добавьте после этой записи другую запись или видео — записи Shotnix сохраняют свой указатель, нажатия и сочетания клавиш.</string>
 	<key>Add arrow at the playhead (A)</key>
@@ -172,8 +174,6 @@
 	<string>Добавить размытие у указателя воспроизведения (B)</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>Добавить выделение у указателя воспроизведения (H)</string>
-	<key>Add image at the playhead</key>
-	<string>Добавить изображение у указателя воспроизведения</string>
 	<key>Add spotlight at the playhead</key>
 	<string>Добавить прожектор у указателя воспроизведения</string>
 	<key>Add text at the playhead (T)</key>
@@ -222,6 +222,8 @@
 	<string>Всегда показывать стрелку</string>
 	<key>Amber Fold</key>
 	<string>Янтарная складка</string>
+	<key>Animated · one play takes %@</key>
+	<string>Анимация · один показ длится %@</string>
 	<key>Annotate Last Screenshot</key>
 	<string>Разметить последний снимок</string>
 	<key>Annotation</key>
@@ -506,8 +508,8 @@
 	<string>Выбрать изображение…</string>
 	<key>Choose a language</key>
 	<string>Выберите язык</string>
-	<key>Choose a logo, watermark, or screenshot to place on the video</key>
-	<string>Выберите логотип, водяной знак или снимок экрана, чтобы разместить его на видео</string>
+	<key>Choose a logo, watermark, screenshot, or GIF to place on the video</key>
+	<string>Выберите логотип, водяной знак, снимок экрана или GIF, чтобы разместить его на видео</string>
 	<key>Choose a recording or video to add after this one</key>
 	<string>Выберите запись или видео, которое нужно добавить после этого</string>
 	<key>Choose a song to play under the video</key>
@@ -1432,6 +1434,8 @@
 	<string>Работает на этом Mac — ничего не отправляется в сеть</string>
 	<key>Look</key>
 	<string>Вид</string>
+	<key>Loop</key>
+	<string>Повторять</string>
 	<key>Loop to fill</key>
 	<string>Повторять до конца</string>
 	<key>Low cut</key>
@@ -1868,8 +1872,12 @@
 	<string>Воспроизводится перед первым клипом</string>
 	<key>Plays everywhere</key>
 	<string>Воспроизводится везде</string>
+	<key>Plays from the start again while it's on screen.</key>
+	<string>Пока изображение на экране, оно проигрывается заново с начала.</string>
 	<key>Plays louder than recorded, without crackling</key>
 	<string>Громче, чем было записано, без искажений</string>
+	<key>Plays once, then stays on its last frame.</key>
+	<string>Проигрывается один раз и остается на последнем кадре.</string>
 	<key>Plays or pauses. Use Option-arrow keys to select what's on the timeline.</key>
 	<string>Запускает или приостанавливает воспроизведение. Чтобы выбирать объекты на шкале времени, используйте Option и клавиши со стрелками.</string>
 	<key>Plum</key>

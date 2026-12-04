@@ -6911,42 +6911,42 @@
         }
       }
     },
-    "Add Image or Logo…" : {
+    "Add Image, Logo or GIF…" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bild oder Logo hinzufügen …"
+            "value" : "Bild, Logo oder GIF hinzufügen …"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajouter une image ou un logo…"
+            "value" : "Ajouter une image, un logo ou un GIF…"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "画像またはロゴを追加…"
+            "value" : "画像、ロゴ、またはGIFを追加…"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавить изображение или логотип…"
+            "value" : "Добавить изображение, логотип или GIF…"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Додати зображення чи логотип…"
+            "value" : "Додати зображення, логотип чи GIF…"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "添加图像或标志…"
+            "value" : "添加图像、标志或 GIF…"
           }
         }
       }
@@ -7311,6 +7311,46 @@
         }
       }
     },
+    "Add an image or GIF at the playhead (or drop one on the picture)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bild oder GIF an der Abspielposition hinzufügen (oder aufs Bild ziehen)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter une image ou un GIF à la tête de lecture (ou en déposer un sur l’image)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再生ヘッドの位置に画像またはGIFを追加（画面にドロップしても追加できます）"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить изображение или GIF у указателя воспроизведения (или перетащить на кадр)"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додати зображення чи GIF на покажчику відтворення (або перетягнути на кадр)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在播放头处添加图像或 GIF（也可以直接拖到画面上）"
+          }
+        }
+      }
+    },
     "Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts." : {
       "localizations" : {
         "de" : {
@@ -7467,46 +7507,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在播放头处添加高亮（H）"
-          }
-        }
-      }
-    },
-    "Add image at the playhead" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bild an der Abspielposition hinzufügen"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajouter une image à la tête de lecture"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "再生ヘッドの位置に画像を追加"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Добавить изображение у указателя воспроизведения"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Додати зображення на покажчику відтворення"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "在播放头处添加图像"
           }
         }
       }
@@ -8493,6 +8493,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "琥珀褶皱"
+          }
+        }
+      }
+    },
+    "Animated · one play takes %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animiert · ein Durchlauf dauert %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Animé · une lecture dure %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アニメーション · 1回の再生は%@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Анимация · один показ длится %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Анімація · один показ триває %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "动画 · 播放一遍需 %@"
           }
         }
       }
@@ -14602,42 +14642,42 @@
         }
       }
     },
-    "Choose a logo, watermark, or screenshot to place on the video" : {
+    "Choose a logo, watermark, screenshot, or GIF to place on the video" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle ein Logo, ein Wasserzeichen oder ein Bildschirmfoto für das Video"
+            "value" : "Wähle ein Logo, ein Wasserzeichen, ein Bildschirmfoto oder ein GIF für das Video"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez un logo, un filigrane ou une capture d’écran à placer sur la vidéo"
+            "value" : "Choisissez un logo, un filigrane, une capture d’écran ou un GIF à placer sur la vidéo"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ビデオに配置するロゴ、透かし、またはスクリーンショットを選択してください"
+            "value" : "ビデオに配置するロゴ、透かし、スクリーンショット、またはGIFを選択してください"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите логотип, водяной знак или снимок экрана, чтобы разместить его на видео"
+            "value" : "Выберите логотип, водяной знак, снимок экрана или GIF, чтобы разместить его на видео"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виберіть логотип, водяний знак чи знімок екрана, щоб розмістити на відео"
+            "value" : "Виберіть логотип, водяний знак, знімок екрана чи GIF, щоб розмістити на відео"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择要放在视频上的标志、水印或截屏"
+            "value" : "选择要放在视频上的标志、水印、截屏或 GIF"
           }
         }
       }
@@ -35041,6 +35081,46 @@
         }
       }
     },
+    "Loop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederholen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En boucle"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ループ"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторять"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторювати"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "循环播放"
+          }
+        }
+      }
+    },
     "Loop to fill" : {
       "localizations" : {
         "de" : {
@@ -44059,6 +44139,46 @@
         }
       }
     },
+    "Plays from the start again while it's on screen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginnt von vorn, solange es zu sehen ist."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repart du début tant qu’il reste à l’écran."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面に表示されている間、最初から繰り返し再生します。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока изображение на экране, оно проигрывается заново с начала."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поки зображення на екрані, воно відтворюється знову з початку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在画面中显示期间会从头循环播放。"
+          }
+        }
+      }
+    },
     "Plays louder than recorded, without crackling" : {
       "comment" : "Note under a sound level set past 100% (like 150%): the sound plays louder than it was recorded, and Shotnix keeps it from distorting",
       "localizations" : {
@@ -44096,6 +44216,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "比录制时更响，不会爆音"
+          }
+        }
+      }
+    },
+    "Plays once, then stays on its last frame." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft einmal und bleibt dann auf dem letzten Bild stehen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se lit une fois, puis reste sur sa dernière image."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1回再生したあと、最後のフレームで止まります。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проигрывается один раз и остается на последнем кадре."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відтворюється один раз і зупиняється на останньому кадрі."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放一遍后停在最后一帧。"
           }
         }
       }

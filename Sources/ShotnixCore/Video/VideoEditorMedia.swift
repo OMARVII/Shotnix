@@ -523,7 +523,7 @@ extension VideoCommandPalette {
     /// Images, music, cards, transitions, recordings, and subtitles.
     var framingCommands: [Command] {
         var commands: [Command] = [
-            Command(id: "add-image", title: L("Add Image or Logo…"), symbol: "photo", shortcut: "") { model.chooseImageOverlay() },
+            Command(id: "add-image", title: L("Add Image, Logo or GIF…"), symbol: "photo", shortcut: "") { model.chooseImageOverlay() },
             Command(id: "add-music", title: model.project.music == nil ? L("Add Music…") : L("Replace Music…"), symbol: "music.note", shortcut: "") { model.chooseMusic() },
             Command(id: "append-video", title: L("Append Video…"), symbol: "film.stack", shortcut: "") { model.chooseVideoToAppend() },
             Command(id: "intro-card", title: model.project.cards.intro.enabled ? L("Remove Intro Card") : L("Add Intro Card"), symbol: "textformat.size", shortcut: "") {

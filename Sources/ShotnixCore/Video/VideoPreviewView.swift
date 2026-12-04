@@ -3,6 +3,7 @@ import AVFoundation
 import CoreImage
 import MetalKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// Draws the live preview into a Metal view with the export renderer, at
 /// the view's own pixel size. Idle when nothing changes; 60fps while
@@ -242,6 +243,7 @@ struct VideoStageView: View {
     @ObservedObject var model: VideoEditorModel
     /// Snapshot tests: draw the preview as a still image.
     nonisolated(unsafe) static var drawsStills = false
+    @State private var dropTargeted = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -268,7 +270,43 @@ struct VideoStageView: View {
                 }
             }
             .frame(width: proxy.size.width, height: proxy.size.height)
+            .overlay {
+                if dropTargeted {
+                    RoundedRectangle(cornerRadius: 6, style: .continuous)
+                        .strokeBorder(Color.accentColor, lineWidth: 3)
+                        .frame(width: fitted.width, height: fitted.height)
+                        .allowsHitTesting(false)
+                }
+            }
+            // An image or GIF dropped on the picture is placed where it lands.
+            .onDrop(of: [.fileURL], isTargeted: $dropTargeted) { providers, location in
+                let origin = CGPoint(x: (proxy.size.width - fitted.width) / 2, y: (proxy.size.height - fitted.height) / 2)
+                let point = CGPoint(x: (location.x - origin.x) / max(fitted.width, 1), y: (location.y - origin.y) / max(fitted.height, 1))
+                return Self.dropImages(providers, at: point, into: model)
+            }
         }
+    }
+
+    /// Images (GIFs too) from Finder or a browser, added at the playhead.
+    /// Anything else is turned down.
+    static func dropImages(_ providers: [NSItemProvider], at point: CGPoint, into model: VideoEditorModel) -> Bool {
+        guard model.isReady, !model.isCropping, !providers.isEmpty else { return false }
+        let fileProviders = providers.filter { $0.canLoadObject(ofClass: URL.self) }
+        guard !fileProviders.isEmpty else { return false }
+        Task { @MainActor in
+            for provider in fileProviders {
+                let url: URL? = await withCheckedContinuation { continuation in
+                    _ = provider.loadObject(ofClass: URL.self) { url, _ in continuation.resume(returning: url) }
+                }
+                guard let url, url.isFileURL, isImage(url) else { continue }
+                model.addImageOverlay(from: url, center: point)
+            }
+        }
+        return true
+    }
+
+    static func isImage(_ url: URL) -> Bool {
+        (try? url.resourceValues(forKeys: [.contentTypeKey]).contentType)?.conforms(to: .image) == true
     }
 
     static func fit(_ canvas: CGSize, in available: CGSize) -> CGSize {

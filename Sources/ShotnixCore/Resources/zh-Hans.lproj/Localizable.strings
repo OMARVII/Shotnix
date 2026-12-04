@@ -208,8 +208,8 @@
 	<string>在播放头处添加字幕行</string>
 	<key>Add Highlight</key>
 	<string>添加高亮</string>
-	<key>Add Image or Logo…</key>
-	<string>添加图像或标志…</string>
+	<key>Add Image, Logo or GIF…</key>
+	<string>添加图像、标志或 GIF…</string>
 	<key>Add Intro Card</key>
 	<string>添加片头卡</string>
 	<key>Add Music…</key>
@@ -228,6 +228,8 @@
 	<string>在播放头处添加字幕</string>
 	<key>Add a zoom at the playhead (Z)</key>
 	<string>在播放头处添加缩放（Z）</string>
+	<key>Add an image or GIF at the playhead (or drop one on the picture)</key>
+	<string>在播放头处添加图像或 GIF（也可以直接拖到画面上）</string>
 	<key>Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts.</key>
 	<string>在此录制内容之后添加另一个录制内容或视频 — Shotnix 录制内容会保留指针、点按和快捷键。</string>
 	<key>Add arrow at the playhead (A)</key>
@@ -236,8 +238,6 @@
 	<string>在播放头处添加模糊（B）</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>在播放头处添加高亮（H）</string>
-	<key>Add image at the playhead</key>
-	<string>在播放头处添加图像</string>
 	<key>Add spotlight at the playhead</key>
 	<string>在播放头处添加聚光灯</string>
 	<key>Add text at the playhead (T)</key>
@@ -286,6 +286,8 @@
 	<string>始终显示箭头</string>
 	<key>Amber Fold</key>
 	<string>琥珀褶皱</string>
+	<key>Animated · one play takes %@</key>
+	<string>动画 · 播放一遍需 %@</string>
 	<key>Annotate Last Screenshot</key>
 	<string>标注上一张截屏</string>
 	<key>Annotation</key>
@@ -576,8 +578,8 @@
 	<string>选择图像…</string>
 	<key>Choose a language</key>
 	<string>选择语言</string>
-	<key>Choose a logo, watermark, or screenshot to place on the video</key>
-	<string>选择要放在视频上的标志、水印或截屏</string>
+	<key>Choose a logo, watermark, screenshot, or GIF to place on the video</key>
+	<string>选择要放在视频上的标志、水印、截屏或 GIF</string>
 	<key>Choose a recording or video to add after this one</key>
 	<string>选择要添加在此之后的录制内容或视频</string>
 	<key>Choose a song to play under the video</key>
@@ -1530,6 +1532,8 @@
 	<string>在这台 Mac 上识别 — 不会上传任何内容</string>
 	<key>Look</key>
 	<string>外观</string>
+	<key>Loop</key>
+	<string>循环播放</string>
 	<key>Loop to fill</key>
 	<string>循环填满</string>
 	<key>Low cut</key>
@@ -1970,8 +1974,12 @@
 	<string>在第一个片段之前播放</string>
 	<key>Plays everywhere</key>
 	<string>随处可播放</string>
+	<key>Plays from the start again while it's on screen.</key>
+	<string>在画面中显示期间会从头循环播放。</string>
 	<key>Plays louder than recorded, without crackling</key>
 	<string>比录制时更响，不会爆音</string>
+	<key>Plays once, then stays on its last frame.</key>
+	<string>播放一遍后停在最后一帧。</string>
 	<key>Plays or pauses. Use Option-arrow keys to select what's on the timeline.</key>
 	<string>播放或暂停。使用 Option 键和箭头键可选择时间线上的内容。</string>
 	<key>Plum</key>

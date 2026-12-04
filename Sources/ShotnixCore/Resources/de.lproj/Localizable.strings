@@ -150,8 +150,8 @@
 	<string>Untertitelzeile an der Abspielposition hinzufügen</string>
 	<key>Add Highlight</key>
 	<string>Markierung hinzufügen</string>
-	<key>Add Image or Logo…</key>
-	<string>Bild oder Logo hinzufügen …</string>
+	<key>Add Image, Logo or GIF…</key>
+	<string>Bild, Logo oder GIF hinzufügen …</string>
 	<key>Add Intro Card</key>
 	<string>Intro-Karte hinzufügen</string>
 	<key>Add Music…</key>
@@ -170,6 +170,8 @@
 	<string>Untertitel an der Abspielposition hinzufügen</string>
 	<key>Add a zoom at the playhead (Z)</key>
 	<string>Zoom an der Abspielposition hinzufügen (Z)</string>
+	<key>Add an image or GIF at the playhead (or drop one on the picture)</key>
+	<string>Bild oder GIF an der Abspielposition hinzufügen (oder aufs Bild ziehen)</string>
 	<key>Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts.</key>
 	<string>Füge nach dieser Aufnahme eine weitere Aufnahme oder ein Video hinzu – Shotnix-Aufnahmen behalten ihren Zeiger, ihre Klicks und Kurzbefehle.</string>
 	<key>Add arrow at the playhead (A)</key>
@@ -178,8 +180,6 @@
 	<string>Weichzeichnen an der Abspielposition hinzufügen (B)</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>Markierung an der Abspielposition hinzufügen (H)</string>
-	<key>Add image at the playhead</key>
-	<string>Bild an der Abspielposition hinzufügen</string>
 	<key>Add spotlight at the playhead</key>
 	<string>Fokus an der Abspielposition hinzufügen</string>
 	<key>Add text at the playhead (T)</key>
@@ -228,6 +228,8 @@
 	<string>Immer den Pfeil zeigen</string>
 	<key>Amber Fold</key>
 	<string>Bernsteinfalte</string>
+	<key>Animated · one play takes %@</key>
+	<string>Animiert · ein Durchlauf dauert %@</string>
 	<key>Annotate Last Screenshot</key>
 	<string>Letztes Bildschirmfoto beschriften</string>
 	<key>Annotation</key>
@@ -512,8 +514,8 @@
 	<string>Bild auswählen …</string>
 	<key>Choose a language</key>
 	<string>Sprache wählen</string>
-	<key>Choose a logo, watermark, or screenshot to place on the video</key>
-	<string>Wähle ein Logo, ein Wasserzeichen oder ein Bildschirmfoto für das Video</string>
+	<key>Choose a logo, watermark, screenshot, or GIF to place on the video</key>
+	<string>Wähle ein Logo, ein Wasserzeichen, ein Bildschirmfoto oder ein GIF für das Video</string>
 	<key>Choose a recording or video to add after this one</key>
 	<string>Wähle eine Aufnahme oder ein Video, das nach dieser Aufnahme folgt</string>
 	<key>Choose a song to play under the video</key>
@@ -1438,6 +1440,8 @@
 	<string>Hört auf diesem Mac zu – nichts wird hochgeladen</string>
 	<key>Look</key>
 	<string>Aussehen</string>
+	<key>Loop</key>
+	<string>Wiederholen</string>
 	<key>Loop to fill</key>
 	<string>Bis zum Ende wiederholen</string>
 	<key>Low cut</key>
@@ -1874,8 +1878,12 @@
 	<string>Läuft vor dem ersten Clip</string>
 	<key>Plays everywhere</key>
 	<string>Läuft überall</string>
+	<key>Plays from the start again while it's on screen.</key>
+	<string>Beginnt von vorn, solange es zu sehen ist.</string>
 	<key>Plays louder than recorded, without crackling</key>
 	<string>Spielt lauter als aufgenommen, ohne zu verzerren</string>
+	<key>Plays once, then stays on its last frame.</key>
+	<string>Läuft einmal und bleibt dann auf dem letzten Bild stehen.</string>
 	<key>Plays or pauses. Use Option-arrow keys to select what's on the timeline.</key>
 	<string>Spielt ab oder pausiert. Mit der Wahltaste und den Pfeiltasten wählst du aus, was in der Zeitleiste liegt.</string>
 	<key>Plum</key>

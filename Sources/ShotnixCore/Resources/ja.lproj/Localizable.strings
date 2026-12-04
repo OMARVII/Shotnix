@@ -208,8 +208,8 @@
 	<string>再生ヘッドの位置に字幕の行を追加</string>
 	<key>Add Highlight</key>
 	<string>ハイライトを追加</string>
-	<key>Add Image or Logo…</key>
-	<string>画像またはロゴを追加…</string>
+	<key>Add Image, Logo or GIF…</key>
+	<string>画像、ロゴ、またはGIFを追加…</string>
 	<key>Add Intro Card</key>
 	<string>オープニングカードを追加</string>
 	<key>Add Music…</key>
@@ -228,6 +228,8 @@
 	<string>再生ヘッドの位置に字幕を追加</string>
 	<key>Add a zoom at the playhead (Z)</key>
 	<string>再生ヘッドの位置にズームを追加（Z）</string>
+	<key>Add an image or GIF at the playhead (or drop one on the picture)</key>
+	<string>再生ヘッドの位置に画像またはGIFを追加（画面にドロップしても追加できます）</string>
 	<key>Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts.</key>
 	<string>このビデオの後ろに別の収録やビデオを追加できます。Shotnixで収録したビデオは、ポインタ、クリック、ショートカットを保持します。</string>
 	<key>Add arrow at the playhead (A)</key>
@@ -236,8 +238,6 @@
 	<string>再生ヘッドの位置にぼかしを追加（B）</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>再生ヘッドの位置にハイライトを追加（H）</string>
-	<key>Add image at the playhead</key>
-	<string>再生ヘッドの位置に画像を追加</string>
 	<key>Add spotlight at the playhead</key>
 	<string>再生ヘッドの位置にスポットライトを追加</string>
 	<key>Add text at the playhead (T)</key>
@@ -286,6 +286,8 @@
 	<string>常に矢印を表示</string>
 	<key>Amber Fold</key>
 	<string>琥珀のひだ</string>
+	<key>Animated · one play takes %@</key>
+	<string>アニメーション · 1回の再生は%@</string>
 	<key>Annotate Last Screenshot</key>
 	<string>最後のスクリーンショットに注釈を付ける</string>
 	<key>Annotation</key>
@@ -576,8 +578,8 @@
 	<string>画像を選択…</string>
 	<key>Choose a language</key>
 	<string>言語を選択</string>
-	<key>Choose a logo, watermark, or screenshot to place on the video</key>
-	<string>ビデオに配置するロゴ、透かし、またはスクリーンショットを選択してください</string>
+	<key>Choose a logo, watermark, screenshot, or GIF to place on the video</key>
+	<string>ビデオに配置するロゴ、透かし、スクリーンショット、またはGIFを選択してください</string>
 	<key>Choose a recording or video to add after this one</key>
 	<string>このビデオの後ろに追加する収録またはビデオを選択してください</string>
 	<key>Choose a song to play under the video</key>
@@ -1530,6 +1532,8 @@
 	<string>このMac上で聞き取ります。何もアップロードされません</string>
 	<key>Look</key>
 	<string>スタイル</string>
+	<key>Loop</key>
+	<string>ループ</string>
 	<key>Loop to fill</key>
 	<string>ループして最後まで再生</string>
 	<key>Low cut</key>
@@ -1970,8 +1974,12 @@
 	<string>最初のクリップの前に再生</string>
 	<key>Plays everywhere</key>
 	<string>どこでも再生できます</string>
+	<key>Plays from the start again while it's on screen.</key>
+	<string>画面に表示されている間、最初から繰り返し再生します。</string>
 	<key>Plays louder than recorded, without crackling</key>
 	<string>録音より大きな音で再生（音割れしません）</string>
+	<key>Plays once, then stays on its last frame.</key>
+	<string>1回再生したあと、最後のフレームで止まります。</string>
 	<key>Plays or pauses. Use Option-arrow keys to select what's on the timeline.</key>
 	<string>再生または一時停止します。Optionキーと矢印キーで、タイムライン上の項目を選択できます。</string>
 	<key>Plum</key>

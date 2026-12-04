@@ -195,6 +195,11 @@
     "fr" : "Ajouter une image ou un logo…",
     "zh-Hans" : "添加图像或标志…"
   },
+  "Add Image, Logo or GIF…" : {
+    "de" : "Bild, Logo oder GIF hinzufügen …",
+    "fr" : "Ajouter une image, un logo ou un GIF…",
+    "zh-Hans" : "添加图像、标志或 GIF…"
+  },
   "Add Intro Card" : {
     "de" : "Intro-Karte hinzufügen",
     "fr" : "Ajouter un carton d’intro",
@@ -209,6 +214,11 @@
     "de" : "Outro-Karte hinzufügen",
     "fr" : "Ajouter un carton de fin",
     "zh-Hans" : "添加片尾卡"
+  },
+  "Add an image or GIF at the playhead (or drop one on the picture)" : {
+    "de" : "Bild oder GIF an der Abspielposition hinzufügen (oder aufs Bild ziehen)",
+    "fr" : "Ajouter une image ou un GIF à la tête de lecture (ou en déposer un sur l’image)",
+    "zh-Hans" : "在播放头处添加图像或 GIF（也可以直接拖到画面上）"
   },
   "Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts." : {
     "de" : "Füge nach dieser Aufnahme eine weitere Aufnahme oder ein Video hinzu – Shotnix-Aufnahmen behalten ihren Zeiger, ihre Klicks und Kurzbefehle.",
@@ -234,6 +244,11 @@
     "de" : "Sichert Stimme und Systemton zusätzlich als eigene Dateien neben dem Video, um sie woanders abzumischen",
     "fr" : "Enregistre aussi la voix et le son de l’ordinateur dans leurs propres fichiers à côté de la vidéo, pour les mixer ailleurs",
     "zh-Hans" : "同时将人声和电脑声音分别存储为视频旁边的独立文件，方便在别处混音"
+  },
+  "Animated · one play takes %@" : {
+    "de" : "Animiert · ein Durchlauf dauert %@",
+    "fr" : "Animé · une lecture dure %@",
+    "zh-Hans" : "动画 · 播放一遍需 %@"
   },
   "Append Video…" : {
     "de" : "Video anhängen …",
@@ -473,6 +488,11 @@
     "de" : "Wähle ein Logo, ein Wasserzeichen oder ein Bildschirmfoto für das Video",
     "fr" : "Choisissez un logo, un filigrane ou une capture d’écran à placer sur la vidéo",
     "zh-Hans" : "选择要放在视频上的标志、水印或截屏"
+  },
+  "Choose a logo, watermark, screenshot, or GIF to place on the video" : {
+    "de" : "Wähle ein Logo, ein Wasserzeichen, ein Bildschirmfoto oder ein GIF für das Video",
+    "fr" : "Choisissez un logo, un filigrane, une capture d’écran ou un GIF à placer sur la vidéo",
+    "zh-Hans" : "选择要放在视频上的标志、水印、截屏或 GIF"
   },
   "Choose a recording or video to add after this one" : {
     "de" : "Wähle eine Aufnahme oder ein Video, das nach dieser Aufnahme folgt",
@@ -1251,6 +1271,11 @@
     "fr" : "Écoute…",
     "zh-Hans" : "正在聆听…"
   },
+  "Loop" : {
+    "de" : "Wiederholen",
+    "fr" : "En boucle",
+    "zh-Hans" : "循环播放"
+  },
   "Loop to fill" : {
     "de" : "Bis zum Ende wiederholen",
     "fr" : "Boucler pour remplir",
@@ -1634,6 +1659,16 @@
     "de" : "Läuft überall",
     "fr" : "Lisible partout",
     "zh-Hans" : "随处可播放"
+  },
+  "Plays from the start again while it's on screen." : {
+    "de" : "Beginnt von vorn, solange es zu sehen ist.",
+    "fr" : "Repart du début tant qu’il reste à l’écran.",
+    "zh-Hans" : "在画面中显示期间会从头循环播放。"
+  },
+  "Plays once, then stays on its last frame." : {
+    "de" : "Läuft einmal und bleibt dann auf dem letzten Bild stehen.",
+    "fr" : "Se lit une fois, puis reste sur sa dernière image.",
+    "zh-Hans" : "播放一遍后停在最后一帧。"
   },
   "Plum" : {
     "de" : "Pflaume",

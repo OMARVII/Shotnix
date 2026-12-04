@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **GIFs play on your videos.** Add an animated GIF (or an animated PNG) the way you add a picture, from the image tool or Add Image, Logo or GIF… in the command palette, or drop it straight onto the preview, where it lands right where you let go. Pictures can be dropped there too. A GIF plays at its own speed while it's on screen, the same in the preview and in the export, also in a sped-up part, and keeps its transparency, so stickers and reaction GIFs sit cleanly on the recording. The image panel says how long one play takes and has a Loop switch: on, the GIF starts over while it's on screen; off, it plays once and stays on its last frame. A GIF made to play once starts with Loop off and stays on screen for as long as it plays, and a small GIF starts in the bottom-right corner at a sticker's size.
+
 ## [0.34.2-beta] - 2026-12-04
 
 ### Fixed

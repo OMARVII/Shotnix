@@ -1050,7 +1050,7 @@ struct VideoToolDock: View {
         case .highlight: return L("Add highlight at the playhead (H)")
         case .blur: return L("Add blur at the playhead (B)")
         case .spotlight: return L("Add spotlight at the playhead")
-        case .image: return L("Add image at the playhead")
+        case .image: return L("Add an image or GIF at the playhead (or drop one on the picture)")
         }
     }
 
