@@ -1,9 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [0.34.2-beta] - 2026-12-04
 
 ### Fixed
 - **A menu that's open when you start an area screenshot stays in the shot.** With a dropdown, a context menu or a menu from the menu bar open in another app, starting Capture Area closed it, because Shotnix came to the front for the selection. Now Shotnix freezes the screen for that selection, the way "Freeze the screen while selecting" does, so the open menu is still there to select and capture. It does this only while a menu is open: otherwise the crosshair appears at once as before. Capture Text and Scan QR Code do the same.
+- **A callout's tail leaves the bubble as a full wedge at any angle.** With the tip at a shallow angle from a wide bubble, the tail came out as a thin sliver and a corner of its base poked out under the bubble. The tail now leaves from the side facing its tip, see-through colors no longer show a darker band where tail and bubble meet, and clicking anywhere on the drawn tail selects the callout. Thanks to Edson Boldrini, who found and fixed it.
 
 ## [0.34.1-beta] - 2026-11-30
 
