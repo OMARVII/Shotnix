@@ -883,28 +883,45 @@ final class CalloutAnnotation: AnnotationObject {
         bubbleRect.union(CGRect(origin: tail, size: .zero))
     }
 
-    /// Triangle from just inside the bubble out to the tip; nil while the
-    /// tip is inside the bubble.
+    /// Triangle from the bubble's edge out to the tip; nil while the tip is
+    /// inside the bubble. The base lies along the edge facing the tip (the
+    /// side the tip is farthest past), so at any angle the tail stays a
+    /// full wedge and no corner of it pokes out past the bubble.
     var tailPath: CGPath? {
         let rect = bubbleRect
         guard !rect.insetBy(dx: -2, dy: -2).contains(tail) else { return nil }
         let center = CGPoint(x: rect.midX, y: rect.midY)
         let dx = tail.x - center.x, dy = tail.y - center.y
-        let length = hypot(dx, dy)
-        guard length > 0 else { return nil }
-        let ux = dx / length, uy = dy / length
-        // Where the center→tip ray leaves the bubble
-        let exitX = ux == 0 ? CGFloat.greatestFiniteMagnitude : (rect.width / 2) / abs(ux)
-        let exitY = uy == 0 ? CGFloat.greatestFiniteMagnitude : (rect.height / 2) / abs(uy)
-        let exit = min(exitX, exitY)
         let halfWidth = min(max(min(rect.width, rect.height) * 0.22, 6), 14)
-        // Starting the base inside the bubble keeps the join seamless.
-        let baseDistance = max(0, exit - halfWidth - 2)
-        let base = CGPoint(x: center.x + ux * baseDistance, y: center.y + uy * baseDistance)
+        // Slightly inside the edge, so the join is seamless.
+        let inset: CGFloat = 2
+        let radius = cornerRadius
+        // Centers the base where the center→tip ray crosses the edge, kept
+        // on the edge's straight part, clear of the rounded corners.
+        func along(_ crossing: CGFloat, _ low: CGFloat, _ high: CGFloat) -> CGFloat {
+            let lo = low + radius + halfWidth, hi = high - radius - halfWidth
+            return lo <= hi ? min(max(crossing, lo), hi) : (low + high) / 2
+        }
+        let pastX = max(rect.minX - tail.x, tail.x - rect.maxX)
+        let pastY = max(rect.minY - tail.y, tail.y - rect.maxY)
+        let start: CGPoint, end: CGPoint
+        if pastX > pastY {
+            // Tip is farthest past the left or right side
+            let x = dx > 0 ? rect.maxX - inset : rect.minX + inset
+            let y = along(center.y + dy * (rect.width / 2) / abs(dx), rect.minY, rect.maxY)
+            start = CGPoint(x: x, y: y - halfWidth)
+            end = CGPoint(x: x, y: y + halfWidth)
+        } else {
+            // Tip is farthest past the top or bottom
+            let y = dy > 0 ? rect.maxY - inset : rect.minY + inset
+            let x = along(center.x + dx * (rect.height / 2) / abs(dy), rect.minX, rect.maxX)
+            start = CGPoint(x: x - halfWidth, y: y)
+            end = CGPoint(x: x + halfWidth, y: y)
+        }
         let path = CGMutablePath()
-        path.move(to: CGPoint(x: base.x - uy * halfWidth, y: base.y + ux * halfWidth))
+        path.move(to: start)
         path.addLine(to: tail)
-        path.addLine(to: CGPoint(x: base.x + uy * halfWidth, y: base.y - ux * halfWidth))
+        path.addLine(to: end)
         path.closeSubpath()
         return path
     }
@@ -914,13 +931,12 @@ final class CalloutAnnotation: AnnotationObject {
         ctx.saveGState()
         ctx.setShadow(offset: CGSize(width: 0, height: -1), blur: 4,
                       color: NSColor.black.withAlphaComponent(0.28).cgColor)
-        // One transparency layer so bubble and tail cast a single shadow
-        ctx.beginTransparencyLayer(auxiliaryInfo: nil)
         ctx.setFillColor(color.cgColor)
-        ctx.addPath(CGPath(roundedRect: bubble, cornerWidth: cornerRadius, cornerHeight: cornerRadius, transform: nil))
-        if let tailPath { ctx.addPath(tailPath) }
+        // One shape, filled once: a single shadow, and no gap or darker band
+        // where the tail's base overlaps the bubble, translucent colors too.
+        let shape = CGPath(roundedRect: bubble, cornerWidth: cornerRadius, cornerHeight: cornerRadius, transform: nil)
+        ctx.addPath(tailPath.map { shape.union($0) } ?? shape)
         ctx.fillPath()
-        ctx.endTransparencyLayer()
         ctx.restoreGState()
 
         guard !text.isEmpty, !isEditing else { return }
@@ -930,9 +946,10 @@ final class CalloutAnnotation: AnnotationObject {
 
     func contains(point: CGPoint) -> Bool {
         if bubbleRect.insetBy(dx: -4, dy: -4).contains(point) { return true }
-        guard tailPath != nil else { return false }
-        let center = CGPoint(x: bubbleRect.midX, y: bubbleRect.midY)
-        return AnnotationGeometry.distance(from: point, toSegmentFrom: center, to: tail) <= 8
+        guard let tailPath else { return false }
+        // The tail as drawn, plus 8 pt of slop around it
+        return tailPath.contains(point)
+            || tailPath.copy(strokingWithWidth: 16, lineCap: .round, lineJoin: .round, miterLimit: 10).contains(point)
     }
 
     func move(by delta: CGPoint) {
