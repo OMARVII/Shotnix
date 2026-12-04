@@ -1215,7 +1215,7 @@ struct RecordingSettingsView: View {
 }
 
 struct AboutSettingsView: View {
-    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.34.2"
+    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.35.0"
     
     var body: some View {
         PreferencesPane {
@@ -1259,6 +1259,9 @@ struct AboutSettingsView: View {
                 ScrollView {
                     // The release notes stay in English (l10n-ignore); everything around them is localized.
                     Text(verbatim: """
+                    Version 0.35.0
+                    • GIFs play on your videos, and pictures and GIFs can be dropped on the preview
+
                     Version 0.34.2
                     • A menu that's open when you start an area screenshot stays in the shot
                     • A callout's tail leaves the bubble as a full wedge at any angle
