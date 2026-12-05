@@ -109,6 +109,7 @@ enum VideoEditDescription {
         case .blur: return "Add Blur"
         case .spotlight: return "Add Spotlight"
         case .image: return "Add Image"
+        case .video: return "Add Video"
         }
     }
 
@@ -120,6 +121,7 @@ enum VideoEditDescription {
         case .blur: return "Delete Blur"
         case .spotlight: return "Delete Spotlight"
         case .image: return "Delete Image"
+        case .video: return "Delete Video"
         }
     }
 
@@ -131,6 +133,7 @@ enum VideoEditDescription {
         case .blur: return "Move Blur"
         case .spotlight: return "Move Spotlight"
         case .image: return "Move Image"
+        case .video: return "Move Video"
         }
     }
 
@@ -142,6 +145,7 @@ enum VideoEditDescription {
         case .blur: return "Blur Style"
         case .spotlight: return "Spotlight Style"
         case .image: return "Image Style"
+        case .video: return "Video Style"
         }
     }
 }
@@ -243,24 +247,28 @@ extension VideoEditDescription {
         case "Add Blur": return (L("Undo Add Blur"), L("Redo Add Blur"))
         case "Add Spotlight": return (L("Undo Add Spotlight"), L("Redo Add Spotlight"))
         case "Add Image": return (L("Undo Add Image"), L("Redo Add Image"))
+        case "Add Video": return (L("Undo Add Video"), L("Redo Add Video"))
         case "Delete Text": return (L("Undo Delete Text"), L("Redo Delete Text"))
         case "Delete Arrow": return (L("Undo Delete Arrow"), L("Redo Delete Arrow"))
         case "Delete Highlight": return (L("Undo Delete Highlight"), L("Redo Delete Highlight"))
         case "Delete Blur": return (L("Undo Delete Blur"), L("Redo Delete Blur"))
         case "Delete Spotlight": return (L("Undo Delete Spotlight"), L("Redo Delete Spotlight"))
         case "Delete Image": return (L("Undo Delete Image"), L("Redo Delete Image"))
+        case "Delete Video": return (L("Undo Delete Video"), L("Redo Delete Video"))
         case "Move Text": return (L("Undo Move Text"), L("Redo Move Text"))
         case "Move Arrow": return (L("Undo Move Arrow"), L("Redo Move Arrow"))
         case "Move Highlight": return (L("Undo Move Highlight"), L("Redo Move Highlight"))
         case "Move Blur": return (L("Undo Move Blur"), L("Redo Move Blur"))
         case "Move Spotlight": return (L("Undo Move Spotlight"), L("Redo Move Spotlight"))
         case "Move Image": return (L("Undo Move Image"), L("Redo Move Image"))
+        case "Move Video": return (L("Undo Move Video"), L("Redo Move Video"))
         case "Text Style": return (L("Undo Text Style"), L("Redo Text Style"))
         case "Arrow Style": return (L("Undo Arrow Style"), L("Redo Arrow Style"))
         case "Highlight Style": return (L("Undo Highlight Style"), L("Redo Highlight Style"))
         case "Blur Style": return (L("Undo Blur Style"), L("Redo Blur Style"))
         case "Spotlight Style": return (L("Undo Spotlight Style"), L("Redo Spotlight Style"))
         case "Image Style": return (L("Undo Image Style"), L("Redo Image Style"))
+        case "Video Style": return (L("Undo Video Style"), L("Redo Video Style"))
         case "Edit Text": return (L("Undo Edit Text"), L("Redo Edit Text"))
         case "Delete Annotations": return (L("Undo Delete Annotations"), L("Redo Delete Annotations"))
         case "Annotations": return (L("Undo Annotations"), L("Redo Annotations"))

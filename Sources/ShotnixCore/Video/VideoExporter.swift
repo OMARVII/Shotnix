@@ -52,10 +52,15 @@ enum VideoDemoExporter {
         // Just a part of the timeline: its own project, the song picking up
         // where that part heard it.
         var musicOffset = 0.0
+        // Video annotations' stretches on the whole timeline: a part picks
+        // a clip up mid-play, as the whole video would show it there.
+        var clipRanges: [UUID: [ClosedRange<Double>]]?
         if case .timeline(let span) = range {
             guard !project.isOnlyCard(span, totalDuration: total) else {
                 throw VideoDemoExportError.exportFailed(L("That part of the timeline is only a title card. Include a moment of the video in the range, then export again."))
             }
+            let wholeSegments = project.timelineSegments(totalDuration: total)
+            clipRanges = Dictionary(project.overlayEffects.filter { $0.kind == .video }.map { ($0.id, $0.timelineRanges(segments: wholeSegments)) }, uniquingKeysWith: { first, _ in first })
             let trimmed = project.trimmed(toTimeline: span, totalDuration: total)
             project = trimmed.project
             musicOffset = trimmed.musicOffset
@@ -121,6 +126,28 @@ enum VideoDemoExporter {
             if !times.isEmpty, let url = try? VideoClickSound.fileURL(), let file = await VideoAudioFile.load(url) {
                 extras.clicks = VideoClickSoundInput(file: file, times: times, volume: project.clickSounds.volume)
             }
+        }
+        // Video annotations' clips; one that can't be found is left out
+        // (the rest of the video still exports) and named in a warning.
+        var clipWarnings: [String] = []
+        let clipEffects = project.overlayEffects.filter { $0.kind == .video && $0.image != nil }
+        if !clipEffects.isEmpty {
+            var files: [String: VideoOverlayClipFile] = [:]
+            for effect in clipEffects {
+                guard let image = effect.image, files[image.path] == nil else { continue }
+                if let file = await VideoOverlayClipFile.load(URL(fileURLWithPath: image.path)) {
+                    files[image.path] = file
+                } else if !clipWarnings.contains(where: { $0.contains(image.name) }) {
+                    clipWarnings.append(L("“\(image.name)” can't be found, so it's not in this video."))
+                }
+            }
+            extras.overlayClips = VideoOverlayClipsInput.make(
+                effects: clipEffects,
+                segments: segments,
+                files: files,
+                ranges: clipRanges.map { ranges in { ranges[$0.id] ?? [] } },
+                origin: musicOffset
+            )
         }
 
         let edit = try VideoCompositionBuilder.build(
@@ -196,6 +223,7 @@ enum VideoDemoExporter {
             )
         }
 
+        warnings = clipWarnings + warnings
         // Swapped in whole: an existing file stays until the new one is ready.
         try VideoExportFiles.replace(destinationURL, with: temporaryURL)
         if settings.format == .mp4, settings.separateSound {
@@ -220,7 +248,8 @@ enum VideoDemoExporter {
     /// level where it dipped under the voice (that was for the mix), both get
     /// the video's loudness gain so they add up as they sounded there, and
     /// neither has the music or clicks. Returns a warning for a file that
-    /// couldn't be written (the video itself is saved).
+    /// couldn't be written (the video itself is saved). Video annotations'
+    /// sound stays out of both (it's in the video's mix).
     private static func writeSeparateSound(edit: VideoEditComposition, segments: [VideoDemoTimelineSegment], audio: VideoAudioSettings, extras: VideoEditExtras, gain: Double, beside destination: URL, cancel: CancellationFlag, progress: @escaping @Sendable (Double) -> Void) async throws -> [String] {
         var undipped = extras
         undipped.computerSoundDips = []
@@ -370,18 +399,24 @@ enum VideoDemoExporter {
         )
     }
 
-    /// Reader output for the edit: the screen alone, or screen + camera
-    /// through the pass-through compositor (camera frames land in `store`).
-    fileprivate static func videoOutput(for edit: VideoEditComposition, frameRate: Double, store: VideoCameraFrameStore, settings: [String: Any]) -> AVAssetReaderVideoCompositionOutput {
-        if let cameraTrack = edit.cameraTrack,
-           let composition = VideoCameraComposition.videoComposition(for: edit, frameRate: frameRate, store: store) {
-            let output = AVAssetReaderVideoCompositionOutput(videoTracks: [edit.videoTrack, cameraTrack], videoSettings: settings)
+    /// Reader output for the edit: the screen alone, or screen + camera +
+    /// video annotations' clips through the pass-through compositor (camera
+    /// frames land in `store`, clip frames in `clips`).
+    fileprivate static func videoOutput(for edit: VideoEditComposition, frameRate: Double, store: VideoCameraFrameStore, clips: VideoOverlayClipFrames?, settings: [String: Any]) -> AVAssetReaderVideoCompositionOutput {
+        if let composition = VideoCameraComposition.videoComposition(for: edit, frameRate: frameRate, store: store, clips: clips) {
+            let output = AVAssetReaderVideoCompositionOutput(videoTracks: VideoCameraComposition.sourceTracks(for: edit, clips: clips != nil), videoSettings: settings)
             output.videoComposition = composition
             return output
         }
         let output = AVAssetReaderVideoCompositionOutput(videoTracks: [edit.videoTrack], videoSettings: settings)
         output.videoComposition = VideoCompositionBuilder.readerVideoComposition(for: edit, frameRate: frameRate)
         return output
+    }
+
+    /// The export's store for clip frames (nil: no clips): kept no bigger
+    /// than the video, and only until they're drawn.
+    fileprivate static func clipFrames(for edit: VideoEditComposition, outputSize: CGSize) -> VideoOverlayClipFrames? {
+        edit.overlayClips.map { VideoOverlayClipFrames(tracks: $0, maxSide: min(1920, max(outputSize.width, outputSize.height, 2)), capacity: 48) }
     }
 
     // MARK: MP4
@@ -403,7 +438,8 @@ enum VideoDemoExporter {
         let reader = try AVAssetReader(asset: edit.composition)
         let cameraStore = VideoCameraFrameStore(capacity: 48)
         cameraStore.setFindsPerson(plan.webcam?.needsPersonMask ?? false)
-        let videoOutput = videoOutput(for: edit, frameRate: fps, store: cameraStore, settings: [
+        let clipFrames = clipFrames(for: edit, outputSize: outputSize)
+        let videoOutput = videoOutput(for: edit, frameRate: fps, store: cameraStore, clips: clipFrames, settings: [
             kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
             kCVPixelBufferIOSurfacePropertiesKey as String: [:] as [String: Any],
             kCVPixelBufferMetalCompatibilityKey as String: true,
@@ -513,6 +549,7 @@ enum VideoDemoExporter {
             plan: plan,
             frames: frames,
             cameraStore: edit.cameraTrack == nil ? nil : cameraStore,
+            clipFrames: clipFrames,
             outputSize: outputSize,
             fps: fps,
             duration: duration,
@@ -594,6 +631,8 @@ enum VideoDemoExporter {
         /// Held frames for dissolves (nil: none in this video).
         let frames: VideoSourceFrames?
         let cameraStore: VideoCameraFrameStore?
+        /// Video annotations' clip frames (nil: none in this video).
+        let clipFrames: VideoOverlayClipFrames?
         let outputSize: CGSize
         let fps: Double
         let duration: Double
@@ -630,6 +669,7 @@ enum VideoDemoExporter {
             plan: VideoRenderPlan,
             frames: VideoSourceFrames?,
             cameraStore: VideoCameraFrameStore?,
+            clipFrames: VideoOverlayClipFrames?,
             outputSize: CGSize,
             fps: Double,
             duration: Double,
@@ -648,6 +688,7 @@ enum VideoDemoExporter {
             self.plan = plan
             self.frames = frames
             self.cameraStore = cameraStore
+            self.clipFrames = clipFrames
             self.outputSize = outputSize
             self.fps = fps
             self.duration = duration
@@ -747,6 +788,7 @@ enum VideoDemoExporter {
         private var currentSample: CMSampleBuffer?
         private var pendingSample: CMSampleBuffer?
         private var lastCameraFrame: VideoCameraFrame?
+        private var lastClipFrames: [UUID: CIImage] = [:]
         private var sourceFinished = false
 
         /// Returns false when the timeline is exhausted.
@@ -779,6 +821,12 @@ enum VideoDemoExporter {
                 }
                 options.webcamFrame = lastCameraFrame?.image
                 options.webcamMask = lastCameraFrame?.mask
+            }
+            if let clipFrames, let sample = currentSample {
+                let time = CMSampleBufferGetPresentationTimeStamp(sample).seconds
+                lastClipFrames = clipFrames.pictures(at: time, tolerance: 0.02, keeping: lastClipFrames)
+                options.clipFrames = lastClipFrames
+                clipFrames.discard(before: time - 0.1)
             }
             if let frames, let request = plan.heldFrameRequest(at: seconds) {
                 options.transitionFrame = frames.image(at: request.sourceTime)
@@ -867,12 +915,14 @@ enum VideoDemoExporter {
         let reader = try AVAssetReader(asset: edit.composition)
         let cameraStore = VideoCameraFrameStore(capacity: 48)
         cameraStore.setFindsPerson(plan.webcam?.needsPersonMask ?? false)
-        let output = videoOutput(for: edit, frameRate: fps, store: cameraStore, settings: [
+        let clipFrames = clipFrames(for: edit, outputSize: outputSize)
+        let output = videoOutput(for: edit, frameRate: fps, store: cameraStore, clips: clipFrames, settings: [
             kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
             kCVPixelBufferIOSurfacePropertiesKey as String: [:] as [String: Any],
         ])
         output.alwaysCopiesSampleData = false
         var lastCameraFrame: VideoCameraFrame?
+        var lastClipFrames: [UUID: CIImage] = [:]
         guard reader.canAdd(output) else { throw VideoDemoExportError.exportFailed(L("Couldn't read the recording for the GIF. Try exporting a shorter part, or choose MP4.")) }
         reader.add(output)
         guard reader.startReading() else {
@@ -917,6 +967,11 @@ enum VideoDemoExporter {
                     if let frame = cameraStore.camera(at: time, tolerance: 0.02) { lastCameraFrame = frame }
                     options.webcamFrame = lastCameraFrame?.image
                     options.webcamMask = lastCameraFrame?.mask
+                }
+                if let clipFrames {
+                    lastClipFrames = clipFrames.pictures(at: time, tolerance: 0.02, keeping: lastClipFrames)
+                    options.clipFrames = lastClipFrames
+                    clipFrames.discard(before: time - 0.1)
                 }
                 if let frames, let request = plan.heldFrameRequest(at: time) {
                     options.transitionFrame = frames.image(at: request.sourceTime)

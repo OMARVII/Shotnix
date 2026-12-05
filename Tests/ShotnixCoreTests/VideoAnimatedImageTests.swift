@@ -210,7 +210,9 @@ final class VideoAnimatedImageTests: XCTestCase {
         XCTAssertTrue(VideoStageView.isImage(still))
         let video = directory.appendingPathComponent("clip.mp4")
         try await VideoInspection.writeColorVideo(to: video, size: CGSize(width: 64, height: 36), colors: [(.white, 0.5)])
-        XCTAssertFalse(VideoStageView.isImage(video), "videos aren't overlays (yet)")
+        XCTAssertFalse(VideoStageView.isImage(video), "a video isn't a picture: it comes in as a clip")
+        XCTAssertTrue(VideoStageView.isMovie(video))
+        XCTAssertFalse(VideoStageView.isMovie(still))
         model.stop()
     }
 

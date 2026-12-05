@@ -1825,6 +1825,11 @@
     "fr": "Rétablir l’ajout du texte",
     "zh-Hans": "重做添加文字"
   },
+  "Redo Add Video": {
+    "de": "Hinzufügen des Videos wiederholen",
+    "fr": "Rétablir l’ajout de la vidéo",
+    "zh-Hans": "重做添加视频"
+  },
   "Redo Add Zoom": {
     "de": "Hinzufügen des Zooms wiederholen",
     "fr": "Rétablir l’ajout du zoom",
@@ -2026,6 +2031,11 @@
     "fr": "Rétablir la suppression du texte",
     "zh-Hans": "重做删除文字"
   },
+  "Redo Delete Video": {
+    "de": "Löschen des Videos wiederholen",
+    "fr": "Rétablir la suppression de la vidéo",
+    "zh-Hans": "重做删除视频"
+  },
   "Redo Delete Zoom": {
     "de": "Löschen des Zooms wiederholen",
     "fr": "Rétablir la suppression du zoom",
@@ -2136,6 +2146,11 @@
     "de": "Verschieben des Texts wiederholen",
     "fr": "Rétablir le déplacement du texte",
     "zh-Hans": "重做移动文字"
+  },
+  "Redo Move Video": {
+    "de": "Verschieben des Videos wiederholen",
+    "fr": "Rétablir le déplacement de la vidéo",
+    "zh-Hans": "重做移动视频"
   },
   "Redo Music Change": {
     "de": "Musikänderung wiederholen",
@@ -2326,6 +2341,11 @@
     "de": "Aufheben der Video-Stummschaltung wiederholen",
     "fr": "Rétablir le rétablissement du son de la vidéo",
     "zh-Hans": "重做取消视频静音"
+  },
+  "Redo Video Style": {
+    "de": "Stiländerung des Videos wiederholen",
+    "fr": "Rétablir la modification du style de la vidéo",
+    "zh-Hans": "重做视频样式更改"
   },
   "Redo Zoom Change": {
     "de": "Zoomänderung wiederholen",
@@ -3208,6 +3228,11 @@
     "fr": "Annuler l’ajout du texte",
     "zh-Hans": "撤销添加文字"
   },
+  "Undo Add Video": {
+    "de": "Hinzufügen des Videos widerrufen",
+    "fr": "Annuler l’ajout de la vidéo",
+    "zh-Hans": "撤销添加视频"
+  },
   "Undo Add Zoom": {
     "de": "Hinzufügen des Zooms widerrufen",
     "fr": "Annuler l’ajout du zoom",
@@ -3409,6 +3434,11 @@
     "fr": "Annuler la suppression du texte",
     "zh-Hans": "撤销删除文字"
   },
+  "Undo Delete Video": {
+    "de": "Löschen des Videos widerrufen",
+    "fr": "Annuler la suppression de la vidéo",
+    "zh-Hans": "撤销删除视频"
+  },
   "Undo Delete Zoom": {
     "de": "Löschen des Zooms widerrufen",
     "fr": "Annuler la suppression du zoom",
@@ -3519,6 +3549,11 @@
     "de": "Verschieben des Texts widerrufen",
     "fr": "Annuler le déplacement du texte",
     "zh-Hans": "撤销移动文字"
+  },
+  "Undo Move Video": {
+    "de": "Verschieben des Videos widerrufen",
+    "fr": "Annuler le déplacement de la vidéo",
+    "zh-Hans": "撤销移动视频"
   },
   "Undo Music Change": {
     "de": "Musikänderung widerrufen",
@@ -3709,6 +3744,11 @@
     "de": "Aufheben der Video-Stummschaltung widerrufen",
     "fr": "Annuler le rétablissement du son de la vidéo",
     "zh-Hans": "撤销取消视频静音"
+  },
+  "Undo Video Style": {
+    "de": "Stiländerung des Videos widerrufen",
+    "fr": "Annuler la modification du style de la vidéo",
+    "zh-Hans": "撤销视频样式更改"
   },
   "Undo Zoom Change": {
     "de": "Zoomänderung widerrufen",

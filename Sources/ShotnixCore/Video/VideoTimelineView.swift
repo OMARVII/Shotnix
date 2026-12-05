@@ -817,6 +817,11 @@ struct VideoTimelineSurface: View {
                         .font(.system(size: 10.5, weight: .semibold))
                         .lineLimit(1)
                 }
+                // A video with sound says whether it's heard.
+                if width > 44, effect.kind == .video, let video = effect.image?.video, video.hasSound {
+                    Image(systemName: video.level > 0.001 ? "speaker.wave.2.fill" : "speaker.slash.fill")
+                        .font(.system(size: 8.5, weight: .bold))
+                }
             }
             .foregroundStyle(ink)
             .padding(.horizontal, 8)

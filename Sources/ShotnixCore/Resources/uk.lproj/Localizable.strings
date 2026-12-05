@@ -148,8 +148,8 @@
 	<string>Додати рядок субтитрів на покажчику відтворення</string>
 	<key>Add Highlight</key>
 	<string>Додати виділення</string>
-	<key>Add Image, Logo or GIF…</key>
-	<string>Додати зображення, логотип чи GIF…</string>
+	<key>Add Image, Logo, GIF or Video…</key>
+	<string>Додати зображення, логотип, GIF чи відео…</string>
 	<key>Add Intro Card</key>
 	<string>Додати вступну заставку</string>
 	<key>Add Music…</key>
@@ -168,8 +168,8 @@
 	<string>Додати субтитр на покажчику відтворення</string>
 	<key>Add a zoom at the playhead (Z)</key>
 	<string>Додати наближення на покажчику відтворення (Z)</string>
-	<key>Add an image or GIF at the playhead (or drop one on the picture)</key>
-	<string>Додати зображення чи GIF на покажчику відтворення (або перетягнути на кадр)</string>
+	<key>Add an image, GIF or video at the playhead (or drop one on the picture)</key>
+	<string>Додати зображення, GIF чи відео на покажчику відтворення (або перетягнути на кадр)</string>
 	<key>Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts.</key>
 	<string>Додайте після цього ще один запис чи відео — записи Shotnix зберігають свій курсор, клацання й скорочення.</string>
 	<key>Add arrow at the playhead (A)</key>
@@ -510,8 +510,8 @@
 	<string>Вибрати зображення…</string>
 	<key>Choose a language</key>
 	<string>Виберіть мову</string>
-	<key>Choose a logo, watermark, screenshot, or GIF to place on the video</key>
-	<string>Виберіть логотип, водяний знак, знімок екрана чи GIF, щоб розмістити на відео</string>
+	<key>Choose a picture, GIF, or video to place on the video</key>
+	<string>Виберіть зображення, GIF чи відео, щоб розмістити на відео</string>
 	<key>Choose a recording or video to add after this one</key>
 	<string>Виберіть запис чи відео, щоб додати після цього</string>
 	<key>Choose a song to play under the video</key>
@@ -724,6 +724,8 @@
 	<string>Не вдалося створити звук клацання. Вимкніть «Звуки клацання» (вкладка «Аудіо»), а потім експортуйте ще раз.</string>
 	<key>Couldn't open that image</key>
 	<string>Не вдалося відкрити зображення</string>
+	<key>Couldn't open that video</key>
+	<string>Не вдалося відкрити відео</string>
 	<key>Couldn't open that video — %@</key>
 	<string>Не вдалося відкрити відео — %@</string>
 	<key>Couldn't open this video</key>
@@ -1518,6 +1520,8 @@
 	<string>Моноширинний шрифт</string>
 	<key>More recording options</key>
 	<string>Інші параметри запису</string>
+	<key>More than 4 videos play at this moment, so this one is hidden.</key>
+	<string>У цей момент відтворюється понад 4 відео, тому це відео приховано.</string>
 	<key>More tips</key>
 	<string>Інші поради</string>
 	<key>Moss</key>
@@ -1710,6 +1714,8 @@
 	<string>Раніше</string>
 	<key>On your clipboard · %@</key>
 	<string>У буфері обміну · %@</string>
+	<key>One play takes %@</key>
+	<string>Одне відтворення триває %@</string>
 	<key>Only %@ free on your disk — this may not fit. Free up space or save to another drive.</key>
 	<string>На диску вільно лише %@ — цього може не вистачити. Звільніть місце або збережіть на інший диск.</string>
 	<key>Opacity</key>
@@ -1758,6 +1764,8 @@
 	<string>Відкриває гучність, появу/згасання та приглушення у вкладці «Аудіо»</string>
 	<key>Or drag it on the preview. Images stay put while the camera zooms.</key>
 	<string>Або перетягніть його в перегляді. Зображення лишаються на місці, поки камера наближається.</string>
+	<key>Or drag it on the preview. It stays put while the camera zooms.</key>
+	<string>Або перетягніть його в перегляді. Відео лишається на місці, поки камера наближається.</string>
 	<key>Or drag its bar on the timeline.</key>
 	<string>Або перетягніть його смугу на шкалі часу.</string>
 	<key>Or drag the bubble on the video — it snaps to the nearest spot.</key>
@@ -1864,6 +1872,8 @@
 	<string>Відтворювати звук знімання</string>
 	<key>Play from Here</key>
 	<string>Відтворити звідси</string>
+	<key>Play its sound</key>
+	<string>Відтворювати звук</string>
 	<key>Playback</key>
 	<string>Відтворення</string>
 	<key>Playing %lld×</key>
@@ -1878,6 +1888,8 @@
 	<string>Поки зображення на екрані, воно відтворюється знову з початку.</string>
 	<key>Plays louder than recorded, without crackling</key>
 	<string>Гучніше, ніж було записано, без спотворень</string>
+	<key>Plays once, then holds its last frame.</key>
+	<string>Відтворюється один раз і зупиняється на останньому кадрі.</string>
 	<key>Plays once, then stays on its last frame.</key>
 	<string>Відтворюється один раз і зупиняється на останньому кадрі.</string>
 	<key>Plays or pauses. Use Option-arrow keys to select what's on the timeline.</key>
@@ -2064,6 +2076,8 @@
 	<string>Повторити додавання прожектора</string>
 	<key>Redo Add Text</key>
 	<string>Повторити додавання тексту</string>
+	<key>Redo Add Video</key>
+	<string>Повторити додавання відео</string>
 	<key>Redo Add Zoom</key>
 	<string>Повторити додавання наближення</string>
 	<key>Redo Add Zooms</key>
@@ -2138,6 +2152,8 @@
 	<string>Повторити видалення прожектора</string>
 	<key>Redo Delete Text</key>
 	<string>Повторити видалення тексту</string>
+	<key>Redo Delete Video</key>
+	<string>Повторити видалення відео</string>
 	<key>Redo Delete Zoom</key>
 	<string>Повторити видалення наближення</string>
 	<key>Redo Delete Zooms</key>
@@ -2176,6 +2192,8 @@
 	<string>Повторити переміщення прожектора</string>
 	<key>Redo Move Text</key>
 	<string>Повторити переміщення тексту</string>
+	<key>Redo Move Video</key>
+	<string>Повторити переміщення відео</string>
 	<key>Redo Music Change</key>
 	<string>Повторити зміну музики</string>
 	<key>Redo Mute Clip</key>
@@ -2254,6 +2272,8 @@
 	<string>Повторити увімкнення звуку частини</string>
 	<key>Redo Unmute Video</key>
 	<string>Повторити увімкнення звуку відео</string>
+	<key>Redo Video Style</key>
+	<string>Повторити зміну стилю відео</string>
 	<key>Redo Zoom Change</key>
 	<string>Повторити зміну наближення</string>
 	<key>Redo Zoom Level for All</key>
@@ -2814,6 +2834,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Почати трек з</string>
 	<key>Starts</key>
 	<string>Початок</string>
+	<key>Starts over while it's on screen, sound included.</key>
+	<string>Поки відео на екрані, воно відтворюється знову з початку — разом зі звуком.</string>
 	<key>Startup</key>
 	<string>Запуск</string>
 	<key>Step %lld</key>
@@ -2970,6 +2992,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Відеокодер зайнятий — можливо, інша програма записує чи експортує. Зачекайте трохи й спробуйте ще раз або виберіть H.264.</string>
 	<key>The video is saved, but the voice and computer sound couldn't all be saved as their own files.</key>
 	<string>Відео збережено, але не вдалося зберегти голос і звук комп’ютера в окремі файли.</string>
+	<key>The video's file is gone — choose it again with Replace.</key>
+	<string>Файл відео зник — виберіть його знову за допомогою «Замінити».</string>
 	<key>The video's own recording can't be removed</key>
 	<string>Основний запис відео не можна вилучити</string>
 	<key>The voice track is empty, so there's nothing to clean up. Turn off Enhance voice to keep the original sound.</key>
@@ -3010,6 +3034,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>У цьому записі немає голосу, під який можна стишувати музику</string>
 	<key>This recording only has the arrow</key>
 	<string>У цьому записі є лише стрілка</string>
+	<key>This video has no sound.</key>
+	<string>У цього відео немає звуку.</string>
 	<key>This video is copy-protected and can't be exported.</key>
 	<string>Це відео захищене від копіювання, його не можна експортувати.</string>
 	<key>This video isn't there anymore</key>
@@ -3152,6 +3178,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Відмінити додавання прожектора</string>
 	<key>Undo Add Text</key>
 	<string>Відмінити додавання тексту</string>
+	<key>Undo Add Video</key>
+	<string>Відмінити додавання відео</string>
 	<key>Undo Add Zoom</key>
 	<string>Відмінити додавання наближення</string>
 	<key>Undo Add Zooms</key>
@@ -3226,6 +3254,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Відмінити видалення прожектора</string>
 	<key>Undo Delete Text</key>
 	<string>Відмінити видалення тексту</string>
+	<key>Undo Delete Video</key>
+	<string>Відмінити видалення відео</string>
 	<key>Undo Delete Zoom</key>
 	<string>Відмінити видалення наближення</string>
 	<key>Undo Delete Zooms</key>
@@ -3264,6 +3294,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Відмінити переміщення прожектора</string>
 	<key>Undo Move Text</key>
 	<string>Відмінити переміщення тексту</string>
+	<key>Undo Move Video</key>
+	<string>Відмінити переміщення відео</string>
 	<key>Undo Music Change</key>
 	<string>Відмінити зміну музики</string>
 	<key>Undo Mute Clip</key>
@@ -3342,6 +3374,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Відмінити увімкнення звуку частини</string>
 	<key>Undo Unmute Video</key>
 	<string>Відмінити увімкнення звуку відео</string>
+	<key>Undo Video Style</key>
+	<string>Відмінити зміну стилю відео</string>
 	<key>Undo Zoom Change</key>
 	<string>Відмінити зміну наближення</string>
 	<key>Undo Zoom Level for All</key>
@@ -3380,6 +3414,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Версія %@</string>
 	<key>Video</key>
 	<string>Відео</string>
+	<key>Video added — its sound plays too</key>
+	<string>Відео додано — його звук теж відтворюється</string>
 	<key>Video copied</key>
 	<string>Відео скопійовано</string>
 	<key>Video data</key>
@@ -3634,6 +3670,8 @@ Change Shotnix Shortcuts: the keys stay with macOS, and you choose others for Sh
 	<string>· за курсором</string>
 	<key>“%@” (was in %@)</key>
 	<string>«%@» (раніше в %@)</string>
+	<key>“%@” can't be found, so it's not in this video.</key>
+	<string>Не вдається знайти «%@», тому цього файлу немає у відео.</string>
 	<key>“%@” can't be found. Put it back where it was, or remove it from this video (Style → Recordings), then export again.</key>
 	<string>Не вдається знайти «%@». Поверніть файл на місце або вилучіть його з цього відео (Стиль → Записи), а потім експортуйте ще раз.</string>
 	<key>“%@” can't be read — it may be damaged, still being saved, or in a format this Mac can't play. Remove it from this video (Style → Recordings), or put a working copy in its place, then export again.</key>

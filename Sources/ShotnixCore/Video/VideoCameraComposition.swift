@@ -170,7 +170,8 @@ final class VideoCameraFrameStore: @unchecked Sendable {
 }
 
 /// One instruction covering the whole edit: which track is the screen,
-/// which is the camera, and where camera frames go.
+/// which is the camera, where camera frames go — and which tracks carry
+/// video annotations' clips, and where their frames go.
 final class VideoCameraInstruction: NSObject, AVVideoCompositionInstructionProtocol {
     let timeRange: CMTimeRange
     let enablePostProcessing = false
@@ -183,14 +184,23 @@ final class VideoCameraInstruction: NSObject, AVVideoCompositionInstructionProto
     /// With several recordings: how each stretch of the screen track is
     /// turned upright and fitted into the edit's frame (starts in seconds).
     let pieceTransforms: [(start: Double, transform: CGAffineTransform)]
+    /// Clip lanes (their tracks and what plays when) and their frames.
+    let clipLanes: [(trackID: CMPersistentTrackID, lane: VideoOverlayClipTracks.Lane)]
+    let clips: VideoOverlayClipFrames?
 
-    init(timeRange: CMTimeRange, screenTrackID: CMPersistentTrackID, cameraTrackID: CMPersistentTrackID, store: VideoCameraFrameStore, pieceTransforms: [(start: Double, transform: CGAffineTransform)] = []) {
+    /// `cameraTrackID` may be `kCMPersistentTrackID_Invalid` (clips only).
+    init(timeRange: CMTimeRange, screenTrackID: CMPersistentTrackID, cameraTrackID: CMPersistentTrackID, store: VideoCameraFrameStore, pieceTransforms: [(start: Double, transform: CGAffineTransform)] = [], clipLanes: [VideoOverlayClipTracks.Lane] = [], clips: VideoOverlayClipFrames? = nil) {
         self.timeRange = timeRange
         self.screenTrackID = screenTrackID
         self.cameraTrackID = cameraTrackID
         self.store = store
         self.pieceTransforms = pieceTransforms
-        requiredSourceTrackIDs = [NSNumber(value: screenTrackID), NSNumber(value: cameraTrackID)]
+        self.clipLanes = clips == nil ? [] : clipLanes.map { ($0.video.trackID, $0) }
+        self.clips = clips
+        var required = [NSNumber(value: screenTrackID)]
+        if cameraTrackID != kCMPersistentTrackID_Invalid { required.append(NSNumber(value: cameraTrackID)) }
+        required += self.clipLanes.map { NSNumber(value: $0.trackID) }
+        requiredSourceTrackIDs = required
     }
 
     /// The transform for the stretch playing at `time` (nil: one recording).
@@ -258,7 +268,15 @@ final class VideoCameraCompositor: NSObject, AVVideoCompositing {
             return
         }
         let time = request.compositionTime.seconds
-        instruction.store.put(request.sourceFrame(byTrackID: instruction.cameraTrackID), at: time)
+        if instruction.cameraTrackID != kCMPersistentTrackID_Invalid {
+            instruction.store.put(request.sourceFrame(byTrackID: instruction.cameraTrackID), at: time)
+        }
+        if let clips = instruction.clips {
+            for (trackID, lane) in instruction.clipLanes {
+                guard let shown = lane.shown(at: time), let frame = request.sourceFrame(byTrackID: trackID) else { continue }
+                clips.put(frame, effect: shown.effectID, orientation: shown.orientation, at: time)
+            }
+        }
         if let screen = request.sourceFrame(byTrackID: instruction.screenTrackID) {
             let composed = instruction.transform(at: time).map { placed(screen, transform: $0, into: request.renderContext) } ?? fitted(screen, into: request.renderContext)
             request.finish(withComposedVideoFrame: composed ?? screen)
@@ -308,20 +326,34 @@ enum VideoCameraComposition {
         return track
     }
 
-    /// Video composition that runs the pass-through compositor.
-    static func videoComposition(for edit: VideoEditComposition, frameRate: Double, store: VideoCameraFrameStore) -> AVMutableVideoComposition? {
-        guard let cameraTrack = edit.cameraTrack else { return nil }
+    /// Video composition that runs the pass-through compositor: when the
+    /// edit has a camera, or video annotations' clips (frames go to `clips`).
+    static func videoComposition(for edit: VideoEditComposition, frameRate: Double, store: VideoCameraFrameStore, clips: VideoOverlayClipFrames? = nil) -> AVMutableVideoComposition? {
+        let lanes = clips == nil ? [] : (edit.overlayClips?.lanes ?? [])
+        guard edit.cameraTrack != nil || !lanes.isEmpty else { return nil }
         let videoComposition = AVMutableVideoComposition()
         videoComposition.customVideoCompositorClass = VideoCameraCompositor.self
         videoComposition.renderSize = CGSize(width: max(edit.sourceSize.width, 2), height: max(edit.sourceSize.height, 2))
         videoComposition.frameDuration = CMTime(value: 1, timescale: CMTimeScale(max(Int(frameRate.rounded()), 1)))
+        var transforms = edit.pieceTransforms.map { ($0.start.seconds, $0.transform) }
+        // The compositor ignores track transforms: a rotated recording (a
+        // portrait phone clip) is turned upright by it, as the reader's own
+        // composition does without one.
+        if transforms.isEmpty, !edit.orientation.isIdentity { transforms = [(0, edit.orientation)] }
         videoComposition.instructions = [VideoCameraInstruction(
             timeRange: CMTimeRange(start: .zero, duration: edit.coveredDuration),
             screenTrackID: edit.videoTrack.trackID,
-            cameraTrackID: cameraTrack.trackID,
+            cameraTrackID: edit.cameraTrack?.trackID ?? kCMPersistentTrackID_Invalid,
             store: store,
-            pieceTransforms: edit.pieceTransforms.map { ($0.start.seconds, $0.transform) }
+            pieceTransforms: transforms,
+            clipLanes: lanes,
+            clips: clips
         )]
         return videoComposition
+    }
+
+    /// Every video track the pass-through compositor reads.
+    static func sourceTracks(for edit: VideoEditComposition, clips: Bool) -> [AVAssetTrack] {
+        [edit.videoTrack] + [edit.cameraTrack].compactMap { $0 } + (clips ? edit.overlayClips?.videoTracks ?? [] : [])
     }
 }

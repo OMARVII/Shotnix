@@ -37,6 +37,9 @@ final class VideoPlaybackController: NSObject {
     /// The camera recorded with the screen, if any.
     private(set) var camera: VideoCameraSource?
     let cameraStore = VideoCameraFrameStore()
+    /// Video annotations' clip frames for the current player item (a new
+    /// store each rebuild, so the old item's frames never mix in).
+    private(set) var clipFrames: VideoOverlayClipFrames?
     private(set) var edit: VideoEditComposition?
     private var structure: EditStructure?
     /// The sound sources (kinds, enhanced voice) the edit is built from.
@@ -136,6 +139,12 @@ final class VideoPlaybackController: NSObject {
     /// This recording's camera, or an added recording's.
     private var hasCameraTrack: Bool { camera != nil || edit?.cameraTrack != nil }
 
+    /// Each video annotation's clip frame composed for timeline `time`
+    /// (one missing there keeps its frame from `previous`).
+    func overlayClipPictures(at time: Double, keeping previous: [UUID: CIImage] = [:]) -> [UUID: CIImage] {
+        clipFrames?.pictures(at: time, keeping: previous) ?? [:]
+    }
+
     /// Re-composes the frame under the playhead (e.g. once person masks
     /// are wanted, so the paused preview updates).
     func refreshCurrentFrame() {
@@ -147,9 +156,7 @@ final class VideoPlaybackController: NSObject {
     /// mute, and fade changes just swap the mix on the playing item.
     /// Returns the timeline time it moved the player to (nil: the edit
     /// didn't need a new player item, so nothing moved).
-    @discardableResult
-    func apply(segments: [VideoDemoTimelineSegment], audio: VideoAudioSettings, keepSourceTime: Double?, extras: VideoEditExtras = .none) -> Double? {
-        guard let source else { return nil }
+    private func structure(segments: [VideoDemoTimelineSegment], extras: VideoEditExtras) -> EditStructure {
         var next = EditStructure(
             timings: segments.filter { $0.clip.sourceDuration > 0.001 }.map {
                 EditStructure.Timing(start: $0.clip.sourceStart, end: $0.clip.sourceEnd, speed: $0.clip.normalizedSpeed)
@@ -159,6 +166,24 @@ final class VideoPlaybackController: NSObject {
         )
         next.leadIn = segments.first?.timelineStart ?? 0
         next.extras = extras.structureKey
+        return next
+    }
+
+    /// Whether the edit would rebuild the player only because a video
+    /// annotation's clip moved (its bar being dragged: rebuilt once it
+    /// settles, not on every step).
+    func changesOnlyOverlayClips(segments: [VideoDemoTimelineSegment], extras: VideoEditExtras) -> Bool {
+        guard let structure, player.currentItem != nil else { return false }
+        var next = self.structure(segments: segments, extras: extras)
+        guard next != structure else { return false }
+        next.extras?.overlayClips = structure.extras?.overlayClips
+        return next == structure
+    }
+
+    @discardableResult
+    func apply(segments: [VideoDemoTimelineSegment], audio: VideoAudioSettings, keepSourceTime: Double?, extras: VideoEditExtras = .none) -> Double? {
+        guard let source else { return nil }
+        let next = structure(segments: segments, extras: extras)
         var nextMix = MixKey(audio: audio, clips: segments.map { MixKey.ClipSound(muted: $0.clip.muted, fadeIn: $0.clip.fadeIn, fadeOut: $0.clip.fadeOut, volume: $0.clip.volume, voiceVolume: $0.clip.voiceVolume, systemVolume: $0.clip.systemVolume) })
         nextMix.extras = extras.mixKey
         if next == structure, let edit, let item = player.currentItem {
@@ -179,7 +204,9 @@ final class VideoPlaybackController: NSObject {
         let wasPlaying = isPlaying
         let item = AVPlayerItem(asset: built.composition)
         item.audioMix = built.audioMix
-        if let videoComposition = VideoCameraComposition.videoComposition(for: built, frameRate: max(source.frameRate, 30), store: cameraStore) {
+        // Clip frames are kept no bigger than a large preview shows them.
+        clipFrames = built.overlayClips.map { VideoOverlayClipFrames(tracks: $0, maxSide: 1280, capacity: 24) }
+        if let videoComposition = VideoCameraComposition.videoComposition(for: built, frameRate: max(source.frameRate, 30), store: cameraStore, clips: clipFrames) {
             cameraStore.removeAll()
             item.videoComposition = videoComposition
         } else if !source.orientation.isIdentity || !built.pieceTransforms.isEmpty {

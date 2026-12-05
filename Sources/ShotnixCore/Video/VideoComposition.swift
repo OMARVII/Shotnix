@@ -32,10 +32,12 @@ struct VideoEditComposition {
     /// With several recordings: the transform that fits each stretch of
     /// the video track into `sourceSize` (starts, in order).
     var pieceTransforms: [(start: CMTime, transform: CGAffineTransform)] = []
+    /// Video annotations' clips (picture and sound), one track each per lane.
+    var overlayClips: VideoOverlayClipTracks? = nil
 
     /// Every sound track, for reading the final mix.
     var mixedAudioTracks: [AVMutableCompositionTrack] {
-        audioTracks + [musicTrack, clickTrack].compactMap { $0 }
+        audioTracks + [musicTrack, clickTrack].compactMap { $0 } + (overlayClips?.audioTracks ?? [])
     }
 
     /// What a video composition must cover: the whole asset, including
@@ -106,6 +108,8 @@ struct VideoEditExtras {
     var clicks: VideoClickSoundInput?
     /// Where the computer sound dips under the voice.
     var computerSoundDips: [VideoSoundDip] = []
+    /// Video annotations' clips.
+    var overlayClips: VideoOverlayClipsInput?
 
     static let none = VideoEditExtras()
 
@@ -116,6 +120,7 @@ struct VideoEditExtras {
         let layout: [String]
         let music: VideoMusicInput.StructureKey?
         let clicks: VideoClickSoundInput.StructureKey?
+        var overlayClips: VideoOverlayClipsInput.StructureKey?
     }
 
     /// What only the mix depends on.
@@ -123,13 +128,14 @@ struct VideoEditExtras {
         let music: VideoMusicInput.MixKey?
         let clickVolume: Double?
         let computerSoundDips: [VideoSoundDip]
+        var overlayClips: [UUID: Double]?
     }
 
     var structureKey: StructureKey {
-        StructureKey(tail: (tail * 1000).rounded() / 1000, musicTail: musicTail, layout: layout?.identity ?? [], music: music?.structureKey, clicks: clicks?.structureKey)
+        StructureKey(tail: (tail * 1000).rounded() / 1000, musicTail: musicTail, layout: layout?.identity ?? [], music: music?.structureKey, clicks: clicks?.structureKey, overlayClips: overlayClips?.structureKey)
     }
 
-    var mixKey: MixKey { MixKey(music: music?.mixKey, clickVolume: clicks?.volume, computerSoundDips: computerSoundDips) }
+    var mixKey: MixKey { MixKey(music: music?.mixKey, clickVolume: clicks?.volume, computerSoundDips: computerSoundDips, overlayClips: overlayClips?.mixKey) }
 }
 
 enum VideoCompositionBuilder {
@@ -358,6 +364,7 @@ enum VideoCompositionBuilder {
         let musicLength = total + max(extras.musicTail, 0)
         let music = extras.music?.insert(into: composition, duration: musicLength)
         let clicks = extras.clicks?.insert(into: composition, duration: total)
+        let overlayClips = extras.overlayClips?.insert(into: composition)
 
         var edit = VideoEditComposition(
             composition: composition,
@@ -374,7 +381,8 @@ enum VideoCompositionBuilder {
             musicSeams: music?.seams ?? [],
             musicDuration: music == nil ? 0 : musicLength,
             clickTrack: clicks,
-            pieceTransforms: pieceTransforms
+            pieceTransforms: pieceTransforms,
+            overlayClips: overlayClips
         )
         edit.audioMix = audioMix(for: edit, segments: segments, audio: audio, extras: extras, limitsPeaks: limitsPeaks)
         return edit
@@ -433,6 +441,13 @@ enum VideoCompositionBuilder {
         if let track = edit.clickTrack, let clicks = extras.clicks {
             let params = AVMutableAudioMixInputParameters(track: track)
             params.setVolume(Float(min(max(clicks.volume, 0), 1)), at: .zero)
+            parameters.append(params)
+        }
+        // Video annotations' sound: their volume while they play.
+        for lane in edit.overlayClips?.lanes ?? [] {
+            guard let track = lane.audio else { continue }
+            let params = AVMutableAudioMixInputParameters(track: track)
+            VideoMusicMix.apply(VideoOverlayClipMix.keyframes(pieces: lane.pieces, levels: extras.overlayClips?.levels ?? [:]), to: params)
             parameters.append(params)
         }
         let mix = AVMutableAudioMix()

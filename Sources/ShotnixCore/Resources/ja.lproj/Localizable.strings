@@ -208,8 +208,8 @@
 	<string>再生ヘッドの位置に字幕の行を追加</string>
 	<key>Add Highlight</key>
 	<string>ハイライトを追加</string>
-	<key>Add Image, Logo or GIF…</key>
-	<string>画像、ロゴ、またはGIFを追加…</string>
+	<key>Add Image, Logo, GIF or Video…</key>
+	<string>画像、ロゴ、GIF、またはビデオを追加…</string>
 	<key>Add Intro Card</key>
 	<string>オープニングカードを追加</string>
 	<key>Add Music…</key>
@@ -228,8 +228,8 @@
 	<string>再生ヘッドの位置に字幕を追加</string>
 	<key>Add a zoom at the playhead (Z)</key>
 	<string>再生ヘッドの位置にズームを追加（Z）</string>
-	<key>Add an image or GIF at the playhead (or drop one on the picture)</key>
-	<string>再生ヘッドの位置に画像またはGIFを追加（画面にドロップしても追加できます）</string>
+	<key>Add an image, GIF or video at the playhead (or drop one on the picture)</key>
+	<string>再生ヘッドの位置に画像、GIF、またはビデオを追加（画面にドロップしても追加できます）</string>
 	<key>Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts.</key>
 	<string>このビデオの後ろに別の収録やビデオを追加できます。Shotnixで収録したビデオは、ポインタ、クリック、ショートカットを保持します。</string>
 	<key>Add arrow at the playhead (A)</key>
@@ -578,8 +578,8 @@
 	<string>画像を選択…</string>
 	<key>Choose a language</key>
 	<string>言語を選択</string>
-	<key>Choose a logo, watermark, screenshot, or GIF to place on the video</key>
-	<string>ビデオに配置するロゴ、透かし、スクリーンショット、またはGIFを選択してください</string>
+	<key>Choose a picture, GIF, or video to place on the video</key>
+	<string>ビデオに配置する画像、GIF、またはビデオを選択してください</string>
 	<key>Choose a recording or video to add after this one</key>
 	<string>このビデオの後ろに追加する収録またはビデオを選択してください</string>
 	<key>Choose a song to play under the video</key>
@@ -794,6 +794,8 @@
 	<string>クリック音を作成できませんでした。“オーディオ”タブで“クリック音”をオフにしてから、もう一度書き出してください。</string>
 	<key>Couldn't open that image</key>
 	<string>その画像を開けませんでした</string>
+	<key>Couldn't open that video</key>
+	<string>そのビデオを開けませんでした</string>
 	<key>Couldn't open that video — %@</key>
 	<string>そのビデオを開けませんでした。%@</string>
 	<key>Couldn't open this video</key>
@@ -1616,6 +1618,8 @@
 	<string>等幅フォント</string>
 	<key>More recording options</key>
 	<string>その他の収録オプション</string>
+	<key>More than 4 videos play at this moment, so this one is hidden.</key>
+	<string>この時点で4本を超えるビデオが再生されるため、このビデオは表示されません。</string>
 	<key>More tips</key>
 	<string>次のヒント</string>
 	<key>Moss</key>
@@ -1808,6 +1812,8 @@
 	<string>それ以前</string>
 	<key>On your clipboard · %@</key>
 	<string>クリップボードにあります · %@</string>
+	<key>One play takes %@</key>
+	<string>1回の再生は%@</string>
 	<key>Only %@ free on your disk — this may not fit. Free up space or save to another drive.</key>
 	<string>ディスクの空き容量が%@しかないため、収まらない可能性があります。空き容量を増やすか、別のドライブに保存してください。</string>
 	<key>Opacity</key>
@@ -1856,6 +1862,8 @@
 	<string>“オーディオ”で音量、フェード、話している間の音量の設定を開きます</string>
 	<key>Or drag it on the preview. Images stay put while the camera zooms.</key>
 	<string>プレビュー上でドラッグすることもできます。ズーム中も画像は同じ位置に留まります。</string>
+	<key>Or drag it on the preview. It stays put while the camera zooms.</key>
+	<string>プレビュー上でドラッグすることもできます。ズーム中も同じ位置に留まります。</string>
 	<key>Or drag its bar on the timeline.</key>
 	<string>タイムライン上のバーをドラッグすることもできます。</string>
 	<key>Or drag the bubble on the video — it snaps to the nearest spot.</key>
@@ -1964,6 +1972,8 @@
 	<string>取り込み時にサウンドを再生</string>
 	<key>Play from Here</key>
 	<string>ここから再生</string>
+	<key>Play its sound</key>
+	<string>音声を再生</string>
 	<key>Playback</key>
 	<string>再生</string>
 	<key>Playing %lld×</key>
@@ -1978,6 +1988,8 @@
 	<string>画面に表示されている間、最初から繰り返し再生します。</string>
 	<key>Plays louder than recorded, without crackling</key>
 	<string>録音より大きな音で再生（音割れしません）</string>
+	<key>Plays once, then holds its last frame.</key>
+	<string>1回再生したあと、最後のフレームで止まります。</string>
 	<key>Plays once, then stays on its last frame.</key>
 	<string>1回再生したあと、最後のフレームで止まります。</string>
 	<key>Plays or pauses. Use Option-arrow keys to select what's on the timeline.</key>
@@ -2166,6 +2178,8 @@
 	<string>スポットライトの追加をやり直す</string>
 	<key>Redo Add Text</key>
 	<string>テキストの追加をやり直す</string>
+	<key>Redo Add Video</key>
+	<string>ビデオの追加をやり直す</string>
 	<key>Redo Add Zoom</key>
 	<string>ズームの追加をやり直す</string>
 	<key>Redo Add Zooms</key>
@@ -2242,6 +2256,8 @@
 	<string>スポットライトの削除をやり直す</string>
 	<key>Redo Delete Text</key>
 	<string>テキストの削除をやり直す</string>
+	<key>Redo Delete Video</key>
+	<string>ビデオの削除をやり直す</string>
 	<key>Redo Delete Zoom</key>
 	<string>ズームの削除をやり直す</string>
 	<key>Redo Delete Zooms</key>
@@ -2282,6 +2298,8 @@
 	<string>スポットライトの移動をやり直す</string>
 	<key>Redo Move Text</key>
 	<string>テキストの移動をやり直す</string>
+	<key>Redo Move Video</key>
+	<string>ビデオの移動をやり直す</string>
 	<key>Redo Music Change</key>
 	<string>音楽の変更をやり直す</string>
 	<key>Redo Mute Clip</key>
@@ -2360,6 +2378,8 @@
 	<string>部分の消音解除をやり直す</string>
 	<key>Redo Unmute Video</key>
 	<string>ビデオの消音解除をやり直す</string>
+	<key>Redo Video Style</key>
+	<string>ビデオのスタイル変更をやり直す</string>
 	<key>Redo Zoom Change</key>
 	<string>ズームの変更をやり直す</string>
 	<key>Redo Zoom Level for All</key>
@@ -2946,6 +2966,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>曲の開始位置</string>
 	<key>Starts</key>
 	<string>開始</string>
+	<key>Starts over while it's on screen, sound included.</key>
+	<string>画面に表示されている間、音声も含めて最初から繰り返し再生します。</string>
 	<key>Startup</key>
 	<string>起動</string>
 	<key>Step %lld</key>
@@ -3102,6 +3124,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>ビデオエンコーダが使用中です。別のアプリが収録中または書き出し中の可能性があります。しばらく待ってからもう一度試すか、H.264を選択してください。</string>
 	<key>The video is saved, but the voice and computer sound couldn't all be saved as their own files.</key>
 	<string>ビデオは保存されましたが、声とシステムオーディオの一部を個別のファイルとして保存できませんでした。</string>
+	<key>The video's file is gone — choose it again with Replace.</key>
+	<string>ビデオのファイルが見つかりません。“置き換える”でもう一度選択してください。</string>
 	<key>The video's own recording can't be removed</key>
 	<string>このビデオ自体の収録は削除できません</string>
 	<key>The voice track is empty, so there's nothing to clean up. Turn off Enhance voice to keep the original sound.</key>
@@ -3144,6 +3168,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>この収録には矢印のポインタしかありません</string>
 	<key>This replaces all %lld caption lines, including any you edited or typed, with a new transcript in %@.</key>
 	<string>字幕%1$lld行すべて（編集や入力をした行も含む）が、%2$@の新しい文字起こしに置き換えられます。</string>
+	<key>This video has no sound.</key>
+	<string>このビデオには音声がありません。</string>
 	<key>This video is copy-protected and can't be exported.</key>
 	<string>このビデオはコピー保護されているため、書き出せません。</string>
 	<key>This video isn't there anymore</key>
@@ -3286,6 +3312,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>スポットライトの追加を取り消す</string>
 	<key>Undo Add Text</key>
 	<string>テキストの追加を取り消す</string>
+	<key>Undo Add Video</key>
+	<string>ビデオの追加を取り消す</string>
 	<key>Undo Add Zoom</key>
 	<string>ズームの追加を取り消す</string>
 	<key>Undo Add Zooms</key>
@@ -3362,6 +3390,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>スポットライトの削除を取り消す</string>
 	<key>Undo Delete Text</key>
 	<string>テキストの削除を取り消す</string>
+	<key>Undo Delete Video</key>
+	<string>ビデオの削除を取り消す</string>
 	<key>Undo Delete Zoom</key>
 	<string>ズームの削除を取り消す</string>
 	<key>Undo Delete Zooms</key>
@@ -3402,6 +3432,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>スポットライトの移動を取り消す</string>
 	<key>Undo Move Text</key>
 	<string>テキストの移動を取り消す</string>
+	<key>Undo Move Video</key>
+	<string>ビデオの移動を取り消す</string>
 	<key>Undo Music Change</key>
 	<string>音楽の変更を取り消す</string>
 	<key>Undo Mute Clip</key>
@@ -3480,6 +3512,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>部分の消音解除を取り消す</string>
 	<key>Undo Unmute Video</key>
 	<string>ビデオの消音解除を取り消す</string>
+	<key>Undo Video Style</key>
+	<string>ビデオのスタイル変更を取り消す</string>
 	<key>Undo Zoom Change</key>
 	<string>ズームの変更を取り消す</string>
 	<key>Undo Zoom Level for All</key>
@@ -3518,6 +3552,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>バージョン%@</string>
 	<key>Video</key>
 	<string>ビデオ</string>
+	<key>Video added — its sound plays too</key>
+	<string>ビデオを追加しました。音声も再生されます</string>
 	<key>Video copied</key>
 	<string>ビデオをコピーしました</string>
 	<key>Video data</key>
@@ -3778,6 +3814,8 @@ Change Shotnix Shortcuts: the keys stay with macOS, and you choose others for Sh
 	<string>· ポインタに追従</string>
 	<key>“%@” (was in %@)</key>
 	<string>“%@”（%@にありました）</string>
+	<key>“%@” can't be found, so it's not in this video.</key>
+	<string>“%@”が見つからないため、このビデオには含まれていません。</string>
 	<key>“%@” can't be found. Put it back where it was, or remove it from this video (Style → Recordings), then export again.</key>
 	<string>“%@”が見つかりません。元の場所に戻すか、このビデオから削除してから（“スタイル”＞“収録したビデオ”）、もう一度書き出してください。</string>
 	<key>“%@” can't be read — it may be damaged, still being saved, or in a format this Mac can't play. Remove it from this video (Style → Recordings), or put a working copy in its place, then export again.</key>

@@ -441,7 +441,7 @@ final class VideoRenderPlan: @unchecked Sendable {
         // highest lane ends up in front.
         let ordered = project.overlayEffects.sorted { $0.layer != $1.layer ? $0.layer < $1.layer : $0.time < $1.time }
         overlays = ordered.compactMap { effect in
-            let ranges = VideoDemoProject.timelineRanges(sourceStart: effect.time, sourceEnd: effect.time + max(effect.duration, 0.1), segments: segments).sorted { $0.lowerBound < $1.lowerBound }
+            let ranges = effect.timelineRanges(segments: segments)
             guard let first = ranges.first, let last = ranges.last else { return nil }
             return Overlay(effect: effect, start: first.lowerBound, end: last.upperBound, ranges: ranges)
         }
@@ -566,6 +566,8 @@ final class VideoFrameRenderer {
         var transitionFrame: CIImage?
         /// Skip cards, transitions, and fades (a held side of a dissolve).
         var skipFinish = false
+        /// Each video annotation's clip frame for this moment (none: not drawn).
+        var clipFrames: [UUID: CIImage] = [:]
     }
 
     private struct BackgroundKey: Equatable {
@@ -718,7 +720,7 @@ final class VideoFrameRenderer {
 
         // 4. Overlays (text, arrows, highlights, blur). Images are pinned
         // to the frame, so they come later, with the output layers.
-        for overlay in plan.overlays where overlay.effect.kind != .image && overlay.isShowing(at: timelineTime) {
+        for overlay in plan.overlays where !overlay.effect.kind.isPicture && overlay.isShowing(at: timelineTime) {
             scene = composite(overlay: overlay, over: scene, plan: plan, geometry: geometry, time: timelineTime, solid: overlay.effect.id == options.solidOverlay)
         }
 
@@ -804,14 +806,18 @@ final class VideoFrameRenderer {
         return scene
     }
 
-    /// Image annotations, pinned to the output frame (lower lanes first).
+    /// Image and video annotations, pinned to the output frame (lower lanes
+    /// first).
     private func drawImages(on input: CIImage, plan: VideoRenderPlan, outputSize: CGSize, time: Double, options: Options) -> CIImage {
         var scene = input
-        for overlay in plan.overlays where overlay.effect.kind == .image {
-            // A GIF's frame follows the finished video's time since it appeared.
-            guard let range = overlay.range(at: time),
-                  let image = overlay.effect.image,
-                  let picture = VideoImageOverlayRenderer.picture(path: image.path, elapsed: time - range.lowerBound, loops: image.loops) else { continue }
+        for overlay in plan.overlays where overlay.effect.kind.isPicture {
+            guard let range = overlay.range(at: time), let image = overlay.effect.image else { continue }
+            // A GIF's frame follows the finished video's time since it
+            // appeared; a clip's comes decoded with the recording's.
+            let picture = overlay.effect.kind == .video
+                ? options.clipFrames[overlay.effect.id]
+                : VideoImageOverlayRenderer.picture(path: image.path, elapsed: time - range.lowerBound, loops: image.loops)
+            guard let picture else { continue }
             let fade = min(0.18, (range.upperBound - range.lowerBound) / 3)
             var opacity = 1.0
             if fade > 0, overlay.effect.id != options.solidOverlay {
@@ -1089,7 +1095,7 @@ final class VideoFrameRenderer {
             let x = rect.midX - image.extent.width / 2
             let y = rect.midY - image.extent.height / 2
             return faded(image, opacity).transformed(by: CGAffineTransform(translationX: x.rounded(), y: y.rounded())).composited(over: scene)
-        case .image:
+        case .image, .video:
             // Drawn with the output layers (pinned to the frame).
             return scene
         }

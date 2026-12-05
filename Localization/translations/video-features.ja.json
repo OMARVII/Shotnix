@@ -95,6 +95,9 @@
   "Add Image, Logo or GIF…" : {
     "ja" : "画像、ロゴ、またはGIFを追加…"
   },
+  "Add Image, Logo, GIF or Video…" : {
+    "ja" : "画像、ロゴ、GIF、またはビデオを追加…"
+  },
   "Add Intro Card" : {
     "ja" : "オープニングカードを追加"
   },
@@ -106,6 +109,9 @@
   },
   "Add an image or GIF at the playhead (or drop one on the picture)" : {
     "ja" : "再生ヘッドの位置に画像またはGIFを追加（画面にドロップしても追加できます）"
+  },
+  "Add an image, GIF or video at the playhead (or drop one on the picture)" : {
+    "ja" : "再生ヘッドの位置に画像、GIF、またはビデオを追加（画面にドロップしても追加できます）"
   },
   "Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts." : {
     "ja" : "このビデオの後ろに別の収録やビデオを追加できます。Shotnixで収録したビデオは、ポインタ、クリック、ショートカットを保持します。"
@@ -251,6 +257,9 @@
   "Choose a logo, watermark, screenshot, or GIF to place on the video" : {
     "ja" : "ビデオに配置するロゴ、透かし、スクリーンショット、またはGIFを選択してください"
   },
+  "Choose a picture, GIF, or video to place on the video" : {
+    "ja" : "ビデオに配置する画像、GIF、またはビデオを選択してください"
+  },
   "Choose a recording or video to add after this one" : {
     "ja" : "このビデオの後ろに追加する収録またはビデオを選択してください"
   },
@@ -361,6 +370,9 @@
   },
   "Couldn't open that image" : {
     "ja" : "その画像を開けませんでした"
+  },
+  "Couldn't open that video" : {
+    "ja" : "そのビデオを開けませんでした"
   },
   "Couldn't open that video — %@" : {
     "ja" : "そのビデオを開けませんでした。%@"
@@ -740,6 +752,9 @@
   "Monospaced font" : {
     "ja" : "等幅フォント"
   },
+  "More than 4 videos play at this moment, so this one is hidden." : {
+    "ja" : "この時点で4本を超えるビデオが再生されるため、このビデオは表示されません。"
+  },
   "Move %@ earlier" : {
     "ja" : "“%@”を前に移動"
   },
@@ -836,6 +851,9 @@
   "On your clipboard · %@" : {
     "ja" : "クリップボードにあります · %@"
   },
+  "One play takes %@" : {
+    "ja" : "1回の再生は%@"
+  },
   "Only %@ free on your disk — this may not fit. Free up space or save to another drive." : {
     "ja" : "ディスクの空き容量が%@しかないため、収まらない可能性があります。空き容量を増やすか、別のドライブに保存してください。"
   },
@@ -850,6 +868,9 @@
   },
   "Or drag it on the preview. Images stay put while the camera zooms." : {
     "ja" : "プレビュー上でドラッグすることもできます。ズーム中も画像は同じ位置に留まります。"
+  },
+  "Or drag it on the preview. It stays put while the camera zooms." : {
+    "ja" : "プレビュー上でドラッグすることもできます。ズーム中も同じ位置に留まります。"
   },
   "Or drag its bar on the timeline." : {
     "ja" : "タイムライン上のバーをドラッグすることもできます。"
@@ -899,6 +920,9 @@
   "Play a click on each click" : {
     "ja" : "クリックごとにクリック音を鳴らす"
   },
+  "Play its sound" : {
+    "ja" : "音声を再生"
+  },
   "Playing %lld×" : {
     "ja" : "%lld倍速で再生中"
   },
@@ -913,6 +937,9 @@
   },
   "Plays from the start again while it's on screen." : {
     "ja" : "画面に表示されている間、最初から繰り返し再生します。"
+  },
+  "Plays once, then holds its last frame." : {
+    "ja" : "1回再生したあと、最後のフレームで止まります。"
   },
   "Plays once, then stays on its last frame." : {
     "ja" : "1回再生したあと、最後のフレームで止まります。"
@@ -1202,6 +1229,9 @@
   "Start the song at" : {
     "ja" : "曲の開始位置"
   },
+  "Starts over while it's on screen, sound included." : {
+    "ja" : "画面に表示されている間、音声も含めて最初から繰り返し再生します。"
+  },
   "Studio" : {
     "ja" : "スタジオ"
   },
@@ -1271,6 +1301,9 @@
   "The video is saved, but the voice and computer sound couldn't all be saved as their own files." : {
     "ja" : "ビデオは保存されましたが、声とシステムオーディオの一部を個別のファイルとして保存できませんでした。"
   },
+  "The video's file is gone — choose it again with Replace." : {
+    "ja" : "ビデオのファイルが見つかりません。“置き換える”でもう一度選択してください。"
+  },
   "The video's own recording can't be removed" : {
     "ja" : "このビデオ自体の収録は削除できません"
   },
@@ -1309,6 +1342,9 @@
   },
   "This replaces all %lld caption lines, including any you edited or typed, with a new transcript in %@." : {
     "ja" : "字幕%1$lld行すべて（編集や入力をした行も含む）が、%2$@の新しい文字起こしに置き換えられます。"
+  },
+  "This video has no sound." : {
+    "ja" : "このビデオには音声がありません。"
   },
   "This video is copy-protected and can't be exported." : {
     "ja" : "このビデオはコピー保護されているため、書き出せません。"
@@ -1372,6 +1408,9 @@
   },
   "Use %@ Everywhere" : {
     "ja" : "すべてに%@を使用"
+  },
+  "Video added — its sound plays too" : {
+    "ja" : "ビデオを追加しました。音声も再生されます"
   },
   "Video copied" : {
     "ja" : "ビデオをコピーしました"
@@ -1471,6 +1510,9 @@
   },
   "“%@” (was in %@)" : {
     "ja" : "“%@”（%@にありました）"
+  },
+  "“%@” can't be found, so it's not in this video." : {
+    "ja" : "“%@”が見つからないため、このビデオには含まれていません。"
   },
   "“%@” can't be found. Put it back where it was, or remove it from this video (Style → Recordings), then export again." : {
     "ja" : "“%@”が見つかりません。元の場所に戻すか、このビデオから削除してから（“スタイル”＞“収録したビデオ”）、もう一度書き出してください。"

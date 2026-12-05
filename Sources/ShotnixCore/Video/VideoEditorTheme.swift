@@ -99,7 +99,7 @@ enum VideoEditorTheme {
         case .arrow: return Color(red: 0.95, green: 0.55, blue: 0.15)
         case .blur: return Color(white: 0.42)
         case .spotlight: return Color(red: 0.3, green: 0.66, blue: 0.82)
-        case .image: return Color(red: 0.2, green: 0.66, blue: 0.9)
+        case .image, .video: return Color(red: 0.2, green: 0.66, blue: 0.9)
         }
     }
 }

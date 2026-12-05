@@ -983,6 +983,9 @@
   "Redo Add Text" : {
     "ja" : "テキストの追加をやり直す"
   },
+  "Redo Add Video" : {
+    "ja" : "ビデオの追加をやり直す"
+  },
   "Redo Add Zoom" : {
     "ja" : "ズームの追加をやり直す"
   },
@@ -1097,6 +1100,9 @@
   "Redo Delete Text" : {
     "ja" : "テキストの削除をやり直す"
   },
+  "Redo Delete Video" : {
+    "ja" : "ビデオの削除をやり直す"
+  },
   "Redo Delete Zoom" : {
     "ja" : "ズームの削除をやり直す"
   },
@@ -1156,6 +1162,9 @@
   },
   "Redo Move Text" : {
     "ja" : "テキストの移動をやり直す"
+  },
+  "Redo Move Video" : {
+    "ja" : "ビデオの移動をやり直す"
   },
   "Redo Music Change" : {
     "ja" : "音楽の変更をやり直す"
@@ -1270,6 +1279,9 @@
   },
   "Redo Unmute Video" : {
     "ja" : "ビデオの消音解除をやり直す"
+  },
+  "Redo Video Style" : {
+    "ja" : "ビデオのスタイル変更をやり直す"
   },
   "Redo Zoom Change" : {
     "ja" : "ズームの変更をやり直す"
@@ -1760,6 +1772,9 @@
   "Undo Add Text" : {
     "ja" : "テキストの追加を取り消す"
   },
+  "Undo Add Video" : {
+    "ja" : "ビデオの追加を取り消す"
+  },
   "Undo Add Zoom" : {
     "ja" : "ズームの追加を取り消す"
   },
@@ -1874,6 +1889,9 @@
   "Undo Delete Text" : {
     "ja" : "テキストの削除を取り消す"
   },
+  "Undo Delete Video" : {
+    "ja" : "ビデオの削除を取り消す"
+  },
   "Undo Delete Zoom" : {
     "ja" : "ズームの削除を取り消す"
   },
@@ -1933,6 +1951,9 @@
   },
   "Undo Move Text" : {
     "ja" : "テキストの移動を取り消す"
+  },
+  "Undo Move Video" : {
+    "ja" : "ビデオの移動を取り消す"
   },
   "Undo Music Change" : {
     "ja" : "音楽の変更を取り消す"
@@ -2047,6 +2068,9 @@
   },
   "Undo Unmute Video" : {
     "ja" : "ビデオの消音解除を取り消す"
+  },
+  "Undo Video Style" : {
+    "ja" : "ビデオのスタイル変更を取り消す"
   },
   "Undo Zoom Change" : {
     "ja" : "ズームの変更を取り消す"

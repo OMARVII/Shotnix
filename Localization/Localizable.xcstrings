@@ -6911,42 +6911,43 @@
         }
       }
     },
-    "Add Image, Logo or GIF…" : {
+    "Add Image, Logo, GIF or Video…" : {
+      "comment" : "Command palette: add a picture or a video clip on top of the video",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bild, Logo oder GIF hinzufügen …"
+            "value" : "Bild, Logo, GIF oder Video hinzufügen …"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajouter une image, un logo ou un GIF…"
+            "value" : "Ajouter une image, un logo, un GIF ou une vidéo…"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "画像、ロゴ、またはGIFを追加…"
+            "value" : "画像、ロゴ、GIF、またはビデオを追加…"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавить изображение, логотип или GIF…"
+            "value" : "Добавить изображение, логотип, GIF или видео…"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Додати зображення, логотип чи GIF…"
+            "value" : "Додати зображення, логотип, GIF чи відео…"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "添加图像、标志或 GIF…"
+            "value" : "添加图像、标志、GIF 或视频…"
           }
         }
       }
@@ -7311,42 +7312,43 @@
         }
       }
     },
-    "Add an image or GIF at the playhead (or drop one on the picture)" : {
+    "Add an image, GIF or video at the playhead (or drop one on the picture)" : {
+      "comment" : "Tooltip of the Image tool in the video editor's dock",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bild oder GIF an der Abspielposition hinzufügen (oder aufs Bild ziehen)"
+            "value" : "Bild, GIF oder Video an der Abspielposition hinzufügen (oder aufs Bild ziehen)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajouter une image ou un GIF à la tête de lecture (ou en déposer un sur l’image)"
+            "value" : "Ajouter une image, un GIF ou une vidéo à la tête de lecture (ou en déposer un sur l’image)"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "再生ヘッドの位置に画像またはGIFを追加（画面にドロップしても追加できます）"
+            "value" : "再生ヘッドの位置に画像、GIF、またはビデオを追加（画面にドロップしても追加できます）"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Добавить изображение или GIF у указателя воспроизведения (или перетащить на кадр)"
+            "value" : "Добавить изображение, GIF или видео у указателя воспроизведения (или перетащить на кадр)"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Додати зображення чи GIF на покажчику відтворення (або перетягнути на кадр)"
+            "value" : "Додати зображення, GIF чи відео на покажчику відтворення (або перетягнути на кадр)"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在播放头处添加图像或 GIF（也可以直接拖到画面上）"
+            "value" : "在播放头处添加图像、GIF 或视频（也可以直接拖到画面上）"
           }
         }
       }
@@ -14642,42 +14644,43 @@
         }
       }
     },
-    "Choose a logo, watermark, screenshot, or GIF to place on the video" : {
+    "Choose a picture, GIF, or video to place on the video" : {
+      "comment" : "Open panel message when adding a picture or clip on top of the video",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle ein Logo, ein Wasserzeichen, ein Bildschirmfoto oder ein GIF für das Video"
+            "value" : "Wähle ein Bild, ein GIF oder ein Video für das Video"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez un logo, un filigrane, une capture d’écran ou un GIF à placer sur la vidéo"
+            "value" : "Choisissez une image, un GIF ou une vidéo à placer sur la vidéo"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ビデオに配置するロゴ、透かし、スクリーンショット、またはGIFを選択してください"
+            "value" : "ビデオに配置する画像、GIF、またはビデオを選択してください"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите логотип, водяной знак, снимок экрана или GIF, чтобы разместить его на видео"
+            "value" : "Выберите изображение, GIF или видео, чтобы разместить его на видео"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виберіть логотип, водяний знак, знімок екрана чи GIF, щоб розмістити на відео"
+            "value" : "Виберіть зображення, GIF чи відео, щоб розмістити на відео"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择要放在视频上的标志、水印、截屏或 GIF"
+            "value" : "选择要放在视频上的图片、GIF 或视频"
           }
         }
       }
@@ -19061,6 +19064,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法打开该图像"
+          }
+        }
+      }
+    },
+    "Couldn't open that video" : {
+      "comment" : "Notice when a dropped or chosen clip can't be read",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Video konnte nicht geöffnet werden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’ouvrir cette vidéo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのビデオを開けませんでした"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось открыть видео"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдалося відкрити відео"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开该视频"
           }
         }
       }
@@ -36862,6 +36906,47 @@
         }
       }
     },
+    "More than 4 videos play at this moment, so this one is hidden." : {
+      "comment" : "Warning in the panel of a clip placed on the video when too many play at once",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier laufen mehr als 4 Videos gleichzeitig, daher wird dieses ausgeblendet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus de 4 vidéos sont lues à ce moment-là, celle-ci est donc masquée."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "この時点で4本を超えるビデオが再生されるため、このビデオは表示されません。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этот момент воспроизводится больше 4 видео, поэтому это видео скрыто."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У цей момент відтворюється понад 4 відео, тому це відео приховано."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此时同时播放的视频超过 4 个，所以这个被隐藏了。"
+          }
+        }
+      }
+    },
     "More tips" : {
       "localizations" : {
         "de" : {
@@ -40712,6 +40797,47 @@
         }
       }
     },
+    "One play takes %@" : {
+      "comment" : "Under a clip placed on the video: how long one play takes, e.g. 'One play takes 1.5s'",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Durchlauf dauert %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une lecture dure %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1回の再生は%@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Одно воспроизведение длится %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Одне відтворення триває %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放一遍需 %@"
+          }
+        }
+      }
+    },
     "Only %@ free on your disk — this may not fit. Free up space or save to another drive." : {
       "localizations" : {
         "de" : {
@@ -41673,6 +41799,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "也可以在预览中拖移。缩放时图像会保持不动。"
+          }
+        }
+      }
+    },
+    "Or drag it on the preview. It stays put while the camera zooms." : {
+      "comment" : "Hint under the position buttons of a clip placed on the video",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oder zieh es in der Vorschau. Es bleibt an seinem Platz, während die Kamera zoomt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ou faites-la glisser dans l’aperçu. Elle reste en place pendant les zooms."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プレビュー上でドラッグすることもできます。ズーム中も同じ位置に留まります。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Или перетяните его в предпросмотре. Видео остается на месте, пока камера приближается."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Або перетягніть його в перегляді. Відео лишається на місці, поки камера наближається."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "也可以在预览中拖移。缩放时它会保持不动。"
           }
         }
       }
@@ -43939,6 +44106,47 @@
         }
       }
     },
+    "Play its sound" : {
+      "comment" : "Switch: whether a clip placed on the video plays its own sound",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton abspielen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire son audio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音声を再生"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Воспроизводить звук"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відтворювати звук"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放它的声音"
+          }
+        }
+      }
+    },
     "Playback" : {
       "localizations" : {
         "de" : {
@@ -44216,6 +44424,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "比录制时更响，不会爆音"
+          }
+        }
+      }
+    },
+    "Plays once, then holds its last frame." : {
+      "comment" : "Loop switch detail for a clip placed on the video (off)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft einmal und bleibt dann auf dem letzten Bild stehen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se lit une fois, puis reste sur sa dernière image."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1回再生したあと、最後のフレームで止まります。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проигрывается один раз и остается на последнем кадре."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відтворюється один раз і зупиняється на останньому кадрі."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "播放一遍后停在最后一帧。"
           }
         }
       }
@@ -48064,6 +48313,46 @@
         }
       }
     },
+    "Redo Add Video" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen des Videos wiederholen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rétablir l’ajout de la vidéo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビデオの追加をやり直す"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить добавление видео"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторити додавання відео"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重做添加视频"
+          }
+        }
+      }
+    },
     "Redo Add Zoom" : {
       "localizations" : {
         "de" : {
@@ -49675,6 +49964,46 @@
         }
       }
     },
+    "Redo Delete Video" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen des Videos wiederholen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rétablir la suppression de la vidéo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビデオの削除をやり直す"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить удаление видео"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторити видалення відео"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重做删除视频"
+          }
+        }
+      }
+    },
     "Redo Delete Zoom" : {
       "localizations" : {
         "de" : {
@@ -50562,6 +50891,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重做移动文字"
+          }
+        }
+      }
+    },
+    "Redo Move Video" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschieben des Videos wiederholen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rétablir le déplacement de la vidéo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビデオの移動をやり直す"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить перемещение видео"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторити переміщення відео"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重做移动视频"
           }
         }
       }
@@ -52122,6 +52491,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重做取消视频静音"
+          }
+        }
+      }
+    },
+    "Redo Video Style" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stiländerung des Videos wiederholen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rétablir la modification du style de la vidéo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビデオのスタイル変更をやり直す"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить изменение стиля видео"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторити зміну стилю відео"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重做视频样式更改"
           }
         }
       }
@@ -64959,6 +65368,47 @@
         }
       }
     },
+    "Starts over while it's on screen, sound included." : {
+      "comment" : "Loop switch detail for a clip placed on the video (on)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginnt von vorn, solange es zu sehen ist – mit Ton."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repart du début tant qu’elle reste à l’écran, son compris."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面に表示されている間、音声も含めて最初から繰り返し再生します。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока видео на экране, оно проигрывается заново с начала — вместе со звуком."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поки відео на екрані, воно відтворюється знову з початку — разом зі звуком."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在画面中显示期间会从头循环播放，声音也一样。"
+          }
+        }
+      }
+    },
     "Startup" : {
       "localizations" : {
         "de" : {
@@ -68095,6 +68545,47 @@
         }
       }
     },
+    "The video's file is gone — choose it again with Replace." : {
+      "comment" : "Warning in the panel of a clip placed on the video whose file was deleted",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Videodatei fehlt – wähle sie mit „Ersetzen“ erneut aus."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le fichier de la vidéo a disparu — choisissez-le à nouveau avec Remplacer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビデオのファイルが見つかりません。“置き換える”でもう一度選択してください。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл видео пропал — выберите его снова с помощью «Заменить»."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл відео зник — виберіть його знову за допомогою «Замінити»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "视频文件已不存在 — 请使用“替换”重新选择。"
+          }
+        }
+      }
+    },
     "The video's own recording can't be removed" : {
       "localizations" : {
         "de" : {
@@ -69021,6 +69512,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这会用新的%2$@文字稿替换全部 %1$lld 行字幕，包括你编辑或输入过的行。"
+          }
+        }
+      }
+    },
+    "This video has no sound." : {
+      "comment" : "Shown in the Sound section of a clip placed on the video when it has no sound",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Video hat keinen Ton."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cette vidéo n’a pas de son."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このビデオには音声がありません。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У этого видео нет звука."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У цього відео немає звуку."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "这个视频没有声音。"
           }
         }
       }
@@ -71875,6 +72407,46 @@
         }
       }
     },
+    "Undo Add Video" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen des Videos widerrufen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler l’ajout de la vidéo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビデオの追加を取り消す"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить добавление видео"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відмінити додавання відео"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撤销添加视频"
+          }
+        }
+      }
+    },
     "Undo Add Zoom" : {
       "localizations" : {
         "de" : {
@@ -73486,6 +74058,46 @@
         }
       }
     },
+    "Undo Delete Video" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen des Videos widerrufen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler la suppression de la vidéo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビデオの削除を取り消す"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить удаление видео"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відмінити видалення відео"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撤销删除视频"
+          }
+        }
+      }
+    },
     "Undo Delete Zoom" : {
       "localizations" : {
         "de" : {
@@ -74373,6 +74985,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "撤销移动文字"
+          }
+        }
+      }
+    },
+    "Undo Move Video" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschieben des Videos widerrufen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler le déplacement de la vidéo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビデオの移動を取り消す"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить перемещение видео"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відмінити переміщення відео"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撤销移动视频"
           }
         }
       }
@@ -75937,6 +76589,46 @@
         }
       }
     },
+    "Undo Video Style" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stiländerung des Videos widerrufen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler la modification du style de la vidéo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビデオのスタイル変更を取り消す"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить изменение стиля видео"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відмінити зміну стилю відео"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "撤销视频样式更改"
+          }
+        }
+      }
+    },
     "Undo Zoom Change" : {
       "localizations" : {
         "de" : {
@@ -76696,6 +77388,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "视频"
+          }
+        }
+      }
+    },
+    "Video added — its sound plays too" : {
+      "comment" : "Notice after adding a clip that has sound on top of the video",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video hinzugefügt – sein Ton ist auch zu hören"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vidéo ajoutée — son audio est lu aussi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ビデオを追加しました。音声も再生されます"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Видео добавлено — его звук тоже воспроизводится"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відео додано — його звук теж відтворюється"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已添加视频 — 它的声音也会播放"
           }
         }
       }
@@ -82036,6 +82769,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“%@”（原位于 %@）"
+          }
+        }
+      }
+    },
+    "“%@” can't be found, so it's not in this video." : {
+      "comment" : "Export warning: a clip placed on the video is missing (its file name)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ wurde nicht gefunden und ist daher nicht im Video."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« %@ » est introuvable : ce fichier n’est donc pas dans cette vidéo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”が見つからないため、このビデオには含まれていません。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл «%@» не найден, поэтому его нет в этом видео."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не вдається знайти «%@», тому цього файлу немає у відео."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到“%@”，所以它不在这个视频里。"
           }
         }
       }

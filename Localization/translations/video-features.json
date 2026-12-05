@@ -200,6 +200,12 @@
     "fr" : "Ajouter une image, un logo ou un GIF…",
     "zh-Hans" : "添加图像、标志或 GIF…"
   },
+  "Add Image, Logo, GIF or Video…" : {
+    "comment" : "Command palette: add a picture or a video clip on top of the video",
+    "de" : "Bild, Logo, GIF oder Video hinzufügen …",
+    "fr" : "Ajouter une image, un logo, un GIF ou une vidéo…",
+    "zh-Hans" : "添加图像、标志、GIF 或视频…"
+  },
   "Add Intro Card" : {
     "de" : "Intro-Karte hinzufügen",
     "fr" : "Ajouter un carton d’intro",
@@ -219,6 +225,12 @@
     "de" : "Bild oder GIF an der Abspielposition hinzufügen (oder aufs Bild ziehen)",
     "fr" : "Ajouter une image ou un GIF à la tête de lecture (ou en déposer un sur l’image)",
     "zh-Hans" : "在播放头处添加图像或 GIF（也可以直接拖到画面上）"
+  },
+  "Add an image, GIF or video at the playhead (or drop one on the picture)" : {
+    "comment" : "Tooltip of the Image tool in the video editor's dock",
+    "de" : "Bild, GIF oder Video an der Abspielposition hinzufügen (oder aufs Bild ziehen)",
+    "fr" : "Ajouter une image, un GIF ou une vidéo à la tête de lecture (ou en déposer un sur l’image)",
+    "zh-Hans" : "在播放头处添加图像、GIF 或视频（也可以直接拖到画面上）"
   },
   "Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts." : {
     "de" : "Füge nach dieser Aufnahme eine weitere Aufnahme oder ein Video hinzu – Shotnix-Aufnahmen behalten ihren Zeiger, ihre Klicks und Kurzbefehle.",
@@ -494,6 +506,12 @@
     "fr" : "Choisissez un logo, un filigrane, une capture d’écran ou un GIF à placer sur la vidéo",
     "zh-Hans" : "选择要放在视频上的标志、水印、截屏或 GIF"
   },
+  "Choose a picture, GIF, or video to place on the video" : {
+    "comment" : "Open panel message when adding a picture or clip on top of the video",
+    "de" : "Wähle ein Bild, ein GIF oder ein Video für das Video",
+    "fr" : "Choisissez une image, un GIF ou une vidéo à placer sur la vidéo",
+    "zh-Hans" : "选择要放在视频上的图片、GIF 或视频"
+  },
   "Choose a recording or video to add after this one" : {
     "de" : "Wähle eine Aufnahme oder ein Video, das nach dieser Aufnahme folgt",
     "fr" : "Choisissez un enregistrement ou une vidéo à ajouter après celui-ci",
@@ -693,6 +711,12 @@
     "de" : "Das Bild konnte nicht geöffnet werden",
     "fr" : "Impossible d’ouvrir cette image",
     "zh-Hans" : "无法打开该图像"
+  },
+  "Couldn't open that video" : {
+    "comment" : "Notice when a dropped or chosen clip can't be read",
+    "de" : "Das Video konnte nicht geöffnet werden",
+    "fr" : "Impossible d’ouvrir cette vidéo",
+    "zh-Hans" : "无法打开该视频"
   },
   "Couldn't open that video — %@" : {
     "de" : "Das Video konnte nicht geöffnet werden – %@",
@@ -1369,6 +1393,12 @@
     "fr" : "Police à chasse fixe",
     "zh-Hans" : "等宽字体"
   },
+  "More than 4 videos play at this moment, so this one is hidden." : {
+    "comment" : "Warning in the panel of a clip placed on the video when too many play at once",
+    "de" : "Hier laufen mehr als 4 Videos gleichzeitig, daher wird dieses ausgeblendet.",
+    "fr" : "Plus de 4 vidéos sont lues à ce moment-là, celle-ci est donc masquée.",
+    "zh-Hans" : "此时同时播放的视频超过 4 个，所以这个被隐藏了。"
+  },
   "Move %@ earlier" : {
     "de" : "%@ nach vorn verschieben",
     "fr" : "Déplacer %@ plus tôt",
@@ -1532,6 +1562,12 @@
     "fr" : "Dans le presse-papiers · %@",
     "zh-Hans" : "已在剪贴板中 · %@"
   },
+  "One play takes %@" : {
+    "comment" : "Under a clip placed on the video: how long one play takes, e.g. 'One play takes 1.5s'",
+    "de" : "Ein Durchlauf dauert %@",
+    "fr" : "Une lecture dure %@",
+    "zh-Hans" : "播放一遍需 %@"
+  },
   "Only %@ free on your disk — this may not fit. Free up space or save to another drive." : {
     "de" : "Nur noch %@ frei auf deiner Festplatte – das reicht eventuell nicht. Gib Speicherplatz frei oder sichere auf einem anderen Laufwerk.",
     "fr" : "Seulement %@ libres sur votre disque — cela risque de ne pas suffire. Libérez de l’espace ou enregistrez sur un autre disque.",
@@ -1557,6 +1593,12 @@
     "de" : "Oder zieh es in der Vorschau. Bilder bleiben an ihrem Platz, während die Kamera zoomt.",
     "fr" : "Ou faites-la glisser dans l’aperçu. Les images restent en place pendant les zooms.",
     "zh-Hans" : "也可以在预览中拖移。缩放时图像会保持不动。"
+  },
+  "Or drag it on the preview. It stays put while the camera zooms." : {
+    "comment" : "Hint under the position buttons of a clip placed on the video",
+    "de" : "Oder zieh es in der Vorschau. Es bleibt an seinem Platz, während die Kamera zoomt.",
+    "fr" : "Ou faites-la glisser dans l’aperçu. Elle reste en place pendant les zooms.",
+    "zh-Hans" : "也可以在预览中拖移。缩放时它会保持不动。"
   },
   "Or drag its bar on the timeline." : {
     "de" : "Oder zieh seinen Balken auf der Zeitleiste.",
@@ -1640,6 +1682,12 @@
     "fr" : "Jouer un son à chaque clic",
     "zh-Hans" : "每次点按时播放点按声"
   },
+  "Play its sound" : {
+    "comment" : "Switch: whether a clip placed on the video plays its own sound",
+    "de" : "Ton abspielen",
+    "fr" : "Lire son audio",
+    "zh-Hans" : "播放它的声音"
+  },
   "Playing %lld×" : {
     "de" : "Wiedergabe mit %lld×",
     "fr" : "Lecture à %lld×",
@@ -1664,6 +1712,12 @@
     "de" : "Beginnt von vorn, solange es zu sehen ist.",
     "fr" : "Repart du début tant qu’il reste à l’écran.",
     "zh-Hans" : "在画面中显示期间会从头循环播放。"
+  },
+  "Plays once, then holds its last frame." : {
+    "comment" : "Loop switch detail for a clip placed on the video (off)",
+    "de" : "Läuft einmal und bleibt dann auf dem letzten Bild stehen.",
+    "fr" : "Se lit une fois, puis reste sur sa dernière image.",
+    "zh-Hans" : "播放一遍后停在最后一帧。"
   },
   "Plays once, then stays on its last frame." : {
     "de" : "Läuft einmal und bleibt dann auf dem letzten Bild stehen.",
@@ -2226,6 +2280,12 @@
     "fr" : "Démarrer le morceau à",
     "zh-Hans" : "歌曲起始位置"
   },
+  "Starts over while it's on screen, sound included." : {
+    "comment" : "Loop switch detail for a clip placed on the video (on)",
+    "de" : "Beginnt von vorn, solange es zu sehen ist – mit Ton.",
+    "fr" : "Repart du début tant qu’elle reste à l’écran, son compris.",
+    "zh-Hans" : "在画面中显示期间会从头循环播放，声音也一样。"
+  },
   "Studio" : {
     "comment" : "Export quality meant for further editing",
     "de" : "Studio",
@@ -2346,6 +2406,12 @@
     "fr" : "La vidéo est enregistrée, mais la voix et le son de l’ordinateur n’ont pas pu être enregistrés tous les deux dans leurs propres fichiers.",
     "zh-Hans" : "视频已存储，但人声和电脑声音未能全部存储为独立文件。"
   },
+  "The video's file is gone — choose it again with Replace." : {
+    "comment" : "Warning in the panel of a clip placed on the video whose file was deleted",
+    "de" : "Die Videodatei fehlt – wähle sie mit „Ersetzen“ erneut aus.",
+    "fr" : "Le fichier de la vidéo a disparu — choisissez-le à nouveau avec Remplacer.",
+    "zh-Hans" : "视频文件已不存在 — 请使用“替换”重新选择。"
+  },
   "The video's own recording can't be removed" : {
     "de" : "Die eigene Aufnahme des Videos kann nicht entfernt werden",
     "fr" : "L’enregistrement d’origine de la vidéo ne peut pas être retiré",
@@ -2420,6 +2486,12 @@
       "other" : "Cela remplace les %lld lignes de sous-titres, y compris celles que vous avez modifiées ou saisies, par une nouvelle transcription en %@."
     },
     "zh-Hans" : "这会用新的%2$@文字稿替换全部 %1$lld 行字幕，包括你编辑或输入过的行。"
+  },
+  "This video has no sound." : {
+    "comment" : "Shown in the Sound section of a clip placed on the video when it has no sound",
+    "de" : "Dieses Video hat keinen Ton.",
+    "fr" : "Cette vidéo n’a pas de son.",
+    "zh-Hans" : "这个视频没有声音。"
   },
   "This video is copy-protected and can't be exported." : {
     "de" : "Dieses Video ist kopiergeschützt und kann nicht exportiert werden.",
@@ -2527,6 +2599,12 @@
     "de" : "Überall %@ verwenden",
     "fr" : "Utiliser %@ partout",
     "zh-Hans" : "全部使用 %@"
+  },
+  "Video added — its sound plays too" : {
+    "comment" : "Notice after adding a clip that has sound on top of the video",
+    "de" : "Video hinzugefügt – sein Ton ist auch zu hören",
+    "fr" : "Vidéo ajoutée — son audio est lu aussi",
+    "zh-Hans" : "已添加视频 — 它的声音也会播放"
   },
   "Video copied" : {
     "de" : "Video kopiert",
@@ -2698,6 +2776,12 @@
     "de" : "„%@“ (war in %@)",
     "fr" : "« %@ » (était dans %@)",
     "zh-Hans" : "“%@”（原位于 %@）"
+  },
+  "“%@” can't be found, so it's not in this video." : {
+    "comment" : "Export warning: a clip placed on the video is missing (its file name)",
+    "de" : "„%@“ wurde nicht gefunden und ist daher nicht im Video.",
+    "fr" : "« %@ » est introuvable : ce fichier n’est donc pas dans cette vidéo.",
+    "zh-Hans" : "找不到“%@”，所以它不在这个视频里。"
   },
   "“%@” can't be found. Put it back where it was, or remove it from this video (Style → Recordings), then export again." : {
     "de" : "„%@“ wurde nicht gefunden. Lege die Datei an ihren Ort zurück oder entferne sie aus diesem Video („Stil“ → „Aufnahmen“) und exportiere erneut.",

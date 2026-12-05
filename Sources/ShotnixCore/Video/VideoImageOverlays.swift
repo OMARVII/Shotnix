@@ -21,16 +21,19 @@ struct VideoOverlayImage: Codable, Equatable {
     /// An animated picture (a GIF) starts over while it's on screen; off,
     /// it plays once and stays on its last frame. Stills ignore it.
     var loops: Bool = true
+    /// A video clip's length and sound (nil: a picture).
+    var video: VideoOverlayVideo?
 
-    init(path: String, name: String, aspect: Double, opacity: Double = 1, loops: Bool = true) {
+    init(path: String, name: String, aspect: Double, opacity: Double = 1, loops: Bool = true, video: VideoOverlayVideo? = nil) {
         self.path = path
         self.name = name
         self.aspect = aspect
         self.opacity = opacity
         self.loops = loops
+        self.video = video
     }
 
-    private enum CodingKeys: String, CodingKey { case path, name, aspect, opacity, loops }
+    private enum CodingKeys: String, CodingKey { case path, name, aspect, opacity, loops, video }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -39,6 +42,7 @@ struct VideoOverlayImage: Codable, Equatable {
         aspect = try c.decodeIfPresent(Double.self, forKey: .aspect) ?? 1
         opacity = try c.decodeIfPresent(Double.self, forKey: .opacity) ?? 1
         loops = try c.decodeIfPresent(Bool.self, forKey: .loops) ?? true
+        video = try c.decodeIfPresent(VideoOverlayVideo.self, forKey: .video)
     }
 }
 
@@ -207,16 +211,21 @@ enum VideoImageOverlayRenderer {
 // MARK: - Editing
 
 extension VideoEditorModel {
-    /// Picks a picture and adds it at the playhead.
+    /// Picks a picture or a video clip and adds it at the playhead.
     func chooseImageOverlay() {
         let panel = NSOpenPanel()
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = false
-        panel.allowedContentTypes = [.image]
-        panel.message = L("Choose a logo, watermark, screenshot, or GIF to place on the video")
+        panel.allowedContentTypes = [.image, .movie]
+        panel.message = L("Choose a picture, GIF, or video to place on the video")
         guard panel.runModal() == .OK, let url = panel.url else { return }
-        addImageOverlay(from: url)
+        let time = clock.time
+        if VideoStageView.isMovie(url) {
+            Task { await addVideoOverlay(from: url, at: time) }
+        } else {
+            addImageOverlay(from: url, at: time)
+        }
     }
 
     @discardableResult
@@ -302,15 +311,25 @@ extension VideoEditorModel {
         }
     }
 
+    /// Swaps the picture or clip for another file (either kind), keeping
+    /// its place, size, opacity and timing.
     func replaceImage(_ id: UUID) {
         let panel = NSOpenPanel()
-        panel.allowedContentTypes = [.image]
-        guard panel.runModal() == .OK, let url = panel.url,
-              let size = VideoImageOverlayRenderer.pixelSize(of: url),
-              let stored = try? VideoAssetStore.importFile(url) else { return }
+        panel.allowedContentTypes = [.image, .movie]
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        if VideoStageView.isMovie(url) {
+            Task { await replaceWithVideo(id, from: url) }
+            return
+        }
+        guard let size = VideoImageOverlayRenderer.pixelSize(of: url),
+              let stored = try? VideoAssetStore.importFile(url) else {
+            showNotice(L("Couldn't open that image"), symbol: "exclamationmark.triangle.fill")
+            return
+        }
         let loops = !(VideoImageOverlayRenderer.animation(path: stored.path)?.playsOnceByDefault ?? false)
         updateOverlay(id) { effect in
             let opacity = effect.image?.opacity ?? 1
+            effect.kind = .image
             effect.image = VideoOverlayImage(path: stored.path, name: url.lastPathComponent, aspect: Double(size.width / size.height), opacity: opacity, loops: loops)
             effect.text = url.deletingPathExtension().lastPathComponent
         }
@@ -415,9 +434,11 @@ struct VideoImageOverlayInspector: View {
     @ObservedObject var model: VideoEditorModel
     let overlay: VideoDemoOverlayEffect
 
+    private var isVideo: Bool { overlay.kind == .video }
+
     var body: some View {
         if let image = overlay.image {
-            VideoInspectorSection(L("Image")) {
+            VideoInspectorSection(isVideo ? L("Video") : L("Image")) {
                 HStack(spacing: 10) {
                     thumbnail(image)
                     VStack(alignment: .leading, spacing: 3) {
@@ -433,7 +454,16 @@ struct VideoImageOverlayInspector: View {
                     }
                     Spacer(minLength: 0)
                 }
-                if let animation = VideoImageOverlayRenderer.animation(path: image.path) {
+                if isVideo, let video = image.video {
+                    Text(L("One play takes \(VideoEditorModel.format(video.duration))"))
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(VideoEditorTheme.textTertiary)
+                    VideoToggleRow(
+                        title: L("Loop"),
+                        detail: image.loops ? L("Starts over while it's on screen, sound included.") : L("Plays once, then holds its last frame."),
+                        isOn: Binding(get: { image.loops }, set: { model.setImageLoops(overlay.id, $0) })
+                    )
+                } else if let animation = VideoImageOverlayRenderer.animation(path: image.path) {
                     Text(L("Animated · one play takes \(VideoEditorModel.format(animation.duration))"))
                         .font(.system(size: 10.5))
                         .foregroundStyle(VideoEditorTheme.textTertiary)
@@ -444,10 +474,9 @@ struct VideoImageOverlayInspector: View {
                     )
                 }
                 if !FileManager.default.fileExists(atPath: image.path) {
-                    Label(L("The picture's file is gone — choose it again with Replace."), systemImage: "exclamationmark.triangle.fill")
-                        .font(.system(size: 10.5, weight: .medium))
-                        .foregroundStyle(Color.orange)
-                        .fixedSize(horizontal: false, vertical: true)
+                    warning(isVideo ? L("The video's file is gone — choose it again with Replace.") : L("The picture's file is gone — choose it again with Replace."))
+                } else if isVideo, model.isClipCrowdedOut(overlay.id) {
+                    warning(L("More than 4 videos play at this moment, so this one is hidden."))
                 }
                 VideoSliderRow(
                     title: L("Opacity"),
@@ -467,6 +496,30 @@ struct VideoImageOverlayInspector: View {
                     onEditingEnded: { model.endGesture() }
                 )
             }
+            if isVideo, let video = image.video {
+                VideoInspectorSection(L("Sound")) {
+                    if video.hasSound {
+                        VideoToggleRow(
+                            title: L("Play its sound"),
+                            isOn: Binding(get: { video.soundOn }, set: { model.setClipSound(overlay.id, on: $0) })
+                        )
+                        if video.soundOn {
+                            VideoSliderRow(
+                                title: L("Volume"),
+                                value: Binding(get: { video.volume }, set: { model.setClipVolume(overlay.id, $0) }),
+                                range: 0...1,
+                                defaultValue: 1,
+                                format: { VideoEditorModel.formatPercent($0) },
+                                onEditingEnded: { model.endGesture() }
+                            )
+                        }
+                    } else {
+                        Text(L("This video has no sound."))
+                            .font(.system(size: 11))
+                            .foregroundStyle(VideoEditorTheme.textSecondary)
+                    }
+                }
+            }
             VideoInspectorSection(L("Position")) {
                 HStack(spacing: 6) {
                     ForEach(VideoImagePlacement.allCases) { placement in
@@ -483,7 +536,7 @@ struct VideoImageOverlayInspector: View {
                         .accessibilityLabel(placement.title)
                     }
                 }
-                Text(L("Or drag it on the preview. Images stay put while the camera zooms."))
+                Text(isVideo ? L("Or drag it on the preview. It stays put while the camera zooms.") : L("Or drag it on the preview. Images stay put while the camera zooms."))
                     .font(.system(size: 10.5))
                     .foregroundStyle(VideoEditorTheme.textTertiary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -503,9 +556,16 @@ struct VideoImageOverlayInspector: View {
         }
     }
 
+    private func warning(_ text: String) -> some View {
+        Label(text, systemImage: "exclamationmark.triangle.fill")
+            .font(.system(size: 10.5, weight: .medium))
+            .foregroundStyle(Color.orange)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
     @ViewBuilder
     private func thumbnail(_ image: VideoOverlayImage) -> some View {
-        let picture = VideoBackgroundRenderer.thumbnail(path: image.path, maxPixel: 120)
+        let picture = isVideo ? VideoOverlayClipStill.poster(path: image.path) : VideoBackgroundRenderer.thumbnail(path: image.path, maxPixel: 120)
         ZStack {
             RoundedRectangle(cornerRadius: 6, style: .continuous)
                 .fill(ShotnixTheme.ink(0.06))
@@ -515,7 +575,7 @@ struct VideoImageOverlayInspector: View {
                     .aspectRatio(contentMode: .fit)
                     .padding(3)
             } else {
-                Image(systemName: "photo")
+                Image(systemName: isVideo ? "film" : "photo")
                     .foregroundStyle(VideoEditorTheme.textTertiary)
             }
         }

@@ -1626,5 +1626,47 @@
   },
   "Add an image or GIF at the playhead (or drop one on the picture)" : {
     "ru" : "Добавить изображение или GIF у указателя воспроизведения (или перетащить на кадр)"
+  },
+  "Add Image, Logo, GIF or Video…" : {
+    "ru" : "Добавить изображение, логотип, GIF или видео…"
+  },
+  "Add an image, GIF or video at the playhead (or drop one on the picture)" : {
+    "ru" : "Добавить изображение, GIF или видео у указателя воспроизведения (или перетащить на кадр)"
+  },
+  "Choose a picture, GIF, or video to place on the video" : {
+    "ru" : "Выберите изображение, GIF или видео, чтобы разместить его на видео"
+  },
+  "Couldn't open that video" : {
+    "ru" : "Не удалось открыть видео"
+  },
+  "Video added — its sound plays too" : {
+    "ru" : "Видео добавлено — его звук тоже воспроизводится"
+  },
+  "Play its sound" : {
+    "ru" : "Воспроизводить звук"
+  },
+  "This video has no sound." : {
+    "ru" : "У этого видео нет звука."
+  },
+  "The video's file is gone — choose it again with Replace." : {
+    "ru" : "Файл видео пропал — выберите его снова с помощью «Заменить»."
+  },
+  "Starts over while it's on screen, sound included." : {
+    "ru" : "Пока видео на экране, оно проигрывается заново с начала — вместе со звуком."
+  },
+  "Plays once, then holds its last frame." : {
+    "ru" : "Проигрывается один раз и остается на последнем кадре."
+  },
+  "“%@” can't be found, so it's not in this video." : {
+    "ru" : "Файл «%@» не найден, поэтому его нет в этом видео."
+  },
+  "More than 4 videos play at this moment, so this one is hidden." : {
+    "ru" : "В этот момент воспроизводится больше 4 видео, поэтому это видео скрыто."
+  },
+  "One play takes %@" : {
+    "ru" : "Одно воспроизведение длится %@"
+  },
+  "Or drag it on the preview. It stays put while the camera zooms." : {
+    "ru" : "Или перетяните его в предпросмотре. Видео остается на месте, пока камера приближается."
   }
 }

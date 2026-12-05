@@ -1409,7 +1409,7 @@ struct VideoSelectionInspector: View {
 
     @ViewBuilder
     private func overlayEditor(_ overlay: VideoDemoOverlayEffect) -> some View {
-        if overlay.kind == .image {
+        if overlay.kind.isPicture {
             VideoImageOverlayInspector(model: model, overlay: overlay)
         }
         if overlay.kind == .text {
@@ -1503,7 +1503,7 @@ struct VideoSelectionInspector: View {
             }
         }
         // Images have their own placement controls (VideoImageOverlays.swift).
-        if overlay.kind != .image {
+        if !overlay.kind.isPicture {
             VideoInspectorSection(L("Placement")) {
                 Text(placementHelp(overlay.kind))
                     .font(.system(size: 11))

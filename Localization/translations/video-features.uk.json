@@ -1621,5 +1621,47 @@
   },
   "Add an image or GIF at the playhead (or drop one on the picture)" : {
     "uk" : "Додати зображення чи GIF на покажчику відтворення (або перетягнути на кадр)"
+  },
+  "Add Image, Logo, GIF or Video…" : {
+    "uk" : "Додати зображення, логотип, GIF чи відео…"
+  },
+  "Add an image, GIF or video at the playhead (or drop one on the picture)" : {
+    "uk" : "Додати зображення, GIF чи відео на покажчику відтворення (або перетягнути на кадр)"
+  },
+  "Choose a picture, GIF, or video to place on the video" : {
+    "uk" : "Виберіть зображення, GIF чи відео, щоб розмістити на відео"
+  },
+  "Couldn't open that video" : {
+    "uk" : "Не вдалося відкрити відео"
+  },
+  "Video added — its sound plays too" : {
+    "uk" : "Відео додано — його звук теж відтворюється"
+  },
+  "Play its sound" : {
+    "uk" : "Відтворювати звук"
+  },
+  "This video has no sound." : {
+    "uk" : "У цього відео немає звуку."
+  },
+  "The video's file is gone — choose it again with Replace." : {
+    "uk" : "Файл відео зник — виберіть його знову за допомогою «Замінити»."
+  },
+  "Starts over while it's on screen, sound included." : {
+    "uk" : "Поки відео на екрані, воно відтворюється знову з початку — разом зі звуком."
+  },
+  "Plays once, then holds its last frame." : {
+    "uk" : "Відтворюється один раз і зупиняється на останньому кадрі."
+  },
+  "“%@” can't be found, so it's not in this video." : {
+    "uk" : "Не вдається знайти «%@», тому цього файлу немає у відео."
+  },
+  "More than 4 videos play at this moment, so this one is hidden." : {
+    "uk" : "У цей момент відтворюється понад 4 відео, тому це відео приховано."
+  },
+  "One play takes %@" : {
+    "uk" : "Одне відтворення триває %@"
+  },
+  "Or drag it on the preview. It stays put while the camera zooms." : {
+    "uk" : "Або перетягніть його в перегляді. Відео лишається на місці, поки камера наближається."
   }
 }

@@ -144,6 +144,8 @@ final class VideoEditorMedia {
     private var loading: Set<String> = []
     /// Pointer pictures from every recording (rebuilt when they change).
     var mergedArtwork: (key: [String], artwork: VideoCursorArtwork)?
+    /// Video annotations' clips, opened, by path.
+    var overlayClips: [String: VideoOverlayClipFile] = [:]
 
     func begin(_ key: String) -> Bool { loading.insert(key).inserted }
     func end(_ key: String) { loading.remove(key) }
@@ -182,6 +184,7 @@ extension VideoEditorModel {
                 extras.clicks = VideoClickSoundInput(file: click, times: times, volume: project.clickSounds.volume)
             }
         }
+        extras.overlayClips = VideoOverlayClipsInput.make(effects: project.overlayEffects, segments: segments, files: media.overlayClips)
         return extras
     }
 
@@ -231,6 +234,9 @@ extension VideoEditorModel {
         if project.sources.map(\.id) != old.sources.map(\.id) || project.sources.map(\.offset) != old.sources.map(\.offset) {
             Task { await reloadSources() }
         }
+        if project.overlayEffects != old.overlayEffects {
+            loadOverlayClips()
+        }
     }
 
     /// Loads what the project needs once the recording is open.
@@ -240,6 +246,33 @@ extension VideoEditorModel {
         if project.music != nil { loadMusic() }
         if project.clickSounds.enabled { loadClickSound() }
         if project.audio.duckSystem { loadComputerSoundDucking() }
+        loadOverlayClips()
+    }
+
+    /// Opens every clip the video annotations use, before the editor is
+    /// ready (they're local files: quick).
+    func openOverlayClips() async {
+        let paths = Set(project.overlayEffects.filter { $0.kind == .video }.compactMap { $0.image?.path })
+        for path in paths.sorted() where media.overlayClips[path] == nil {
+            if let file = await VideoOverlayClipFile.load(URL(fileURLWithPath: path)) {
+                media.overlayClips[path] = file
+            }
+        }
+    }
+
+    /// Opens the video annotations' clips not open yet; the player takes
+    /// each in as it's ready.
+    func loadOverlayClips() {
+        let paths = Set(project.overlayEffects.filter { $0.kind == .video }.compactMap { $0.image?.path })
+        for path in paths where media.overlayClips[path] == nil {
+            guard media.begin("clip-\(path)") else { continue }
+            Task {
+                defer { media.end("clip-\(path)") }
+                guard let file = await VideoOverlayClipFile.load(URL(fileURLWithPath: path)) else { return }
+                media.overlayClips[path] = file
+                refreshPlayback()
+            }
+        }
     }
 
     /// Finds where you talk (and how loud the computer sound is, for its
@@ -523,7 +556,7 @@ extension VideoCommandPalette {
     /// Images, music, cards, transitions, recordings, and subtitles.
     var framingCommands: [Command] {
         var commands: [Command] = [
-            Command(id: "add-image", title: L("Add Image, Logo or GIF…"), symbol: "photo", shortcut: "") { model.chooseImageOverlay() },
+            Command(id: "add-image", title: L("Add Image, Logo, GIF or Video…"), symbol: "photo", shortcut: "") { model.chooseImageOverlay() },
             Command(id: "add-music", title: model.project.music == nil ? L("Add Music…") : L("Replace Music…"), symbol: "music.note", shortcut: "") { model.chooseMusic() },
             Command(id: "append-video", title: L("Append Video…"), symbol: "film.stack", shortcut: "") { model.chooseVideoToAppend() },
             Command(id: "intro-card", title: model.project.cards.intro.enabled ? L("Remove Intro Card") : L("Add Intro Card"), symbol: "textformat.size", shortcut: "") {

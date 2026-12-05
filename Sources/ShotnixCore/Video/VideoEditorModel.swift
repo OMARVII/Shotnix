@@ -358,6 +358,9 @@ final class VideoEditorModel: ObservableObject {
     private var didLoad = false
     /// A clip edge is being dragged: the player waits for the drag to end.
     private var holdsPlayerRebuild = false
+    /// A video annotation's bar is being dragged: the player catches up
+    /// once it settles (VideoOverlayClips.swift).
+    private var clipRefreshWork: DispatchWorkItem?
     private nonisolated(unsafe) var terminationObserver: NSObjectProtocol?
 
     /// Everything the camera path depends on — captions, shortcuts,
@@ -525,6 +528,9 @@ final class VideoEditorModel: ObservableObject {
             if hasWebcamFootage {
                 playback.cameraStore.setFindsPerson(project.webcam.needsPersonMask)
             }
+            // Video annotations' clips go into the first player build (a
+            // still or a snapshot right after opening shows them too).
+            await openOverlayClips()
             isReady = true
             playback.apply(segments: segments, audio: project.audio, keepSourceTime: nil, extras: editExtras)
             playback.seek(to: 0, fast: false)
@@ -583,14 +589,21 @@ final class VideoEditorModel: ObservableObject {
         if isReady {
             // A clip edge being dragged rebuilds the player once, at the end
             // (the preview shows the edge from a still meanwhile).
-            if !holdsPlayerRebuild {
+            let extras = editExtras
+            if !holdsPlayerRebuild, lastCoalesceKey != nil, playback.changesOnlyOverlayClips(segments: segments, extras: extras) {
+                // A video's bar on the move: the player is rebuilt once it
+                // rests, not on every step.
+                scheduleClipRefresh()
+            } else if !holdsPlayerRebuild {
+                clipRefreshWork?.cancel()
+                clipRefreshWork = nil
                 // Stay on the same moment of the recording — read through the
                 // cut list it was on (a speed change or cut before the playhead
                 // moves that moment along the timeline).
                 let keepSource = VideoDemoProject.sourceTime(forTimelineTime: clock.time, segments: oldSegments.isEmpty ? segments : oldSegments)
                 // The playhead follows that moment to its new place on the
                 // timeline (paused, the player won't report the move).
-                if let moved = playback.apply(segments: segments, audio: project.audio, keepSourceTime: keepSource, extras: editExtras), !isPlaying {
+                if let moved = playback.apply(segments: segments, audio: project.audio, keepSourceTime: keepSource, extras: extras), !isPlaying {
                     clock.time = moved
                 }
             }
@@ -1600,7 +1613,7 @@ final class VideoEditorModel: ObservableObject {
 
     func addOverlay(_ kind: VideoDemoOverlayEffectKind) {
         // A picture needs a file first (VideoImageOverlays.swift).
-        guard kind != .image else { return chooseImageOverlay() }
+        guard !kind.isPicture else { return chooseImageOverlay() }
         let time = clock.time
         let window = sourceWindow(timelineStart: time, timelineEnd: min(time + (kind == .blur ? 4 : 3), timelineDuration))
         let sourceStart = window.lowerBound
@@ -1747,6 +1760,19 @@ final class VideoEditorModel: ObservableObject {
         }
     }
 
+    /// The player catches up with a video's moved bar shortly after the
+    /// last step (or when the drag ends).
+    private func scheduleClipRefresh() {
+        clipRefreshWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            self.clipRefreshWork = nil
+            self.refreshPlayback()
+        }
+        clipRefreshWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2, execute: work)
+    }
+
     /// Settles lanes after a pill drag.
     func finishOverlayDrag() {
         endGesture()
@@ -1756,6 +1782,11 @@ final class VideoEditorModel: ObservableObject {
             var next = project
             next.overlayEffects = normalized
             project = next
+        }
+        if let work = clipRefreshWork {
+            work.cancel()
+            clipRefreshWork = nil
+            refreshPlayback()
         }
     }
 

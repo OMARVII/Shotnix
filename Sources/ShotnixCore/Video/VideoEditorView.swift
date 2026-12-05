@@ -1050,7 +1050,7 @@ struct VideoToolDock: View {
         case .highlight: return L("Add highlight at the playhead (H)")
         case .blur: return L("Add blur at the playhead (B)")
         case .spotlight: return L("Add spotlight at the playhead")
-        case .image: return L("Add an image or GIF at the playhead (or drop one on the picture)")
+        case .image, .video: return L("Add an image, GIF or video at the playhead (or drop one on the picture)")
         }
     }
 
@@ -1062,12 +1062,13 @@ struct VideoToolDock: View {
     var body: some View {
         HStack(spacing: 6) {
             group {
-                ForEach(VideoDemoOverlayEffectKind.allCases) { kind in
+                // A video comes in through Image, and lights it up.
+                ForEach(VideoDemoOverlayEffectKind.tools) { kind in
                     VideoDockButton(
                         title: kind.title,
                         symbol: kind.icon,
                         tint: VideoEditorTheme.overlayTint(kind),
-                        active: selectedKind == kind,
+                        active: selectedKind == kind || (kind == .image && selectedKind == .video),
                         help: Self.help(kind)
                     ) {
                         model.addOverlay(kind)

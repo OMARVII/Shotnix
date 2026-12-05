@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **Video clips play on your videos, with their sound.** Add an MP4 or MOV the way you add a picture or a GIF: from the image tool, Add Image, Logo, GIF or Video… in the command palette, or by dropping it onto the preview, where it lands right where you let go. A clip plays at its own speed while its bar is on the timeline, the same in the preview and in the export, also over a sped-up part, and a cut under it doesn't make it skip. It plays once and stays on its last frame, or starts over with Loop, sound included. Its sound plays along with the recording's: the video panel has a Play its sound switch and a Volume slider, and the clip's bar on the timeline shows whether it's heard. A small clip starts in the bottom-right corner and a big one in the middle, each on screen for one play. Clips with transparency (HEVC with alpha, ProRes 4444) keep it, a phone clip filmed upright shows upright, and up to four clips can play at the same moment. A part of the timeline exported on its own picks a clip up where it is at that point. The clip's sound is part of the video's mix, and of Even out loudness, but not of the separate voice and computer sound files; a GIF export shows the clip without its sound. A draft with a clip still opens in older versions of Shotnix, without the clip.
+
 ## [0.35.0-beta] - 2026-12-05
 
 ### Added

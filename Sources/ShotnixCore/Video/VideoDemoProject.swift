@@ -151,8 +151,17 @@ enum VideoDemoOverlayEffectKind: String, Codable, CaseIterable, Identifiable {
     case spotlight
     /// A logo, watermark, or screenshot (see VideoImageOverlays.swift).
     case image
+    /// A clip played on top, with its sound (see VideoOverlayClips.swift).
+    /// Added with the image tool, so it has no button of its own.
+    case video
 
     var id: String { rawValue }
+
+    /// Pictures pinned to the frame: images, GIFs, and video clips.
+    var isPicture: Bool { self == .image || self == .video }
+
+    /// The annotation tools in the dock (a video comes in through Image).
+    static var tools: [VideoDemoOverlayEffectKind] { allCases.filter { $0 != .video } }
 
     var title: String {
         switch self {
@@ -162,6 +171,7 @@ enum VideoDemoOverlayEffectKind: String, Codable, CaseIterable, Identifiable {
         case .blur: return L("Blur")
         case .spotlight: return L("Spotlight")
         case .image: return L("Image")
+        case .video: return L("Video")
         }
     }
 
@@ -175,6 +185,7 @@ enum VideoDemoOverlayEffectKind: String, Codable, CaseIterable, Identifiable {
         case .blur: return "Blur"
         case .spotlight: return "Spotlight"
         case .image: return "Image"
+        case .video: return "Video"
         }
     }
 
@@ -186,6 +197,7 @@ enum VideoDemoOverlayEffectKind: String, Codable, CaseIterable, Identifiable {
         case .blur: return "eye.slash"
         case .spotlight: return "circle.dashed.inset.filled"
         case .image: return "photo"
+        case .video: return "film"
         }
     }
 }
@@ -329,6 +341,12 @@ struct VideoDemoOverlayEffect: Codable, Equatable, Identifiable {
     /// The color actually drawn.
     var resolvedColor: VideoRGBA { color ?? kind.defaultColor }
 
+    /// Where it shows on the edited timeline: one stretch per clip it's in
+    /// (cuts close up, so a cut under it joins the two sides).
+    func timelineRanges(segments: [VideoDemoTimelineSegment]) -> [ClosedRange<Double>] {
+        VideoDemoProject.timelineRanges(sourceStart: time, sourceEnd: time + max(duration, 0.1), segments: segments).sorted { $0.lowerBound < $1.lowerBound }
+    }
+
     /// A blur's strength as drawn (blurs from before it could be set hide fully).
     var blurStrength: Double { min(max(strength ?? 1, Self.blurStrengthRange.lowerBound), Self.blurStrengthRange.upperBound) }
     static let blurStrengthRange: ClosedRange<Double> = 0.1...1
@@ -391,12 +409,12 @@ extension VideoDemoOverlayEffectKind {
         case .arrow, .highlight: return VideoRGBA(hex: 0xFFD60A)
         case .text: return VideoRGBA(0.06, 0.06, 0.06, 0.84)
         case .spotlight: return VideoRGBA(0, 0, 0)
-        case .blur, .image: return VideoRGBA(0.5, 0.5, 0.5)
+        case .blur, .image, .video: return VideoRGBA(0.5, 0.5, 0.5)
         }
     }
 
     /// Whether a color can be chosen (blur, spotlight, and images have none).
-    var hasColor: Bool { self != .blur && self != .spotlight && self != .image }
+    var hasColor: Bool { self != .blur && self != .spotlight && !isPicture }
 
     /// Swatches offered for this kind.
     var palette: [VideoRGBA] {
@@ -412,7 +430,7 @@ extension VideoDemoOverlayEffectKind {
         case .spotlight:
             // What it dims toward.
             return [VideoRGBA(0, 0, 0), VideoRGBA(hex: 0xFFFFFF)]
-        case .blur, .image:
+        case .blur, .image, .video:
             return []
         }
     }
@@ -1385,7 +1403,7 @@ extension VideoDemoProject {
         case zoomRegions, zoomSpeed, defaultZoomScale, motionBlur
         case overlayEffects, cursorSamples, clickEvents, nativeCursorVisible, cursor, audio
         case webcam, cameraLayouts, reframe, captions, transcriptLanguage, captionStyle, keystrokes, keystrokeStyle, crop
-        case cards, music, clickSounds, transitions, captionTracks, sources, imageOverlayEffects
+        case cards, music, clickSounds, transitions, captionTracks, sources, imageOverlayEffects, videoOverlayEffects
         // Legacy (v1) keys
         case backgroundPreset, customBackgroundPath, stageInset, shadowStrength, zoomKeyframes
         case showCursorOverlay, enlargeCursor, showClickRipple, smoothCursor, cursorScale, clickSpotlight, cursorMotionBlur
@@ -1401,11 +1419,12 @@ extension VideoDemoProject {
         trimStart = try container.decodeIfPresent(Double.self, forKey: .trimStart) ?? 0
         trimEnd = try container.decodeIfPresent(Double.self, forKey: .trimEnd) ?? 0
         timelineClips = try container.decodeIfPresent([VideoDemoTimelineClip].self, forKey: .timelineClips) ?? []
-        // Image annotations are stored apart so older versions still open
-        // the draft (they just don't see the pictures).
+        // Image and video annotations are stored apart so older versions
+        // still open the draft (they just don't see them).
         overlayEffects = Self.normalizedEffectLayers(
             (try container.decodeIfPresent([VideoDemoOverlayEffect].self, forKey: .overlayEffects) ?? [])
                 + ((try? container.decodeIfPresent([VideoDemoOverlayEffect].self, forKey: .imageOverlayEffects)) ?? [])
+                + ((try? container.decodeIfPresent([VideoDemoOverlayEffect].self, forKey: .videoOverlayEffects)) ?? [])
         )
         cursorSamples = try container.decodeIfPresent([VideoDemoCursorSample].self, forKey: .cursorSamples) ?? []
         clickEvents = try container.decodeIfPresent([VideoDemoClickEvent].self, forKey: .clickEvents) ?? []
@@ -1501,9 +1520,13 @@ extension VideoDemoProject {
         try container.encode(zoomSpeed, forKey: .zoomSpeed)
         try container.encode(defaultZoomScale, forKey: .defaultZoomScale)
         try container.encode(motionBlur, forKey: .motionBlur)
-        try container.encode(overlayEffects.filter { $0.kind != .image }, forKey: .overlayEffects)
+        try container.encode(overlayEffects.filter { !$0.kind.isPicture }, forKey: .overlayEffects)
         let images = overlayEffects.filter { $0.kind == .image }
         if !images.isEmpty { try container.encode(images, forKey: .imageOverlayEffects) }
+        // Its own key: v0.35 reads the images' list all or nothing, so a
+        // kind it doesn't know there would hide every picture.
+        let videos = overlayEffects.filter { $0.kind == .video }
+        if !videos.isEmpty { try container.encode(videos, forKey: .videoOverlayEffects) }
         try container.encode(cursorSamples, forKey: .cursorSamples)
         try container.encode(clickEvents, forKey: .clickEvents)
         try container.encode(nativeCursorVisible, forKey: .nativeCursorVisible)

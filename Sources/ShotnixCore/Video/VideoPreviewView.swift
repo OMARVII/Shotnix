@@ -20,6 +20,9 @@ final class VideoPreviewRenderer: NSObject, MTKViewDelegate {
     /// The camera frame composed with `lastBuffer` (kept so a missed lookup
     /// never blinks the bubble).
     private var lastCameraFrame: VideoCameraFrame?
+    /// Video annotations' clip frames composed with `lastBuffer` (kept, like
+    /// the camera's, so a missed lookup never blinks a clip).
+    private var lastClipFrames: [UUID: CIImage] = [:]
     private var playingTime: Double?
     private var dirty = true
     private var peekImage: CIImage?
@@ -65,6 +68,7 @@ final class VideoPreviewRenderer: NSObject, MTKViewDelegate {
             if let camera = model.playback.cameraPicture(at: frame.time) {
                 lastCameraFrame = camera
             }
+            lastClipFrames = model.playback.overlayClipPictures(at: frame.time, keeping: lastClipFrames)
             dirty = true
         }
         // While playing, redraw every display refresh at the exact playback
@@ -104,6 +108,7 @@ final class VideoPreviewRenderer: NSObject, MTKViewDelegate {
         options.solidOverlay = Self.editedOverlay(model)
         options.webcamFrame = model.plan.webcam == nil ? nil : lastCameraFrame?.image
         options.webcamMask = model.plan.webcam == nil ? nil : lastCameraFrame?.mask
+        options.clipFrames = lastClipFrames
         var source = lastBuffer.map { CIImage(cvPixelBuffer: $0) }
         var time = playingTime ?? lastBufferTime
         if model.isCropping {
@@ -192,10 +197,25 @@ final class VideoPreviewRenderer: NSObject, MTKViewDelegate {
         if let request = model.plan.heldFrameRequest(at: time) {
             options.transitionFrame = model.media.frames(for: model.project).image(at: request.sourceTime)
         }
+        options.clipFrames = Self.clipFrames(model, at: time)
         let pixels = CGSize(width: size.width * 2, height: size.height * 2)
         let image = renderer.render(source: frame.map { CIImage(cgImage: $0) }, timelineTime: time, plan: model.plan, outputSize: pixels, options: options)
         guard let cgImage = context.createCGImage(image, from: CGRect(origin: .zero, size: pixels), format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)) else { return nil }
         return NSImage(cgImage: cgImage, size: size)
+    }
+
+    /// Clip frames for a still: what playback composed there, else each
+    /// clip's frame decoded directly (playback may never have been there).
+    private static func clipFrames(_ model: VideoEditorModel, at time: Double) -> [UUID: CIImage] {
+        var frames = model.playback.overlayClipPictures(at: time)
+        for effect in model.project.overlayEffects where effect.kind == .video && frames[effect.id] == nil {
+            guard let path = effect.image?.path,
+                  let clipTime = VideoOverlayClipStill.clipTime(of: effect.id, at: time, in: model.playback.edit?.overlayClips)
+                    ?? VideoOverlayClipStill.clipTime(of: effect, at: time, segments: model.segments),
+                  let image = VideoOverlayClipStill.image(path: path, at: clipTime) else { continue }
+            frames[effect.id] = image
+        }
+        return frames
     }
 
     /// The frame under the playhead, rendered at `size`.
@@ -204,6 +224,7 @@ final class VideoPreviewRenderer: NSObject, MTKViewDelegate {
         var options = VideoFrameRenderer.Options(frameRate: 60)
         options.webcamFrame = lastCameraFrame?.image
         options.webcamMask = lastCameraFrame?.mask
+        options.clipFrames = lastClipFrames
         let image = renderer.render(source: lastBuffer.map { CIImage(cvPixelBuffer: $0) }, timelineTime: lastBufferTime, plan: model.plan, outputSize: size, options: options)
         guard let cgImage = context.createCGImage(image, from: CGRect(origin: .zero, size: size), format: .RGBA8, colorSpace: CGColorSpace(name: CGColorSpace.sRGB)) else { return nil }
         return NSImage(cgImage: cgImage, size: size)
@@ -278,7 +299,7 @@ struct VideoStageView: View {
                         .allowsHitTesting(false)
                 }
             }
-            // An image or GIF dropped on the picture is placed where it lands.
+            // An image, GIF or video dropped on the picture is placed where it lands.
             .onDrop(of: [.fileURL], isTargeted: $dropTargeted) { providers, location in
                 let origin = CGPoint(x: (proxy.size.width - fitted.width) / 2, y: (proxy.size.height - fitted.height) / 2)
                 let point = CGPoint(x: (location.x - origin.x) / max(fitted.width, 1), y: (location.y - origin.y) / max(fitted.height, 1))
@@ -287,19 +308,24 @@ struct VideoStageView: View {
         }
     }
 
-    /// Images (GIFs too) from Finder or a browser, added at the playhead.
-    /// Anything else is turned down.
+    /// Images (GIFs too) and video clips from Finder or a browser, added at
+    /// the playhead. Anything else is turned down.
     static func dropImages(_ providers: [NSItemProvider], at point: CGPoint, into model: VideoEditorModel) -> Bool {
         guard model.isReady, !model.isCropping, !providers.isEmpty else { return false }
         let fileProviders = providers.filter { $0.canLoadObject(ofClass: URL.self) }
         guard !fileProviders.isEmpty else { return false }
+        let time = model.clock.time
         Task { @MainActor in
             for provider in fileProviders {
                 let url: URL? = await withCheckedContinuation { continuation in
                     _ = provider.loadObject(ofClass: URL.self) { url, _ in continuation.resume(returning: url) }
                 }
-                guard let url, url.isFileURL, isImage(url) else { continue }
-                model.addImageOverlay(from: url, center: point)
+                guard let url, url.isFileURL else { continue }
+                if isImage(url) {
+                    model.addImageOverlay(from: url, at: time, center: point)
+                } else if isMovie(url) {
+                    await model.addVideoOverlay(from: url, at: time, center: point)
+                }
             }
         }
         return true
@@ -307,6 +333,11 @@ struct VideoStageView: View {
 
     static func isImage(_ url: URL) -> Bool {
         (try? url.resourceValues(forKeys: [.contentTypeKey]).contentType)?.conforms(to: .image) == true
+    }
+
+    /// A video clip (MP4, MOV…), by what the file is.
+    static func isMovie(_ url: URL) -> Bool {
+        (try? url.resourceValues(forKeys: [.contentTypeKey]).contentType)?.conforms(to: .movie) == true
     }
 
     static func fit(_ canvas: CGSize, in available: CGSize) -> CGSize {
@@ -379,7 +410,7 @@ struct VideoStageInteractionLayer: View {
             }
 
             if !model.isPlaying, let overlay = model.selectedOverlay, isVisibleNow(overlay) {
-                if overlay.kind == .image {
+                if overlay.kind.isPicture {
                     // Pinned to the frame (VideoImageOverlays.swift).
                     VideoImageOverlayHandles(model: model, effect: overlay, viewSize: viewSize)
                 } else {
@@ -435,7 +466,7 @@ struct VideoStageInteractionLayer: View {
                 NSCursor.closedHand.set()
                 model.updateOverlay(origin.id, coalesce: "move-\(origin.id)") { overlay in
                     // Images move across the frame; the rest across the recording.
-                    let across = overlay.kind == .image ? viewSize : CGSize(width: stage.width * viewScale, height: stage.height * viewScale)
+                    let across = overlay.kind.isPicture ? viewSize : CGSize(width: stage.width * viewScale, height: stage.height * viewScale)
                     overlay.x = origin.x + Double(value.translation.width / max(across.width, 1))
                     overlay.y = origin.y + Double(value.translation.height / max(across.height, 1))
                 }
@@ -463,7 +494,7 @@ struct VideoStageInteractionLayer: View {
 
     /// An annotation's box on the view (top-left origin).
     private func viewRect(_ effect: VideoDemoOverlayEffect) -> CGRect {
-        if effect.kind == .image {
+        if effect.kind.isPicture {
             // Pinned to the frame, not the recording (VideoImageOverlays.swift).
             let r = effect.imageRect(in: viewSize)
             return CGRect(x: r.minX, y: viewSize.height - r.maxY, width: r.width, height: r.height)

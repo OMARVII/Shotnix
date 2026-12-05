@@ -150,8 +150,8 @@
 	<string>Untertitelzeile an der Abspielposition hinzufügen</string>
 	<key>Add Highlight</key>
 	<string>Markierung hinzufügen</string>
-	<key>Add Image, Logo or GIF…</key>
-	<string>Bild, Logo oder GIF hinzufügen …</string>
+	<key>Add Image, Logo, GIF or Video…</key>
+	<string>Bild, Logo, GIF oder Video hinzufügen …</string>
 	<key>Add Intro Card</key>
 	<string>Intro-Karte hinzufügen</string>
 	<key>Add Music…</key>
@@ -170,8 +170,8 @@
 	<string>Untertitel an der Abspielposition hinzufügen</string>
 	<key>Add a zoom at the playhead (Z)</key>
 	<string>Zoom an der Abspielposition hinzufügen (Z)</string>
-	<key>Add an image or GIF at the playhead (or drop one on the picture)</key>
-	<string>Bild oder GIF an der Abspielposition hinzufügen (oder aufs Bild ziehen)</string>
+	<key>Add an image, GIF or video at the playhead (or drop one on the picture)</key>
+	<string>Bild, GIF oder Video an der Abspielposition hinzufügen (oder aufs Bild ziehen)</string>
 	<key>Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts.</key>
 	<string>Füge nach dieser Aufnahme eine weitere Aufnahme oder ein Video hinzu – Shotnix-Aufnahmen behalten ihren Zeiger, ihre Klicks und Kurzbefehle.</string>
 	<key>Add arrow at the playhead (A)</key>
@@ -514,8 +514,8 @@
 	<string>Bild auswählen …</string>
 	<key>Choose a language</key>
 	<string>Sprache wählen</string>
-	<key>Choose a logo, watermark, screenshot, or GIF to place on the video</key>
-	<string>Wähle ein Logo, ein Wasserzeichen, ein Bildschirmfoto oder ein GIF für das Video</string>
+	<key>Choose a picture, GIF, or video to place on the video</key>
+	<string>Wähle ein Bild, ein GIF oder ein Video für das Video</string>
 	<key>Choose a recording or video to add after this one</key>
 	<string>Wähle eine Aufnahme oder ein Video, das nach dieser Aufnahme folgt</string>
 	<key>Choose a song to play under the video</key>
@@ -728,6 +728,8 @@
 	<string>Das Klickgeräusch konnte nicht erzeugt werden. Deaktiviere „Klickgeräusche“ (Tab „Audio“) und exportiere erneut.</string>
 	<key>Couldn't open that image</key>
 	<string>Das Bild konnte nicht geöffnet werden</string>
+	<key>Couldn't open that video</key>
+	<string>Das Video konnte nicht geöffnet werden</string>
 	<key>Couldn't open that video — %@</key>
 	<string>Das Video konnte nicht geöffnet werden – %@</string>
 	<key>Couldn't open this video</key>
@@ -1522,6 +1524,8 @@
 	<string>Festbreitenschrift</string>
 	<key>More recording options</key>
 	<string>Weitere Aufzeichnungsoptionen</string>
+	<key>More than 4 videos play at this moment, so this one is hidden.</key>
+	<string>Hier laufen mehr als 4 Videos gleichzeitig, daher wird dieses ausgeblendet.</string>
 	<key>More tips</key>
 	<string>Weitere Tipps</string>
 	<key>Moss</key>
@@ -1714,6 +1718,8 @@
 	<string>Älter</string>
 	<key>On your clipboard · %@</key>
 	<string>In der Zwischenablage · %@</string>
+	<key>One play takes %@</key>
+	<string>Ein Durchlauf dauert %@</string>
 	<key>Only %@ free on your disk — this may not fit. Free up space or save to another drive.</key>
 	<string>Nur noch %@ frei auf deiner Festplatte – das reicht eventuell nicht. Gib Speicherplatz frei oder sichere auf einem anderen Laufwerk.</string>
 	<key>Opacity</key>
@@ -1762,6 +1768,8 @@
 	<string>Öffnet Lautstärke, Blenden und Absenkung unter „Audio“</string>
 	<key>Or drag it on the preview. Images stay put while the camera zooms.</key>
 	<string>Oder zieh es in der Vorschau. Bilder bleiben an ihrem Platz, während die Kamera zoomt.</string>
+	<key>Or drag it on the preview. It stays put while the camera zooms.</key>
+	<string>Oder zieh es in der Vorschau. Es bleibt an seinem Platz, während die Kamera zoomt.</string>
 	<key>Or drag its bar on the timeline.</key>
 	<string>Oder zieh seinen Balken auf der Zeitleiste.</string>
 	<key>Or drag the bubble on the video — it snaps to the nearest spot.</key>
@@ -1868,6 +1876,8 @@
 	<string>Ton beim Aufnehmen abspielen</string>
 	<key>Play from Here</key>
 	<string>Ab hier abspielen</string>
+	<key>Play its sound</key>
+	<string>Ton abspielen</string>
 	<key>Playback</key>
 	<string>Wiedergabe</string>
 	<key>Playing %lld×</key>
@@ -1882,6 +1892,8 @@
 	<string>Beginnt von vorn, solange es zu sehen ist.</string>
 	<key>Plays louder than recorded, without crackling</key>
 	<string>Spielt lauter als aufgenommen, ohne zu verzerren</string>
+	<key>Plays once, then holds its last frame.</key>
+	<string>Läuft einmal und bleibt dann auf dem letzten Bild stehen.</string>
 	<key>Plays once, then stays on its last frame.</key>
 	<string>Läuft einmal und bleibt dann auf dem letzten Bild stehen.</string>
 	<key>Plays or pauses. Use Option-arrow keys to select what's on the timeline.</key>
@@ -2068,6 +2080,8 @@
 	<string>Hinzufügen des Fokus wiederholen</string>
 	<key>Redo Add Text</key>
 	<string>Hinzufügen des Texts wiederholen</string>
+	<key>Redo Add Video</key>
+	<string>Hinzufügen des Videos wiederholen</string>
 	<key>Redo Add Zoom</key>
 	<string>Hinzufügen des Zooms wiederholen</string>
 	<key>Redo Add Zooms</key>
@@ -2142,6 +2156,8 @@
 	<string>Löschen des Fokus wiederholen</string>
 	<key>Redo Delete Text</key>
 	<string>Löschen des Texts wiederholen</string>
+	<key>Redo Delete Video</key>
+	<string>Löschen des Videos wiederholen</string>
 	<key>Redo Delete Zoom</key>
 	<string>Löschen des Zooms wiederholen</string>
 	<key>Redo Delete Zooms</key>
@@ -2180,6 +2196,8 @@
 	<string>Verschieben des Fokus wiederholen</string>
 	<key>Redo Move Text</key>
 	<string>Verschieben des Texts wiederholen</string>
+	<key>Redo Move Video</key>
+	<string>Verschieben des Videos wiederholen</string>
 	<key>Redo Music Change</key>
 	<string>Musikänderung wiederholen</string>
 	<key>Redo Mute Clip</key>
@@ -2258,6 +2276,8 @@
 	<string>Aufheben der Abschnitts-Stummschaltung wiederholen</string>
 	<key>Redo Unmute Video</key>
 	<string>Aufheben der Video-Stummschaltung wiederholen</string>
+	<key>Redo Video Style</key>
+	<string>Stiländerung des Videos wiederholen</string>
 	<key>Redo Zoom Change</key>
 	<string>Zoomänderung wiederholen</string>
 	<key>Redo Zoom Level for All</key>
@@ -2818,6 +2838,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Song beginnt bei</string>
 	<key>Starts</key>
 	<string>Beginnt</string>
+	<key>Starts over while it's on screen, sound included.</key>
+	<string>Beginnt von vorn, solange es zu sehen ist – mit Ton.</string>
 	<key>Startup</key>
 	<string>Start</string>
 	<key>Step %lld</key>
@@ -2974,6 +2996,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Der Video-Encoder ist belegt – eventuell zeichnet oder exportiert gerade eine andere App. Warte einen Moment und versuche es erneut, oder wähle H.264.</string>
 	<key>The video is saved, but the voice and computer sound couldn't all be saved as their own files.</key>
 	<string>Das Video ist gesichert, aber Stimme und Systemton konnten nicht beide als eigene Dateien gesichert werden.</string>
+	<key>The video's file is gone — choose it again with Replace.</key>
+	<string>Die Videodatei fehlt – wähle sie mit „Ersetzen“ erneut aus.</string>
 	<key>The video's own recording can't be removed</key>
 	<string>Die eigene Aufnahme des Videos kann nicht entfernt werden</string>
 	<key>The voice track is empty, so there's nothing to clean up. Turn off Enhance voice to keep the original sound.</key>
@@ -3014,6 +3038,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Diese Aufnahme hat keine Stimme, unter der die Musik leiser werden könnte</string>
 	<key>This recording only has the arrow</key>
 	<string>Diese Aufnahme enthält nur den Pfeil</string>
+	<key>This video has no sound.</key>
+	<string>Dieses Video hat keinen Ton.</string>
 	<key>This video is copy-protected and can't be exported.</key>
 	<string>Dieses Video ist kopiergeschützt und kann nicht exportiert werden.</string>
 	<key>This video isn't there anymore</key>
@@ -3156,6 +3182,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Hinzufügen des Fokus widerrufen</string>
 	<key>Undo Add Text</key>
 	<string>Hinzufügen des Texts widerrufen</string>
+	<key>Undo Add Video</key>
+	<string>Hinzufügen des Videos widerrufen</string>
 	<key>Undo Add Zoom</key>
 	<string>Hinzufügen des Zooms widerrufen</string>
 	<key>Undo Add Zooms</key>
@@ -3230,6 +3258,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Löschen des Fokus widerrufen</string>
 	<key>Undo Delete Text</key>
 	<string>Löschen des Texts widerrufen</string>
+	<key>Undo Delete Video</key>
+	<string>Löschen des Videos widerrufen</string>
 	<key>Undo Delete Zoom</key>
 	<string>Löschen des Zooms widerrufen</string>
 	<key>Undo Delete Zooms</key>
@@ -3268,6 +3298,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Verschieben des Fokus widerrufen</string>
 	<key>Undo Move Text</key>
 	<string>Verschieben des Texts widerrufen</string>
+	<key>Undo Move Video</key>
+	<string>Verschieben des Videos widerrufen</string>
 	<key>Undo Music Change</key>
 	<string>Musikänderung widerrufen</string>
 	<key>Undo Mute Clip</key>
@@ -3346,6 +3378,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Aufheben der Abschnitts-Stummschaltung widerrufen</string>
 	<key>Undo Unmute Video</key>
 	<string>Aufheben der Video-Stummschaltung widerrufen</string>
+	<key>Undo Video Style</key>
+	<string>Stiländerung des Videos widerrufen</string>
 	<key>Undo Zoom Change</key>
 	<string>Zoomänderung widerrufen</string>
 	<key>Undo Zoom Level for All</key>
@@ -3384,6 +3418,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Version %@</string>
 	<key>Video</key>
 	<string>Video</string>
+	<key>Video added — its sound plays too</key>
+	<string>Video hinzugefügt – sein Ton ist auch zu hören</string>
 	<key>Video copied</key>
 	<string>Video kopiert</string>
 	<key>Video data</key>
@@ -3638,6 +3674,8 @@ Shotnix-Kurzbefehle ändern: Die Tasten bleiben bei macOS, und du wählst andere
 	<string>· folgt dem Zeiger</string>
 	<key>“%@” (was in %@)</key>
 	<string>„%@“ (war in %@)</string>
+	<key>“%@” can't be found, so it's not in this video.</key>
+	<string>„%@“ wurde nicht gefunden und ist daher nicht im Video.</string>
 	<key>“%@” can't be found. Put it back where it was, or remove it from this video (Style → Recordings), then export again.</key>
 	<string>„%@“ wurde nicht gefunden. Lege die Datei an ihren Ort zurück oder entferne sie aus diesem Video („Stil“ → „Aufnahmen“) und exportiere erneut.</string>
 	<key>“%@” can't be read — it may be damaged, still being saved, or in a format this Mac can't play. Remove it from this video (Style → Recordings), or put a working copy in its place, then export again.</key>

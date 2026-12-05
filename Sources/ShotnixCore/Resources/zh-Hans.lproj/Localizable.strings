@@ -208,8 +208,8 @@
 	<string>在播放头处添加字幕行</string>
 	<key>Add Highlight</key>
 	<string>添加高亮</string>
-	<key>Add Image, Logo or GIF…</key>
-	<string>添加图像、标志或 GIF…</string>
+	<key>Add Image, Logo, GIF or Video…</key>
+	<string>添加图像、标志、GIF 或视频…</string>
 	<key>Add Intro Card</key>
 	<string>添加片头卡</string>
 	<key>Add Music…</key>
@@ -228,8 +228,8 @@
 	<string>在播放头处添加字幕</string>
 	<key>Add a zoom at the playhead (Z)</key>
 	<string>在播放头处添加缩放（Z）</string>
-	<key>Add an image or GIF at the playhead (or drop one on the picture)</key>
-	<string>在播放头处添加图像或 GIF（也可以直接拖到画面上）</string>
+	<key>Add an image, GIF or video at the playhead (or drop one on the picture)</key>
+	<string>在播放头处添加图像、GIF 或视频（也可以直接拖到画面上）</string>
 	<key>Add another recording or video after this one — Shotnix recordings keep their pointer, clicks, and shortcuts.</key>
 	<string>在此录制内容之后添加另一个录制内容或视频 — Shotnix 录制内容会保留指针、点按和快捷键。</string>
 	<key>Add arrow at the playhead (A)</key>
@@ -578,8 +578,8 @@
 	<string>选择图像…</string>
 	<key>Choose a language</key>
 	<string>选择语言</string>
-	<key>Choose a logo, watermark, screenshot, or GIF to place on the video</key>
-	<string>选择要放在视频上的标志、水印、截屏或 GIF</string>
+	<key>Choose a picture, GIF, or video to place on the video</key>
+	<string>选择要放在视频上的图片、GIF 或视频</string>
 	<key>Choose a recording or video to add after this one</key>
 	<string>选择要添加在此之后的录制内容或视频</string>
 	<key>Choose a song to play under the video</key>
@@ -794,6 +794,8 @@
 	<string>无法生成点按音效。请关闭“点按音效”（“音频”标签页），然后重新导出。</string>
 	<key>Couldn't open that image</key>
 	<string>无法打开该图像</string>
+	<key>Couldn't open that video</key>
+	<string>无法打开该视频</string>
 	<key>Couldn't open that video — %@</key>
 	<string>无法打开该视频 — %@</string>
 	<key>Couldn't open this video</key>
@@ -1616,6 +1618,8 @@
 	<string>等宽字体</string>
 	<key>More recording options</key>
 	<string>更多录制选项</string>
+	<key>More than 4 videos play at this moment, so this one is hidden.</key>
+	<string>此时同时播放的视频超过 4 个，所以这个被隐藏了。</string>
 	<key>More tips</key>
 	<string>更多提示</string>
 	<key>Moss</key>
@@ -1808,6 +1812,8 @@
 	<string>更早</string>
 	<key>On your clipboard · %@</key>
 	<string>已在剪贴板中 · %@</string>
+	<key>One play takes %@</key>
+	<string>播放一遍需 %@</string>
 	<key>Only %@ free on your disk — this may not fit. Free up space or save to another drive.</key>
 	<string>你的磁盘上仅剩 %@ 可用空间 — 可能放不下。请释放空间或存储到其他磁盘。</string>
 	<key>Opacity</key>
@@ -1856,6 +1862,8 @@
 	<string>在“音频”中打开其音量、淡入淡出和降低设置</string>
 	<key>Or drag it on the preview. Images stay put while the camera zooms.</key>
 	<string>也可以在预览中拖移。缩放时图像会保持不动。</string>
+	<key>Or drag it on the preview. It stays put while the camera zooms.</key>
+	<string>也可以在预览中拖移。缩放时它会保持不动。</string>
 	<key>Or drag its bar on the timeline.</key>
 	<string>也可以在时间线上拖移其条块。</string>
 	<key>Or drag the bubble on the video — it snaps to the nearest spot.</key>
@@ -1964,6 +1972,8 @@
 	<string>截屏时播放声音</string>
 	<key>Play from Here</key>
 	<string>从这里播放</string>
+	<key>Play its sound</key>
+	<string>播放它的声音</string>
 	<key>Playback</key>
 	<string>播放</string>
 	<key>Playing %lld×</key>
@@ -1978,6 +1988,8 @@
 	<string>在画面中显示期间会从头循环播放。</string>
 	<key>Plays louder than recorded, without crackling</key>
 	<string>比录制时更响，不会爆音</string>
+	<key>Plays once, then holds its last frame.</key>
+	<string>播放一遍后停在最后一帧。</string>
 	<key>Plays once, then stays on its last frame.</key>
 	<string>播放一遍后停在最后一帧。</string>
 	<key>Plays or pauses. Use Option-arrow keys to select what's on the timeline.</key>
@@ -2166,6 +2178,8 @@
 	<string>重做添加聚光灯</string>
 	<key>Redo Add Text</key>
 	<string>重做添加文字</string>
+	<key>Redo Add Video</key>
+	<string>重做添加视频</string>
 	<key>Redo Add Zoom</key>
 	<string>重做添加缩放</string>
 	<key>Redo Add Zooms</key>
@@ -2242,6 +2256,8 @@
 	<string>重做删除聚光灯</string>
 	<key>Redo Delete Text</key>
 	<string>重做删除文字</string>
+	<key>Redo Delete Video</key>
+	<string>重做删除视频</string>
 	<key>Redo Delete Zoom</key>
 	<string>重做删除缩放</string>
 	<key>Redo Delete Zooms</key>
@@ -2282,6 +2298,8 @@
 	<string>重做移动聚光灯</string>
 	<key>Redo Move Text</key>
 	<string>重做移动文字</string>
+	<key>Redo Move Video</key>
+	<string>重做移动视频</string>
 	<key>Redo Music Change</key>
 	<string>重做音乐更改</string>
 	<key>Redo Mute Clip</key>
@@ -2360,6 +2378,8 @@
 	<string>重做取消部分静音</string>
 	<key>Redo Unmute Video</key>
 	<string>重做取消视频静音</string>
+	<key>Redo Video Style</key>
+	<string>重做视频样式更改</string>
 	<key>Redo Zoom Change</key>
 	<string>重做缩放更改</string>
 	<key>Redo Zoom Level for All</key>
@@ -2946,6 +2966,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>歌曲起始位置</string>
 	<key>Starts</key>
 	<string>开始</string>
+	<key>Starts over while it's on screen, sound included.</key>
+	<string>在画面中显示期间会从头循环播放，声音也一样。</string>
 	<key>Startup</key>
 	<string>启动</string>
 	<key>Step %lld</key>
@@ -3102,6 +3124,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>视频编码器正忙 — 可能有其他 App 正在录制或导出。请稍候再试，或选择 H.264。</string>
 	<key>The video is saved, but the voice and computer sound couldn't all be saved as their own files.</key>
 	<string>视频已存储，但人声和电脑声音未能全部存储为独立文件。</string>
+	<key>The video's file is gone — choose it again with Replace.</key>
+	<string>视频文件已不存在 — 请使用“替换”重新选择。</string>
 	<key>The video's own recording can't be removed</key>
 	<string>无法移除视频本身的录制内容</string>
 	<key>The voice track is empty, so there's nothing to clean up. Turn off Enhance voice to keep the original sound.</key>
@@ -3144,6 +3168,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>此录制内容只有箭头</string>
 	<key>This replaces all %lld caption lines, including any you edited or typed, with a new transcript in %@.</key>
 	<string>这会用新的%2$@文字稿替换全部 %1$lld 行字幕，包括你编辑或输入过的行。</string>
+	<key>This video has no sound.</key>
+	<string>这个视频没有声音。</string>
 	<key>This video is copy-protected and can't be exported.</key>
 	<string>此视频受复制保护，无法导出。</string>
 	<key>This video isn't there anymore</key>
@@ -3286,6 +3312,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>撤销添加聚光灯</string>
 	<key>Undo Add Text</key>
 	<string>撤销添加文字</string>
+	<key>Undo Add Video</key>
+	<string>撤销添加视频</string>
 	<key>Undo Add Zoom</key>
 	<string>撤销添加缩放</string>
 	<key>Undo Add Zooms</key>
@@ -3362,6 +3390,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>撤销删除聚光灯</string>
 	<key>Undo Delete Text</key>
 	<string>撤销删除文字</string>
+	<key>Undo Delete Video</key>
+	<string>撤销删除视频</string>
 	<key>Undo Delete Zoom</key>
 	<string>撤销删除缩放</string>
 	<key>Undo Delete Zooms</key>
@@ -3402,6 +3432,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>撤销移动聚光灯</string>
 	<key>Undo Move Text</key>
 	<string>撤销移动文字</string>
+	<key>Undo Move Video</key>
+	<string>撤销移动视频</string>
 	<key>Undo Music Change</key>
 	<string>撤销音乐更改</string>
 	<key>Undo Mute Clip</key>
@@ -3480,6 +3512,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>撤销取消部分静音</string>
 	<key>Undo Unmute Video</key>
 	<string>撤销取消视频静音</string>
+	<key>Undo Video Style</key>
+	<string>撤销视频样式更改</string>
 	<key>Undo Zoom Change</key>
 	<string>撤销缩放更改</string>
 	<key>Undo Zoom Level for All</key>
@@ -3518,6 +3552,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>版本 %@</string>
 	<key>Video</key>
 	<string>视频</string>
+	<key>Video added — its sound plays too</key>
+	<string>已添加视频 — 它的声音也会播放</string>
 	<key>Video copied</key>
 	<string>已拷贝视频</string>
 	<key>Video data</key>
@@ -3778,6 +3814,8 @@ Change Shotnix Shortcuts: the keys stay with macOS, and you choose others for Sh
 	<string>· 跟随指针</string>
 	<key>“%@” (was in %@)</key>
 	<string>“%@”（原位于 %@）</string>
+	<key>“%@” can't be found, so it's not in this video.</key>
+	<string>找不到“%@”，所以它不在这个视频里。</string>
 	<key>“%@” can't be found. Put it back where it was, or remove it from this video (Style → Recordings), then export again.</key>
 	<string>找不到“%@”。请将其放回原处，或将其从此视频中移除（“样式”→“录制内容”），然后重新导出。</string>
 	<key>“%@” can't be read — it may be damaged, still being saved, or in a format this Mac can't play. Remove it from this video (Style → Recordings), or put a working copy in its place, then export again.</key>
