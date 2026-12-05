@@ -188,8 +188,14 @@ final class VideoTypedSpeedAndStylesTests: XCTestCase {
         // Typed, then Esc: the clip keeps its speed and the field its number.
         await click()
         await type("13")
+        // Whether the editor's key watcher took the Esc (it says so before
+        // leaving the field): this check has failed now and then in long
+        // runs, so a failure reports what had the keyboard.
+        var watcherTookEsc = false
+        let observer = NotificationCenter.default.addObserver(forName: .videoEditorTypingWillCancel, object: window, queue: nil) { _ in watcherTookEsc = true }
+        defer { NotificationCenter.default.removeObserver(observer) }
         await type("\u{1b}")
-        XCTAssertFalse(window.firstResponder is NSText, "Esc leaves the field")
+        XCTAssertFalse(window.firstResponder is NSText, "Esc leaves the field (editor's watcher took it: \(watcherTookEsc); first responder: \(window.firstResponder.map { String(describing: Swift.type(of: $0)) } ?? "none"); key window is the editor's: \(NSApp.keyWindow === window); modal window: \(NSApp.modalWindow.map { String(describing: Swift.type(of: $0)) } ?? "none"); app active: \(NSApp.isActive))")
         XCTAssertEqual(speed, 1.3, accuracy: 0.001, "Esc drops what was typed")
         XCTAssertEqual(field.stringValue, "1.3")
 
