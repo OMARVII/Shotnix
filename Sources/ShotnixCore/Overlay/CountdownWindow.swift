@@ -95,11 +95,11 @@ final class CountdownWindow: NSWindow {
         progressRing.add(deplete, forKey: "deplete")
 
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            if event.keyCode == 53 {
-                self?.finish(captured: false)
-                return nil
-            }
-            return event
+            // Esc cancels the countdown on screen. One that's gone or hidden
+            // must never eat Esc: an editor's field still needs it.
+            guard let self, self.isVisible, !self.didFinish, event.keyCode == 53 else { return event }
+            self.finish(captured: false)
+            return nil
         }
 
         let timer = Timer(timeInterval: 1.0, repeats: true) { [weak self] _ in
@@ -229,6 +229,10 @@ final class CountdownWindow: NSWindow {
 
     override func mouseDown(with event: NSEvent) {
         finish(captured: false)
+    }
+
+    deinit {
+        if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
     }
 
     /// Same as Esc: stops the countdown and reports it cancelled.

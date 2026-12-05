@@ -23,6 +23,7 @@ final class CountdownSnapshotRender: XCTestCase {
         try png.write(to: out)
         print("SNAPSHOT-COUNTDOWN: \(out.path) — \(rep.pixelsWide)x\(rep.pixelsHigh)")
 
-        window.orderOut(nil)
+        // Cancelled, not just hidden: its Esc watcher goes with it.
+        window.cancel()
     }
 }
