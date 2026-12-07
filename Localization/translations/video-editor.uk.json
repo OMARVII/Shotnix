@@ -1513,8 +1513,8 @@
   "Select the whole video" : {
     "uk" : "Виділити все відео"
   },
-  "Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Click a word to jump there; ⌘F finds." : {
-    "uk" : "Виберіть слова й натисніть ⌫, щоб вирізати їх з відео, — повторне ⌫ на закреслених словах повертає їх. Клацніть слово, щоб перейти до нього; ⌘F — пошук."
+  "Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Type over a word to fix its spelling. Click a word to jump there; ⌘F finds." : {
+    "uk" : "Виберіть слова й натисніть ⌫, щоб вирізати їх з відео, — повторне ⌫ на закреслених словах повертає їх. Щоб виправити написання слова, почніть друкувати поверх нього. Клацніть слово, щоб перейти до нього; ⌘F — пошук."
   },
   "Selected %@" : {
     "uk" : "Вибрано: %@"
@@ -2397,5 +2397,11 @@
   },
   "⌘-scroll" : {
     "uk" : "⌘-прокрутити"
+  },
+  "Fix Spelling…" : {
+    "uk" : "Виправити написання…"
+  },
+  "Return saves, Esc leaves the words as they were. Only the text changes, not the video." : {
+    "uk" : "Return зберігає, Esc залишає слова як були. Змінюється лише текст, а не відео."
   }
 }

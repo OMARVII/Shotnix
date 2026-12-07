@@ -27738,6 +27738,46 @@
         }
       }
     },
+    "Fix Spelling…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreibweise korrigieren…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Corriger l’orthographe…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表記を修正…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исправить написание…"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виправити написання…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更正文字…"
+          }
+        }
+      }
+    },
     "Flamingo" : {
       "localizations" : {
         "de" : {
@@ -55779,6 +55819,46 @@
         }
       }
     },
+    "Return saves, Esc leaves the words as they were. Only the text changes, not the video." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeilenschalter sichert, Esc lässt die Wörter, wie sie waren. Nur der Text ändert sich, nicht das Video."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour enregistre, Échap laisse les mots tels qu’ils étaient. Seul le texte change, pas la vidéo."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Returnキーで保存、Escキーで元のままにします。変わるのはテキストだけで、ビデオは変わりません。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return сохраняет, Esc оставляет слова как были. Меняется только текст, а не видео."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Return зберігає, Esc залишає слова як були. Змінюється лише текст, а не відео."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按 Return 键保存，按 Esc 键保留原来的文字。只更改文字，不更改视频。"
+          }
+        }
+      }
+    },
     "Reveal" : {
       "comment" : "Button: shows the exported file in Finder",
       "localizations" : {
@@ -59537,42 +59617,42 @@
         }
       }
     },
-    "Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Click a word to jump there; ⌘F finds." : {
+    "Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Type over a word to fix its spelling. Click a word to jump there; ⌘F finds." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle Wörter aus und drücke ⌫, um sie aus dem Video zu schneiden – ⌫ auf durchgestrichenen Wörtern holt sie zurück. Klicke auf ein Wort, um dorthin zu springen; ⌘F sucht."
+            "value" : "Wähle Wörter aus und drücke ⌫, um sie aus dem Video zu schneiden – ⌫ auf durchgestrichenen Wörtern holt sie zurück. Tippe über ein Wort, um seine Schreibweise zu korrigieren. Klicke auf ein Wort, um dorthin zu springen; ⌘F sucht."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sélectionnez des mots et appuyez sur ⌫ pour les couper de la vidéo — ⌫ sur des mots barrés les rétablit. Cliquez sur un mot pour y aller ; ⌘F pour rechercher."
+            "value" : "Sélectionnez des mots et appuyez sur ⌫ pour les couper de la vidéo — ⌫ sur des mots barrés les rétablit. Tapez par-dessus un mot pour corriger son orthographe. Cliquez sur un mot pour y aller ; ⌘F pour rechercher."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "単語を選択して⌫を押すと、ビデオからカットされます。取り消し線の付いた単語でもう一度⌫を押すと元に戻ります。単語をクリックするとその位置に移動し、⌘Fで検索できます。"
+            "value" : "単語を選択して⌫を押すと、ビデオからカットされます。取り消し線の付いた単語でもう一度⌫を押すと元に戻ります。単語の上から入力すると表記を修正できます。単語をクリックするとその位置に移動し、⌘Fで検索できます。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выделите слова и нажмите ⌫, чтобы вырезать их из видео, — повторное ⌫ на зачеркнутых словах возвращает их. Нажмите слово, чтобы перейти к нему; ⌘F — поиск."
+            "value" : "Выделите слова и нажмите ⌫, чтобы вырезать их из видео, — повторное ⌫ на зачеркнутых словах возвращает их. Чтобы исправить написание слова, начните печатать поверх него. Нажмите слово, чтобы перейти к нему; ⌘F — поиск."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виберіть слова й натисніть ⌫, щоб вирізати їх з відео, — повторне ⌫ на закреслених словах повертає їх. Клацніть слово, щоб перейти до нього; ⌘F — пошук."
+            "value" : "Виберіть слова й натисніть ⌫, щоб вирізати їх з відео, — повторне ⌫ на закреслених словах повертає їх. Щоб виправити написання слова, почніть друкувати поверх нього. Клацніть слово, щоб перейти до нього; ⌘F — пошук."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择字词并按下 ⌫ 即可将其从视频中剪掉 — 在带删除线的字词上再按 ⌫ 可恢复。点按字词可跳转到该处；按 ⌘F 可查找。"
+            "value" : "选择字词并按下 ⌫ 即可将其从视频中剪掉 — 在带删除线的字词上再按 ⌫ 可恢复。在字词上直接输入即可更正文字。点按字词可跳转到该处；按 ⌘F 可查找。"
           }
         }
       }

@@ -1134,6 +1134,8 @@
 	<string>Terminez ou annulez d’abord la préparation de l’enregistrement en cours</string>
 	<key>Fix</key>
 	<string>Corriger</string>
+	<key>Fix Spelling…</key>
+	<string>Corriger l’orthographe…</string>
 	<key>Flamingo</key>
 	<string>Flamant</string>
 	<key>Flip like a selfie</key>
@@ -2388,6 +2390,8 @@
 	<string>Reprendre l’enregistrement</string>
 	<key>Resume recording (%@)</key>
 	<string>Reprendre l’enregistrement (%@)</string>
+	<key>Return saves, Esc leaves the words as they were. Only the text changes, not the video.</key>
+	<string>Retour enregistre, Échap laisse les mots tels qu’ils étaient. Seul le texte change, pas la vidéo.</string>
 	<key>Reveal</key>
 	<string>Afficher</string>
 	<key>Reveal in Finder</key>
@@ -2562,8 +2566,8 @@
 	<string>Sélectionner toute la vidéo</string>
 	<key>Select which display to record fullscreen</key>
 	<string>Choisissez l’écran à enregistrer en plein écran</string>
-	<key>Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Click a word to jump there; ⌘F finds.</key>
-	<string>Sélectionnez des mots et appuyez sur ⌫ pour les couper de la vidéo — ⌫ sur des mots barrés les rétablit. Cliquez sur un mot pour y aller ; ⌘F pour rechercher.</string>
+	<key>Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Type over a word to fix its spelling. Click a word to jump there; ⌘F finds.</key>
+	<string>Sélectionnez des mots et appuyez sur ⌫ pour les couper de la vidéo — ⌫ sur des mots barrés les rétablit. Tapez par-dessus un mot pour corriger son orthographe. Cliquez sur un mot pour y aller ; ⌘F pour rechercher.</string>
 	<key>Selected %@</key>
 	<string>Sélection : %@</string>
 	<key>Selected part</key>

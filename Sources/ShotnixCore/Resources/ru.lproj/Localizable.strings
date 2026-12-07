@@ -1134,6 +1134,8 @@
 	<string>Завершите или отмените текущую подготовку к записи</string>
 	<key>Fix</key>
 	<string>Исправить</string>
+	<key>Fix Spelling…</key>
+	<string>Исправить написание…</string>
 	<key>Flamingo</key>
 	<string>Фламинго</string>
 	<key>Flip like a selfie</key>
@@ -2388,6 +2390,8 @@
 	<string>Продолжить запись</string>
 	<key>Resume recording (%@)</key>
 	<string>Продолжить запись (%@)</string>
+	<key>Return saves, Esc leaves the words as they were. Only the text changes, not the video.</key>
+	<string>Return сохраняет, Esc оставляет слова как были. Меняется только текст, а не видео.</string>
 	<key>Reveal</key>
 	<string>Показать</string>
 	<key>Reveal in Finder</key>
@@ -2562,8 +2566,8 @@
 	<string>Выделить все видео</string>
 	<key>Select which display to record fullscreen</key>
 	<string>Выберите дисплей для записи всего экрана</string>
-	<key>Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Click a word to jump there; ⌘F finds.</key>
-	<string>Выделите слова и нажмите ⌫, чтобы вырезать их из видео, — повторное ⌫ на зачеркнутых словах возвращает их. Нажмите слово, чтобы перейти к нему; ⌘F — поиск.</string>
+	<key>Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Type over a word to fix its spelling. Click a word to jump there; ⌘F finds.</key>
+	<string>Выделите слова и нажмите ⌫, чтобы вырезать их из видео, — повторное ⌫ на зачеркнутых словах возвращает их. Чтобы исправить написание слова, начните печатать поверх него. Нажмите слово, чтобы перейти к нему; ⌘F — поиск.</string>
 	<key>Selected %@</key>
 	<string>Выбрано: %@</string>
 	<key>Selected part</key>

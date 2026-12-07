@@ -1140,6 +1140,8 @@
 	<string>Schließe die Vorbereitung der aktuellen Aufzeichnung ab oder brich sie ab</string>
 	<key>Fix</key>
 	<string>Beheben</string>
+	<key>Fix Spelling…</key>
+	<string>Schreibweise korrigieren…</string>
 	<key>Flamingo</key>
 	<string>Flamingo</string>
 	<key>Flip like a selfie</key>
@@ -2394,6 +2396,8 @@
 	<string>Aufzeichnung fortsetzen</string>
 	<key>Resume recording (%@)</key>
 	<string>Aufzeichnung fortsetzen (%@)</string>
+	<key>Return saves, Esc leaves the words as they were. Only the text changes, not the video.</key>
+	<string>Zeilenschalter sichert, Esc lässt die Wörter, wie sie waren. Nur der Text ändert sich, nicht das Video.</string>
 	<key>Reveal</key>
 	<string>Zeigen</string>
 	<key>Reveal in Finder</key>
@@ -2568,8 +2572,8 @@
 	<string>Ganzes Video auswählen</string>
 	<key>Select which display to record fullscreen</key>
 	<string>Wähle den Bildschirm für die Vollbildaufzeichnung</string>
-	<key>Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Click a word to jump there; ⌘F finds.</key>
-	<string>Wähle Wörter aus und drücke ⌫, um sie aus dem Video zu schneiden – ⌫ auf durchgestrichenen Wörtern holt sie zurück. Klicke auf ein Wort, um dorthin zu springen; ⌘F sucht.</string>
+	<key>Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Type over a word to fix its spelling. Click a word to jump there; ⌘F finds.</key>
+	<string>Wähle Wörter aus und drücke ⌫, um sie aus dem Video zu schneiden – ⌫ auf durchgestrichenen Wörtern holt sie zurück. Tippe über ein Wort, um seine Schreibweise zu korrigieren. Klicke auf ein Wort, um dorthin zu springen; ⌘F sucht.</string>
 	<key>Selected %@</key>
 	<string>Ausgewählt: %@</string>
 	<key>Selected part</key>

@@ -2614,10 +2614,10 @@
     "fr": "Sélectionner toute la vidéo",
     "zh-Hans": "选择整个视频"
   },
-  "Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Click a word to jump there; ⌘F finds.": {
-    "de": "Wähle Wörter aus und drücke ⌫, um sie aus dem Video zu schneiden – ⌫ auf durchgestrichenen Wörtern holt sie zurück. Klicke auf ein Wort, um dorthin zu springen; ⌘F sucht.",
-    "fr": "Sélectionnez des mots et appuyez sur ⌫ pour les couper de la vidéo — ⌫ sur des mots barrés les rétablit. Cliquez sur un mot pour y aller ; ⌘F pour rechercher.",
-    "zh-Hans": "选择字词并按下 ⌫ 即可将其从视频中剪掉 — 在带删除线的字词上再按 ⌫ 可恢复。点按字词可跳转到该处；按 ⌘F 可查找。"
+  "Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Type over a word to fix its spelling. Click a word to jump there; ⌘F finds.": {
+    "de": "Wähle Wörter aus und drücke ⌫, um sie aus dem Video zu schneiden – ⌫ auf durchgestrichenen Wörtern holt sie zurück. Tippe über ein Wort, um seine Schreibweise zu korrigieren. Klicke auf ein Wort, um dorthin zu springen; ⌘F sucht.",
+    "fr": "Sélectionnez des mots et appuyez sur ⌫ pour les couper de la vidéo — ⌫ sur des mots barrés les rétablit. Tapez par-dessus un mot pour corriger son orthographe. Cliquez sur un mot pour y aller ; ⌘F pour rechercher.",
+    "zh-Hans": "选择字词并按下 ⌫ 即可将其从视频中剪掉 — 在带删除线的字词上再按 ⌫ 可恢复。在字词上直接输入即可更正文字。点按字词可跳转到该处；按 ⌘F 可查找。"
   },
   "Selected %@": {
     "comment": "What's selected (or how long the selected part is)",
@@ -4124,5 +4124,15 @@
     "de": "⌘-Scrollen",
     "fr": "⌘-défiler",
     "zh-Hans": "⌘-滚动"
+  },
+  "Fix Spelling…": {
+    "de": "Schreibweise korrigieren…",
+    "fr": "Corriger l’orthographe…",
+    "zh-Hans": "更正文字…"
+  },
+  "Return saves, Esc leaves the words as they were. Only the text changes, not the video.": {
+    "de": "Zeilenschalter sichert, Esc lässt die Wörter, wie sie waren. Nur der Text ändert sich, nicht das Video.",
+    "fr": "Retour enregistre, Échap laisse les mots tels qu’ils étaient. Seul le texte change, pas la vidéo.",
+    "zh-Hans": "按 Return 键保存，按 Esc 键保留原来的文字。只更改文字，不更改视频。"
   }
 }

@@ -1418,8 +1418,8 @@
   "Select the whole video" : {
     "ja" : "ビデオ全体を選択"
   },
-  "Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Click a word to jump there; ⌘F finds." : {
-    "ja" : "単語を選択して⌫を押すと、ビデオからカットされます。取り消し線の付いた単語でもう一度⌫を押すと元に戻ります。単語をクリックするとその位置に移動し、⌘Fで検索できます。"
+  "Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Type over a word to fix its spelling. Click a word to jump there; ⌘F finds." : {
+    "ja" : "単語を選択して⌫を押すと、ビデオからカットされます。取り消し線の付いた単語でもう一度⌫を押すと元に戻ります。単語の上から入力すると表記を修正できます。単語をクリックするとその位置に移動し、⌘Fで検索できます。"
   },
   "Selected %@" : {
     "ja" : "選択中: %@"
@@ -2287,5 +2287,11 @@
   },
   "⌘-scroll" : {
     "ja" : "⌘スクロール"
+  },
+  "Fix Spelling…" : {
+    "ja" : "表記を修正…"
+  },
+  "Return saves, Esc leaves the words as they were. Only the text changes, not the video." : {
+    "ja" : "Returnキーで保存、Escキーで元のままにします。変わるのはテキストだけで、ビデオは変わりません。"
   }
 }

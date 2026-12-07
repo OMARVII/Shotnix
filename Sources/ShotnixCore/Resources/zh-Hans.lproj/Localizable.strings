@@ -1212,6 +1212,8 @@
 	<string>请先完成或取消当前的录制准备</string>
 	<key>Fix</key>
 	<string>修复</string>
+	<key>Fix Spelling…</key>
+	<string>更正文字…</string>
 	<key>Flamingo</key>
 	<string>火烈鸟</string>
 	<key>Flip like a selfie</key>
@@ -2510,6 +2512,8 @@
 	<string>继续录制</string>
 	<key>Resume recording (%@)</key>
 	<string>继续录制（%@）</string>
+	<key>Return saves, Esc leaves the words as they were. Only the text changes, not the video.</key>
+	<string>按 Return 键保存，按 Esc 键保留原来的文字。只更改文字，不更改视频。</string>
 	<key>Reveal</key>
 	<string>显示</string>
 	<key>Reveal in Finder</key>
@@ -2688,8 +2692,8 @@
 	<string>选择整个视频</string>
 	<key>Select which display to record fullscreen</key>
 	<string>选择要全屏录制的显示器</string>
-	<key>Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Click a word to jump there; ⌘F finds.</key>
-	<string>选择字词并按下 ⌫ 即可将其从视频中剪掉 — 在带删除线的字词上再按 ⌫ 可恢复。点按字词可跳转到该处；按 ⌘F 可查找。</string>
+	<key>Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Type over a word to fix its spelling. Click a word to jump there; ⌘F finds.</key>
+	<string>选择字词并按下 ⌫ 即可将其从视频中剪掉 — 在带删除线的字词上再按 ⌫ 可恢复。在字词上直接输入即可更正文字。点按字词可跳转到该处；按 ⌘F 可查找。</string>
 	<key>Selected %@</key>
 	<string>已选择：%@</string>
 	<key>Selected part</key>

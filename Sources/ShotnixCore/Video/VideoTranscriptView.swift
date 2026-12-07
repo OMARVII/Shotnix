@@ -9,8 +9,9 @@ extension NSAttributedString.Key {
 }
 
 /// The recording's words as text: select words and press ⌫ to cut them
-/// from the video (⌫ on struck-through words puts them back), click a word
-/// to jump there, ⌘F to find. Pauses show as small tokens you can delete.
+/// from the video (⌫ on struck-through words puts them back), type over a
+/// word to fix how it's written, click a word to jump there, ⌘F to find.
+/// Pauses show as small tokens you can delete.
 struct VideoTranscriptEditor: NSViewRepresentable {
     let model: VideoEditorModel
     @ObservedObject var timeline: VideoTimelineState
@@ -264,6 +265,140 @@ struct VideoTranscriptEditor: NSViewRepresentable {
             return indices(in: textView.selectedRange()).words.contains { words.indices.contains($0) && !model.isIncluded(words[$0]) }
         }
 
+        // MARK: Fixing words
+
+        /// The field over words being fixed (VideoTranscriptFix.swift).
+        private(set) var fixer: TranscriptWordFixer?
+
+        /// Whether there are words to fix at the selection, or the cursor.
+        var canFix: Bool {
+            guard let textView else { return false }
+            return fixTarget(for: textView.selectedRange()) != nil
+        }
+
+        /// Opens a small field over the selected words (or the word the
+        /// cursor is in) to fix how they're written. `typing`: the key that
+        /// opened it, typed over the selection as in any text; `pasting`:
+        /// the clipboard goes there instead. False when there's no word.
+        @discardableResult
+        func beginFix(typing event: NSEvent? = nil, pasting: Bool = false) -> Bool {
+            guard fixer == nil, let textView, let window = textView.window,
+                  let target = fixTarget(for: textView.selectedRange()),
+                  let frame = fieldFrame(for: target.words) else { return false }
+            let span = Array(words[target.words])
+            let original = VideoEditorModel.joinedWords(span.map(\.text))
+            let caret = wordRanges[target.words.lowerBound].location
+            let fixer = TranscriptWordFixer(text: original, font: Self.font, frame: frame) { [weak self] text, refocus in
+                self?.endFix(span: span, original: original, text: text, refocus: refocus, caret: caret)
+            }
+            fixer.maxX = textView.bounds.maxX - 4
+            self.fixer = fixer
+            textView.addSubview(fixer.box)
+            fixer.fit()
+            guard window.makeFirstResponder(fixer.field), let editor = fixer.field.currentEditor() as? NSTextView else {
+                fixer.box.removeFromSuperview()
+                self.fixer = nil
+                return false
+            }
+            if event == nil, !pasting, target.selection.length == 0 {
+                editor.selectAll(nil)
+            } else {
+                editor.setSelectedRange(target.selection)
+            }
+            if let event {
+                // The key comes again, first in line, now to the field: as a
+                // key typed there, so accents and input methods (Japanese,
+                // Chinese) compose as they do in any text field.
+                NSApp.postEvent(event, atStart: true)
+            } else if pasting {
+                editor.paste(nil)
+            }
+            return true
+        }
+
+        private func endFix(span: [VideoTranscriptWord], original: String, text: String?, refocus: Bool, caret: Int) {
+            guard let fixer else { return }
+            self.fixer = nil
+            if refocus, let textView, let window = textView.window {
+                window.makeFirstResponder(textView)
+                textView.setSelectedRange(NSRange(location: min(caret, textView.string.utf16.count), length: 0))
+                // Esc arrives while the editor's key watcher is taking the
+                // keyboard away from the field: take it back once that's
+                // done, unless something else has it by then.
+                DispatchQueue.main.async { [weak textView, weak window] in
+                    guard let textView, let window, window.firstResponder === window || window.firstResponder == nil else { return }
+                    window.makeFirstResponder(textView)
+                }
+            }
+            fixer.box.removeFromSuperview()
+            guard let text, text != original else { return }
+            model.fixTranscriptWords(span, to: text)
+        }
+
+        /// The words a fix covers (those touched by the selection, or the
+        /// word the cursor is in or beside) and where the selection falls in
+        /// their text.
+        private func fixTarget(for selection: NSRange) -> (words: ClosedRange<Int>, selection: NSRange)? {
+            guard let storage = textView?.textStorage, storage.length > 0 else { return nil }
+            func word(at location: Int) -> Int? {
+                guard location >= 0, location < storage.length,
+                      let index = storage.attribute(.shotnixWord, at: location, effectiveRange: nil) as? Int,
+                      words.indices.contains(index), wordRanges.indices.contains(index) else { return nil }
+                return index
+            }
+            let span: ClosedRange<Int>
+            if selection.length > 0 {
+                let found = indices(in: selection).words.filter { words.indices.contains($0) && wordRanges.indices.contains($0) }
+                guard let first = found.first, let last = found.last else { return nil }
+                span = first...last
+            } else if let index = word(at: selection.location - 1) ?? word(at: selection.location) {
+                span = index...index
+            } else {
+                return nil
+            }
+            // Where each word starts in the field's text.
+            var starts: [Int] = []
+            var length = 0
+            for index in span {
+                if index > span.lowerBound, VideoCaptionBuilder.needsSpace(between: words[index - 1].text, and: words[index].text) { length += 1 }
+                starts.append(length)
+                length += (words[index].text as NSString).length
+            }
+            // A selection edge between words goes to the nearer word's edge.
+            func position(_ location: Int, isStart: Bool) -> Int {
+                for (offset, index) in span.enumerated() {
+                    let range = wordRanges[index]
+                    if location < range.location {
+                        guard !isStart, offset > 0 else { return starts[offset] }
+                        return starts[offset - 1] + (words[index - 1].text as NSString).length
+                    }
+                    if location <= NSMaxRange(range) { return starts[offset] + location - range.location }
+                }
+                return length
+            }
+            let lower = position(selection.location, isStart: true)
+            let upper = selection.length > 0 ? max(lower, position(NSMaxRange(selection), isStart: false)) : lower
+            return (span, NSRange(location: lower, length: upper - lower))
+        }
+
+        /// Over the first line of the words, a little bigger than them.
+        private func fieldFrame(for span: ClosedRange<Int>) -> NSRect? {
+            guard let textView, let layoutManager = textView.layoutManager, let container = textView.textContainer,
+                  wordRanges.indices.contains(span.lowerBound), wordRanges.indices.contains(span.upperBound) else { return nil }
+            let first = wordRanges[span.lowerBound]
+            let characters = NSRange(location: first.location, length: NSMaxRange(wordRanges[span.upperBound]) - first.location)
+            let glyphs = layoutManager.glyphRange(forCharacterRange: characters, actualCharacterRange: nil)
+            var line = NSRect.null
+            layoutManager.enumerateEnclosingRects(forGlyphRange: glyphs, withinSelectedGlyphRange: NSRange(location: NSNotFound, length: 0), in: container) { rect, stop in
+                line = rect
+                stop.pointee = true
+            }
+            guard !line.isNull else { return nil }
+            let origin = textView.textContainerOrigin
+            let height: CGFloat = 22
+            return NSRect(x: max(line.minX + origin.x - 6, 0), y: line.midY + origin.y - height / 2, width: line.width + 12, height: height)
+        }
+
         func showFind() {
             guard let textView, let window = textView.window else { return }
             window.makeFirstResponder(textView)
@@ -282,9 +417,13 @@ struct VideoTranscriptEditor: NSViewRepresentable {
     }
 }
 
-/// Read-only text view whose Delete key edits the VIDEO.
+/// Read-only text view whose Delete key edits the VIDEO, and where typing
+/// fixes the words (only their text) in a small field over them.
 final class TranscriptTextView: NSTextView {
     weak var coordinator: VideoTranscriptEditor.Coordinator?
+    /// A key with nothing to do here (typing where there's no word): the
+    /// beep of any text you can't type in. Tests count them instead.
+    static var refuse: () -> Void = { NSSound.beep() }
 
     override func keyDown(with event: NSEvent) {
         let modifiers = event.modifierFlags.intersection([.command, .shift, .option, .control])
@@ -302,24 +441,48 @@ final class TranscriptTextView: NSTextView {
         case (123, _), (124, _), (125, _), (126, _):
             // Arrows move through the text (⇧ extends the selection).
             super.keyDown(with: event)
+        case (36, []), (76, []):
+            // Return: fix the selected words (or the cursor's word).
+            if coordinator?.beginFix() != true { Self.refuse() }
         default:
             if modifiers == [.command], key == "z" {
                 coordinator?.model.undo()
             } else if modifiers == [.command, .shift], key == "z" {
                 coordinator?.model.redo()
+            } else if Self.types(event) {
+                // Typing goes into the words, as in any text: a small field
+                // opens over them with the key typed in. Letters never reach
+                // the editor's one-key shortcuts from here (typing a word
+                // used to add a text, an arrow, mute the sound…).
+                if coordinator?.beginFix(typing: event) != true { Self.refuse() }
             } else if let model = coordinator?.model, MainActor.assumeIsolated({ model.handleKey(event) }) {
-                // Space, S, Z, T… and ⌫ with nothing selected work as they
-                // do anywhere else in the editor.
+                // Space plays, and the rest works as anywhere in the editor.
             } else {
                 super.keyDown(with: event)
             }
         }
     }
 
+    /// A key that types a character. Space isn't one here: it plays, as
+    /// everywhere in the editor.
+    static func types(_ event: NSEvent) -> Bool {
+        guard event.modifierFlags.intersection([.command, .control]).isEmpty,
+              ![49, 36, 76, 48, 53, 51, 117].contains(event.keyCode),
+              let scalar = event.charactersIgnoringModifiers?.unicodeScalars.first, scalar != " " else { return false }
+        // Arrows, function keys, Home and End sit in the private-use range.
+        if (0xF700...0xF8FF).contains(scalar.value) { return false }
+        return !CharacterSet.controlCharacters.contains(scalar)
+    }
+
     /// ⌘F / ⌘G search the transcript (the app menu has no Find item).
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
         let modifiers = event.modifierFlags.intersection([.command, .shift, .option, .control])
         guard window?.firstResponder === self else { return super.performKeyEquivalent(with: event) }
+        if modifiers == [.command], event.charactersIgnoringModifiers?.lowercased() == "v" {
+            // Pasting over words fixes them; the video stays as it is.
+            if coordinator?.beginFix(pasting: true) != true { Self.refuse() }
+            return true
+        }
         let action: NSTextFinder.Action?
         switch (modifiers, event.charactersIgnoringModifiers?.lowercased() ?? "") {
         case ([.command], "f"): action = .showFindInterface
@@ -351,7 +514,13 @@ final class TranscriptTextView: NSTextView {
 
     override func menu(for event: NSEvent) -> NSMenu? {
         let menu = NSMenu()
+        // The items say themselves whether they can be used.
+        menu.autoenablesItems = false
         let hasSelection = selectedRange().length > 0
+        let fix = NSMenuItem(title: L("Fix Spelling…"), action: #selector(fixSpelling), keyEquivalent: "")
+        fix.target = self
+        fix.isEnabled = coordinator?.canFix == true
+        menu.addItem(fix)
         let cut = NSMenuItem(title: L("Cut from Video"), action: #selector(cutFromVideo), keyEquivalent: "")
         cut.target = self
         cut.isEnabled = hasSelection
@@ -369,6 +538,7 @@ final class TranscriptTextView: NSTextView {
         return menu
     }
 
+    @objc private func fixSpelling() { coordinator?.beginFix() }
     @objc private func cutFromVideo() { coordinator?.deleteSelection() }
     @objc private func restoreWords() { coordinator?.restoreSelection() }
     @objc private func playFromHere() { coordinator?.playFromSelection() }

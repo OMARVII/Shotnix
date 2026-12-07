@@ -245,7 +245,7 @@ extension VideoEditorModel {
     }
 
     /// Words across a span, each as long as its share of the characters.
-    private nonisolated static func spread(_ words: [String], from lower: Double, to upper: Double) -> [VideoCaptionWord] {
+    nonisolated static func spread(_ words: [String], from lower: Double, to upper: Double) -> [VideoCaptionWord] {
         let characters = max(words.reduce(0) { $0 + $1.count }, 1)
         var cursor = lower
         return words.map { word in

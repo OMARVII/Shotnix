@@ -1518,8 +1518,8 @@
   "Select the whole video" : {
     "ru" : "Выделить все видео"
   },
-  "Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Click a word to jump there; ⌘F finds." : {
-    "ru" : "Выделите слова и нажмите ⌫, чтобы вырезать их из видео, — повторное ⌫ на зачеркнутых словах возвращает их. Нажмите слово, чтобы перейти к нему; ⌘F — поиск."
+  "Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Type over a word to fix its spelling. Click a word to jump there; ⌘F finds." : {
+    "ru" : "Выделите слова и нажмите ⌫, чтобы вырезать их из видео, — повторное ⌫ на зачеркнутых словах возвращает их. Чтобы исправить написание слова, начните печатать поверх него. Нажмите слово, чтобы перейти к нему; ⌘F — поиск."
   },
   "Selected %@" : {
     "ru" : "Выбрано: %@"
@@ -2402,5 +2402,11 @@
   },
   "⌘-scroll" : {
     "ru" : "⌘-прокрутка"
+  },
+  "Fix Spelling…" : {
+    "ru" : "Исправить написание…"
+  },
+  "Return saves, Esc leaves the words as they were. Only the text changes, not the video." : {
+    "ru" : "Return сохраняет, Esc оставляет слова как были. Меняется только текст, а не видео."
   }
 }

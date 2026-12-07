@@ -1212,6 +1212,8 @@
 	<string>現在の収録の準備を完了するか、キャンセルしてください</string>
 	<key>Fix</key>
 	<string>修正</string>
+	<key>Fix Spelling…</key>
+	<string>表記を修正…</string>
 	<key>Flamingo</key>
 	<string>フラミンゴ</string>
 	<key>Flip like a selfie</key>
@@ -2510,6 +2512,8 @@
 	<string>収録を再開</string>
 	<key>Resume recording (%@)</key>
 	<string>収録を再開（%@）</string>
+	<key>Return saves, Esc leaves the words as they were. Only the text changes, not the video.</key>
+	<string>Returnキーで保存、Escキーで元のままにします。変わるのはテキストだけで、ビデオは変わりません。</string>
 	<key>Reveal</key>
 	<string>表示</string>
 	<key>Reveal in Finder</key>
@@ -2688,8 +2692,8 @@
 	<string>ビデオ全体を選択</string>
 	<key>Select which display to record fullscreen</key>
 	<string>画面全体を収録するディスプレイを選択します</string>
-	<key>Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Click a word to jump there; ⌘F finds.</key>
-	<string>単語を選択して⌫を押すと、ビデオからカットされます。取り消し線の付いた単語でもう一度⌫を押すと元に戻ります。単語をクリックするとその位置に移動し、⌘Fで検索できます。</string>
+	<key>Select words and press ⌫ to cut them from the video — ⌫ again on crossed-out words puts them back. Type over a word to fix its spelling. Click a word to jump there; ⌘F finds.</key>
+	<string>単語を選択して⌫を押すと、ビデオからカットされます。取り消し線の付いた単語でもう一度⌫を押すと元に戻ります。単語の上から入力すると表記を修正できます。単語をクリックするとその位置に移動し、⌘Fで検索できます。</string>
 	<key>Selected %@</key>
 	<string>選択中: %@</string>
 	<key>Selected part</key>
