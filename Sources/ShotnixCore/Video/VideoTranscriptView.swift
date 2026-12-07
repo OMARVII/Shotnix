@@ -22,7 +22,7 @@ struct VideoTranscriptEditor: NSViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator(model: model) }
 
     func makeNSView(context: Context) -> NSScrollView {
-        let scroll = NSScrollView()
+        let scroll = TranscriptScrollView()
         scroll.hasVerticalScroller = true
         scroll.drawsBackground = false
         scroll.autohidesScrollers = true
@@ -542,6 +542,21 @@ final class TranscriptTextView: NSTextView {
     @objc private func cutFromVideo() { coordinator?.deleteSelection() }
     @objc private func restoreWords() { coordinator?.restoreSelection() }
     @objc private func playFromHere() { coordinator?.playFromSelection() }
+}
+
+/// Keeps the text exactly as wide as what's visible, so every line wraps
+/// at the panel's edge. Left to autoresizing, the text (made 300 wide)
+/// grew by the panel's whole width when the panel first got one: 570 in a
+/// 270-wide panel, every line cut off on the right.
+final class TranscriptScrollView: NSScrollView {
+    override func tile() {
+        super.tile()
+        guard let text = documentView else { return }
+        let width = contentSize.width
+        if abs(text.frame.width - width) > 0.5 {
+            text.setFrameSize(NSSize(width: width, height: text.frame.height))
+        }
+    }
 }
 
 extension VideoEditorTheme {

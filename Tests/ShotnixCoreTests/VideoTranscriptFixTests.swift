@@ -388,4 +388,33 @@ final class VideoTranscriptFixTests: XCTestCase {
         await type("\u{1b}", in: panel.window)
         model.stop()
     }
+
+    /// The words wrap at the panel's edge: none run off to the right where
+    /// they can't be seen. Opening the editor on macOS 27 left the text 570
+    /// wide in a 270-wide panel (measured in the app), every line cut off;
+    /// the panel's layout now puts it back to what's visible.
+    func testTheTranscriptWrapsAtThePanelsEdge() {
+        // As VideoTranscriptEditor.makeNSView sets them up.
+        let scroll = TranscriptScrollView()
+        let text = TranscriptTextView(frame: NSRect(x: 0, y: 0, width: 300, height: 400))
+        text.isVerticallyResizable = true
+        text.isHorizontallyResizable = false
+        text.autoresizingMask = [.width]
+        text.textContainer?.widthTracksTextView = true
+        scroll.hasVerticalScroller = true
+        scroll.documentView = text
+        text.string = Self.spoken.map(\.0).joined(separator: " ")
+        scroll.frame = NSRect(x: 0, y: 0, width: 270, height: 500)
+        // How it was found in the editor.
+        text.setFrameSize(NSSize(width: 570, height: 400))
+        scroll.tile()
+        XCTAssertEqual(text.frame.width, scroll.contentSize.width, accuracy: 0.5, "as wide as what's visible")
+        text.layoutManager!.ensureLayout(for: text.textContainer!)
+        let used = text.layoutManager!.usedRect(for: text.textContainer!)
+        XCTAssertLessThanOrEqual(used.maxX, scroll.contentSize.width + 0.5, "no line runs past the edge")
+        XCTAssertGreaterThan(used.height, 20, "so the words wrap onto more lines")
+        // And it follows the panel when that changes.
+        scroll.frame.size.width = 200
+        XCTAssertEqual(text.frame.width, scroll.contentSize.width, accuracy: 0.5)
+    }
 }
