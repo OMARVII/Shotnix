@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.36.1-beta] - 2026-12-14
+
+### Fixed
+- **Typing in Edit by text fixes the word.** Edit by text shows your words as text, but typing there didn't change them: the letters went to the editor's one-key shortcuts, so typing a word could add a text, add an arrow, split the clip or mute the sound without saying so. Now typing goes into the words. Select a word and type, click inside one and type, paste over it, press Return, or right-click and choose Fix Spelling…: a small box opens over the words, Return or a click elsewhere keeps what you typed, and Esc leaves the words as they were. Only the caption text changes, never the video, and the word keeps its timing, so cutting by text still lands on the voice. ⌫ outside the box still cuts words from the video, and Space still plays. The hint above the transcript says how.
+- **Edit by text's lines wrap at the panel's edge.** Long lines ran past the right edge of the panel and were cut off. Every line now wraps where the panel ends.
+
 ## [0.36.0-beta] - 2026-12-05
 
 ### Added
