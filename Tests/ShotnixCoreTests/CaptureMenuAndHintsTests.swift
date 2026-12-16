@@ -23,6 +23,14 @@ final class CaptureMenuAndHintsTests: XCTestCase {
         XCTAssertEqual(dual.actions[fullscreen + 1].title, "Capture All Displays")
     }
 
+    func testLoadFromClipboardIsInToolsMenu() throws {
+        let delegate = AppDelegate()
+        let tools = try XCTUnwrap(delegate.commandCenterSections(screenCount: 1).first { $0.id == "tools" })
+        let row = try XCTUnwrap(tools.actions.first { $0.id == "tools.clipboard" })
+        XCTAssertEqual(row.title, "Load from Clipboard")
+        XCTAssertEqual(row.symbolName, "doc.on.clipboard")
+    }
+
     func testCaptureAllDisplaysHasAnAssignableShortcut() {
         XCTAssertTrue(ShotnixShortcut.allCases.contains(.captureAllDisplays))
         XCTAssertEqual(ShotnixShortcut.captureAllDisplays.title, "Capture All Displays")

@@ -683,6 +683,9 @@
   "Line width" : {
     "ru" : "Толщина линии"
   },
+  "Load from Clipboard" : {
+    "ru" : "Загрузить из буфера обмена"
+  },
   "MIT License — Free and open source" : {
     "ru" : "Лицензия MIT — бесплатно, с открытым исходным кодом"
   },
@@ -739,6 +742,9 @@
   },
   "No conflict" : {
     "ru" : "Нет конфликтов"
+  },
+  "No image or video in clipboard" : {
+    "ru" : "В буфере обмена нет изображения или видео"
   },
   "Not Now" : {
     "ru" : "Не сейчас"

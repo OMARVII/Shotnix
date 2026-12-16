@@ -1534,6 +1534,8 @@
 	<string>正在聆听…</string>
 	<key>Listens on this Mac — nothing is uploaded</key>
 	<string>在这台 Mac 上识别 — 不会上传任何内容</string>
+	<key>Load from Clipboard</key>
+	<string>从剪贴板载入</string>
 	<key>Look</key>
 	<string>外观</string>
 	<key>Loop</key>
@@ -1742,6 +1744,8 @@
 	<string>此视频中没有指针数据</string>
 	<key>No idle moments found — nice and tight</key>
 	<string>未发现空闲片段 — 节奏紧凑</string>
+	<key>No image or video in clipboard</key>
+	<string>剪贴板中没有图片或视频</string>
 	<key>No long pauses to shorten</key>
 	<string>没有需要缩短的长停顿</string>
 	<key>No microphone connected</key>

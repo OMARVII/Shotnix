@@ -1438,6 +1438,8 @@
 	<string>Слухання…</string>
 	<key>Listens on this Mac — nothing is uploaded</key>
 	<string>Слухає на цьому Mac — нічого не вивантажується</string>
+	<key>Load from Clipboard</key>
+	<string>Завантажити з буфера обміну</string>
 	<key>Look</key>
 	<string>Вигляд</string>
 	<key>Loop</key>
@@ -1644,6 +1646,8 @@
 	<string>У цьому відео немає даних курсора</string>
 	<key>No idle moments found — nice and tight</key>
 	<string>Простоїв не знайдено — усе щільно</string>
+	<key>No image or video in clipboard</key>
+	<string>У буфері обміну немає зображення чи відео</string>
 	<key>No long pauses to shorten</key>
 	<string>Немає довгих пауз для скорочення</string>
 	<key>No microphone connected</key>
