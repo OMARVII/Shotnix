@@ -46,4 +46,39 @@ final class CaptureMenuAndHintsTests: XCTestCase {
         XCTAssertTrue(unassigned.contains("your shortcuts still work"))
         XCTAssertFalse(unassigned.contains("⌘"))
     }
+
+    func testCommandCenterPanelSitsUnderTheIconAndClampsInsideTheScreen() {
+        let screen = NSRect(x: 0, y: 0, width: 1512, height: 944)
+        let content = CGSize(width: ShotnixMenuMetrics.commandCenterWidth, height: 620)
+        let arrowHeight = ShotnixMenuMetrics.arrowHeight
+
+        let centered = ShotnixMenuPanelPlacement.frame(
+            anchor: NSRect(x: 737, y: 944, width: 38, height: 24),
+            contentSize: content,
+            arrowHeight: arrowHeight,
+            visibleFrame: screen
+        )
+        XCTAssertEqual(centered.frame, NSRect(x: 576, y: 314, width: 360, height: 630), "directly under the status icon")
+        XCTAssertEqual(centered.arrow.centerX, 180, "pointer sits over the middle of the icon")
+
+        let leftEdge = ShotnixMenuPanelPlacement.frame(
+            anchor: NSRect(x: 0, y: 944, width: 38, height: 24),
+            contentSize: content,
+            arrowHeight: arrowHeight,
+            visibleFrame: screen
+        )
+        let pointerInset = ShotnixMenuMetrics.cornerRadius + ShotnixMenuMetrics.arrowWidth / 2 + 4
+        XCTAssertEqual(leftEdge.frame.minX, 8, "panel stays 8 pt in from the screen edge")
+        XCTAssertEqual(leftEdge.arrow.centerX, pointerInset, "pointer moves inward to stay on the straight top edge")
+        XCTAssertGreaterThan(leftEdge.arrow.centerX - ShotnixMenuMetrics.arrowWidth / 2, ShotnixMenuMetrics.cornerRadius, "pointer base clears the rounded corner")
+
+        let rightEdge = ShotnixMenuPanelPlacement.frame(
+            anchor: NSRect(x: 1500, y: 944, width: 38, height: 24),
+            contentSize: content,
+            arrowHeight: arrowHeight,
+            visibleFrame: screen
+        )
+        XCTAssertEqual(rightEdge.frame.maxX, 1512 - 8)
+        XCTAssertEqual(rightEdge.arrow.centerX, 360 - pointerInset)
+    }
 }
