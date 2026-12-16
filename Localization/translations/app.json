@@ -1219,6 +1219,12 @@
     "fr" : "Épaisseur du trait",
     "zh-Hans" : "线条粗细"
   },
+  "Load from Clipboard" : {
+    "comment" : "Tools menu row: open the image or video on the clipboard in Shotnix",
+    "de" : "Aus Zwischenablage laden",
+    "fr" : "Charger depuis le presse-papiers",
+    "zh-Hans" : "从剪贴板载入"
+  },
   "MIT License — Free and open source" : {
     "de" : "MIT-Lizenz – kostenlos und Open Source",
     "fr" : "Licence MIT — libre et open source",
@@ -1314,6 +1320,12 @@
     "de" : "Kein Konflikt",
     "fr" : "Aucun conflit",
     "zh-Hans" : "无冲突"
+  },
+  "No image or video in clipboard" : {
+    "comment" : "Toast when Load from Clipboard finds no picture or movie",
+    "de" : "Kein Bild oder Video in der Zwischenablage",
+    "fr" : "Aucune image ni vidéo dans le presse-papiers",
+    "zh-Hans" : "剪贴板中没有图片或视频"
   },
   "Not Now" : {
     "comment" : "Crash report alert button: close without sending",
