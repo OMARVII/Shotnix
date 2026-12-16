@@ -6,6 +6,7 @@
 - **Shotnix's menu bar icon stays put while you capture.** With the screen frozen for a selection, the icon left a gap in the menu bar, and it was missing from screenshots too. It now shows in both.
 - **Screenshots show the windows you set up a recording with.** Choose window, the display chooser and the recording controls were on screen but missing from the picture. Now they're in it, like Settings and the editors.
 - **Esc always closes a selection.** After a swipe up to Mission Control, a Space switch or ⌘Tab, the selection was still on screen but Esc did nothing, for windows and areas alike. Now Esc closes it whichever app has the keyboard. Capture Window's hint also has an X, to cancel with the mouse.
+- **The Command Center's pointer matches the panel.** The popover arrow picked up the blue highlight of the status item behind it, leaving a mismatched triangle over a blue-purple band. The Command Center now draws the pointer as part of the panel, in the same background as its header in light and dark, and no longer shows a rectangular focus outline around the rounded shape.
 
 ## [0.37.0-beta] - 2026-12-19
 
