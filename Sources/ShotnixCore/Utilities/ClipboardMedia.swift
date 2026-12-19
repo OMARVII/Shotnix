@@ -17,14 +17,18 @@ enum ClipboardMediaReader {
         (NSPasteboard.PasteboardType(UTType.movie.identifier), "mov"),
     ]
 
-    static func read(from pasteboard: NSPasteboard = .general) -> ClipboardMedia? {
+    /// `movieFolder` is where a movie copied as data is written, the save
+    /// folder when nil.
+    static func read(from pasteboard: NSPasteboard = .general, movieFolder: URL? = nil) -> ClipboardMedia? {
         // Finder copies a file's URL (plus its icon): the file wins, never the icon.
         let urls = (pasteboard.readObjects(
             forClasses: [NSURL.self],
             options: [.urlReadingFileURLsOnly: true]
         ) as? [URL]) ?? []
         if !urls.isEmpty {
-            for url in urls {
+            // A file moved or deleted since it was copied is still on the
+            // clipboard by name: nothing to open.
+            for url in urls where (try? url.checkResourceIsReachable()) == true {
                 let type = (try? url.resourceValues(forKeys: [.contentTypeKey]))?.contentType
                     ?? UTType(filenameExtension: url.pathExtension)
                 if type?.conforms(to: .movie) == true {
@@ -38,11 +42,14 @@ enum ClipboardMediaReader {
         }
 
         for candidate in videoDataTypes {
-            guard let data = pasteboard.data(forType: candidate.type) else { continue }
-            let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ShotnixClipboard", isDirectory: true)
-            let url = directory.appendingPathComponent(UUID().uuidString).appendingPathExtension(candidate.fileExtension)
+            guard let data = pasteboard.data(forType: candidate.type), !data.isEmpty else { continue }
+            // Into the save folder, named like a recording: the editor keeps
+            // a video's edits by its file, and macOS empties the temporary
+            // folder after a few days.
+            let directory = movieFolder ?? URL(fileURLWithPath: Settings.autoSaveLocation, isDirectory: true)
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-            if (try? data.write(to: url, options: .atomic)) != nil {
+            let url = ImageExporter.uniqueURL(in: directory, baseName: ImageExporter.timestampedName, pathExtension: candidate.fileExtension)
+            if (try? data.write(to: url, options: .withoutOverwriting)) != nil {
                 return .video(url)
             }
         }

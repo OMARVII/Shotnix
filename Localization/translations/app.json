@@ -1325,7 +1325,7 @@
     "comment" : "Toast when Load from Clipboard finds no picture or movie",
     "de" : "Kein Bild oder Video in der Zwischenablage",
     "fr" : "Aucune image ni vidéo dans le presse-papiers",
-    "zh-Hans" : "剪贴板中没有图片或视频"
+    "zh-Hans" : "剪贴板中没有图像或视频"
   },
   "Not Now" : {
     "comment" : "Crash report alert button: close without sending",
