@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.37.0-beta] - 2026-12-19
 
 ### Added
 - **Load an image or video from the clipboard.** Load from Clipboard, under Tools in the menu, opens what you copied in Shotnix: a picture (copied from an app or an image file in Finder) is added to History and opens in the screenshot editor, and a video file opens in the video editor. A movie copied as data is saved in your save folder first, like a recording. When the clipboard has neither, or the copied file has since been moved or deleted, a message says so. Thanks to Edson Boldrini, who built it.
