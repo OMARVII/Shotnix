@@ -683,6 +683,9 @@
   "Line width" : {
     "uk" : "Товщина лінії"
   },
+  "Load from Clipboard" : {
+    "uk" : "Завантажити з буфера обміну"
+  },
   "MIT License — Free and open source" : {
     "uk" : "Ліцензія MIT — безплатне ПЗ з відкритим кодом"
   },
@@ -739,6 +742,9 @@
   },
   "No conflict" : {
     "uk" : "Конфліктів немає"
+  },
+  "No image or video in clipboard" : {
+    "uk" : "У буфері обміну немає зображення чи відео"
   },
   "Not Now" : {
     "uk" : "Не зараз"

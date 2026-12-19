@@ -554,6 +554,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let last = historyManager.items.first else { return }
         AnnotationWindowController.open(image: last.fullImage, historyItem: last, historyManager: historyManager)
     }
+    @objc func loadFromClipboard() {
+        guard let media = ClipboardMediaReader.read() else {
+            ToastWindow.show(message: L("No image or video in clipboard"))
+            return
+        }
+        switch media {
+        case .image(let image):
+            let item = historyManager?.add(image: image, rect: nil)
+            AnnotationWindowController.open(image: image, historyItem: item, historyManager: historyManager)
+        case .video(let url):
+            Settings.lastRecordingPath = url.path
+            VideoDemoEditorWindowController.open(videoURL: url)
+        }
+    }
     @objc func openHistory()         { HistoryPanelController.shared.show(historyManager: historyManager) }
     @objc func toggleDesktopIcons()  { DesktopIconsManager.toggle() }
     @objc func openPreferences()     { PreferencesWindowController.shared.show(tab: .general) }
@@ -758,6 +772,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             ShotnixMenuSection(id: "tools", title: L("Tools"), actions: [
                 action(id: "tools.ocr", title: L("Capture Text"), symbol: "text.viewfinder", shortcut: .shotnixCaptureText) { [weak self] in self?.captureText() },
                 action(id: "tools.qr", title: L("Scan QR Code"), symbol: "qrcode.viewfinder") { [weak self] in self?.scanQRCode() },
+                action(id: "tools.clipboard", title: L("Load from Clipboard"), symbol: "doc.on.clipboard") { [weak self] in self?.loadFromClipboard() },
                 action(id: "tools.video-editor", title: L("Open Video Editor"), symbol: "film.stack", role: .primary) { [weak self] in self?.openVideoEditor() },
                 action(id: "tools.last-recording", title: L("Edit Last Recording"), symbol: "play.rectangle.on.rectangle") { [weak self] in self?.editLastRecording() },
                 action(id: "tools.batch-export", title: L("Export Several Videos…"), symbol: "square.stack.3d.down.right") { VideoBatchExportWindowController.shared.show() },

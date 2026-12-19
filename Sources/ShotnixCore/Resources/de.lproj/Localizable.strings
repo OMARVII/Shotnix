@@ -1442,6 +1442,8 @@
 	<string>Hört zu …</string>
 	<key>Listens on this Mac — nothing is uploaded</key>
 	<string>Hört auf diesem Mac zu – nichts wird hochgeladen</string>
+	<key>Load from Clipboard</key>
+	<string>Aus Zwischenablage laden</string>
 	<key>Look</key>
 	<string>Aussehen</string>
 	<key>Loop</key>
@@ -1648,6 +1650,8 @@
 	<string>Keine Zeigerdaten in diesem Video</string>
 	<key>No idle moments found — nice and tight</key>
 	<string>Keine Leerlaufphasen gefunden – schön straff</string>
+	<key>No image or video in clipboard</key>
+	<string>Kein Bild oder Video in der Zwischenablage</string>
 	<key>No long pauses to shorten</key>
 	<string>Keine langen Pausen zum Kürzen</string>
 	<key>No microphone connected</key>

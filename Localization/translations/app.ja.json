@@ -734,6 +734,9 @@
   "Line width" : {
     "ja" : "線の幅"
   },
+  "Load from Clipboard" : {
+    "ja" : "クリップボードから読み込む"
+  },
   "MIT License — Free and open source" : {
     "ja" : "無料のオープンソース（MITライセンス）"
   },
@@ -802,6 +805,9 @@
   },
   "No conflict" : {
     "ja" : "競合なし"
+  },
+  "No image or video in clipboard" : {
+    "ja" : "クリップボードに画像またはビデオがありません"
   },
   "No saved captures yet" : {
     "ja" : "保存済みのスクリーンショットはまだありません"
