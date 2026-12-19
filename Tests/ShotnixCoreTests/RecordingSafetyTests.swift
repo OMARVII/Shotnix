@@ -149,7 +149,8 @@ final class RecordingSafetyTests: XCTestCase {
     // MARK: Window recordings
 
     /// Recording one window of an app leaves its other windows out — they'd
-    /// cover it where they overlap — but not its menus, popovers or sheets.
+    /// cover it where they overlap — but not its menus, popovers or sheets,
+    /// and not a view it shows later.
     func testWindowRecordingsHideTheAppsOtherWindows() {
         typealias Summary = RecordingCaptureFilter.WindowSummary
         let chosen = Summary(id: 1, layer: 0, title: "Report.pdf", frame: CGRect(x: 100, y: 100, width: 800, height: 600))
@@ -164,6 +165,21 @@ final class RecordingSafetyTests: XCTestCase {
         ]
         let hidden = RecordingCaptureFilter.windowsToHide(recording: chosen, others: others)
         XCTAssertEqual(hidden, [2, 3, 7])
+    }
+
+    /// A view the app showed once and keeps hidden (a viewer, an inspector,
+    /// a compose window) isn't one of "its other windows": opened again
+    /// from the recorded window, it's in the video, as a new window is.
+    /// Hiding it left the clicks on it in the video and the view out.
+    func testWindowRecordingsShowAViewTheAppHadHidden() {
+        typealias Summary = RecordingCaptureFilter.WindowSummary
+        let chosen = Summary(id: 1, layer: 0, title: "Chart", frame: CGRect(x: 100, y: 100, width: 800, height: 600))
+        let others = [
+            Summary(id: 2, layer: 0, title: "X-rays", frame: CGRect(x: 300, y: 200, width: 400, height: 300), isOnScreen: false),   // shown earlier, hidden now
+            Summary(id: 3, layer: 0, title: "Minimized draft", frame: CGRect(x: 0, y: 0, width: 700, height: 500), isOnScreen: false),
+            Summary(id: 4, layer: 0, title: "Another chart", frame: CGRect(x: 300, y: 200, width: 700, height: 500)),              // showing now
+        ]
+        XCTAssertEqual(RecordingCaptureFilter.windowsToHide(recording: chosen, others: others), [4])
     }
 
     // MARK: Stop shortcut

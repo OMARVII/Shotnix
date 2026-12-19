@@ -171,45 +171,28 @@ enum RecordingCaptureFilter {
         let title: String?
         /// CG space.
         let frame: CGRect
+        /// Showing now, as opposed to hidden, minimized or on another Space.
+        var isOnScreen = true
     }
 
     /// The app's windows a window recording leaves out: its other normal
-    /// windows (layer 0), which would cover the chosen one where they
-    /// overlap it. Menus, popovers and sheets that open later still come
-    /// through, and so does an untitled window already over the chosen one
-    /// when recording starts — that's its sheet or popover.
+    /// windows (layer 0) showing when recording starts, which would cover
+    /// the chosen one where they overlap it. Whatever the app shows later
+    /// comes through: menus, popovers, sheets, and a view opened from the
+    /// recorded window, whether the app makes it then or had it hidden
+    /// already (an app keeps a viewer it showed once and shows that one
+    /// again). An untitled window already over the chosen one when
+    /// recording starts comes through too: that's its sheet or popover.
     static func windowsToHide(recording chosen: WindowSummary, others: [WindowSummary]) -> Set<CGWindowID> {
         Set(others.compactMap { other -> CGWindowID? in
-            guard other.id != chosen.id, other.layer == 0 else { return nil }
+            guard other.id != chosen.id, other.layer == 0, other.isOnScreen else { return nil }
             let untitled = (other.title ?? "").trimmingCharacters(in: .whitespaces).isEmpty
             if untitled, other.frame.intersects(chosen.frame) { return nil }
             return other.id
         })
     }
 
-    /// Whether the recorded window's app has normal windows out of sight
-    /// now (minimized, or on another Space) that `windowsToHide` would
-    /// leave out: only an every-window list holds those. `windowList` is
-    /// CGWindowListCopyWindowInfo(.optionAll), quick however many windows
-    /// the Mac holds. Untitled, tiny windows are an app's own machinery,
-    /// never shown.
-    static func hasHiddenSiblings(of windowID: CGWindowID, in windowList: [[String: Any]]) -> Bool {
-        func number(_ info: [String: Any], _ key: CFString) -> Int? { (info[key as String] as? NSNumber)?.intValue }
-        guard let owner = windowList.first(where: { number($0, kCGWindowNumber) == Int(windowID) }).flatMap({ number($0, kCGWindowOwnerPID) }) else {
-            return false
-        }
-        return windowList.contains { info in
-            guard number(info, kCGWindowOwnerPID) == owner,
-                  number(info, kCGWindowNumber) != Int(windowID),
-                  number(info, kCGWindowLayer) == 0,
-                  (info[kCGWindowIsOnscreen as String] as? Bool) != true else { return false }
-            let bounds = (info[kCGWindowBounds as String] as? NSDictionary).flatMap { CGRect(dictionaryRepresentation: $0 as CFDictionary) } ?? .zero
-            let titled = !((info[kCGWindowName as String] as? String) ?? "").trimmingCharacters(in: .whitespaces).isEmpty
-            return titled && bounds.width >= 80 && bounds.height >= 60
-        }
-    }
-
-    /// The chosen window's app, minus its other windows present now.
+    /// The chosen window's app, minus its other windows showing now.
     static func windowFilter(for window: SCWindow, hiding hidden: [SCWindow], on display: SCDisplay) -> SCContentFilter {
         if let app = window.owningApplication {
             return SCContentFilter(display: display, including: [app], exceptingWindows: hidden)
@@ -226,6 +209,6 @@ enum RecordingCaptureFilter {
     }
 
     static func summary(of window: SCWindow) -> WindowSummary {
-        WindowSummary(id: window.windowID, layer: window.windowLayer, title: window.title, frame: window.frame)
+        WindowSummary(id: window.windowID, layer: window.windowLayer, title: window.title, frame: window.frame, isOnScreen: window.isOnScreen)
     }
 }

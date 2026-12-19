@@ -208,17 +208,6 @@ final class RecordingEngine: NSObject {
         var createdURL: URL?
         var createdWriter: AVAssetWriter?
         do {
-            // The on-screen list, fresh: quick whatever the Mac holds. A
-            // window recording also hides its app's other windows, so when
-            // some of those are out of sight now (minimized, another Space)
-            // and could come back over it, it asks for every window.
-            let needsEveryWindow: Bool
-            if case .window(let window, _) = source {
-                let windowList = CGWindowListCopyWindowInfo([.optionAll], kCGNullWindowID) as? [[String: Any]] ?? []
-                needsEveryWindow = RecordingCaptureFilter.hasHiddenSiblings(of: window.windowID, in: windowList)
-            } else {
-                needsEveryWindow = false
-            }
             if case .displayRect(_, let coveredScreen) = source, configuration.hidesDesktopIcons {
                 // Up before the window list is made: the cover has to be in
                 // it to be let into the video, and in the very first frame.
@@ -229,10 +218,12 @@ final class RecordingEngine: NSObject {
                 }
                 desktopCover = cover
             }
+            // The on-screen list, fresh: quick whatever the Mac holds. A
+            // window recording hides only its app's other windows showing
+            // now; the hidden ones aren't in this list, so one the app
+            // shows while recording is in the video.
             let content = try await Self.withTimeout(10) {
-                needsEveryWindow
-                    ? try await ShareableContentStore.everyWindow(purpose: "recording")
-                    : try await ShareableContentStore.content(fresh: true, purpose: "recording")
+                try await ShareableContentStore.content(fresh: true, purpose: "recording")
             }
             let ownApplication = await ShareableContentStore.ownApplication()
             let prepared = try prepareCaptureSource(source, configuration: configuration, content: content, ownApplication: ownApplication)
