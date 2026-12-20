@@ -175,6 +175,7 @@ final class ShotnixModernMenuPresenter {
             arrow: placement.arrow
         )
         panel.setFrame(placement.frame, display: false)
+        panel.invalidateShadow()
         commandCenterPanel = panel
         observeResignKey(of: panel, observer: &commandCenterObserver)
         panel.makeKeyAndOrderFront(nil)
