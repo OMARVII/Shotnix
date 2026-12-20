@@ -1534,6 +1534,8 @@
 	<string>聞き取り中…</string>
 	<key>Listens on this Mac — nothing is uploaded</key>
 	<string>このMac上で聞き取ります。何もアップロードされません</string>
+	<key>Load from Clipboard</key>
+	<string>クリップボードから読み込む</string>
 	<key>Look</key>
 	<string>スタイル</string>
 	<key>Loop</key>
@@ -1742,6 +1744,8 @@
 	<string>このビデオにはポインタのデータがありません</string>
 	<key>No idle moments found — nice and tight</key>
 	<string>動きのない区間は見つかりませんでした。テンポは良好です</string>
+	<key>No image or video in clipboard</key>
+	<string>クリップボードに画像またはビデオがありません</string>
 	<key>No long pauses to shorten</key>
 	<string>短縮できる長い無音部分はありません</string>
 	<key>No microphone connected</key>

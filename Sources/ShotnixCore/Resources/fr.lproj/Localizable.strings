@@ -1436,6 +1436,8 @@
 	<string>Écoute…</string>
 	<key>Listens on this Mac — nothing is uploaded</key>
 	<string>L’écoute se fait sur ce Mac — rien n’est envoyé</string>
+	<key>Load from Clipboard</key>
+	<string>Charger depuis le presse-papiers</string>
 	<key>Look</key>
 	<string>Apparence</string>
 	<key>Loop</key>
@@ -1642,6 +1644,8 @@
 	<string>Aucune donnée de pointeur dans cette vidéo</string>
 	<key>No idle moments found — nice and tight</key>
 	<string>Aucun temps mort — bien rythmé</string>
+	<key>No image or video in clipboard</key>
+	<string>Aucune image ni vidéo dans le presse-papiers</string>
 	<key>No long pauses to shorten</key>
 	<string>Aucune longue pause à raccourcir</string>
 	<key>No microphone connected</key>

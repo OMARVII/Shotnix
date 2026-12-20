@@ -114,32 +114,6 @@ final class ScreenshotWindowListTests: XCTestCase {
         XCTAssertEqual(counter.runs, 2)
     }
 
-    // MARK: Window recordings: when the hidden windows matter
-
-    private func info(_ id: Int, pid: Int, layer: Int = 0, onScreen: Bool, title: String? = nil, size: CGSize = CGSize(width: 800, height: 600)) -> [String: Any] {
-        var info: [String: Any] = [
-            kCGWindowNumber as String: NSNumber(value: id),
-            kCGWindowOwnerPID as String: NSNumber(value: pid),
-            kCGWindowLayer as String: NSNumber(value: layer),
-            kCGWindowIsOnscreen as String: onScreen,
-            kCGWindowBounds as String: CGRect(origin: .zero, size: size).dictionaryRepresentation,
-        ]
-        if let title { info[kCGWindowName as String] = title }
-        return info
-    }
-
-    func testOnlyAnAppsOwnOutOfSightWindowsCallForEveryWindow() {
-        let recorded = info(1, pid: 100, onScreen: true, title: "Report.pdf")
-        // A browser's machinery: untitled, tiny, never shown.
-        let machinery = (2...400).map { info($0, pid: 100, onScreen: false, size: .zero) }
-        XCTAssertFalse(RecordingCaptureFilter.hasHiddenSiblings(of: 1, in: [recorded] + machinery))
-        XCTAssertFalse(RecordingCaptureFilter.hasHiddenSiblings(of: 1, in: [recorded, info(500, pid: 100, onScreen: true, title: "Other")]), "on screen: the on-screen list has it")
-        XCTAssertFalse(RecordingCaptureFilter.hasHiddenSiblings(of: 1, in: [recorded, info(501, pid: 200, onScreen: false, title: "Someone else")]), "another app's windows aren't hidden")
-        XCTAssertFalse(RecordingCaptureFilter.hasHiddenSiblings(of: 1, in: [recorded, info(502, pid: 100, layer: 101, onScreen: false, title: "Menu")]), "only normal windows are hidden")
-        XCTAssertTrue(RecordingCaptureFilter.hasHiddenSiblings(of: 1, in: [recorded] + machinery + [info(503, pid: 100, onScreen: false, title: "Minimized draft")]), "a minimized window could come back over the recording")
-        XCTAssertFalse(RecordingCaptureFilter.hasHiddenSiblings(of: 99, in: [recorded]), "a window that's gone")
-    }
-
     // MARK: Live: the first shot with nothing kept
 
     private func showWindow(color: NSColor, frame: NSRect, chrome: Bool) -> NSWindow {

@@ -116,18 +116,6 @@ enum ShareableContentStore {
         }
     }
 
-    /// Every window, hidden ones included. Slow on a Mac holding many
-    /// windows, so only for what a hidden window changes (a window
-    /// recording hides its app's other windows, minimized ones too); never
-    /// kept or shared.
-    static func everyWindow(purpose: String) async throws -> SCShareableContent {
-        let started = CFAbsoluteTimeGetCurrent()
-        let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: false)
-        remember(content)
-        CapturePerformance.mark("\(purpose): every window (\(content.windows.count))", since: started)
-        return content
-    }
-
     /// Shotnix's own application entry, to leave its overlays, previews and
     /// pins out of captures. An on-screen list names Shotnix only when one
     /// of its windows is on screen, and can miss one shown a moment ago (a

@@ -5,6 +5,14 @@
 ### Fixed
 - **The Command Center's pointer matches the panel.** The popover arrow picked up the blue highlight of the status item behind it, leaving a mismatched triangle over a blue-purple band. The Command Center now draws the pointer as part of the panel, in the same background as its header in light and dark, and no longer shows a rectangular focus outline around the rounded shape.
 
+## [0.37.0-beta] - 2026-12-19
+
+### Added
+- **Load an image or video from the clipboard.** Load from Clipboard, under Tools in the menu, opens what you copied in Shotnix: a picture (copied from an app or an image file in Finder) is added to History and opens in the screenshot editor, and a video file opens in the video editor. A movie copied as data is saved in your save folder first, like a recording. When the clipboard has neither, or the copied file has since been moved or deleted, a message says so. Thanks to Edson Boldrini, who built it.
+
+### Fixed
+- **Window recordings show the views you open while recording.** Recording one window of an app left out a view opened from it when the app had shown that view before and kept it hidden, as many apps do with a viewer, an inspector or a compose window: your clicks on it were in the video, the view wasn't. Now whatever the app shows after recording starts is in the video, also a window you bring back from the Dock. The app's other windows that are already open when you start still stay out.
+
 ## [0.36.1-beta] - 2026-12-14
 
 ### Fixed
