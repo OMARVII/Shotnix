@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **The Command Center's pointer matches the panel.** The popover arrow picked up the blue highlight of the status item behind it, leaving a mismatched triangle over a blue-purple band. The Command Center now draws the pointer as part of the panel, in the same background as its header in light and dark, and no longer shows a rectangular focus outline around the rounded shape.
+
 ## [0.37.0-beta] - 2026-12-19
 
 ### Added

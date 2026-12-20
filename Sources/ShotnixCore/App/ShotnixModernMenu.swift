@@ -6,18 +6,89 @@ enum ShotnixMenuMetrics {
     static let actionMenuWidth: CGFloat = 236
     static let cornerRadius: CGFloat = 12
     static let rowRadius: CGFloat = 9
+    static let arrowWidth: CGFloat = 20
+    static let arrowHeight: CGFloat = 10
+}
+
+/// The command center's upward pointer into the status icon. Its center sits
+/// over the icon; the panel clamps to the screen so the pointer shifts
+/// inward when the icon is near an edge.
+struct ShotnixMenuArrow: Equatable {
+    var centerX: CGFloat
+    var width: CGFloat = ShotnixMenuMetrics.arrowWidth
+    var height: CGFloat = ShotnixMenuMetrics.arrowHeight
+}
+
+/// Rounded panel plus its upward pointer, one continuous shape so the
+/// background and shadow cover the arrow exactly like the panel.
+struct ShotnixMenuPanelShape: Shape {
+    var cornerRadius: CGFloat = ShotnixMenuMetrics.cornerRadius
+    var arrow: ShotnixMenuArrow? = nil
+
+    func path(in rect: CGRect) -> Path {
+        let arrowHeight = arrow?.height ?? 0
+        let body = CGRect(
+            x: rect.minX,
+            y: rect.minY + arrowHeight,
+            width: rect.width,
+            height: rect.height - arrowHeight
+        )
+        var path = Path(roundedRect: body, cornerRadius: cornerRadius, style: .continuous)
+        if let arrow, arrowHeight > 0 {
+            let centerX = rect.minX + arrow.centerX
+            // The base overlaps the panel by a point so antialiasing leaves no seam.
+            let baseY = body.minY + 1
+            var pointer = Path()
+            pointer.move(to: CGPoint(x: centerX - arrow.width / 2, y: baseY))
+            pointer.addLine(to: CGPoint(x: centerX, y: rect.minY))
+            pointer.addLine(to: CGPoint(x: centerX + arrow.width / 2, y: baseY))
+            pointer.closeSubpath()
+            path.addPath(pointer)
+        }
+        return path
+    }
+}
+
+/// Where the command-center panel goes for a status button: directly under
+/// it, clamped inside the screen horizontally, with the pointer moved to stay
+/// on the button when the panel had to shift.
+enum ShotnixMenuPanelPlacement {
+    static let screenMargin: CGFloat = 8
+
+    static func frame(
+        anchor: NSRect,
+        contentSize: CGSize,
+        arrowHeight: CGFloat,
+        visibleFrame: NSRect
+    ) -> (frame: NSRect, arrow: ShotnixMenuArrow) {
+        let width = contentSize.width
+        let height = contentSize.height + arrowHeight
+        let lowestX = visibleFrame.minX + screenMargin
+        let highestX = max(lowestX, visibleFrame.maxX - screenMargin - width)
+        let x = min(max(anchor.midX - width / 2, lowestX), highestX)
+        let pointerInset = ShotnixMenuMetrics.cornerRadius + ShotnixMenuMetrics.arrowWidth / 2 + 4
+        let centered = anchor.midX - x
+        let pointerX = min(max(centered, pointerInset), width - pointerInset)
+        return (
+            NSRect(x: x, y: anchor.minY - height, width: width, height: height),
+            ShotnixMenuArrow(centerX: pointerX)
+        )
+    }
 }
 
 @MainActor
 final class ShotnixModernMenuPresenter {
     private var popover: NSPopover?
 
-    // The command center reuses ONE popover + hosting controller for the
+    // The command center reuses ONE panel + hosting controller for the
     // app's lifetime: building the SwiftUI tree fresh on every open cost
-    // 15-40ms, and NSPopover's default zoom animation made even a fast open
-    // feel sluggish. Cached content + no animation = the menu just appears.
-    private var commandCenterPopover: NSPopover?
+    // 15-40ms, and AppKit's popover animation made even a fast open feel
+    // sluggish. The borderless panel also draws its pointer in the same
+    // background as the panel instead of NSPopover's translucent arrow, which
+    // picked up the highlighted status item behind it.
+    private var commandCenterPanel: ShotnixMenuPanel?
     private var commandCenterController: NSHostingController<ShotnixCommandCenterView>?
+    private var commandCenterObserver: NSObjectProtocol?
 
     // Menu-bar rescue: when a full menu bar makes macOS hide the status icon,
     // the same command center presents as a floating panel instead.
@@ -26,7 +97,7 @@ final class ShotnixModernMenuPresenter {
 
     var isShown: Bool {
         (popover?.isShown ?? false)
-            || (commandCenterPopover?.isShown ?? false)
+            || (commandCenterPanel?.isVisible ?? false)
             || (detachedPanel?.isVisible ?? false)
     }
 
@@ -47,15 +118,8 @@ final class ShotnixModernMenuPresenter {
                 dismiss: { [weak self] in self?.dismiss() }
             )
         )
-        let panel = ShotnixDetachedMenuPanel(contentViewController: controller)
-        panel.styleMask = [.borderless, .nonactivatingPanel]
-        panel.isOpaque = false
-        panel.backgroundColor = .clear
-        panel.level = .floating
-        panel.hasShadow = true
-        panel.isReleasedWhenClosed = false
-        panel.hidesOnDeactivate = false
-        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        let panel = ShotnixMenuPanel(contentViewController: controller)
+        configureMenuPanel(panel)
 
         let screen = NSScreen.main ?? NSScreen.screens.first
         let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1200, height: 800)
@@ -76,13 +140,7 @@ final class ShotnixModernMenuPresenter {
         panel.makeKeyAndOrderFront(nil)
         animateEntrance(on: controller.view)
 
-        detachedPanelObserver = NotificationCenter.default.addObserver(
-            forName: NSWindow.didResignKeyNotification,
-            object: panel,
-            queue: .main
-        ) { [weak self] _ in
-            Task { @MainActor in self?.dismiss() }
-        }
+        observeResignKey(of: panel, observer: &detachedPanelObserver)
     }
 
     /// Builds the command center's SwiftUI hierarchy once at launch so the
@@ -97,25 +155,38 @@ final class ShotnixModernMenuPresenter {
         healthActions: [ShotnixHealthKind: () -> Void],
         relativeTo button: NSStatusBarButton
     ) {
-        let (popover, controller) = commandCenterInfrastructure()
+        let (panel, controller) = commandCenterInfrastructure()
+        let screen = button.window?.screen ?? NSScreen.main
+        let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1200, height: 800)
+        let height = min(620, max(420, visible.height - 80))
+        let anchor = button.window.map { $0.convertToScreen(button.convert(button.bounds, to: nil)) }
+            ?? NSRect(x: visible.midX, y: visible.maxY - 24, width: 0, height: 24)
+        let placement = ShotnixMenuPanelPlacement.frame(
+            anchor: anchor,
+            contentSize: CGSize(width: ShotnixMenuMetrics.commandCenterWidth, height: height),
+            arrowHeight: ShotnixMenuMetrics.arrowHeight,
+            visibleFrame: visible
+        )
         controller.rootView = ShotnixCommandCenterView(
             sections: sections,
             healthRows: healthRows,
             healthActions: healthActions,
-            dismiss: { [weak self] in self?.dismiss() }
+            dismiss: { [weak self] in self?.dismiss() },
+            arrow: placement.arrow
         )
-        let screenHeight = button.window?.screen?.visibleFrame.height ?? NSScreen.main?.visibleFrame.height ?? 700
-        let height = min(620, max(420, screenHeight - 80))
-        popover.contentSize = NSSize(width: ShotnixMenuMetrics.commandCenterWidth, height: height)
-        popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
+        panel.setFrame(placement.frame, display: false)
+        panel.invalidateShadow()
+        commandCenterPanel = panel
+        observeResignKey(of: panel, observer: &commandCenterObserver)
+        panel.makeKeyAndOrderFront(nil)
         animateEntrance(on: controller.view)
     }
 
-    /// Quick settle-in on the popover content: pure Core Animation on the
-    /// hosting view's layer, applied AFTER the popover is shown — it can never
-    /// touch SwiftUI state or re-enter AppKit layout (a SwiftUI-state version
-    /// of this crashed inside NSView layout). The popover window still appears
-    /// with zero latency; the content fades and settles over ~0.2s.
+    /// Quick settle-in on the content: pure Core Animation on the hosting
+    /// view's layer, applied AFTER the window is shown — it can never touch
+    /// SwiftUI state or re-enter AppKit layout (a SwiftUI-state version of
+    /// this crashed inside NSView layout). The window still appears with zero
+    /// latency; the content fades and settles over ~0.2s.
     private func animateEntrance(on view: NSView) {
         view.wantsLayer = true
         guard let layer = view.layer else { return }
@@ -139,20 +210,43 @@ final class ShotnixModernMenuPresenter {
         layer.add(slide, forKey: "entranceSlide")
     }
 
-    private func commandCenterInfrastructure() -> (NSPopover, NSHostingController<ShotnixCommandCenterView>) {
-        if let commandCenterPopover, let commandCenterController {
-            return (commandCenterPopover, commandCenterController)
+    private func commandCenterInfrastructure() -> (ShotnixMenuPanel, NSHostingController<ShotnixCommandCenterView>) {
+        if let commandCenterPanel, let commandCenterController {
+            return (commandCenterPanel, commandCenterController)
         }
-        let popover = NSPopover()
-        popover.behavior = .transient
-        popover.animates = false
         let controller = NSHostingController(
             rootView: ShotnixCommandCenterView(sections: [], healthRows: [], healthActions: [:], dismiss: {})
         )
-        popover.contentViewController = controller
-        commandCenterPopover = popover
+        let panel = ShotnixMenuPanel(contentViewController: controller)
+        configureMenuPanel(panel)
+        commandCenterPanel = panel
         commandCenterController = controller
-        return (popover, controller)
+        return (panel, controller)
+    }
+
+    private func configureMenuPanel(_ panel: ShotnixMenuPanel) {
+        panel.styleMask = [.borderless, .nonactivatingPanel]
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.level = .floating
+        panel.hasShadow = true
+        panel.isReleasedWhenClosed = false
+        panel.hidesOnDeactivate = false
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        panel.onCancel = { [weak self] in self?.dismiss() }
+    }
+
+    private func observeResignKey(of panel: NSWindow, observer: inout NSObjectProtocol?) {
+        if let observer {
+            NotificationCenter.default.removeObserver(observer)
+        }
+        observer = NotificationCenter.default.addObserver(
+            forName: NSWindow.didResignKeyNotification,
+            object: panel,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.dismiss() }
+        }
     }
 
     func showActionMenu(sections: [ShotnixMenuSection], at event: NSEvent, in view: NSView) {
@@ -177,8 +271,12 @@ final class ShotnixModernMenuPresenter {
     func dismiss() {
         popover?.performClose(nil)
         popover = nil
-        // The command center popover is cached — close it but keep it warm.
-        commandCenterPopover?.performClose(nil)
+        // The command center panel is cached — hide it but keep it warm.
+        if let commandCenterObserver {
+            NotificationCenter.default.removeObserver(commandCenterObserver)
+            self.commandCenterObserver = nil
+        }
+        commandCenterPanel?.orderOut(nil)
         if let detachedPanelObserver {
             NotificationCenter.default.removeObserver(detachedPanelObserver)
             self.detachedPanelObserver = nil
@@ -205,11 +303,26 @@ final class ShotnixModernMenuPresenter {
     }
 }
 
-/// Borderless panels refuse key status by default; the detached command
-/// center needs it for Escape and arrow-key navigation.
+/// Borderless panels refuse key status by default; the command center needs
+/// it for Escape and keyboard navigation. Escape is handled here because the
+/// hosting view isn't the first responder until something in it gets focus.
 @MainActor
-private final class ShotnixDetachedMenuPanel: NSPanel {
+private final class ShotnixMenuPanel: NSPanel {
+    var onCancel: (() -> Void)?
+
     override var canBecomeKey: Bool { true }
+
+    override func cancelOperation(_ sender: Any?) {
+        onCancel?()
+    }
+
+    override func keyDown(with event: NSEvent) {
+        if event.keyCode == 53 {
+            onCancel?()
+            return
+        }
+        super.keyDown(with: event)
+    }
 }
 
 @MainActor
@@ -226,6 +339,7 @@ struct ShotnixCommandCenterView: View {
     let healthRows: [ShotnixHealthRow]
     let healthActions: [ShotnixHealthKind: () -> Void]
     let dismiss: () -> Void
+    var arrow: ShotnixMenuArrow? = nil
 
     private var contentSections: [ShotnixMenuSection] {
         sections.filter { $0.id != "settings" }
@@ -245,7 +359,15 @@ struct ShotnixCommandCenterView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            header
+            // The pointer shares the header's wash so the triangle blends into
+            // the panel; the outer shape clips the wash to the triangle above.
+            VStack(spacing: 0) {
+                if let arrow {
+                    Color.clear.frame(height: arrow.height)
+                }
+                header
+            }
+            .background(ShotnixTheme.shade(0.12))
 
             ShotnixSmoothScrollView {
                 VStack(alignment: .leading, spacing: 12) {
@@ -282,9 +404,10 @@ struct ShotnixCommandCenterView: View {
         }
         .frame(width: ShotnixMenuMetrics.commandCenterWidth)
         .background(ShotnixHUDBackground())
-        .clipShape(RoundedRectangle(cornerRadius: ShotnixMenuMetrics.cornerRadius, style: .continuous))
+        .clipShape(ShotnixMenuPanelShape(arrow: arrow))
         .onExitCommand(perform: dismiss)
         .focusable()
+        .hidesFocusRing()
     }
 
     private var header: some View {
@@ -307,7 +430,6 @@ struct ShotnixCommandCenterView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
-        .background(ShotnixTheme.shade(0.12))
     }
 
     private var attentionRows: [ShotnixHealthRow] {
@@ -428,6 +550,21 @@ private struct ShotnixCommandFooter: View {
             Rectangle()
                 .fill(ShotnixTheme.ink(0.08))
                 .frame(height: 1)
+        }
+    }
+}
+
+private extension View {
+    /// SwiftUI's focus ring follows a plain RoundedRectangle but falls back to
+    /// the rectangular bounds for a custom Shape, drawing a blue frame around
+    /// the transparent corners and pointer. The panel's buttons keep their own
+    /// focus rings; the panel itself doesn't need one.
+    @ViewBuilder
+    func hidesFocusRing() -> some View {
+        if #available(macOS 14.0, *) {
+            focusEffectDisabled()
+        } else {
+            self
         }
     }
 }
