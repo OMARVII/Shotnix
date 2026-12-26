@@ -926,11 +926,18 @@ final class CaptureEngine {
     }
 
     /// Shotnix windows that belong in a screenshot: its real content windows
-    /// (editors, history, Settings — users capture those) and the desktop
+    /// (editors, history, Settings — users capture those), the recording
+    /// setup windows (the choosers and the controls bar) and the desktop
     /// covers. Everything else it owns — overlays, toasts, pins, the quick
     /// access thumbnail, HUDs — is floating chrome, left out of every capture.
     static func isCapturableOwnWindow(_ window: NSWindow) -> Bool {
-        window.level == .normal || window.styleMask.contains(.titled) || DesktopIconsCover.isCoverWindow(window)
+        window.level == .normal || window.styleMask.contains(.titled) || isRecordingSetupWindow(window) || DesktopIconsCover.isCoverWindow(window)
+    }
+
+    /// Borderless and floating like the chrome, but a main window while it's
+    /// open. The selection overlays can be main too, at a higher level.
+    private static func isRecordingSetupWindow(_ window: NSWindow) -> Bool {
+        window.level == .floating && window.canBecomeMain
     }
 
     /// Window numbers of Shotnix's visible floating chrome.
@@ -969,8 +976,7 @@ final class CaptureEngine {
             // recording HUDs) stays out of every capture, but its REAL
             // windows (video editor, annotation editor, history,
             // preferences) stay in: users screenshot the editor itself.
-            // Chrome is always borderless; content windows are titled or
-            // normal-level, and so are the desktop covers that hide the icons.
+            // isCapturableOwnWindow tells them apart.
             let currentProcessID = pid_t(ProcessInfo.processInfo.processIdentifier)
             let contentWindowIDs = Set(NSApp.windows.compactMap { window -> CGWindowID? in
                 guard window.isVisible, Self.isCapturableOwnWindow(window) else { return nil }
@@ -1278,7 +1284,7 @@ private enum SingleFrameImageCaptureError: Error {
 }
 
 @MainActor
-private struct RecordingWindowChoice {
+struct RecordingWindowChoice {
     let window: SCWindow
     let appName: String
     let title: String
@@ -1327,7 +1333,7 @@ enum RecordingTargetKind {
 }
 
 @MainActor
-private final class RecordingWindowChooserWindow: NSWindow {
+final class RecordingWindowChooserWindow: NSWindow {
 
     private static var openWindows: [RecordingWindowChooserWindow] = []
     private static let panelWidth: CGFloat = 724
@@ -1708,7 +1714,7 @@ private final class RecordingWindowPillLabel: NSView {
 }
 
 @MainActor
-private final class RecordingScreenChooserWindow: NSWindow {
+final class RecordingScreenChooserWindow: NSWindow {
 
     private static var openWindows: [RecordingScreenChooserWindow] = []
     private static let panelWidth: CGFloat = 384
