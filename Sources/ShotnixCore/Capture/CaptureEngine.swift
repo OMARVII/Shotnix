@@ -74,7 +74,7 @@ final class CaptureEngine {
     private var preparingSelection = false
 
     private var selectionInProgress: Bool {
-        areaSelectionWindow != nil || preparingSelection
+        areaSelectionWindow != nil || preparingSelection || scrollingCapture?.phase == .selecting
     }
 
     /// Hides desktop icons ahead of a selection, holding off other selections meanwhile.

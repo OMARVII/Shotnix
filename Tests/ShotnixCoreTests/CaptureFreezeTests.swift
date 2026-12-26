@@ -1,4 +1,5 @@
 import AppKit
+import Carbon.HIToolbox
 import XCTest
 @testable import ShotnixCore
 
@@ -152,6 +153,25 @@ final class CaptureFreezeTests: XCTestCase {
         XCTAssertNil(completions.first ?? nil)
         XCTAssertFalse(selection.isShowingOverlays)
         XCTAssertNil(selection.selectedFrozenScreen)
+    }
+
+    /// After Mission Control another app has the keyboard with the selection
+    /// still up: only a hot key hears Esc. The key can't be taken twice, so
+    /// failing to take it here means the selection holds it.
+    func testASelectionHoldsEscWhicheverAppHasTheKeyboardAndLetsGoOfItAfter() async throws {
+        func escIsFree() -> Bool {
+            guard let hotKey = TemporaryHotKey(keyCode: UInt32(kVK_Escape), action: {}) else { return false }
+            hotKey.unregister()
+            return true
+        }
+        try XCTSkipUnless(escIsFree(), "another app holds Esc")
+        for mode in [SelectionMode.window, .area] {
+            let selection = makeSelection(mode: mode, freezes: false, delay: 0)
+            await selection.prepareAndShow(engine: engine)
+            XCTAssertFalse(escIsFree(), "\(mode): Esc is the selection's")
+            selection.cancel()
+            XCTAssertTrue(escIsFree(), "\(mode): Esc is everyone's again")
+        }
     }
 
     func testAStillThatTakesTooLongDoesNotHoldTheCrosshair() async throws {
