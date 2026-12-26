@@ -1,4 +1,5 @@
 import AppKit
+import SwiftUI
 import Carbon.HIToolbox
 import XCTest
 @testable import ShotnixCore
@@ -138,6 +139,62 @@ final class CaptureChromeTests: XCTestCase {
         let chrome = CaptureEngine.ownChromeWindowNumbers()
         XCTAssertTrue(chrome.contains(CGWindowID(toast.windowNumber)))
         XCTAssertFalse(chrome.contains(CGWindowID(editor.windowNumber)), "users screenshot the editors themselves")
+    }
+
+    /// It opens as a popover from the menu bar icon, or as a panel when the
+    /// icon is hidden or its shortcut is used.
+    func testTheCommandCenterStaysInCapturesAsAPopoverAndAsAPanel() throws {
+        func controller() -> NSViewController {
+            NSHostingController(rootView: ShotnixCommandCenterView(sections: [], healthRows: [], healthActions: [:], dismiss: {}))
+        }
+        let panel = NSPanel(contentViewController: controller())
+        panel.styleMask = [.borderless, .nonactivatingPanel]
+        panel.level = .floating
+        let anchor = NSWindow(contentRect: NSRect(x: 300, y: 500, width: 60, height: 40), styleMask: [.borderless], backing: .buffered, defer: false)
+        windows += [panel, anchor]
+        [panel, anchor].forEach { $0.orderFrontRegardless() }
+        let popover = NSPopover()
+        popover.contentViewController = controller()
+        popover.animates = false
+        popover.show(relativeTo: NSRect(x: 0, y: 0, width: 60, height: 40), of: try XCTUnwrap(anchor.contentView), preferredEdge: .minY)
+        defer { popover.close() }
+
+        let ids = Set([panel, try XCTUnwrap(popover.contentViewController?.view.window)].map { CGWindowID($0.windowNumber) })
+        XCTAssertEqual(OpenMenus.ownPanels, ids)
+        XCTAssertTrue(CaptureEngine.ownChromeWindowNumbers().isDisjoint(with: ids))
+    }
+
+    func testAWhiteOrBlackMenuBarIconTurnsGrayAndAColoredOneStays() throws {
+        func icon(_ color: NSColor) -> NSImage {
+            let context = CGContext(data: nil, width: 20, height: 20, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            context.setFillColor(color.usingColorSpace(.sRGB)!.cgColor)
+            context.fill(CGRect(x: 5, y: 5, width: 10, height: 10))
+            return CaptureEngine.nsImage(from: context.makeImage()!, logicalSize: NSSize(width: 20, height: 20))
+        }
+        for color in [NSColor.white, .black] {
+            let bitmap = try XCTUnwrap(CaptureEngine.visibleOnAnyBackground(icon(color))?.representations.first as? NSBitmapImageRep)
+            XCTAssertEqual(try XCTUnwrap(bitmap.colorAt(x: 10, y: 10)).redComponent, 0.5, accuracy: 0.02)
+            XCTAssertEqual(bitmap.colorAt(x: 1, y: 1)?.alphaComponent, 0, "no background")
+        }
+        let orange = icon(.orange)
+        XCTAssertTrue(CaptureEngine.visibleOnAnyBackground(orange) === orange)
+    }
+
+    func testEachNotificationIsFoundWithoutItsShadow() {
+        let context = CGContext(data: nil, width: 400, height: 300, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        // Rows run from the bottom here, from the top in the result.
+        for y in [200, 110] {
+            context.setFillColor(CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 0.2))
+            context.fill(CGRect(x: 90, y: y - 8, width: 220, height: 96))
+            context.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+            context.fill(CGRect(x: 101, y: y, width: 200, height: 80))
+        }
+        XCTAssertEqual(NotificationBanners.shapes(in: context.makeImage()!), [CGRect(x: 101, y: 20, width: 200, height: 80), CGRect(x: 101, y: 110, width: 200, height: 80)])
+        let cut = NSBitmapImageRep(cgImage: NotificationBanners.withoutShadow(context.makeImage()!)!)
+        XCTAssertEqual(cut.colorAt(x: 95, y: 50)?.alphaComponent, 0, "the shadow")
+        XCTAssertEqual(cut.colorAt(x: 150, y: 50)?.alphaComponent, 1, "the notification")
+        context.clear(CGRect(x: 0, y: 0, width: 400, height: 300))
+        XCTAssertEqual(NotificationBanners.shapes(in: context.makeImage()!), [])
     }
 
     func testMacOS13WindowListDropsShotnixChromeAndKeepsOrder() {
