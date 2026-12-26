@@ -140,6 +140,31 @@ final class CaptureChromeTests: XCTestCase {
         XCTAssertFalse(chrome.contains(CGWindowID(editor.windowNumber)), "users screenshot the editors themselves")
     }
 
+    func testTheMenuBarIconStaysInCapturesButChromeAtItsLevelDoesNot() throws {
+        let hud = NSWindow(contentRect: NSRect(x: 40, y: 40, width: 200, height: 60), styleMask: [.borderless], backing: .buffered, defer: false)
+        hud.level = .statusBar
+        windows.append(hud)
+        hud.orderFrontRegardless()
+        let live = OpenMenus.onScreenWindows
+        defer { OpenMenus.onScreenWindows = live }
+        let bounds = CGRect(x: 0, y: 0, width: 38, height: 24)
+        let ownPID = ProcessInfo.processInfo.processIdentifier
+        OpenMenus.onScreenWindows = {
+            [
+                .init(layer: 25, ownerPID: ownPID, bounds: bounds, alpha: 1, id: 4_000_000_001),
+                .init(layer: 25, ownerPID: ownPID, bounds: bounds, alpha: 1, id: CGWindowID(hud.windowNumber)),
+                .init(layer: 3, ownerPID: ownPID, bounds: bounds, alpha: 1, id: 4_000_000_002),
+                .init(layer: 25, ownerPID: ownPID + 1, bounds: bounds, alpha: 1, id: 4_000_000_003),
+            ]
+        }
+        XCTAssertEqual(CaptureEngine.menuBarIconIDs(), [4_000_000_001])
+
+        let item = NSStatusBar.system.statusItem(withLength: 24)
+        defer { NSStatusBar.system.removeStatusItem(item) }
+        let icon = try XCTUnwrap(item.button?.window)
+        XCTAssertTrue(CaptureEngine.isCapturableOwnWindow(icon), "a real one isn't chrome")
+    }
+
     func testMacOS13WindowListDropsShotnixChromeAndKeepsOrder() {
         let list: [[String: Any]] = [
             [kCGWindowNumber as String: 11],
