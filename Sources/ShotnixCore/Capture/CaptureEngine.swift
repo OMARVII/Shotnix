@@ -29,6 +29,8 @@ final class CaptureEngine {
     // Remembers the last selected area for "Capture Previous Area"
     private(set) var lastCaptureRect: CGRect?
     private var areaSelectionWindow: AreaSelectionWindow?
+    /// Menu bar icon windows ScreenCaptureKit's fresh list didn't have.
+    private var unlistedIconIDs: Set<CGWindowID> = []
     private var countdownWindow: CountdownWindow?
     private var scrollingCapture: ScrollingCaptureController?
     private var recordingControlsWindow: RecordingControlsWindow?
@@ -926,11 +928,24 @@ final class CaptureEngine {
     }
 
     /// Shotnix windows that belong in a screenshot: its real content windows
-    /// (editors, history, Settings — users capture those) and the desktop
-    /// covers. Everything else it owns — overlays, toasts, pins, the quick
-    /// access thumbnail, HUDs — is floating chrome, left out of every capture.
+    /// (editors, history, Settings — users capture those), its menu bar icon
+    /// and the desktop covers. Everything else it owns — overlays, toasts,
+    /// pins, the quick access thumbnail, HUDs — is floating chrome, left out
+    /// of every capture.
     static func isCapturableOwnWindow(_ window: NSWindow) -> Bool {
-        window.level == .normal || window.styleMask.contains(.titled) || DesktopIconsCover.isCoverWindow(window)
+        window.level == .normal || window.styleMask.contains(.titled) || isMenuBarIcon(window) || DesktopIconsCover.isCoverWindow(window)
+    }
+
+    static func isMenuBarIcon(_ window: NSWindow) -> Bool {
+        window.className == "NSStatusBarWindow"
+    }
+
+    /// Shotnix's icon in every display's menu bar. macOS draws some of them in
+    /// windows `NSApp.windows` doesn't have, so they're found by their level.
+    static func menuBarIconIDs() -> Set<CGWindowID> {
+        let ownPID = ProcessInfo.processInfo.processIdentifier
+        return Set(OpenMenus.onScreenWindows().filter { $0.ownerPID == ownPID && $0.layer == RecordingMenuBar.itemLayer && $0.id != 0 }.map(\.id))
+            .subtracting(ownChromeWindowNumbers())
     }
 
     /// Window numbers of Shotnix's visible floating chrome.
@@ -971,15 +986,28 @@ final class CaptureEngine {
             // preferences) stay in: users screenshot the editor itself.
             // Chrome is always borderless; content windows are titled or
             // normal-level, and so are the desktop covers that hide the icons.
+            // The menu bar icon stays in too, but it's always up: counting it
+            // here would fetch a fresh list for every shot.
             let currentProcessID = pid_t(ProcessInfo.processInfo.processIdentifier)
             let contentWindowIDs = Set(NSApp.windows.compactMap { window -> CGWindowID? in
-                guard window.isVisible, Self.isCapturableOwnWindow(window) else { return nil }
+                guard window.isVisible, Self.isCapturableOwnWindow(window), !Self.isMenuBarIcon(window) else { return nil }
                 return CGWindowID(exactly: window.windowNumber)
             })
             // The kept list only changes with the displays, so it's fetched
             // fresh when a content window is up (one opened since must be in
             // the list to be let back in). On-screen windows only: quick.
-            let content = try await ShareableContentStore.content(fresh: !contentWindowIDs.isEmpty, purpose: purpose)
+            var content = try await ShareableContentStore.content(fresh: !contentWindowIDs.isEmpty, purpose: purpose)
+            // No menu bar is this tall: a scrolling capture's frames below it
+            // skip the look.
+            let menuBarIconIDs = rect.maxY > screen.frame.maxY - 50 ? Self.menuBarIconIDs() : []
+            // macOS remakes the icon's windows now and then. Fetched again once
+            // for each, in case one never makes the list.
+            let missing = menuBarIconIDs.subtracting(content.windows.map(\.windowID))
+            if contentWindowIDs.isEmpty, !missing.isSubset(of: unlistedIconIDs) {
+                content = try await ShareableContentStore.content(fresh: true, purpose: purpose)
+                unlistedIconIDs = menuBarIconIDs.subtracting(content.windows.map(\.windowID))
+            }
+            let keptWindowIDs = contentWindowIDs.union(menuBarIconIDs)
             // SCDisplay frames are CG-space (top-left origin) while `rect` and
             // `screen` are AppKit-space (bottom-left origin) — the spaces only
             // agree on the primary display, so match by display ID. Geometric
@@ -993,10 +1021,10 @@ final class CaptureEngine {
             if let ownApp = await ShareableContentStore.ownApplication() {
                 // Leaving out the whole app also leaves out chrome that
                 // opened after the list was made.
-                let exceptedWindows = ownWindows.filter { contentWindowIDs.contains($0.windowID) }
+                let exceptedWindows = ownWindows.filter { keptWindowIDs.contains($0.windowID) }
                 filter = SCContentFilter(display: display, excludingApplications: [ownApp], exceptingWindows: exceptedWindows)
             } else {
-                filter = SCContentFilter(display: display, excludingWindows: ownWindows.filter { !contentWindowIDs.contains($0.windowID) })
+                filter = SCContentFilter(display: display, excludingWindows: ownWindows.filter { !keptWindowIDs.contains($0.windowID) })
             }
             let geometry = Self.stillGeometry(rect: rect, screenFrame: screen.frame, scale: CGFloat(filter.pointPixelScale))
 

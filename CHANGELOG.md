@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **Shotnix's menu bar icon stays put while you capture.** With the screen frozen for a selection, the icon left a gap in the menu bar, and it was missing from screenshots too. It now shows in both.
+
 ## [0.37.0-beta] - 2026-12-19
 
 ### Added

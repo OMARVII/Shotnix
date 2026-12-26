@@ -11,10 +11,12 @@ enum OpenMenus {
         let ownerPID: pid_t
         let bounds: CGRect
         let alpha: Double
+        /// 0 when its number doesn't fit (macOS 26's menu bar windows).
+        var id: CGWindowID = 0
     }
 
-    /// The windows on screen now (tests stand in). Only levels, owners and
-    /// sizes are read: no names, no pictures.
+    /// The windows on screen now (tests stand in). Only numbers, levels,
+    /// owners and sizes are read: no names, no pictures.
     static var onScreenWindows: () -> [Window] = {
         let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
         return list.compactMap { info in
@@ -23,7 +25,8 @@ enum OpenMenus {
                   let boundsInfo = info[kCGWindowBounds as String] as? NSDictionary,
                   let bounds = CGRect(dictionaryRepresentation: boundsInfo) else { return nil }
             let alpha = (info[kCGWindowAlpha as String] as? Double) ?? 1
-            return Window(layer: layer, ownerPID: pid_t(pid), bounds: bounds, alpha: alpha)
+            let id = (info[kCGWindowNumber as String] as? Int).flatMap { CGWindowID(exactly: $0) } ?? 0
+            return Window(layer: layer, ownerPID: pid_t(pid), bounds: bounds, alpha: alpha, id: id)
         }
     }
 
