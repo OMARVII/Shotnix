@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **Esc always closes a selection.** After a swipe up to Mission Control, a Space switch or ⌘Tab, the selection was still on screen but Esc did nothing, for windows and areas alike. Now Esc closes it whichever app has the keyboard. Capture Window's hint also has an X, to cancel with the mouse.
+
 ## [0.37.0-beta] - 2026-12-19
 
 ### Added
