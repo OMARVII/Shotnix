@@ -32,6 +32,36 @@ final class CaptureSelectionTests: XCTestCase {
         view = nil
     }
 
+    func testTheHintsXCancelsAWindowCaptureWithoutTakingTheWindowBehindIt() throws {
+        let screen = try XCTUnwrap(NSScreen.screens.first)
+        // A window of its own to pick, under everything the test clicks.
+        let behind = NSWindow(contentRect: screen.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+        behind.isReleasedWhenClosed = false
+        behind.orderFrontRegardless()
+        defer { behind.orderOut(nil) }
+        view = SelectionOverlayView(mode: .window, frozenImage: nil)
+        view.frame = NSRect(x: 0, y: 0, width: 800, height: 600)
+        window.contentView = view
+        window.setFrameOrigin(screen.frame.origin)
+        var picked: [CGWindowID?] = []
+        view.selectionHandler = { _, id in picked.append(id) }
+        view.cancelHandler = { [weak self] in self?.cancelled += 1 }
+        func click(_ point: CGPoint) throws {
+            for type in [NSEvent.EventType.mouseMoved, .leftMouseDown] {
+                let event = try XCTUnwrap(NSEvent.mouseEvent(with: type, location: point, modifierFlags: [], timestamp: 0, windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1))
+                if type == .mouseMoved { view.mouseMoved(with: event) } else { view.mouseDown(with: event) }
+            }
+        }
+
+        try click(CGPoint(x: 400, y: 300))
+        XCTAssertEqual(cancelled, 0)
+        XCTAssertEqual(picked.count, 1, "a click elsewhere takes the window")
+
+        try click(CGPoint(x: view.cancelButtonRect().midX, y: view.cancelButtonRect().midY))
+        XCTAssertEqual(cancelled, 1)
+        XCTAssertEqual(picked.count, 1, "the X takes nothing")
+    }
+
     func testReleaseCapturesRightAwayByDefault() {
         drag(from: CGPoint(x: 100, y: 100), to: CGPoint(x: 300, y: 250))
         XCTAssertEqual(captured.count, 1)

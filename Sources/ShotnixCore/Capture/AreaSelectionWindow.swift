@@ -1,4 +1,5 @@
 import AppKit
+import Carbon.HIToolbox
 
 enum SelectionMode { case area, window }
 
@@ -49,6 +50,7 @@ final class AreaSelectionWindow: NSObject {
     }
 
     private var keyMonitor: Any?
+    private var escapeHotKey: TemporaryHotKey?
 
     /// Whether the displays are shown as stills (for tests).
     var showsFrozenScreens: [Bool] { overlays.map(\.showsFrozenScreen) }
@@ -153,6 +155,9 @@ final class AreaSelectionWindow: NSObject {
             self?.focusFirstOverlay()
         }
 
+        // Mission Control, a Space switch or ⌘Tab hands the keyboard to another
+        // app with the overlays still up: only a hot key hears Esc then.
+        escapeHotKey = TemporaryHotKey(keyCode: UInt32(kVK_Escape)) { [weak self] in self?.cancel() }
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             // A monitor that outlives its selection must never eat Esc.
             guard let self else { return event }
@@ -209,6 +214,8 @@ final class AreaSelectionWindow: NSObject {
 
     private func tearDown(more: Bool) {
         isOver = true
+        escapeHotKey?.unregister()
+        escapeHotKey = nil
         if let m = keyMonitor { NSEvent.removeMonitor(m); keyMonitor = nil }
         // Before the overlays go: with them gone and Shotnix still the
         // active app, macOS would bring an editor left open in the
@@ -415,6 +422,7 @@ final class SelectionOverlayView: NSView {
 
     /// Only the display with the pointer shows the hint line.
     private var showsHint = false
+    private var isPointingAtCancel = false
 
     private var frozenImage: CGImage?
 
@@ -466,6 +474,7 @@ final class SelectionOverlayView: NSView {
     override func resetCursorRects() {
         super.resetCursorRects()
         addCursorRect(bounds, cursor: .crosshair)
+        if mode == .window { addCursorRect(cancelButtonRect(), cursor: .pointingHand) }
         guard stage == .adjusting else { return }
         addCursorRect(currentRect, cursor: .openHand)
         for handle in Handle.allCases {
@@ -492,10 +501,7 @@ final class SelectionOverlayView: NSView {
             mousePosition = viewPoint
             invalidateCursorArtifacts(at: viewPoint)
         } else {
-            let hit = windowUnder(viewPoint)
-            highlightedWindowRect = hit?.rect
-            highlightedWindowID = hit?.windowID
-            invalidateWindowHighlight(from: nil, to: highlightedWindowRect)
+            pointAtWindow(under: viewPoint)
         }
     }
 
@@ -612,8 +618,8 @@ final class SelectionOverlayView: NSView {
     /// Bottom center, or top center when the pointer or selection is near it.
     private func hintRect() -> NSRect {
         let size = (hintText as NSString).size(withAttributes: Self.hintAttributes)
-        let width = ceil(size.width) + 28
         let height = ceil(size.height) + 14
+        let width = ceil(size.width) + 28 + (mode == .window ? height - 8 : 0)
         let bottom = NSRect(x: (bounds.midX - width / 2).rounded(), y: bounds.minY + 36, width: width, height: height)
         let avoid = bottom.insetBy(dx: -24, dy: -60)
         let crowded = (mousePosition.map { avoid.contains($0) } ?? false)
@@ -622,15 +628,39 @@ final class SelectionOverlayView: NSView {
         return NSRect(x: bottom.minX, y: bounds.maxY - 64 - height, width: width, height: height)
     }
 
+    /// The X at the end of the hint in window mode, where any other click
+    /// captures. An area selection already cancels with a plain click.
+    func cancelButtonRect() -> NSRect {
+        let hint = hintRect()
+        return NSRect(x: hint.maxX - hint.height, y: hint.minY, width: hint.height, height: hint.height)
+    }
+
+    private func drawCancelButton() {
+        let circle = cancelButtonRect().insetBy(dx: 5, dy: 5)
+        NSColor.white.withAlphaComponent(isPointingAtCancel ? 0.38 : 0.18).setFill()
+        NSBezierPath(ovalIn: circle).fill()
+        let mark = circle.insetBy(dx: circle.width * 0.33, dy: circle.height * 0.33)
+        let cross = NSBezierPath()
+        cross.move(to: NSPoint(x: mark.minX, y: mark.minY))
+        cross.line(to: NSPoint(x: mark.maxX, y: mark.maxY))
+        cross.move(to: NSPoint(x: mark.minX, y: mark.maxY))
+        cross.line(to: NSPoint(x: mark.maxX, y: mark.minY))
+        cross.lineWidth = 1.5
+        cross.lineCapStyle = .round
+        NSColor.white.withAlphaComponent(0.92).setStroke()
+        cross.stroke()
+    }
+
     private func drawHint() {
         let rect = hintRect()
         NSColor.black.withAlphaComponent(0.72).setFill()
         NSBezierPath(roundedRect: rect, xRadius: rect.height / 2, yRadius: rect.height / 2).fill()
         let size = (hintText as NSString).size(withAttributes: Self.hintAttributes)
         (hintText as NSString).draw(
-            at: NSPoint(x: rect.midX - size.width / 2, y: rect.midY - size.height / 2),
+            at: NSPoint(x: mode == .window ? rect.minX + 14 : rect.midX - size.width / 2, y: rect.midY - size.height / 2),
             withAttributes: Self.hintAttributes
         )
+        if mode == .window { drawCancelButton() }
     }
 
     // MARK: – Magnifier Loupe
@@ -987,6 +1017,10 @@ final class SelectionOverlayView: NSView {
         if !event.modifierFlags.contains(.shift) {
             shiftHeldSinceStart = false
         }
+        if mode == .window, showsHint, cancelButtonRect().contains(event.locationInWindow) {
+            cancelHandler?()
+            return
+        }
         // Safety net: if window isn't key (activation race on first capture),
         // force it now so the subsequent drag events are delivered here.
         if let win = window, !win.isKeyWindow {
@@ -1150,13 +1184,7 @@ final class SelectionOverlayView: NSView {
             setNeedsDisplay(hintRect())
         }
         if mode == .window {
-            let previous = highlightedWindowRect
-            let hit = windowUnder(event.locationInWindow)
-            highlightedWindowRect = hit?.rect
-            highlightedWindowID = hit?.windowID
-            if previous != highlightedWindowRect {
-                invalidateWindowHighlight(from: previous, to: highlightedWindowRect)
-            }
+            pointAtWindow(under: event.locationInWindow)
         } else if mode == .area && stage == .idle {
             // Invalidate every artifact we paint around the cursor at both
             // the previous and new positions: crosshair strips (full-screen
@@ -1179,9 +1207,26 @@ final class SelectionOverlayView: NSView {
         }
     }
 
+    /// Highlights the window under `point`, or none while the hint's X is.
+    private func pointAtWindow(under point: NSPoint) {
+        let onCancel = cancelButtonRect().contains(point)
+        if onCancel != isPointingAtCancel {
+            isPointingAtCancel = onCancel
+            setNeedsDisplay(hintRect())
+        }
+        let previous = highlightedWindowRect
+        let hit = onCancel ? nil : windowUnder(point)
+        highlightedWindowRect = hit?.rect
+        highlightedWindowID = hit?.windowID
+        if previous != highlightedWindowRect {
+            invalidateWindowHighlight(from: previous, to: highlightedWindowRect)
+        }
+    }
+
     override func mouseExited(with event: NSEvent) {
         guard showsHint || mousePosition != nil else { return }
         showsHint = false
+        isPointingAtCancel = false
         if stage == .idle, let old = mousePosition {
             mousePosition = nil
             invalidateCursorArtifacts(at: old)
