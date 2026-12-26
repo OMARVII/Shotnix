@@ -140,6 +140,30 @@ final class CaptureChromeTests: XCTestCase {
         XCTAssertFalse(chrome.contains(CGWindowID(editor.windowNumber)), "users screenshot the editors themselves")
     }
 
+    func testRecordingSetupWindowsAreCaptured() throws {
+        let screen = try XCTUnwrap(NSScreen.main)
+        let windowChooser = RecordingWindowChooserWindow(choices: [], selectHandler: { _ in }, closeHandler: {})
+        defer { windowChooser.closeChooser() }
+        let screenChooser = RecordingScreenChooserWindow(screens: [screen], selectHandler: { _ in }, closeHandler: {})
+        defer { screenChooser.closeChooser() }
+        let controls = RecordingControlsWindow(rect: screen.frame, screen: screen, target: .fullscreen, selectedWindow: nil, startHandler: { _, _, _ in }, closeHandler: {})
+        defer { controls.closeControls() }
+        for window in [windowChooser, screenChooser, controls] {
+            window.setFrameOrigin(RecordingUITestSupport.offscreen)
+            window.orderFrontRegardless()
+            XCTAssertFalse(CaptureEngine.ownChromeWindowNumbers().contains(CGWindowID(window.windowNumber)), "\(type(of: window)) is on screen, so it's in the picture")
+        }
+    }
+
+    func testFloatingWindowsThatOnlyReportStayOut() {
+        let pin = PinnedWindow(image: Self.sampleImage())
+        let countdown = CountdownWindow(seconds: 3, on: NSScreen.main ?? NSScreen.screens[0]) { _ in }
+        for window in [pin, countdown] {
+            windows.append(window)
+            XCTAssertFalse(CaptureEngine.isCapturableOwnWindow(window), "\(type(of: window))")
+        }
+    }
+
     func testMacOS13WindowListDropsShotnixChromeAndKeepsOrder() {
         let list: [[String: Any]] = [
             [kCGWindowNumber as String: 11],

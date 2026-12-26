@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **Screenshots show the windows you set up a recording with.** Choose window, the display chooser and the recording controls were on screen but missing from the picture. Now they're in it, like Settings and the editors.
+
 ## [0.37.0-beta] - 2026-12-19
 
 ### Added
