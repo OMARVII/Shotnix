@@ -41,7 +41,8 @@ final class AreaSelectionWindow: NSObject {
     private let hasSomethingOpen: Bool
     /// The open menus and panels, and the icons and windows they opened from, each on its own, taken before Shotnix's
     /// foreground closes them.
-    private var panelShots: [CGWindowID: NSImage] = [:]
+    /// The engine puts the notifications' in, already taken.
+    var panelShots: [CGWindowID: NSImage] = [:]
     /// The clicked menu or panel, set just before the completion fires.
     private(set) var selectedPanelShot: NSImage?
     /// Takes a menu's or panel's picture. Tests put their own here.
@@ -109,7 +110,7 @@ final class AreaSelectionWindow: NSObject {
         // was at the shortcut: the front window still active, its menu
         // still open, the video on the frame that was playing.
         let windows = openWindows ?? []
-        let panels = openPanels + openGroups.map(\.target)
+        let panels = (openPanels + openGroups.map(\.target)).filter { panelShots[$0.id] == nil }
         let openPanels = openPanels
         let panelShot = panelShotProvider ?? { panel in
             guard #available(macOS 14.0, *) else { return nil }
@@ -304,7 +305,7 @@ final class AreaSelectionWindow: NSObject {
 
 /// Waits for every display's still, or for a deadline.
 @MainActor
-private final class StillArrivals {
+final class StillArrivals {
     private var outstanding: Int
     private var continuation: CheckedContinuation<Void, Never>?
 

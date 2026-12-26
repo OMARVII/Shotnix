@@ -172,7 +172,8 @@ final class CaptureEngine {
         }
         guard !selectionInProgress else { return }
         // Before anything of Shotnix's can close an open menu or panel.
-        let windows = OpenMenus.onScreenWindows()
+        preparingSelection = true
+        let (windows, notificationShots) = await withNotificationsApart(OpenMenus.onScreenWindows())
         let hiddenByCapture = await hideDesktopIconsBeforeSelecting()
         areaSelectionWindow = AreaSelectionWindow(mode: .window, openWindows: windows) { [weak self] rect, screen in
             guard let self else { return }
@@ -191,7 +192,50 @@ final class CaptureEngine {
                 self.restoreDesktopIconsIfNeeded(hiddenByCapture)
             }
         }
+        areaSelectionWindow?.panelShots = notificationShots
         await areaSelectionWindow?.prepareAndShow(engine: self)
+    }
+
+    /// `windows` with each notification on screen as one of its own, in place
+    /// of the window they're all drawn in, and their pictures.
+    private func withNotificationsApart(_ windows: [OpenMenus.Window]) async -> ([OpenMenus.Window], [CGWindowID: NSImage]) {
+        guard #available(macOS 14.0, *),
+              let center = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.notificationcenterui").first?.processIdentifier
+        else { return (windows, [:]) }
+        var apart: [OpenMenus.Window] = []
+        var shots: [CGWindowID: NSImage] = [:]
+        for window in windows {
+            guard window.ownerPID == center, window.layer > 0, window.alpha > 0.01 else {
+                apart.append(window)
+                continue
+            }
+            // ScreenCaptureKit busy elsewhere can't hold up the crosshair: the
+            // notifications can't be picked then.
+            var picture: NSImage?
+            let arrival = StillArrivals(expected: 1)
+            Task { @MainActor in
+                picture = await captureIsolatedWindowImage(windowID: window.id, expectedSize: window.bounds.size, withAttached: false, shadow: false)
+                arrival.oneArrived()
+            }
+            await arrival.wait(atMost: AreaSelectionWindow.freezeDeadline)
+            guard let layer = picture?.cgImage(forProposedRect: nil, context: nil, hints: nil) else {
+                apart.append(window)
+                continue
+            }
+            let scale = CGFloat(layer.width) / window.bounds.width
+            for shape in NotificationBanners.shapes(in: layer) {
+                guard let picture = layer.cropping(to: shape).flatMap(NotificationBanners.withoutShadow) else { continue }
+                // IDs count up from 1: none gets near these.
+                let id = CGWindowID.max - CGWindowID(shots.count)
+                let size = CGSize(width: shape.width / scale, height: shape.height / scale)
+                let origin = CGPoint(x: window.bounds.minX + shape.minX / scale, y: window.bounds.minY + shape.minY / scale)
+                apart.append(OpenMenus.Window(layer: window.layer, ownerPID: window.ownerPID, bounds: CGRect(origin: origin, size: size), alpha: 1, id: id))
+                shots[id] = Settings.windowCaptureShadow
+                    ? Self.compositeWindowShadow(around: picture, logicalSize: size, scale: scale)
+                    : Self.nsImage(from: picture, logicalSize: size)
+            }
+        }
+        return (apart, shots)
     }
 
     /// Captures the clicked window as an isolated image (no overlapping

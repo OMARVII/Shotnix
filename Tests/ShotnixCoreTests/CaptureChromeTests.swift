@@ -180,6 +180,23 @@ final class CaptureChromeTests: XCTestCase {
         XCTAssertTrue(CaptureEngine.visibleOnAnyBackground(orange) === orange)
     }
 
+    func testEachNotificationIsFoundWithoutItsShadow() {
+        let context = CGContext(data: nil, width: 400, height: 300, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        // Rows run from the bottom here, from the top in the result.
+        for y in [200, 110] {
+            context.setFillColor(CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 0.2))
+            context.fill(CGRect(x: 90, y: y - 8, width: 220, height: 96))
+            context.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+            context.fill(CGRect(x: 101, y: y, width: 200, height: 80))
+        }
+        XCTAssertEqual(NotificationBanners.shapes(in: context.makeImage()!), [CGRect(x: 101, y: 20, width: 200, height: 80), CGRect(x: 101, y: 110, width: 200, height: 80)])
+        let cut = NSBitmapImageRep(cgImage: NotificationBanners.withoutShadow(context.makeImage()!)!)
+        XCTAssertEqual(cut.colorAt(x: 95, y: 50)?.alphaComponent, 0, "the shadow")
+        XCTAssertEqual(cut.colorAt(x: 150, y: 50)?.alphaComponent, 1, "the notification")
+        context.clear(CGRect(x: 0, y: 0, width: 400, height: 300))
+        XCTAssertEqual(NotificationBanners.shapes(in: context.makeImage()!), [])
+    }
+
     func testMacOS13WindowListDropsShotnixChromeAndKeepsOrder() {
         let list: [[String: Any]] = [
             [kCGWindowNumber as String: 11],
