@@ -5,7 +5,8 @@ enum SelectionMode { case area, window }
 /// Full-screen translucent overlay that lets the user drag-select a region.
 /// In `.window` mode it highlights the window under the cursor instead.
 /// With `freezesScreen`, an area is selected on a still of the screen taken
-/// the moment the selection begins (FrozenScreen).
+/// the moment the selection begins (FrozenScreen). So is a window, from
+/// `openWindows`, when a menu or panel is open.
 @MainActor
 final class AreaSelectionWindow: NSObject {
 
@@ -28,10 +29,31 @@ final class AreaSelectionWindow: NSObject {
     /// made on, set just before the completion fires. The shot is cut from it.
     private(set) var selectedFrozenScreen: FrozenScreen?
 
+    /// In `.window` mode with a menu or panel open: the windows to pick from,
+    /// front to back, as they were at the shortcut. Nil picks live ones.
+    private let openWindows: [OpenMenus.Window]?
+    /// The menus and panels among them. Found once: they close as the
+    /// overlays show.
+    private let openPanels: [OpenMenus.Window]
+    /// The icons and windows they opened from. Clicking one takes both.
+    private let openGroups: [OpenMenus.Group]
+    /// A menu or panel would close in sight as Shotnix takes the foreground.
+    private let hasSomethingOpen: Bool
+    /// The open menus and panels, and the icons and windows they opened from, each on its own, taken before Shotnix's
+    /// foreground closes them.
+    private var panelShots: [CGWindowID: NSImage] = [:]
+    /// The clicked menu or panel, set just before the completion fires.
+    private(set) var selectedPanelShot: NSImage?
+    /// Takes a menu's or panel's picture. Tests put their own here.
+    var panelShotProvider: ((OpenMenus.Window) async -> NSImage?)?
+
     /// How long the overlays wait for the stills when the screen freezes. A
     /// display whose still takes longer (ScreenCaptureKit busy elsewhere)
     /// freezes when it arrives: the crosshair never waits longer than this.
     static var freezeDeadline: TimeInterval = 0.6
+    /// Longer with a menu or panel open: its picture can't be taken later. Only
+    /// the first capture after launch comes near it.
+    private static let panelDeadline: TimeInterval = 1.5
 
     /// Takes a display's still. Tests put their own pictures here.
     var stillProvider: ((NSScreen) async -> FrozenScreen?)?
@@ -41,9 +63,13 @@ final class AreaSelectionWindow: NSObject {
     /// Otherwise the app the user was in gets it back as the overlay closes.
     private let leadsToAnotherWindow: Bool
 
-    init(mode: SelectionMode, freezesScreen: Bool = false, leadsToAnotherWindow: Bool = false, completion: @escaping Completion) {
+    init(mode: SelectionMode, freezesScreen: Bool = false, openWindows: [OpenMenus.Window]? = nil, leadsToAnotherWindow: Bool = false, completion: @escaping Completion) {
         self.mode = mode
-        self.freezesScreen = freezesScreen && mode == .area
+        openPanels = mode == .window ? OpenMenus.openOnes(in: openWindows ?? []) : []
+        self.openWindows = openPanels.isEmpty ? nil : openWindows
+        openGroups = OpenMenus.groups(of: openPanels, in: self.openWindows ?? [])
+        self.freezesScreen = mode == .area ? freezesScreen : !openPanels.isEmpty
+        hasSomethingOpen = mode == .area ? freezesScreen && OpenMenus.anyOpen() : !openPanels.isEmpty
         self.leadsToAnotherWindow = leadsToAnotherWindow
         self.completion = completion
     }
@@ -82,7 +108,27 @@ final class AreaSelectionWindow: NSObject {
         // or puts anything of its own on screen. They show the screen as it
         // was at the shortcut: the front window still active, its menu
         // still open, the video on the frame that was playing.
-        let arrivals = StillArrivals(expected: screens.count)
+        let windows = openWindows ?? []
+        let panels = openPanels + openGroups.map(\.target)
+        let openPanels = openPanels
+        let panelShot = panelShotProvider ?? { panel in
+            guard #available(macOS 14.0, *) else { return nil }
+            // A menu bar icon.
+            if panel.layer != 0, !openPanels.contains(panel) {
+                return await engine.captureIsolatedWindowImage(windowID: panel.id, expectedSize: panel.bounds.size, withAttached: false, shadow: false)
+                    .flatMap(CaptureEngine.visibleOnAnyBackground)
+            }
+            return await engine.captureIsolatedWindowImage(windowID: panel.id, expectedSize: panel.bounds.size, withAttached: panel.layer != 0 && windows.contains { OpenMenus.isPart($0, of: panel) })
+        }
+        let arrivals = StillArrivals(expected: screens.count + panels.count)
+        for panel in panels {
+            Task { @MainActor [weak self] in
+                let shot = await panelShot(panel)
+                // One taken after the overlays showed may be of a closing panel.
+                if let self, !self.isOver, self.overlays.isEmpty { self.panelShots[panel.id] = shot }
+                arrivals.oneArrived()
+            }
+        }
         for (index, screen) in screens.enumerated() {
             Task { @MainActor [weak self] in
                 let still = await provider(screen)
@@ -90,7 +136,7 @@ final class AreaSelectionWindow: NSObject {
                 arrivals.oneArrived()
             }
         }
-        await arrivals.wait(atMost: Self.freezeDeadline)
+        await arrivals.wait(atMost: panels.isEmpty ? Self.freezeDeadline : max(Self.freezeDeadline, Self.panelDeadline))
         // Cancelled while the stills were taken.
         guard !isOver else { return }
         showOverlays(on: screens)
@@ -115,15 +161,21 @@ final class AreaSelectionWindow: NSObject {
     }
 
     private func showOverlays(on screens: [NSScreen]) {
-        NSApp.ensureForegroundCapable()
-        NSApp.activate(ignoringOtherApps: true)
-
+        // Icons first: some panels reach up over their icon's edge.
+        let icons = openGroups.map(\.target).filter { $0.layer != 0 }
+        let pickable = openWindows.map { windows in icons + windows.filter { $0.layer == 0 || openPanels.contains($0) } }
         for (index, screen) in screens.enumerated() {
             let still = stills.indices.contains(index) ? stills[index] : nil
-            let overlay = SelectionOverlayWindow(screen: screen, mode: mode, frozenImage: still?.image, freezes: freezesScreen)
+            let overlay = SelectionOverlayWindow(screen: screen, mode: mode, frozenImage: still?.image, freezes: freezesScreen, openWindows: pickable, openGroups: openGroups)
             overlay.selectionHandler = { [weak self] rect, windowID in
-                self?.selectedWindowID = windowID
-                self?.finish(rect: rect, screen: screen, index: index)
+                guard let self else { return }
+                let group = self.openGroups.first { $0.target.id == windowID }
+                self.selectedPanelShot = group.map { self.shot(of: $0, on: index) } ?? windowID.flatMap { self.panelShots[$0] }
+                // A panel with no picture of its own is closed by now: it's
+                // cut from the still, not captured by its ID.
+                let isPanel = group != nil || self.openPanels.contains { $0.id == windowID }
+                self.selectedWindowID = isPanel && self.selectedPanelShot == nil ? nil : windowID
+                self.finish(rect: rect, screen: screen, index: index)
             }
             overlay.cancelHandler = { [weak self] in self?.cancel() }
             // A plain click cancels, unless a selection is being adjusted on
@@ -142,9 +194,15 @@ final class AreaSelectionWindow: NSObject {
                 self?.overlays.filter { $0 !== overlay }.forEach { $0.resetSelection() }
             }
             overlay.show()
+            if hasSomethingOpen { overlay.displayIfNeeded() }
             overlays.append(overlay)
         }
+        // The stills are on screen before Shotnix takes the foreground, which
+        // closes an open menu or panel: it would blink out and back otherwise.
+        // Not otherwise: nothing to hide, and it holds the crosshair back.
+        if hasSomethingOpen { CATransaction.flush() }
 
+        NSApp.ensureForegroundCapable()
         focusFirstOverlay()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { [weak self] in
             self?.focusFirstOverlay()
@@ -165,6 +223,27 @@ final class AreaSelectionWindow: NSObject {
         // under the mouse when the overlay appeared; set() applies it NOW.
         NSCursor.crosshair.set()
     }
+
+    /// The pictures of a group's parts put together as they were on screen,
+    /// clear around them. Nil when one is missing.
+    private func shot(of group: OpenMenus.Group, on index: Int) -> NSImage? {
+        var pictures: [(image: CGImage, frame: CGRect)] = []
+        for part in group.parts {
+            let bounds = ScreenCoordinates.appKitRect(fromCG: part.bounds)
+            if let shot = panelShots[part.id] {
+                guard let image = shot.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return nil }
+                // Larger than the window when its shadow is around it.
+                pictures.append((image, bounds.insetBy(dx: (bounds.width - shot.size.width) / 2, dy: (bounds.height - shot.size.height) / 2)))
+            } else {
+                // An icon without a picture of its own comes with the menu bar
+                // behind it.
+                guard part.layer != 0, !openPanels.contains(part), let image = stills[index]?.cut(bounds)?.image else { return nil }
+                pictures.append((image, bounds))
+            }
+        }
+        return CaptureEngine.composite(pictures)
+    }
+
     private func focusFirstOverlay() {
         guard !overlays.isEmpty, let first = overlays.first else { return }
         guard first.isVisible else { return }
@@ -217,6 +296,7 @@ final class AreaSelectionWindow: NSObject {
         overlays.forEach { $0.orderOut(nil) }
         overlays.removeAll()
         stills.removeAll()
+        panelShots.removeAll()
         // Restore background-only policy
         NSApp.restoreBackgroundOnlyActivationPolicyIfNeeded()
     }
@@ -277,10 +357,10 @@ private final class SelectionOverlayWindow: NSWindow {
     private let targetScreen: NSScreen
     private let mode: SelectionMode
 
-    init(screen: NSScreen, mode: SelectionMode, frozenImage: CGImage?, freezes: Bool = false) {
+    init(screen: NSScreen, mode: SelectionMode, frozenImage: CGImage?, freezes: Bool, openWindows: [OpenMenus.Window]?, openGroups: [OpenMenus.Group]) {
         self.targetScreen = screen
         self.mode = mode
-        self.overlayView = SelectionOverlayView(mode: mode, frozenImage: frozenImage)
+        self.overlayView = SelectionOverlayView(mode: mode, frozenImage: frozenImage, openWindows: openWindows, openGroups: openGroups)
         super.init(
             contentRect: screen.frame,
             styleMask: [.borderless],
@@ -395,6 +475,9 @@ final class SelectionOverlayView: NSView {
     private var trackingArea: NSTrackingArea?
     private var cachedWindows: [(rect: NSRect, windowID: CGWindowID)] = []
     private var lastWindowListRefresh: TimeInterval = 0
+    /// The windows to pick from on the still, when the screen is frozen (window mode).
+    private let openWindows: [OpenMenus.Window]?
+    private let openGroups: [OpenMenus.Group]
 
     // Space-drag: holding space while dragging moves the selection instead of
     // resizing it (matches the native macOS screenshot behavior).
@@ -422,8 +505,10 @@ final class SelectionOverlayView: NSView {
     private static let handleSize: CGFloat = 9
     private static let handleHitRadius: CGFloat = 10
 
-    init(mode: SelectionMode, frozenImage: CGImage?) {
+    init(mode: SelectionMode, frozenImage: CGImage?, openWindows: [OpenMenus.Window]? = nil, openGroups: [OpenMenus.Group] = []) {
         self.mode = mode
+        self.openWindows = openWindows
+        self.openGroups = openGroups
         self.frozenImage = frozenImage
         super.init(frame: .zero)
         wantsLayer = true
@@ -522,8 +607,16 @@ final class SelectionOverlayView: NSView {
                 let path = NSBezierPath(rect: winRect)
                 path.fill()
                 NSColor.systemBlue.setStroke()
-                path.lineWidth = 2
-                path.stroke()
+                if let group = openGroups.first(where: { $0.target.id == highlightedWindowID }), let context = NSGraphicsContext.current?.cgContext {
+                    // Around the parts, not what's beside them.
+                    let outline = group.parts.map { CGPath(rect: viewRect(of: $0), transform: nil) }
+                    context.addPath(outline.dropFirst().reduce(outline[0]) { $0.union($1) })
+                    context.setLineWidth(2)
+                    context.strokePath()
+                } else {
+                    path.lineWidth = 2
+                    path.stroke()
+                }
             }
         } else if stage != .idle && !currentRect.isEmpty {
             // Area mode, selecting: dim outside selection, clear inside
@@ -1415,38 +1508,26 @@ final class SelectionOverlayView: NSView {
         let screenPoint = win.convertToScreen(NSRect(origin: point, size: .zero)).origin
         refreshWindowRectsIfNeeded()
         for cached in cachedWindows where cached.rect.contains(screenPoint) {
+            if let group = openGroups.first(where: { $0.target.id == cached.windowID }) {
+                return (group.parts.map(viewRect).reduce(.null) { $0.union($1) }, cached.windowID)
+            }
             let viewOrigin = win.convertFromScreen(NSRect(origin: cached.rect.origin, size: .zero)).origin
             return (NSRect(origin: viewOrigin, size: cached.rect.size), cached.windowID)
         }
         return nil
     }
 
+    private func viewRect(of opened: OpenMenus.Window) -> NSRect {
+        let rect = ScreenCoordinates.appKitRect(fromCG: opened.bounds)
+        return window?.convertFromScreen(rect) ?? rect
+    }
+
     private func refreshWindowRectsIfNeeded() {
         let now = ProcessInfo.processInfo.systemUptime
         guard now - lastWindowListRefresh > 0.15 else { return }
         lastWindowListRefresh = now
-        let windowList = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []
-        let screenHeight = NSScreen.screens.first?.frame.height ?? 0
-        cachedWindows = windowList.compactMap { info in
-            guard
-                let layer = info[kCGWindowLayer as String] as? Int, layer == 0,
-                let windowNumber = info[kCGWindowNumber as String] as? Int,
-                let boundsDict = info[kCGWindowBounds as String] as? [String: CGFloat]
-            else { return nil }
-            let bounds = CGRect(
-                x: boundsDict["X"] ?? 0,
-                y: boundsDict["Y"] ?? 0,
-                width: boundsDict["Width"] ?? 0,
-                height: boundsDict["Height"] ?? 0
-            )
-            let appKitRect = CGRect(
-                x: bounds.origin.x,
-                y: screenHeight - bounds.origin.y - bounds.height,
-                width: bounds.width,
-                height: bounds.height
-            )
-            return (rect: appKitRect, windowID: CGWindowID(windowNumber))
-        }
+        let windows = openWindows ?? OpenMenus.onScreenWindows().filter { $0.layer == 0 }
+        cachedWindows = windows.map { (rect: ScreenCoordinates.appKitRect(fromCG: $0.bounds), windowID: $0.id) }
     }
 
 }

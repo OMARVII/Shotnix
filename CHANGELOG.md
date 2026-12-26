@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **Menus, popovers and launcher panels can be captured.** Raycast, Maccy, a menu bar app's popover or Shotnix's own Command Center closed the moment you pressed a capture shortcut, and Capture Window couldn't pick them. Now they stay on screen while you select, for area, text and QR code captures too, and Capture Window takes one on its own, like any other window. Open menus can be picked the same way. Point at the menu bar icon instead of its panel to get both in one picture, and at a window to get it with the menus open over it.
+
 ## [0.37.0-beta] - 2026-12-19
 
 ### Added

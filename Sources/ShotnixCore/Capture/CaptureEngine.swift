@@ -101,10 +101,10 @@ final class CaptureEngine {
 
     /// Whether an area selection starting now is made on a still of the
     /// screen: always with "Freeze the screen while selecting", and
-    /// whenever another app has a menu open, which Shotnix taking the
+    /// whenever a menu or panel is open, which Shotnix taking the
     /// foreground would close (#47). Otherwise live, the crosshair at once.
     static var freezesSelection: Bool {
-        Settings.freezeScreenWhileSelecting || OpenMenus.anotherAppHasOneOpen()
+        Settings.freezeScreenWhileSelecting || OpenMenus.anyOpen()
     }
 
     func startAreaCapture(historyManager: HistoryManager) async {
@@ -171,19 +171,23 @@ final class CaptureEngine {
             PermissionsManager.showPermissionDeniedAlert(); return
         }
         guard !selectionInProgress else { return }
+        // Before anything of Shotnix's can close an open menu or panel.
+        let windows = OpenMenus.onScreenWindows()
         let hiddenByCapture = await hideDesktopIconsBeforeSelecting()
-        areaSelectionWindow = AreaSelectionWindow(mode: .window) { [weak self] rect, screen in
+        areaSelectionWindow = AreaSelectionWindow(mode: .window, openWindows: windows) { [weak self] rect, screen in
             guard let self else { return }
             // Read before releasing the selection window — the clicked
             // window's ID enables the clean isolated-window capture path.
             let windowID = self.areaSelectionWindow?.selectedWindowID
+            let panelShot = self.areaSelectionWindow?.selectedPanelShot
+            let frozen = self.areaSelectionWindow?.selectedFrozenScreen
             self.areaSelectionWindow = nil
             guard let rect else {
                 self.restoreDesktopIconsIfNeeded(hiddenByCapture)
                 return
             }
             Task {
-                await self.captureWindow(windowID: windowID, fallbackRect: rect, on: screen, historyManager: historyManager)
+                await self.captureWindow(windowID: windowID, fallbackRect: rect, on: screen, historyManager: historyManager, panelShot: panelShot, frozen: frozen)
                 self.restoreDesktopIconsIfNeeded(hiddenByCapture)
             }
         }
@@ -194,18 +198,26 @@ final class CaptureEngine {
     /// windows, no background) via SCK's desktop-independent window filter,
     /// optionally composited over a drawn shadow with transparent padding.
     /// Falls back to the display-region crop when the window can't be
-    /// resolved or on macOS 13.
-    private func captureWindow(windowID: CGWindowID?, fallbackRect: CGRect, on screen: NSScreen, historyManager: HistoryManager) async {
+    /// resolved or on macOS 13. `panelShot`: the clicked menu or panel, already
+    /// taken because it closed when the selection began.
+    private func captureWindow(windowID: CGWindowID?, fallbackRect: CGRect, on screen: NSScreen, historyManager: HistoryManager, panelShot: NSImage?, frozen: FrozenScreen?) async {
+        if let panelShot {
+            finishCapture(image: panelShot, rect: fallbackRect, type: .window, historyManager: historyManager, on: screen)
+            return
+        }
         if #available(macOS 14.0, *), let windowID,
            let image = await captureIsolatedWindowImage(windowID: windowID, expectedSize: fallbackRect.size) {
             finishCapture(image: image, rect: fallbackRect, type: .window, historyManager: historyManager, on: screen)
             return
         }
-        await captureRect(fallbackRect, on: screen, type: .window, historyManager: historyManager)
+        await captureRect(fallbackRect, on: screen, type: .window, historyManager: historyManager, frozen: frozen)
     }
 
+    /// `withAttached`: also the windows attached to it. A popover counts its
+    /// menu bar icon as one, and a window its open menus: they would be shrunk
+    /// together to fit its size.
     @available(macOS 14.0, *)
-    private func captureIsolatedWindowImage(windowID: CGWindowID, expectedSize: CGSize) async -> NSImage? {
+    func captureIsolatedWindowImage(windowID: CGWindowID, expectedSize: CGSize, withAttached: Bool = true, shadow: Bool = Settings.windowCaptureShadow) async -> NSImage? {
         do {
             // The kept window list first. It can be stale, so fetch a fresh
             // one when the clicked window is missing or its kept frame no
@@ -232,10 +244,11 @@ final class CaptureEngine {
             config.scalesToFit = false
             config.showsCursor = false
             config.captureResolution = .best
+            if #available(macOS 14.2, *) { config.includeChildWindows = withAttached }
 
             let cgImage = try await SCScreenshotManager.captureImage(contentFilter: filter, configuration: config)
             let logicalSize = NSSize(width: window.frame.width, height: window.frame.height)
-            guard Settings.windowCaptureShadow else {
+            guard shadow else {
                 return Self.nsImage(from: cgImage, logicalSize: logicalSize)
             }
             return Self.compositeWindowShadow(around: cgImage, logicalSize: logicalSize, scale: scale)
@@ -243,6 +256,59 @@ final class CaptureEngine {
             print("[Shotnix] Isolated window capture failed, falling back to region crop: \(error)")
             return nil
         }
+    }
+
+    /// A menu bar icon off its menu bar: macOS draws it all white or all black
+    /// to suit the bar, which disappears on a page of that color. In mid gray
+    /// it shows on both. An icon with colors of its own is left as it is.
+    nonisolated static func visibleOnAnyBackground(_ icon: NSImage) -> NSImage? {
+        guard let image = icon.cgImage(forProposedRect: nil, context: nil, hints: nil),
+              let context = CGContext(
+                  data: nil,
+                  width: image.width,
+                  height: image.height,
+                  bitsPerComponent: 8,
+                  bytesPerRow: image.width * 4,
+                  space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+              ), let data = context.data else { return nil }
+        let bounds = CGRect(x: 0, y: 0, width: image.width, height: image.height)
+        context.draw(image, in: bounds)
+        let pixels = data.bindMemory(to: UInt8.self, capacity: image.width * image.height * 4)
+        var isWhite = true, isBlack = true
+        for i in stride(from: 0, to: image.width * image.height * 4, by: 4) where pixels[i + 3] > 200 {
+            for channel in i..<i + 3 {
+                // Premultiplied: a white pixel's channels equal its alpha.
+                if Int(pixels[channel]) < Int(pixels[i + 3]) - 40 { isWhite = false }
+                if pixels[channel] > 40 { isBlack = false }
+            }
+        }
+        guard isWhite || isBlack else { return icon }
+        context.setBlendMode(.sourceIn)
+        context.setFillColor(CGColor(srgbRed: 0.5, green: 0.5, blue: 0.5, alpha: 1))
+        context.fill(bounds)
+        return context.makeImage().map { nsImage(from: $0, logicalSize: icon.size) }
+    }
+
+    /// `pictures`, back to front, at their places on screen (points) on one
+    /// clear canvas, at the sharpest one's density.
+    nonisolated static func composite(_ pictures: [(image: CGImage, frame: CGRect)]) -> NSImage? {
+        let canvas = pictures.reduce(CGRect.null) { $0.union($1.frame) }
+        let scale = pictures.map { CGFloat($0.image.width) / $0.frame.width }.max() ?? 1
+        guard !canvas.isEmpty, let context = CGContext(
+            data: nil,
+            width: Int((canvas.width * scale).rounded()),
+            height: Int((canvas.height * scale).rounded()),
+            bitsPerComponent: 8,
+            bytesPerRow: 0,
+            space: pictures[0].image.colorSpace ?? CGColorSpace(name: CGColorSpace.sRGB)!,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return nil }
+        for (image, frame) in pictures {
+            context.interpolationQuality = CGFloat(image.width) == frame.width * scale ? .none : .high
+            context.draw(image, in: CGRect(x: ((frame.minX - canvas.minX) * scale).rounded(), y: ((frame.minY - canvas.minY) * scale).rounded(), width: frame.width * scale, height: frame.height * scale))
+        }
+        return context.makeImage().map { nsImage(from: $0, logicalSize: canvas.size) }
     }
 
     /// Draws the window image onto a larger transparent canvas with a soft
@@ -926,11 +992,12 @@ final class CaptureEngine {
     }
 
     /// Shotnix windows that belong in a screenshot: its real content windows
-    /// (editors, history, Settings — users capture those) and the desktop
-    /// covers. Everything else it owns — overlays, toasts, pins, the quick
-    /// access thumbnail, HUDs — is floating chrome, left out of every capture.
+    /// (editors, history, Settings, the Command Center — users capture those)
+    /// and the desktop covers. Everything else it owns — overlays, toasts,
+    /// pins, the quick access thumbnail, HUDs — is floating chrome, left out
+    /// of every capture.
     static func isCapturableOwnWindow(_ window: NSWindow) -> Bool {
-        window.level == .normal || window.styleMask.contains(.titled) || DesktopIconsCover.isCoverWindow(window)
+        window.level == .normal || window.styleMask.contains(.titled) || OpenMenus.isCommandCenter(window) || DesktopIconsCover.isCoverWindow(window)
     }
 
     /// Window numbers of Shotnix's visible floating chrome.
