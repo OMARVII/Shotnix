@@ -156,6 +156,30 @@ final class ScreenshotFreezeIntegrationTests: XCTestCase {
         XCTAssertLessThan(try distance(ofCenterOf: now, from: .systemRed), 0.12)
     }
 
+    func testAFullscreenShotShowsTheWindowChooserButNoPin() async throws {
+        let screen = try XCTUnwrap(NSScreen.main)
+        let chooser = RecordingWindowChooserWindow(choices: [], selectHandler: { _ in }, closeHandler: {})
+        defer { chooser.closeChooser() }
+        let pin = PinnedWindow(image: NSImage(size: NSSize(width: 120, height: 80)))
+        // One color each, painted over the whole window.
+        for (window, color) in [(chooser, NSColor.systemGreen), (pin, .systemRed)] as [(NSWindow, NSColor)] {
+            let fill = NSView()
+            fill.wantsLayer = true
+            fill.layer?.backgroundColor = color.cgColor
+            window.contentView = fill
+            window.setFrame(NSRect(x: screen.frame.midX - 180, y: screen.frame.midY - 120, width: 360, height: 240), display: true)
+            window.orderFrontRegardless()
+            windows.append(window)
+        }
+        CATransaction.flush()
+        try await sleep(0.5)
+
+        let captured = await CaptureEngine().captureRectToImage(screen.frame, on: screen)
+        let shot = try XCTUnwrap(captured)
+        // Loose: a display's profile can move the green by 0.22. Red or white is 0.7 away.
+        XCTAssertLessThan(try distance(ofCenterOf: shot, from: .systemGreen), 0.35, "the chooser, without the pin over it")
+    }
+
     func testAShotCutFromTheStillIsTheSamePictureAsALiveCapture() async throws {
         let screen = try XCTUnwrap(NSScreen.main)
         let engine = CaptureEngine()
