@@ -1227,7 +1227,7 @@ struct RecordingSettingsView: View {
 }
 
 struct AboutSettingsView: View {
-    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.37.0"
+    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.38.0"
     
     var body: some View {
         PreferencesPane {
@@ -1271,6 +1271,11 @@ struct AboutSettingsView: View {
                 ScrollView {
                     // The release notes stay in English (l10n-ignore); everything around them is localized.
                     Text(verbatim: """
+                    Version 0.38.0
+                    • The sound on the timeline is easy to see over any recording
+                    • Hide the file extension of what you save, in Settings > Screenshots
+                    • Esc closes a selection whichever app has the keyboard
+
                     Version 0.37.0
                     • Load an image or video from the clipboard, under Tools
                     • Window recordings show the views you open while recording
