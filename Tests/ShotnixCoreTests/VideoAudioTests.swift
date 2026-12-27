@@ -469,11 +469,7 @@ final class VideoAudioTests: XCTestCase {
         try XCTSkipUnless(VideoVoiceEnhancer.isAvailable, "Voice isolation not available on this Mac")
         // Speech after a second of silence, with steady hiss throughout.
         let speech = directory.appendingPathComponent("speech.caf")
-        let say = Process()
-        say.executableURL = URL(fileURLWithPath: "/usr/bin/say")
-        say.arguments = ["-v", "Samantha", "-o", speech.path, "--data-format=LEF32@48000", "[[slnc 1500]] Welcome to the demo. Let me show you how this works."]
-        try say.run()
-        say.waitUntilExit()
+        try TestSpeech.say(["-v", "Samantha", "-o", speech.path, "--data-format=LEF32@48000", "[[slnc 1500]] Welcome to the demo. Let me show you how this works."])
         let speechFile = try AVAudioFile(forReading: speech)
         let format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: 48_000, channels: 1, interleaved: false)!
         let frames = AVAudioFrameCount(speechFile.length)

@@ -233,10 +233,10 @@ final class VideoTypedSpeedAndStylesTests: XCTestCase {
         model.endGesture()
         model.setTextWeight(weight == .heavy ? .regular : .heavy, of: text)
         model.endGesture()
-        model.setTextColor(VideoRGBA(hex: 0x30D158), of: text)
+        model.setTextColor(VideoRGBA(hex: color == VideoRGBA(hex: 0x30D158) ? 0xFF453A : 0x30D158), of: text)
         model.endGesture()
-        model.setSpotlightDim(0.9, of: spot)
-        model.setSpotlightDim(0.95, of: spot)
+        model.setSpotlightDim(dim > 0.8 ? 0.4 : 0.9, of: spot)
+        model.setSpotlightDim(dim > 0.8 ? 0.45 : 0.95, of: spot)
         model.endGesture()
 
         model.undo()
@@ -396,6 +396,7 @@ final class VideoTypedSpeedAndStylesTests: XCTestCase {
     /// The speed field beside the buttons, and a text's and a spotlight's
     /// new controls, in English and French (it runs longer).
     func testTheNewControlsRenderInEnglishAndFrench() async throws {
+        try TestOptIn.pictures()
         var options = T.Options(seconds: 9, size: CGSize(width: 1440, height: 900))
         options.audio = true
         let model = try await T.make(in: directory, options)
@@ -422,13 +423,13 @@ final class VideoTypedSpeedAndStylesTests: XCTestCase {
         for language in ["en", "fr"] {
             L10n.use(language == "en" ? nil : language)
             model.selectClip(clip)
-            try await VideoEditorFixesSnapshotTests.render(VideoEditorRootView(model: model), size: full, name: "styles-speed-field-\(language)")
+            try await EditorPicture.render(VideoEditorRootView(model: model), size: full, name: "styles-speed-field-\(language)")
             model.selection = .range(VideoDemoTimelineRange(start: 0, end: model.timelineDuration))
-            try await VideoEditorFixesSnapshotTests.render(VideoEditorRootView(model: model), size: full, name: "styles-part-speed-\(language)")
+            try await EditorPicture.render(VideoEditorRootView(model: model), size: full, name: "styles-part-speed-\(language)")
             model.selection = .overlay(text)
-            try await VideoEditorFixesSnapshotTests.render(VideoInspectorView(model: model), size: CGSize(width: 318, height: 900), name: "styles-text-\(language)")
+            try await EditorPicture.render(VideoInspectorView(model: model), size: CGSize(width: 318, height: 900), name: "styles-text-\(language)")
             model.selection = .overlay(spot)
-            try await VideoEditorFixesSnapshotTests.render(VideoEditorRootView(model: model), size: full, name: "styles-spotlight-\(language)")
+            try await EditorPicture.render(VideoEditorRootView(model: model), size: full, name: "styles-spotlight-\(language)")
         }
         model.stop()
     }

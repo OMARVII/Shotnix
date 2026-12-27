@@ -177,11 +177,7 @@ final class VideoComputerSoundTests: XCTestCase {
     private func writeTalkingRecording(seconds: Double, talkStart: Double) async throws -> (URL, VideoDemoRecordingMetadata) {
         let rate = 48_000.0
         let speech = directory.appendingPathComponent("speech.caf")
-        let say = Process()
-        say.executableURL = URL(fileURLWithPath: "/usr/bin/say")
-        say.arguments = ["-v", "Samantha", "-o", speech.path, "--data-format=LEF32@48000", "[[slnc \(Int(talkStart * 1000))]] Here is the report, and this is how it works."]
-        try say.run()
-        say.waitUntilExit()
+        try TestSpeech.say(["-v", "Samantha", "-o", speech.path, "--data-format=LEF32@48000", "[[slnc \(Int(talkStart * 1000))]] Here is the report, and this is how it works."])
         let speechFile = try AVAudioFile(forReading: speech)
         let speechBuffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: speechFile.processingFormat, frameCapacity: AVAudioFrameCount(speechFile.length)))
         try speechFile.read(into: speechBuffer)
@@ -387,7 +383,7 @@ final class VideoComputerSoundTests: XCTestCase {
         }
         for language in ["en", "fr"] {
             L10n.use(language == "en" ? nil : language)
-            try await VideoEditorFixesSnapshotTests.render(VideoEditorRootView(model: model), size: CGSize(width: 1512, height: 944), name: "styles-export-sound-\(language)")
+            try await EditorPicture.render(VideoEditorRootView(model: model), size: CGSize(width: 1512, height: 944), name: "styles-export-sound-\(language)")
         }
         model.stop()
         VideoDemoDraftStore.delete(for: url)
