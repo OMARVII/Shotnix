@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- **The sound on the timeline is easy to see.** Each clip draws its sound along the bottom, but white bars on a light recording were nearly invisible. They now sit on a dark strip of their own, so you can spot where you spoke, paused or started over, and cut there.
+
 ### Fixed
 - **Shotnix's menu bar icon stays put while you capture.** With the screen frozen for a selection, the icon left a gap in the menu bar, and it was missing from screenshots too. It now shows in both.
 - **Screenshots show the windows you set up a recording with.** Choose window, the display chooser and the recording controls were on screen but missing from the picture. Now they're in it, like Settings and the editors.
