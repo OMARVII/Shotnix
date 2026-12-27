@@ -1250,6 +1250,10 @@
 	<string>« Masquer les icônes du bureau » recouvre les fichiers, dossiers et widgets de l’écran enregistré jusqu’à la fin de l’enregistrement.</string>
 	<key>Hide desktop icons in screenshots</key>
 	<string>Masquer les icônes du bureau dans les captures d’écran</string>
+	<key>Hide file extension</key>
+	<string>Masquer l’extension de fichier</string>
+	<key>Hide file extension leaves .png or .mp4 out of the names Finder shows for new files. If Finder is set to show all filename extensions, they still appear.</key>
+	<string>« Masquer l’extension de fichier » retire .png ou .mp4 des noms que le Finder affiche pour les nouveaux fichiers. Si le Finder est réglé pour afficher toutes les extensions de fichiers, elles restent visibles.</string>
 	<key>Hide menu bar icons</key>
 	<string>Masquer les icônes de la barre des menus</string>
 	<key>Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out.</key>

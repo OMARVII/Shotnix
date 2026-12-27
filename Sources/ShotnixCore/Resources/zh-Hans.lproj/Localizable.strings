@@ -1330,6 +1330,10 @@
 	<string>“隐藏桌面图标”会遮住所录制显示器上的文件、文件夹和小组件，直到录制结束。</string>
 	<key>Hide desktop icons in screenshots</key>
 	<string>截屏时隐藏桌面图标</string>
+	<key>Hide file extension</key>
+	<string>隐藏文件扩展名</string>
+	<key>Hide file extension leaves .png or .mp4 out of the names Finder shows for new files. If Finder is set to show all filename extensions, they still appear.</key>
+	<string>开启“隐藏文件扩展名”后，访达显示的新文件名称不带 .png 或 .mp4。如果访达设为显示所有文件扩展名，扩展名仍会显示。</string>
 	<key>Hide menu bar icons</key>
 	<string>隐藏菜单栏图标</string>
 	<key>Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out.</key>

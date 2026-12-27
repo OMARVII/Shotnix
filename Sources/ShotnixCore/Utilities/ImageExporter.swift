@@ -114,6 +114,7 @@ enum ImageExporter {
                     let (data, ext) = try encode(cg: box.image, format: format, jpegQuality: quality)
                     let url = try writeWithoutReplacing(data, in: directory, baseName: baseName, pathExtension: ext)
                     HistoryManager.applyScreenshotMetadata(to: url.path, rect: nil)
+                    FinderVisibility.hideExtensionIfWanted(url)
                     return url
                 }
                 completion?(.success(url))
@@ -308,7 +309,7 @@ enum ImageExporter {
         panel.allowedContentTypes = contentTypes
         panel.canCreateDirectories = true
         panel.canSelectHiddenExtension = true
-        panel.isExtensionHidden = false
+        panel.isExtensionHidden = Settings.hidesFileExtension
         panel.directoryURL = FileManager.default.urls(for: .desktopDirectory, in: .userDomainMask).first
 
         activeSavePanels.append(panel)
@@ -329,9 +330,11 @@ enum ImageExporter {
 
             // The panel already confirmed replacing an existing file, so this
             // write may overwrite — unlike auto-named saves.
+            let hidesExtension = panel.isExtensionHidden
             saveAsync(image: image, to: url) { result in
                 switch result {
                 case .success(let savedURL):
+                    FinderVisibility.setExtensionHidden(hidesExtension, for: savedURL)
                     completion?(.saved(savedURL))
                 case .failure:
                     completion?(.failed(url))
@@ -463,6 +466,7 @@ enum ImageExporter {
         do {
             try data.write(to: destination, options: .atomic)
             HistoryManager.applyScreenshotMetadata(to: destination.path, rect: nil)
+            FinderVisibility.hideExtensionIfWanted(destination)
             scheduleDragFileCleanup(destination)
             return destination
         } catch {

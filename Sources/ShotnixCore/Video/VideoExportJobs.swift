@@ -139,6 +139,7 @@ enum VideoExportFiles {
         }
         // In an iCloud Drive folder the working file is flagged hidden by now.
         FinderVisibility.unhide(destination)
+        FinderVisibility.hideExtensionIfWanted(destination)
     }
 }
 
@@ -530,6 +531,7 @@ final class VideoExportQueue: ObservableObject {
         let text = VideoCaptionBuilder.subtitles(format, project: project, segments: segments)
         do {
             try text.write(to: url, atomically: true, encoding: .utf8)
+            FinderVisibility.hideExtensionIfWanted(url)
             return url
         } catch {
             return nil

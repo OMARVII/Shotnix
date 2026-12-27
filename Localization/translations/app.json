@@ -941,6 +941,16 @@
     "fr" : "Masquer les icônes du bureau",
     "zh-Hans" : "隐藏桌面图标"
   },
+  "Hide file extension" : {
+    "de" : "Dateisuffix ausblenden",
+    "fr" : "Masquer l’extension de fichier",
+    "zh-Hans" : "隐藏文件扩展名"
+  },
+  "Hide file extension leaves .png or .mp4 out of the names Finder shows for new files. If Finder is set to show all filename extensions, they still appear." : {
+    "de" : "„Dateisuffix ausblenden“ lässt .png oder .mp4 in den Namen weg, die der Finder für neue Dateien zeigt. Wenn der Finder alle Dateinamensuffixe einblendet, sind sie weiterhin zu sehen.",
+    "fr" : "« Masquer l’extension de fichier » retire .png ou .mp4 des noms que le Finder affiche pour les nouveaux fichiers. Si le Finder est réglé pour afficher toutes les extensions de fichiers, elles restent visibles.",
+    "zh-Hans" : "开启“隐藏文件扩展名”后，访达显示的新文件名称不带 .png 或 .mp4。如果访达设为显示所有文件扩展名，扩展名仍会显示。"
+  },
   "Hide Icon" : {
     "de" : "Symbol ausblenden",
     "fr" : "Masquer l’icône",

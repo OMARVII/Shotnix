@@ -265,6 +265,7 @@ extension VideoEditorModel {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
             try VideoCaptionBuilder.subtitles(format, project: project, segments: segments).write(to: url, atomically: true, encoding: .utf8)
+            FinderVisibility.hideExtensionIfWanted(url)
             showNotice(L("Saved \(url.lastPathComponent)"), symbol: "checkmark.circle.fill")
         } catch {
             showNotice(L("Couldn't save the captions file"), symbol: "exclamationmark.triangle.fill")

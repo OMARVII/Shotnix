@@ -1256,6 +1256,10 @@
 	<string>„Schreibtischsymbole ausblenden“ verdeckt die Dateien, Ordner und Widgets auf dem aufgezeichneten Bildschirm, bis die Aufzeichnung endet.</string>
 	<key>Hide desktop icons in screenshots</key>
 	<string>Schreibtischsymbole in Bildschirmfotos ausblenden</string>
+	<key>Hide file extension</key>
+	<string>Dateisuffix ausblenden</string>
+	<key>Hide file extension leaves .png or .mp4 out of the names Finder shows for new files. If Finder is set to show all filename extensions, they still appear.</key>
+	<string>„Dateisuffix ausblenden“ lässt .png oder .mp4 in den Namen weg, die der Finder für neue Dateien zeigt. Wenn der Finder alle Dateinamensuffixe einblendet, sind sie weiterhin zu sehen.</string>
 	<key>Hide menu bar icons</key>
 	<string>Symbole in der Menüleiste ausblenden</string>
 	<key>Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out.</key>

@@ -169,6 +169,12 @@ enum Settings {
 
     // MARK: – Screenshots
 
+    /// Saved files are listed in Finder without their extension.
+    static var hidesFileExtension: Bool {
+        get { defaults.bool(forKey: "hidesFileExtension") }
+        set { defaults.set(newValue, forKey: "hidesFileExtension") }
+    }
+
     /// Window captures are isolated (no overlapping windows) and, with this
     /// on, composited over transparent padding with a soft drop shadow.
     static var windowCaptureShadow: Bool {

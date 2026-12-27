@@ -617,6 +617,12 @@
   "Hide Desktop Icons" : {
     "ja" : "デスクトップのアイコンを非表示"
   },
+  "Hide file extension" : {
+    "ja" : "拡張子を隠す"
+  },
+  "Hide file extension leaves .png or .mp4 out of the names Finder shows for new files. If Finder is set to show all filename extensions, they still appear." : {
+    "ja" : "「拡張子を隠す」をオンにすると、Finderに表示される新しいファイルの名前から.pngや.mp4が省かれます。Finderで「すべてのファイル名拡張子を表示」がオンの場合は、引き続き表示されます。"
+  },
   "Hide Icon" : {
     "ja" : "アイコンを非表示"
   },

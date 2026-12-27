@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **Hide the file extension of what you save.** Hide file extension, in Settings > Screenshots under File Name, leaves .png or .mp4 out of the names Finder shows for new screenshots, recordings and exports. The files keep their extension, so they open and upload as before.
+
 ### Changed
 - **The sound on the timeline is easy to see.** Each clip draws its sound along the bottom, but white bars on a light recording were nearly invisible. They now sit on a dark strip of their own, so you can spot where you spoke, paused or started over, and cut there.
 
