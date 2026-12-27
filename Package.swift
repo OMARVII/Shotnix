@@ -32,10 +32,13 @@ let package = Package(
             ],
             path: "Sources/Shotnix"
         ),
+        // Keeps the tests off the main display and out of the keyboard's way.
+        .target(name: "ShotnixTestGuard", path: "Tests/ShotnixTestGuard"),
         .testTarget(
             name: "ShotnixCoreTests",
             dependencies: [
                 "ShotnixCore",
+                "ShotnixTestGuard",
                 .product(name: "KeyboardShortcuts", package: "KeyboardShortcuts"),
             ],
             path: "Tests/ShotnixCoreTests"

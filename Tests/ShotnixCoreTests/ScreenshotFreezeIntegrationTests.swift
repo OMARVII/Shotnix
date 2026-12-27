@@ -116,6 +116,7 @@ final class ScreenshotFreezeIntegrationTests: XCTestCase {
     // MARK: Tests
 
     func testAFrozenSelectionCapturesTheScreenAsItWasWhenItBegan() async throws {
+        try TestOptIn.foreground()
         let screen = try XCTUnwrap(NSScreen.main)
         let engine = CaptureEngine()
         let window = try await showWindow(.systemGreen, on: screen)
