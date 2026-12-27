@@ -89,7 +89,7 @@ final class VideoInspectorLayoutTests: XCTestCase {
         XCTAssertEqual(text.coordinator?.rebuilds, rebuilds)
 
         model.selection = .clip(model.segments[0].id)
-        try await VideoEditorFixesSnapshotTests.render(VideoInspectorView(model: model), size: CGSize(width: 318, height: 760), name: "fix-09-selection-over-tabs")
+        try await EditorPicture.render(VideoInspectorView(model: model), size: CGSize(width: 318, height: 760), name: "fix-09-selection-over-tabs")
     }
 
     func testDeleteInTheTranscriptCutsWordsNotTheSelectedClip() async throws {

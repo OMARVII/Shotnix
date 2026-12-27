@@ -152,6 +152,7 @@ final class VideoFeatureRenderTests: XCTestCase {
     // MARK: Camera + everything together
 
     func testCameraBubbleWithCaptionsAndKeys() throws {
+        try TestOptIn.pictures()
         var project = self.project()
         project.captions = [VideoCaptionLine(start: 1, end: 3, text: "Let me show you the new export flow")]
         project.keystrokes = [VideoKeystrokeEvent(time: 1.5, keys: ["⌘", "E"])]

@@ -198,6 +198,7 @@ final class CaptureSelectionTests: XCTestCase {
     }
 
     func testRenderAdjustStageSnapshot() throws {
+        try TestOptIn.pictures()
         view.captureImmediately = false
         drag(from: CGPoint(x: 180, y: 160), to: CGPoint(x: 560, y: 420))
         try renderSnapshot(named: "selection-adjust-stage")

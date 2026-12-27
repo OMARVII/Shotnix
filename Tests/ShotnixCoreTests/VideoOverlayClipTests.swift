@@ -641,6 +641,7 @@ final class VideoOverlayClipTests: XCTestCase {
     /// (TMPDIR/shotnix-clip-snapshots): its length, Loop, and its sound —
     /// and the line that says a clip has none.
     func testTheVideoPanelInEveryLanguage() async throws {
+        try TestOptIn.pictures()
         let model = try await T.make(in: directory, T.Options(seconds: 8))
         let id = try await XCTUnwrapAsync(await model.addVideoOverlay(from: try await trafficClip(), at: 1))
         let silentURL = directory.appendingPathComponent("silent.mp4")

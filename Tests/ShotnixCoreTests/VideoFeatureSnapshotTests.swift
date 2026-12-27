@@ -66,6 +66,7 @@ final class VideoFeatureSnapshotTests: XCTestCase {
     }
 
     func testFramingSurfaces() async throws {
+        try TestOptIn.pictures()
         let model = try await model()
         let full = CGSize(width: 1512, height: 944)
 
@@ -114,6 +115,7 @@ final class VideoFeatureSnapshotTests: XCTestCase {
     }
 
     func testCaptionLooksAndTranslation() async throws {
+        try TestOptIn.pictures()
         let model = try await model()
         let words: [(String, Double)] = [("Open", 1.0), ("the", 1.3), ("settings", 1.45), ("panel.", 1.9), ("Then", 3.0), ("pick", 3.3), ("a", 3.5), ("theme", 3.6)]
         model.mutate { $0.captions = VideoCaptionBuilder.lines(from: words.map { VideoCaptionWord(text: $0.0, start: $0.1, end: $0.1 + 0.3) }) }
@@ -199,6 +201,7 @@ final class VideoFeatureSnapshotTests: XCTestCase {
     }
 
     func testCameraTabForAnAddedRecording() async throws {
+        try TestOptIn.pictures()
         let model = try await model(seconds: 4)
         let added = directory.appendingPathComponent("with-camera.mp4")
         let camera = directory.appendingPathComponent("with-camera-cam.mp4")
@@ -214,10 +217,12 @@ final class VideoFeatureSnapshotTests: XCTestCase {
     }
 
     func testStorageRow() async throws {
+        try TestOptIn.pictures()
         try await render(RecordingSettingsView().background(Color(white: 0.13)), size: CGSize(width: 620, height: 1180), name: "95-settings-storage")
     }
 
     func testExportSheetFitsTheSmallestWindow() async throws {
+        try TestOptIn.pictures()
         let model = try await model(seconds: 4)
         model.mutate { $0.captions = [VideoCaptionLine(start: 0.5, end: 2.5, text: "Hello there")] }
         model.isExportPresented = true

@@ -126,6 +126,7 @@ final class VideoClipPictureTests: XCTestCase {
     /// The clip panel of a one-clip recording and of a middle clip, in
     /// every language (TMPDIR/shotnix-clip-picture-snapshots).
     func testTheClipPanelInEveryLanguage() async throws {
+        try TestOptIn.pictures()
         let single = try await T.make(in: directory, T.Options(seconds: 6))
         single.selection = .clip(single.segments[0].id)
         let host = await mount(single, size: CGSize(width: 318, height: 900))
