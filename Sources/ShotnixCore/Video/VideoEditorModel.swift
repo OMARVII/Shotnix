@@ -381,7 +381,7 @@ final class VideoEditorModel: ObservableObject {
         let clicks: [VideoDemoClickEvent]
         let captions: [VideoCaptionLine]
         let keystrokes: [VideoKeystrokeEvent]
-        let keystrokesVisible: Bool
+        let keystrokeStyle: VideoKeystrokeStyle
         let cameraLayouts: [VideoCameraLayoutRegion]
         let selection: Selection
         let extraSelection: [Selection]
@@ -402,7 +402,7 @@ final class VideoEditorModel: ObservableObject {
             clicks: project.clickEvents,
             captions: project.captions,
             keystrokes: project.keystrokes,
-            keystrokesVisible: project.keystrokeStyle.visible,
+            keystrokeStyle: project.keystrokeStyle,
             cameraLayouts: hasWebcamFootage ? project.cameraLayouts : [],
             selection: selection,
             extraSelection: extraSelection,

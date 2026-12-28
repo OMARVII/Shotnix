@@ -264,11 +264,18 @@ enum Settings {
         set { defaults.set(newValue, forKey: "recordingEditableCursor") }
     }
 
-    /// Record keyboard shortcuts (⌘/⌃/⌥ combos, never plain typing) so the
+    /// Record keyboard shortcuts (⌘/⌃/⌥ combos, no plain typing) so the
     /// editor can show them. Needs the Accessibility permission.
     static var recordingKeystrokes: Bool {
         get { defaults.bool(forKey: "recordingKeystrokes") }
         set { defaults.set(newValue, forKey: "recordingKeystrokes") }
+    }
+
+    /// With keyboard shortcuts on: record every key, typing included. Off
+    /// unless someone turns it on.
+    static var recordingAllKeys: Bool {
+        get { defaults.bool(forKey: "recordingAllKeys") }
+        set { defaults.set(newValue, forKey: "recordingAllKeys") }
     }
 
     /// Language for generated captions (BCP-47; empty = the Mac's language).

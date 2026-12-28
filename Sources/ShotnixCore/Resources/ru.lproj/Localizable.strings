@@ -200,6 +200,8 @@
 	<string>Все снимки</string>
 	<key>All Displays</key>
 	<string>Все дисплеи</string>
+	<key>All Keys, Typing Included</key>
+	<string>Все клавиши, включая набор текста</string>
 	<key>All captures are moved to Shotnix’s trash and permanently deleted after %lld days.</key>
 	<string>Все снимки перемещаются в корзину Shotnix и безвозвратно удаляются через %lld дней.</string>
 	<key>All commands</key>
@@ -218,6 +220,8 @@
 	<string>Разрешите Shotnix доступ в разделе «Универсальный доступ» — сочетания клавиш включатся сами.</string>
 	<key>Almost done</key>
 	<string>Почти готово</string>
+	<key>Also records what you type</key>
+	<string>Записывает и то, что вы печатаете</string>
 	<key>Also saves the voice and the computer sound as their own files next to the video, to mix somewhere else</key>
 	<string>Также сохраняет голос и звук компьютера в отдельные файлы рядом с видео, чтобы свести их в другой программе</string>
 	<key>Always show the arrow</key>
@@ -970,8 +974,8 @@
 	<string>Редактируемый указатель</string>
 	<key>Editable cursor</key>
 	<string>Редактируемый указатель</string>
-	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
-	<string>«Редактируемый указатель» записывает указатель отдельно, чтобы редактор мог сглаживать его, менять размер и сохранять четкость при увеличении, — видеоредактор добавляет его обратно при экспорте (в исходном файле записи указателя нет). С автомасштабом новая запись открывается уже смонтированной: камера приближается вслед за вашими нажатиями. «Показывать сочетания клавиш» записывает только комбинации с ⌘, ⌃ и ⌥ (а также Esc и функциональные клавиши), чтобы редактор мог показать их в виде клавиш, — обычный набор текста никогда не записывается; macOS запросит доступ в разделе «Универсальный доступ». По умолчанию используется высокое качество; максимальное сохраняет больше деталей, но файлы получаются крупнее. Обратный отсчет дает вам время после нажатия кнопки «Записать»; Esc отменяет его. Остановить запись из любого приложения можно сочетанием %@ — обычная клавиша Esc остается за приложением, которое вы записываете.</string>
+	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps; macOS asks for Accessibility access. Show all keys adds everything you type, and that text stays with the recording on your Mac — password fields are left out, but a password typed anywhere else isn't. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
+	<string>«Редактируемый указатель» записывает указатель отдельно, чтобы редактор мог сглаживать его, менять размер и сохранять четкость при увеличении, — видеоредактор добавляет его обратно при экспорте (в исходном файле записи указателя нет). С автомасштабом новая запись открывается уже смонтированной: камера приближается вслед за вашими нажатиями. «Показывать сочетания клавиш» записывает только комбинации с ⌘, ⌃ и ⌥ (а также Esc и функциональные клавиши), чтобы редактор мог показать их в виде клавиш; macOS запросит доступ в разделе «Универсальный доступ». «Показывать все клавиши» добавляет все, что вы печатаете, и этот текст хранится вместе с записью на вашем Mac — поля для паролей пропускаются, но пароль, набранный в другом месте, — нет. По умолчанию используется высокое качество; максимальное сохраняет больше деталей, но файлы получаются крупнее. Обратный отсчет дает вам время после нажатия кнопки «Записать»; Esc отменяет его. Остановить запись из любого приложения можно сочетанием %@ — обычная клавиша Esc остается за приложением, которое вы записываете.</string>
 	<key>Edited by Shotnix %@</key>
 	<string>Отредактировано в Shotnix: %@</string>
 	<key>Editing</key>
@@ -1380,10 +1384,10 @@
 	<string>Сочетания клавиш (?)</string>
 	<key>Keyboard shortcuts are on</key>
 	<string>Сочетания клавиш включены</string>
-	<key>Keyboard shortcuts — click one to select it, ⌫ hides it</key>
-	<string>Сочетания клавиш — нажмите на одно, чтобы выбрать его; ⌫ скрывает его</string>
 	<key>Keys on screen</key>
 	<string>Клавиши на экране</string>
+	<key>Keys you pressed — click one to select it, ⌫ hides it</key>
+	<string>Нажатые клавиши — нажмите на элемент, чтобы выбрать его; ⌫ скрывает его</string>
 	<key>L</key>
 	<string>L</string>
 	<key>Lagoon</key>
@@ -1696,8 +1700,8 @@
 	<string>Слов-паразитов не осталось</string>
 	<key>None</key>
 	<string>Нет</string>
-	<key>None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording and every ⌘ shortcut you press appears as keycaps. Plain typing is never recorded.</key>
-	<string>В этой записи их нет. Включите «Показывать сочетания клавиш» в разделе Настройки → Запись, и каждое нажатое сочетание с ⌘ появится в виде клавиш. Обычный набор текста никогда не записывается.</string>
+	<key>None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording before you record, and every ⌘ shortcut you press appears as keycaps. “Show all keys” there adds what you type.</key>
+	<string>В этой записи их нет. Перед записью включите «Показывать сочетания клавиш» в разделе Настройки → Запись, и каждое нажатое сочетание с ⌘ появится в виде клавиш. «Показывать все клавиши» там же добавляет то, что вы печатаете.</string>
 	<key>Not Now</key>
 	<string>Не сейчас</string>
 	<key>Not enough disk space to record.</key>
@@ -1730,6 +1734,8 @@
 	<string>От ширины кадра.</string>
 	<key>Off</key>
 	<string>Выкл.</string>
+	<key>Off keeps only the shortcuts</key>
+	<string>Если выключить, останутся только сочетания клавиш</string>
 	<key>Older</key>
 	<string>Ранее</string>
 	<key>On your clipboard · %@</key>
@@ -2020,6 +2026,8 @@
 	<string>Управление записью</string>
 	<key>Recording discarded</key>
 	<string>Запись удалена</string>
+	<key>Recording every key you press, typing included</key>
+	<string>Записываются все нажатые клавиши, включая набор текста</string>
 	<key>Recording failed before saving.</key>
 	<string>Запись прервалась до сохранения.</string>
 	<key>Recording keyboard shortcuts</key>
@@ -2636,6 +2644,8 @@
 	<string>Сочетание скрыто</string>
 	<key>Shortcuts</key>
 	<string>Сочетания</string>
+	<key>Shortcuts Only</key>
+	<string>Только сочетания клавиш</string>
 	<key>Shorten Pauses</key>
 	<string>Сократить паузы</string>
 	<key>Shortens every silence over a second (this video has no Shotnix pointer data to spot what happens on screen)</key>
@@ -2706,6 +2716,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Показать запись в Finder</string>
 	<key>Show Video Editor</key>
 	<string>Показать видеоредактор</string>
+	<key>Show all keys</key>
+	<string>Показывать все клавиши</string>
+	<key>Show all keys, typing included</key>
+	<string>Показывать все клавиши, включая набор текста</string>
 	<key>Show background</key>
 	<string>Показать фон</string>
 	<key>Show camera</key>
@@ -2722,6 +2736,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Показать в Finder — %@</string>
 	<key>Show keyboard shortcuts</key>
 	<string>Показывать сочетания клавиш</string>
+	<key>Show keys</key>
+	<string>Показывать клавиши</string>
 	<key>Show menu bar icon</key>
 	<string>Показывать значок в строке меню</string>
 	<key>Show more / less detail</key>
@@ -2738,6 +2754,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Снова показать весь снимок</string>
 	<key>Show tips under the video again</key>
 	<string>Снова показывать подсказки под видео</string>
+	<key>Show typed text</key>
+	<string>Показывать набранный текст</string>
 	<key>Shows what can be removed — data of recordings Shotnix can't find, unused footage and pictures, old clipboard exports — and asks before removing it</key>
 	<string>Показывает, что можно удалить: данные записей, которые Shotnix не может найти, неиспользуемые записи с камеры и изображения, старые экспорты в буфер обмена, — и спрашивает перед удалением</string>
 	<key>Shrink while zoomed</key>
@@ -3096,6 +3114,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Кому</string>
 	<key>To attach the full report, drag it from Finder onto the GitHub page.</key>
 	<string>Чтобы приложить полный отчет, перетащите его из Finder на страницу GitHub.</string>
+	<key>To show every key in your next recording, turn on “Show all keys” in Settings → Recording.</key>
+	<string>Чтобы показать каждую клавишу в следующей записи, включите «Показывать все клавиши» в разделе Настройки → Запись.</string>
 	<key>Today</key>
 	<string>Сегодня</string>
 	<key>Too long for a GIF at this size — it would need about %@ of memory. Make it lighter, export a part, or choose MP4.</key>
@@ -3168,6 +3188,14 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Введите текст…</string>
 	<key>Type in a text annotation</key>
 	<string>Ввести текст в текстовый элемент</string>
+	<key>Typed at %@. Press ⌫ to hide it from the video.</key>
+	<string>Набрано в %@. Нажмите ⌫, чтобы скрыть текст в видео.</string>
+	<key>Typed text</key>
+	<string>Набранный текст</string>
+	<key>Typed text hidden</key>
+	<string>Набранный текст скрыт</string>
+	<key>Typed “%@”</key>
+	<string>Набрано «%@»</string>
 	<key>URL</key>
 	<string>URL</string>
 	<key>Under the voice</key>

@@ -817,5 +817,17 @@
   },
   "✓ Text copied · %@ — click for options" : {
     "uk" : "✓ Текст скопійовано · %@ — клацніть, щоб побачити варіанти"
+  },
+  "Recording every key you press, typing included" : {
+    "uk" : "Записуються всі натиснуті клавіші, зокрема введений текст"
+  },
+  "Show all keys, typing included" : {
+    "uk" : "Показувати всі клавіші, зокрема введений текст"
+  },
+  "Shortcuts Only" : {
+    "uk" : "Лише скорочення"
+  },
+  "All Keys, Typing Included" : {
+    "uk" : "Усі клавіші, зокрема введений текст"
   }
 }

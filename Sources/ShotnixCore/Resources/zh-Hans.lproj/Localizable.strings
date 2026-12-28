@@ -266,6 +266,8 @@
 	<string>所有截屏</string>
 	<key>All Displays</key>
 	<string>所有显示器</string>
+	<key>All Keys, Typing Included</key>
+	<string>所有按键，包括键入的内容</string>
 	<key>All captures are moved to Shotnix’s trash and permanently deleted after %lld days.</key>
 	<string>所有截屏都会移到 Shotnix 的废纸篓，并在 %lld 天后永久删除。</string>
 	<key>All commands</key>
@@ -284,6 +286,8 @@
 	<string>请在“辅助功能”中允许 Shotnix — 快捷键会自动开启。</string>
 	<key>Almost done</key>
 	<string>即将完成</string>
+	<key>Also records what you type</key>
+	<string>也会记录你键入的内容</string>
 	<key>Also saves the voice and the computer sound as their own files next to the video, to mix somewhere else</key>
 	<string>同时将人声和电脑声音分别存储为视频旁边的独立文件，方便在别处混音</string>
 	<key>Always show the arrow</key>
@@ -1050,8 +1054,8 @@
 	<string>可编辑指针</string>
 	<key>Editable cursor</key>
 	<string>可编辑指针</string>
-	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
-	<string>“可编辑指针”会单独记录指针，以便编辑器平滑指针、调整其大小，并在缩放时保持清晰 — 视频编辑器会在导出时将指针加回（原始录制文件中不含指针）。开启自动缩放后，新录制内容打开时就已制作完成：镜头会跟随你的点按进行缩放。“显示快捷键”只记录含 ⌘、⌃ 和 ⌥ 的组合键（以及 Esc 键和功能键），以便编辑器将其显示为按键 — 普通输入绝不会被记录；macOS 会请求辅助功能权限。默认使用“高”质量；“最高”保留更多细节，但文件更大。按下“录制”后，倒计时会给你片刻准备时间；按 Esc 键可取消。在任何 App 中按 %@ 都能停止录制 — 单独按 Esc 键仍会传给你正在录制的 App。</string>
+	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps; macOS asks for Accessibility access. Show all keys adds everything you type, and that text stays with the recording on your Mac — password fields are left out, but a password typed anywhere else isn't. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
+	<string>“可编辑指针”会单独记录指针，以便编辑器平滑指针、调整其大小，并在缩放时保持清晰 — 视频编辑器会在导出时将指针加回（原始录制文件中不含指针）。开启自动缩放后，新录制内容打开时就已制作完成：镜头会跟随你的点按进行缩放。“显示快捷键”只记录含 ⌘、⌃ 和 ⌥ 的组合键（以及 Esc 键和功能键），以便编辑器将其显示为按键；macOS 会请求辅助功能权限。“显示所有按键”还会记录你键入的所有内容，这些文字随录制内容保存在你的 Mac 上 — 密码栏除外，但在其他地方键入的密码会被记录。默认使用“高”质量；“最高”保留更多细节，但文件更大。按下“录制”后，倒计时会给你片刻准备时间；按 Esc 键可取消。在任何 App 中按 %@ 都能停止录制 — 单独按 Esc 键仍会传给你正在录制的 App。</string>
 	<key>Edited by Shotnix %@</key>
 	<string>由 Shotnix 编辑于 %@</string>
 	<key>Editing</key>
@@ -1478,10 +1482,10 @@
 	<string>快捷键（?）</string>
 	<key>Keyboard shortcuts are on</key>
 	<string>快捷键已开启</string>
-	<key>Keyboard shortcuts — click one to select it, ⌫ hides it</key>
-	<string>快捷键 — 点按即可选择，按 ⌫ 可隐藏</string>
 	<key>Keys on screen</key>
 	<string>屏幕按键</string>
+	<key>Keys you pressed — click one to select it, ⌫ hides it</key>
+	<string>你按下的按键 — 点按即可选择，按 ⌫ 可隐藏</string>
 	<key>L</key>
 	<string>大</string>
 	<key>Lagoon</key>
@@ -1798,8 +1802,8 @@
 	<string>已没有语气词</string>
 	<key>None</key>
 	<string>无</string>
-	<key>None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording and every ⌘ shortcut you press appears as keycaps. Plain typing is never recorded.</key>
-	<string>此录制内容中没有。在“设置”→“录制”中打开“显示快捷键”后，你按下的每个 ⌘ 快捷键都会以按键形式显示。普通打字永远不会被录制。</string>
+	<key>None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording before you record, and every ⌘ shortcut you press appears as keycaps. “Show all keys” there adds what you type.</key>
+	<string>此录制内容中没有。录制前在“设置”→“录制”中打开“显示快捷键”，你按下的每个 ⌘ 快捷键都会以按键形式显示。其中的“显示所有按键”还会加上你键入的内容。</string>
 	<key>Not Now</key>
 	<string>以后</string>
 	<key>Not enough disk space to record.</key>
@@ -1832,6 +1836,8 @@
 	<string>相对于画面宽度。</string>
 	<key>Off</key>
 	<string>关闭</string>
+	<key>Off keeps only the shortcuts</key>
+	<string>关闭后只保留快捷键</string>
 	<key>Older</key>
 	<string>更早</string>
 	<key>On your clipboard · %@</key>
@@ -2126,6 +2132,8 @@
 	<string>录制控制</string>
 	<key>Recording discarded</key>
 	<string>已丢弃录制内容</string>
+	<key>Recording every key you press, typing included</key>
+	<string>正在记录你按下的每个按键，包括键入的内容</string>
 	<key>Recording failed before saving.</key>
 	<string>录制失败，未能存储。</string>
 	<key>Recording keyboard shortcuts</key>
@@ -2764,6 +2772,8 @@
 	<string>已隐藏快捷键</string>
 	<key>Shortcuts</key>
 	<string>快捷键</string>
+	<key>Shortcuts Only</key>
+	<string>仅快捷键</string>
 	<key>Shorten %lld pauses</key>
 	<string>缩短 %lld 处停顿</string>
 	<key>Shorten Pauses</key>
@@ -2838,6 +2848,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>在“访达”中显示录制内容</string>
 	<key>Show Video Editor</key>
 	<string>显示视频编辑器</string>
+	<key>Show all keys</key>
+	<string>显示所有按键</string>
+	<key>Show all keys, typing included</key>
+	<string>显示所有按键，包括键入的内容</string>
 	<key>Show background</key>
 	<string>显示背景</string>
 	<key>Show camera</key>
@@ -2854,6 +2868,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>在“访达”中显示 — %@</string>
 	<key>Show keyboard shortcuts</key>
 	<string>显示快捷键</string>
+	<key>Show keys</key>
+	<string>显示按键</string>
 	<key>Show menu bar icon</key>
 	<string>在菜单栏中显示图标</string>
 	<key>Show more / less detail</key>
@@ -2870,6 +2886,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>重新显示整个截屏</string>
 	<key>Show tips under the video again</key>
 	<string>重新在视频下方显示提示</string>
+	<key>Show typed text</key>
+	<string>显示键入的文字</string>
 	<key>Shows what can be removed — data of recordings Shotnix can't find, unused footage and pictures, old clipboard exports — and asks before removing it</key>
 	<string>显示可移除的内容 — Shotnix 找不到的录制内容的数据、未使用的素材和图片、旧的剪贴板导出 — 并在移除前询问</string>
 	<key>Shrink while zoomed</key>
@@ -3234,6 +3252,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>收件人</string>
 	<key>To attach the full report, drag it from Finder onto the GitHub page.</key>
 	<string>若要附加完整报告，请将其从“访达”拖到 GitHub 页面上。</string>
+	<key>To show every key in your next recording, turn on “Show all keys” in Settings → Recording.</key>
+	<string>若要在下次录制中显示每个按键，请在“设置”→“录制”中打开“显示所有按键”。</string>
 	<key>Today</key>
 	<string>今天</string>
 	<key>Too long for a GIF at this size — it would need about %@ of memory. Make it lighter, export a part, or choose MP4.</key>
@@ -3306,6 +3326,14 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>在此输入…</string>
 	<key>Type in a text annotation</key>
 	<string>在文字标注中输入</string>
+	<key>Typed at %@. Press ⌫ to hide it from the video.</key>
+	<string>键入于 %@。按下 ⌫ 可在视频中隐藏它。</string>
+	<key>Typed text</key>
+	<string>键入的文字</string>
+	<key>Typed text hidden</key>
+	<string>已隐藏键入的文字</string>
+	<key>Typed “%@”</key>
+	<string>键入了“%@”</string>
 	<key>URL</key>
 	<string>网址</string>
 	<key>Under the voice</key>

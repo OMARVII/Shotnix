@@ -1011,6 +1011,7 @@ struct RecordingSettingsView: View {
     @AppStorage("openVideoEditorAfterRecording") var openVideoEditorAfterRecording = true
     @AppStorage("autoZoomNewRecordings") var autoZoomNewRecordings = true
     @AppStorage("recordingKeystrokes") var keystrokes = false
+    @AppStorage("recordingAllKeys") var allKeys = false
     @AppStorage("recordingCamera") var camera = false
     @AppStorage("recordingCameraDeviceID") var cameraDeviceID = ""
     @AppStorage("recordingCountdownSeconds") var countdown = 0
@@ -1131,12 +1132,21 @@ struct RecordingSettingsView: View {
                         .toggleStyle(.switch)
                     }
                 }
+
+                PreferenceDivider()
+
+                PreferenceRow(L("Show all keys"), detail: L("Also records what you type")) {
+                    Toggle("", isOn: $allKeys)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                        .disabled(!keystrokes)
+                }
             }
             .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
                 keystrokeAccess = VideoKeystrokeFormatter.isAllowed
             }
 
-            PreferenceFootnote(text: L("Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with \(RecordingStopHotkey.displayText) from any app — plain Esc stays with the app you're recording."))
+            PreferenceFootnote(text: L("Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps; macOS asks for Accessibility access. Show all keys adds everything you type, and that text stays with the recording on your Mac — password fields are left out, but a password typed anywhere else isn't. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with \(RecordingStopHotkey.displayText) from any app — plain Esc stays with the app you're recording."))
 
             PreferenceSection(L("Audio")) {
                 PreferenceRow(L("Record system audio")) {

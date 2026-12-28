@@ -228,6 +228,8 @@ final class VideoRenderPlan: @unchecked Sendable {
         /// Timeline times of each press.
         var presses: [Double]
         var end: Double
+        /// A typed line: its letters, in timeline times.
+        var typing: [VideoTypedKey] = []
 
         var start: Double { presses.first ?? 0 }
 
@@ -447,13 +449,19 @@ final class VideoRenderPlan: @unchecked Sendable {
         }
 
         keystrokeStyle = project.keystrokeStyle
-        let pressed: [(time: Double, keys: [String])] = project.keystrokes.compactMap { event in
-            guard let time = VideoDemoProject.timelineTimeIfIncluded(sourceTime: event.time, segments: segments) else { return nil }
-            return (time, event.keys)
+        let pressed: [(time: Double, keys: [String], typing: [VideoTypedKey])] = project.keystrokes.compactMap { event in
+            if event.isTyped, !project.keystrokeStyle.showsTyping { return nil }
+            func timeline(_ time: Double) -> Double? { VideoDemoProject.timelineTimeIfIncluded(sourceTime: time, segments: segments) }
+            guard event.isTypedLine else { return timeline(event.time).map { ($0, event.keys, []) } }
+            // Letters inside a cut go with it.
+            guard let kept = event.keeping({ timeline($0) != nil }), let first = timeline(kept.time) else { return nil }
+            let typing = (kept.typing ?? []).compactMap { key in timeline(key.time).map { VideoTypedKey(time: $0, text: key.text) } }
+            // Clips moved apart: the part that follows the first letter.
+            return (first, kept.keys, typing.filter { $0.time >= first })
         }.sorted { $0.time < $1.time }
         var keystrokes: [Keystroke] = []
         for press in pressed {
-            if var last = keystrokes.last, last.keys == press.keys, press.time < last.end {
+            if var last = keystrokes.last, last.keys == press.keys, press.typing.isEmpty, last.typing.isEmpty, press.time < last.end {
                 last.presses.append(press.time)
                 last.end = press.time + Self.keystrokeHold
                 keystrokes[keystrokes.count - 1] = last
@@ -464,7 +472,8 @@ final class VideoRenderPlan: @unchecked Sendable {
                 last.end = press.time
                 keystrokes[keystrokes.count - 1] = last
             }
-            keystrokes.append(Keystroke(keys: press.keys, presses: [press.time], end: press.time + Self.keystrokeHold))
+            let lastKey = press.typing.last?.time ?? press.time
+            keystrokes.append(Keystroke(keys: press.keys, presses: [press.time], end: lastKey + Self.keystrokeHold, typing: press.typing))
         }
         self.keystrokes = keystrokes
 
@@ -1293,7 +1302,10 @@ final class VideoFrameRenderer {
             // A small spring pop on every press.
             let t = min(max(sincePress / 0.16, 0), 1)
             let pop = CGFloat(0.9 + 0.1 * VideoCameraEasing.spring(t))
-            if opacity > 0.001, let image = keystrokeImage(stroke.keys, count: stroke.pressCount(at: timelineTime), style: plan.keystrokeStyle, outputSize: outputSize) {
+            let image = stroke.typing.isEmpty
+                ? keystrokeImage(stroke.keys, count: stroke.pressCount(at: timelineTime), style: plan.keystrokeStyle, outputSize: outputSize)
+                : typedLineImage(stroke.typing, at: timelineTime, style: plan.keystrokeStyle, outputSize: outputSize)
+            if opacity > 0.001, let image {
                 place(image, position: plan.keystrokeStyle.position, opacity: opacity, pop: pop)
             }
         }
@@ -1526,6 +1538,60 @@ final class VideoFrameRenderer {
         }
     }
 
+    /// A typed line on the keycaps' dark tray. The tray has the finished
+    /// line's width from the first letter, so it stays still while the
+    /// text fills in.
+    private func typedLineImage(_ typing: [VideoTypedKey], at time: Double, style: VideoKeystrokeStyle, outputSize: CGSize) -> CIImage? {
+        let shown = typing.prefix { $0.time <= time + 0.0001 }.count
+        let shortSide = min(outputSize.width, outputSize.height)
+        let wanted = max((style.size.scale * shortSide).rounded(), 9)
+        let key = "typed-\(typing.map(\.text).joined(separator: "\u{1}"))-\(shown)-\(Int(wanted))-\(Int(outputSize.width))"
+        return cached(key) {
+            func line(_ count: Int, _ size: CGFloat) -> NSAttributedString {
+                NSAttributedString(string: VideoTypedKey.text(of: typing.prefix(count)), attributes: [
+                    .font: NSFont.systemFont(ofSize: size, weight: .semibold),
+                    .foregroundColor: NSColor.white,
+                ])
+            }
+            // The widest it gets: Backspace can make the end shorter.
+            func widest(_ size: CGFloat) -> CGFloat { (1...typing.count).map { ceil(line($0, size).size().width) }.max() ?? 0 }
+            var fontSize = wanted
+            var textWidth = widest(fontSize)
+            let room = outputSize.width * 0.9 - fontSize * 1.8
+            if textWidth > room {
+                fontSize = max((fontSize * room / textWidth).rounded(.down), 9)
+                textWidth = widest(fontSize)
+            }
+            let height = ((fontSize * 1.8).rounded() + (fontSize * 0.34).rounded() * 2)
+            let pad = (fontSize * 0.9).rounded()
+            let size = CGSize(width: textWidth + pad * 2, height: height)
+            guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+                  let context = CGContext(data: nil, width: Int(size.width), height: Int(size.height), bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+            Self.drawKeysTray(size, radius: (fontSize * 0.95).rounded(), in: context)
+            NSGraphicsContext.saveGraphicsState()
+            NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
+            let text = line(shown, fontSize)
+            let textSize = text.size()
+            // Hebrew and Arabic fill in from the right.
+            let x = VideoTypedKey.isRightToLeft(text.string) ? size.width - pad - ceil(textSize.width) : pad
+            text.draw(at: CGPoint(x: x, y: ((height - textSize.height) / 2).rounded()))
+            NSGraphicsContext.restoreGraphicsState()
+            return context.makeImage().map { CIImage(cgImage: $0) }
+        }
+    }
+
+    /// The dark tray behind keycaps and typed lines.
+    private static func drawKeysTray(_ size: CGSize, radius: CGFloat, in context: CGContext) {
+        let bounds = CGRect(origin: .zero, size: size)
+        context.addPath(CGPath(roundedRect: bounds, cornerWidth: radius, cornerHeight: radius, transform: nil))
+        context.setFillColor(CGColor(gray: 0.05, alpha: 0.9))
+        context.fillPath()
+        context.addPath(CGPath(roundedRect: bounds.insetBy(dx: 0.5, dy: 0.5), cornerWidth: radius, cornerHeight: radius, transform: nil))
+        context.setStrokeColor(CGColor(gray: 1, alpha: 0.12))
+        context.setLineWidth(1)
+        context.strokePath()
+    }
+
     /// Keycaps on a dark tray: ⌘ ⇧ 4, with ×N for repeats.
     private func keystrokeImage(_ keys: [String], count: Int, style: VideoKeystrokeStyle, outputSize: CGSize) -> CIImage? {
         let shortSide = min(outputSize.width, outputSize.height)
@@ -1551,14 +1617,7 @@ final class VideoFrameRenderer {
                   let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
 
             let trayRadius = min(CGFloat(height) / 2, capHeight * 0.34 + tray)
-            let trayPath = CGPath(roundedRect: CGRect(x: 0, y: 0, width: width, height: height), cornerWidth: trayRadius, cornerHeight: trayRadius, transform: nil)
-            context.addPath(trayPath)
-            context.setFillColor(CGColor(gray: 0.05, alpha: 0.9))
-            context.fillPath()
-            context.addPath(CGPath(roundedRect: CGRect(x: 0.5, y: 0.5, width: CGFloat(width) - 1, height: CGFloat(height) - 1), cornerWidth: trayRadius, cornerHeight: trayRadius, transform: nil))
-            context.setStrokeColor(CGColor(gray: 1, alpha: 0.12))
-            context.setLineWidth(1)
-            context.strokePath()
+            Self.drawKeysTray(CGSize(width: width, height: height), radius: trayRadius, in: context)
 
             let graphics = NSGraphicsContext(cgContext: context, flipped: false)
             NSGraphicsContext.saveGraphicsState()

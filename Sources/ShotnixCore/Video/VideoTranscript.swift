@@ -211,7 +211,7 @@ enum VideoTranscript {
             times.append(click.time)
             times.append(click.time + click.pressDuration)
         }
-        times.append(contentsOf: keystrokes.map(\.time))
+        times.append(contentsOf: keystrokes.flatMap(\.times))
         if let screen { times.append(contentsOf: screenBusyTimes(screen)) }
         return times.sorted()
     }

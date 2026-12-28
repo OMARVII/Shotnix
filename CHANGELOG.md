@@ -2,8 +2,11 @@
 
 ## [Unreleased]
 
+### Added
+- **Show every key you press, not only shortcuts.** Turn on Show all keys in Settings > Recording (or right-click the ⌘ button in the recording bar) before you record, and what you type appears in the video too: a line fills in as you type, Backspace corrects it, and single keys and arrows show as keycaps. The keys stay in place and readable when the video zooms in. It's off unless you turn it on, because the text is kept with the recording on your Mac. Password fields are left out. In the editor you can hide one line, or all typed text and keep the shortcuts.
+
 ### Changed
-- **Record Window picks a window by pointing at it.** It used to open a list of the windows on the current desktop. Now it works like Capture Window: the window under the pointer lights up, and a click takes you to the recording controls. To record a window on another desktop, switch to it while you pick. Press Tab for the list, and Tab again to go back to pointing. Capture Window also highlights the right window as soon as you switch desktops.
+- **Record Window picks a window by pointing at it.** It used to open a list of the windows on the current desktop. Now it works like Capture Window: the window under the pointer lights up, and a click takes you to the recording controls. To record a window on another desktop, switch to it while you pick. Press Tab for the list, and Tab again to go back to pointing. Capture Window also highlights the right window as soon as you switch desktops. Thanks to Edson Boldrini, who built it.
 
 ## [0.40.0-beta] - 2026-12-28
 

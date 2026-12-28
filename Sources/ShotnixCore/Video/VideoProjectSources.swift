@@ -209,7 +209,11 @@ extension VideoDemoProject {
                 (moved.x, moved.y) = place(click.x, click.y)
                 return moved
             }
-            keystrokes += (metadata.keystrokes ?? []).map { VideoKeystrokeEvent(time: $0.time + shift, keys: $0.keys) }
+            keystrokes += (metadata.keystrokes ?? []).map { event in
+                var moved = event.retimed { $0 + shift }
+                moved.id = UUID()
+                return moved
+            }
             if source.hasPointer {
                 cursorSamples += metadata.cursorSamples.map { sample in
                     let point = place(sample.x, sample.y)
@@ -307,7 +311,7 @@ extension VideoDemoProject {
             moved.endTime = click.endTime.map { map($0, in: source) }
             return moved
         }.sorted { $0.time < $1.time }
-        keystrokes = keystrokes.map { VideoKeystrokeEvent(id: $0.id, time: map($0.time), keys: $0.keys) }.sorted { $0.time < $1.time }
+        keystrokes = keystrokes.map { $0.retimed { map($0) } }.sorted { $0.time < $1.time }
         cameraLayouts = cameraLayouts.map { region in
             var moved = region
             let source = owner(region.start)
@@ -361,7 +365,7 @@ extension VideoDemoProject {
             moved.endTime = click.endTime.map(map)
             return moved
         }
-        keystrokes = keystrokes.filter { !inside($0.time) }.map { VideoKeystrokeEvent(id: $0.id, time: map($0.time), keys: $0.keys) }
+        keystrokes = keystrokes.filter { !inside($0.time) }.map { $0.retimed(map) }
         cameraLayouts = cameraLayouts.filter { !inside($0.start) }.map { region in
             var moved = region
             moved.start = map(region.start)

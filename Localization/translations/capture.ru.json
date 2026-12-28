@@ -817,5 +817,17 @@
   },
   "✓ Text copied · %@ — click for options" : {
     "ru" : "✓ Текст скопирован · %@ — нажмите, чтобы выбрать действие"
+  },
+  "Recording every key you press, typing included" : {
+    "ru" : "Записываются все нажатые клавиши, включая набор текста"
+  },
+  "Show all keys, typing included" : {
+    "ru" : "Показывать все клавиши, включая набор текста"
+  },
+  "Shortcuts Only" : {
+    "ru" : "Только сочетания клавиш"
+  },
+  "All Keys, Typing Included" : {
+    "ru" : "Все клавиши, включая набор текста"
   }
 }

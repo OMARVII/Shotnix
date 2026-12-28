@@ -1325,11 +1325,6 @@
     "fr": "Raccourcis clavier (?)",
     "zh-Hans": "快捷键（?）"
   },
-  "Keyboard shortcuts — click one to select it, ⌫ hides it": {
-    "de": "Tastaturkurzbefehle – klicke auf einen, um ihn auszuwählen; ⌫ blendet ihn aus",
-    "fr": "Raccourcis clavier — cliquez sur l’un d’eux pour le sélectionner, ⌫ le masque",
-    "zh-Hans": "快捷键 — 点按即可选择，按 ⌫ 可隐藏"
-  },
   "Keys on screen": {
     "de": "Tasten im Bild",
     "fr": "Touches à l’écran",
@@ -1544,11 +1539,6 @@
     "de": "Keine Füllwörter",
     "fr": "Aucune hésitation",
     "zh-Hans": "没有语气词"
-  },
-  "None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording and every ⌘ shortcut you press appears as keycaps. Plain typing is never recorded.": {
-    "de": "Keine in dieser Aufnahme. Aktiviere „Tastaturkurzbefehle anzeigen“ in „Einstellungen“ → „Aufzeichnung“, dann erscheint jeder ⌘-Kurzbefehl, den du drückst, als Tastenkappe. Normales Tippen wird nie aufgezeichnet.",
-    "fr": "Aucun dans cet enregistrement. Activez « Afficher les raccourcis clavier » dans Réglages → Enregistrement : chaque raccourci ⌘ que vous utilisez apparaît sous forme de touches. La saisie ordinaire n’est jamais enregistrée.",
-    "zh-Hans": "此录制内容中没有。在“设置”→“录制”中打开“显示快捷键”后，你按下的每个 ⌘ 快捷键都会以按键形式显示。普通打字永远不会被录制。"
   },
   "Not for this video": {
     "de": "Nicht für dieses Video",
@@ -4189,5 +4179,55 @@
     "de": "Erneut exportieren",
     "fr": "Exporter à nouveau",
     "zh-Hans": "再次导出"
+  },
+  "None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording before you record, and every ⌘ shortcut you press appears as keycaps. “Show all keys” there adds what you type.": {
+    "de": "Keine in dieser Aufnahme. Aktiviere vor der Aufnahme „Tastaturkurzbefehle anzeigen“ in „Einstellungen“ → „Aufzeichnung“, dann erscheint jeder ⌘-Kurzbefehl, den du drückst, als Tastenkappe. „Alle Tasten anzeigen“ nimmt dort auch dazu, was du tippst.",
+    "fr": "Aucun dans cet enregistrement. Activez « Afficher les raccourcis clavier » dans Réglages → Enregistrement avant d’enregistrer : chaque raccourci ⌘ que vous utilisez apparaît sous forme de touches. « Afficher toutes les touches » y ajoute ce que vous tapez.",
+    "zh-Hans": "此录制内容中没有。录制前在“设置”→“录制”中打开“显示快捷键”，你按下的每个 ⌘ 快捷键都会以按键形式显示。其中的“显示所有按键”还会加上你键入的内容。"
+  },
+  "Keys you pressed — click one to select it, ⌫ hides it": {
+    "de": "Gedrückte Tasten – klicke auf einen Eintrag, um ihn auszuwählen; ⌫ blendet ihn aus",
+    "fr": "Touches utilisées — cliquez sur un élément pour le sélectionner, ⌫ le masque",
+    "zh-Hans": "你按下的按键 — 点按即可选择，按 ⌫ 可隐藏"
+  },
+  "Typed text hidden": {
+    "de": "Getippter Text ausgeblendet",
+    "fr": "Texte tapé masqué",
+    "zh-Hans": "已隐藏键入的文字"
+  },
+  "Typed text": {
+    "de": "Getippter Text",
+    "fr": "Texte tapé",
+    "zh-Hans": "键入的文字"
+  },
+  "Typed “%@”": {
+    "de": "Getippt: „%@“",
+    "fr": "Texte tapé « %@ »",
+    "zh-Hans": "键入了“%@”"
+  },
+  "Typed at %@. Press ⌫ to hide it from the video.": {
+    "de": "Getippt bei %@. Drücke ⌫, um den Text im Video auszublenden.",
+    "fr": "Tapé à %@. Appuyez sur ⌫ pour le masquer dans la vidéo.",
+    "zh-Hans": "键入于 %@。按下 ⌫ 可在视频中隐藏它。"
+  },
+  "Show keys": {
+    "de": "Tasten anzeigen",
+    "fr": "Afficher les touches",
+    "zh-Hans": "显示按键"
+  },
+  "Show typed text": {
+    "de": "Getippten Text anzeigen",
+    "fr": "Afficher le texte tapé",
+    "zh-Hans": "显示键入的文字"
+  },
+  "Off keeps only the shortcuts": {
+    "de": "Aus lässt nur die Kurzbefehle stehen",
+    "fr": "Désactivé, seuls les raccourcis restent",
+    "zh-Hans": "关闭后只保留快捷键"
+  },
+  "To show every key in your next recording, turn on “Show all keys” in Settings → Recording.": {
+    "de": "Um in deiner nächsten Aufnahme jede Taste zu zeigen, aktiviere „Alle Tasten anzeigen“ in „Einstellungen“ → „Aufzeichnung“.",
+    "fr": "Pour montrer chaque touche dans votre prochain enregistrement, activez « Afficher toutes les touches » dans Réglages → Enregistrement.",
+    "zh-Hans": "若要在下次录制中显示每个按键，请在“设置”→“录制”中打开“显示所有按键”。"
   }
 }

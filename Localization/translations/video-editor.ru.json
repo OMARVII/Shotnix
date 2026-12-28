@@ -765,9 +765,6 @@
   "Keyboard shortcuts (?)" : {
     "ru" : "Сочетания клавиш (?)"
   },
-  "Keyboard shortcuts — click one to select it, ⌫ hides it" : {
-    "ru" : "Сочетания клавиш — нажмите на одно, чтобы выбрать его; ⌫ скрывает его"
-  },
   "Keys on screen" : {
     "ru" : "Клавиши на экране"
   },
@@ -893,9 +890,6 @@
   },
   "No ums" : {
     "ru" : "Нет слов-паразитов"
-  },
-  "None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording and every ⌘ shortcut you press appears as keycaps. Plain typing is never recorded." : {
-    "ru" : "В этой записи их нет. Включите «Показывать сочетания клавиш» в разделе Настройки → Запись, и каждое нажатое сочетание с ⌘ появится в виде клавиш. Обычный набор текста никогда не записывается."
   },
   "Not for this video" : {
     "ru" : "Не для этого видео"
@@ -2440,5 +2434,35 @@
   },
   "Export Again" : {
     "ru" : "Экспортировать снова"
+  },
+  "None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording before you record, and every ⌘ shortcut you press appears as keycaps. “Show all keys” there adds what you type." : {
+    "ru" : "В этой записи их нет. Перед записью включите «Показывать сочетания клавиш» в разделе Настройки → Запись, и каждое нажатое сочетание с ⌘ появится в виде клавиш. «Показывать все клавиши» там же добавляет то, что вы печатаете."
+  },
+  "Keys you pressed — click one to select it, ⌫ hides it" : {
+    "ru" : "Нажатые клавиши — нажмите на элемент, чтобы выбрать его; ⌫ скрывает его"
+  },
+  "Typed text hidden" : {
+    "ru" : "Набранный текст скрыт"
+  },
+  "Typed text" : {
+    "ru" : "Набранный текст"
+  },
+  "Typed “%@”" : {
+    "ru" : "Набрано «%@»"
+  },
+  "Typed at %@. Press ⌫ to hide it from the video." : {
+    "ru" : "Набрано в %@. Нажмите ⌫, чтобы скрыть текст в видео."
+  },
+  "Show keys" : {
+    "ru" : "Показывать клавиши"
+  },
+  "Show typed text" : {
+    "ru" : "Показывать набранный текст"
+  },
+  "Off keeps only the shortcuts" : {
+    "ru" : "Если выключить, останутся только сочетания клавиш"
+  },
+  "To show every key in your next recording, turn on “Show all keys” in Settings → Recording." : {
+    "ru" : "Чтобы показать каждую клавишу в следующей записи, включите «Показывать все клавиши» в разделе Настройки → Запись."
   }
 }

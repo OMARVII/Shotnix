@@ -96,7 +96,7 @@ extension VideoEditorModel {
         case .click(let id):
             return project.clickEvents.first { $0.id == id }.flatMap { timelineTime(forSource: $0.time) }.map { ($0, $0) }
         case .keystroke(let id):
-            return project.keystrokes.first { $0.id == id }.flatMap { timelineTime(forSource: $0.time) }.map { ($0, $0) }
+            return project.keystrokes.first { $0.id == id }.flatMap { timelineSpan(of: $0) }
         case .clip(let id):
             return segments.first { $0.id == id }.map { ($0.timelineStart, $0.timelineEnd) }
         case .range(let range):
@@ -117,7 +117,7 @@ extension VideoEditorModel {
         for overlay in plan.overlays { items.append((.overlay(overlay.effect.id), overlay.start)) }
         for caption in plan.captions { items.append((.caption(caption.id), caption.start)) }
         for span in cameraLayoutSpans { items.append((.cameraLayout(span.region.id), span.start)) }
-        for event in project.keystrokes { if let time = timelineTime(forSource: event.time) { items.append((.keystroke(event.id), time)) } }
+        for event in project.keystrokes { if let span = timelineSpan(of: event) { items.append((.keystroke(event.id), span.start)) } }
         for click in project.clickEvents { if let time = timelineTime(forSource: click.time) { items.append((.click(click.id), time)) } }
         for segment in segments { items.append((.clip(segment.id), segment.timelineStart)) }
         return items.sorted { $0.start < $1.start }
@@ -198,7 +198,8 @@ extension VideoEditorModel {
         case .cameraLayout(let id):
             return L("Camera layout: \(project.cameraLayouts.first { $0.id == id }?.layout.title ?? "")") + at(span)
         case .keystroke(let id):
-            return L("Shortcut \(project.keystrokes.first { $0.id == id }?.keys.joined() ?? "")") + at(span)
+            guard let event = project.keystrokes.first(where: { $0.id == id }) else { return L("Shortcut") }
+            return spokenName(of: event) + at(span)
         case .click:
             return L("Click") + at(span)
         case .clip(let id):

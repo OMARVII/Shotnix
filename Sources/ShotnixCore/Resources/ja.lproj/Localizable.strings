@@ -266,6 +266,8 @@
 	<string>すべてのスクリーンショット</string>
 	<key>All Displays</key>
 	<string>すべてのディスプレイ</string>
+	<key>All Keys, Typing Included</key>
+	<string>入力した文字を含むすべてのキー</string>
 	<key>All captures are moved to Shotnix’s trash and permanently deleted after %lld days.</key>
 	<string>すべてのスクリーンショットはShotnixのゴミ箱に移動され、%lld日後に完全に削除されます。</string>
 	<key>All commands</key>
@@ -284,6 +286,8 @@
 	<string>“アクセシビリティ”でShotnixを許可すると、ショートカットの表示が自動的にオンになります。</string>
 	<key>Almost done</key>
 	<string>まもなく完了</string>
+	<key>Also records what you type</key>
+	<string>入力した文字も記録します</string>
 	<key>Also saves the voice and the computer sound as their own files next to the video, to mix somewhere else</key>
 	<string>声とシステムオーディオも、ビデオの横に個別のファイルとして保存します（ほかのアプリでミックスする場合に）</string>
 	<key>Always show the arrow</key>
@@ -1050,8 +1054,8 @@
 	<string>編集可能なポインタ</string>
 	<key>Editable cursor</key>
 	<string>編集可能なポインタ</string>
-	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
-	<string>“編集可能なポインタ”では、ポインタが別に記録されるため、エディタでポインタの動きを滑らかにしたり、サイズを変えたり、ズームしてもくっきり表示したりできます。ポインタは書き出し時にビデオエディタで合成されます（収録したままのファイルにはポインタは入っていません）。“自動ズーム”を使うと、新しい収録が編集済みの状態で開き、クリックに合わせて画面がズームします。“キーボードショートカットを表示”では、⌘、⌃、⌥を使った組み合わせ（およびEscキーとファンクションキー）だけが記録され、エディタでキーとして表示できます。通常の入力が記録されることはありません。macOSからアクセシビリティへのアクセスを求められます。品質のデフォルトは“高”です。“最高”では細部がより保たれますが、ファイルサイズが大きくなります。カウントダウンがあると、“収録”を押してから開始までに少し時間ができます。Escキーでキャンセルできます。収録はどのアプリからでも%@で停止できます。Escキーだけを押した場合は、収録中のアプリに送られます。</string>
+	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps; macOS asks for Accessibility access. Show all keys adds everything you type, and that text stays with the recording on your Mac — password fields are left out, but a password typed anywhere else isn't. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
+	<string>“編集可能なポインタ”では、ポインタが別に記録されるため、エディタでポインタの動きを滑らかにしたり、サイズを変えたり、ズームしてもくっきり表示したりできます。ポインタは書き出し時にビデオエディタで合成されます（収録したままのファイルにはポインタは入っていません）。“自動ズーム”を使うと、新しい収録が編集済みの状態で開き、クリックに合わせて画面がズームします。“キーボードショートカットを表示”では、⌘、⌃、⌥を使った組み合わせ（およびEscキーとファンクションキー）だけが記録され、エディタでキーとして表示できます。macOSからアクセシビリティへのアクセスを求められます。“すべてのキーを表示”では、入力した文字もすべて記録され、その文字は収録と一緒にこのMacに保存されます。パスワード欄は除外されますが、ほかの場所に入力したパスワードは記録されます。品質のデフォルトは“高”です。“最高”では細部がより保たれますが、ファイルサイズが大きくなります。カウントダウンがあると、“収録”を押してから開始までに少し時間ができます。Escキーでキャンセルできます。収録はどのアプリからでも%@で停止できます。Escキーだけを押した場合は、収録中のアプリに送られます。</string>
 	<key>Edited by Shotnix %@</key>
 	<string>Shotnixが編集：%@</string>
 	<key>Editing</key>
@@ -1478,10 +1482,10 @@
 	<string>キーボードショートカット（?）</string>
 	<key>Keyboard shortcuts are on</key>
 	<string>キーボードショートカットの表示がオンになりました</string>
-	<key>Keyboard shortcuts — click one to select it, ⌫ hides it</key>
-	<string>キーボードショートカット: クリックで選択、⌫で非表示</string>
 	<key>Keys on screen</key>
 	<string>キー表示</string>
+	<key>Keys you pressed — click one to select it, ⌫ hides it</key>
+	<string>押したキー: クリックで選択、⌫で非表示</string>
 	<key>L</key>
 	<string>大</string>
 	<key>Lagoon</key>
@@ -1798,8 +1802,8 @@
 	<string>フィラー（えー、あのー）はもうありません</string>
 	<key>None</key>
 	<string>なし</string>
-	<key>None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording and every ⌘ shortcut you press appears as keycaps. Plain typing is never recorded.</key>
-	<string>この収録にはありません。“設定”＞“収録”で“キーボードショートカットを表示”をオンにすると、押した⌘ショートカットがすべてキーキャップで表示されます。通常の文字入力が記録されることはありません。</string>
+	<key>None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording before you record, and every ⌘ shortcut you press appears as keycaps. “Show all keys” there adds what you type.</key>
+	<string>この収録にはありません。収録の前に“設定”＞“収録”で“キーボードショートカットを表示”をオンにすると、押した⌘ショートカットがすべてキーキャップで表示されます。同じ場所の“すべてのキーを表示”をオンにすると、入力した文字も表示されます。</string>
 	<key>Not Now</key>
 	<string>今はしない</string>
 	<key>Not enough disk space to record.</key>
@@ -1832,6 +1836,8 @@
 	<string>ビデオの幅に対する割合です。</string>
 	<key>Off</key>
 	<string>オフ</string>
+	<key>Off keeps only the shortcuts</key>
+	<string>オフにするとショートカットだけが残ります</string>
 	<key>Older</key>
 	<string>それ以前</string>
 	<key>On your clipboard · %@</key>
@@ -2126,6 +2132,8 @@
 	<string>収録コントロール</string>
 	<key>Recording discarded</key>
 	<string>収録を破棄しました</string>
+	<key>Recording every key you press, typing included</key>
+	<string>入力した文字を含め、押したキーをすべて記録中</string>
 	<key>Recording failed before saving.</key>
 	<string>保存する前に収録に失敗しました。</string>
 	<key>Recording keyboard shortcuts</key>
@@ -2764,6 +2772,8 @@
 	<string>ショートカットを非表示にしました</string>
 	<key>Shortcuts</key>
 	<string>ショートカット</string>
+	<key>Shortcuts Only</key>
+	<string>ショートカットのみ</string>
 	<key>Shorten %lld pauses</key>
 	<string>%lld箇所の無音部分を短縮</string>
 	<key>Shorten Pauses</key>
@@ -2838,6 +2848,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>収録をFinderに表示</string>
 	<key>Show Video Editor</key>
 	<string>ビデオエディタを表示</string>
+	<key>Show all keys</key>
+	<string>すべてのキーを表示</string>
+	<key>Show all keys, typing included</key>
+	<string>入力した文字を含め、すべてのキーを表示</string>
 	<key>Show background</key>
 	<string>背景を表示</string>
 	<key>Show camera</key>
@@ -2854,6 +2868,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Finderに表示: %@</string>
 	<key>Show keyboard shortcuts</key>
 	<string>キーボードショートカットを表示</string>
+	<key>Show keys</key>
+	<string>キーを表示</string>
 	<key>Show menu bar icon</key>
 	<string>メニューバーにアイコンを表示</string>
 	<key>Show more / less detail</key>
@@ -2870,6 +2886,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>スクリーンショット全体をもう一度表示します</string>
 	<key>Show tips under the video again</key>
 	<string>ビデオの下のヒントを再表示</string>
+	<key>Show typed text</key>
+	<string>入力した文字を表示</string>
 	<key>Shows what can be removed — data of recordings Shotnix can't find, unused footage and pictures, old clipboard exports — and asks before removing it</key>
 	<string>削除できるもの（Shotnixが見つけられない収録のデータ、使われていない映像や画像、古いクリップボード用の書き出し）を表示し、削除する前に確認します</string>
 	<key>Shrink while zoomed</key>
@@ -3234,6 +3252,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>宛先</string>
 	<key>To attach the full report, drag it from Finder onto the GitHub page.</key>
 	<string>レポート全文を添付するには、FinderからGitHubのページにドラッグしてください。</string>
+	<key>To show every key in your next recording, turn on “Show all keys” in Settings → Recording.</key>
+	<string>次の収録ですべてのキーを表示するには、“設定”＞“収録”で“すべてのキーを表示”をオンにします。</string>
 	<key>Today</key>
 	<string>今日</string>
 	<key>Too long for a GIF at this size — it would need about %@ of memory. Make it lighter, export a part, or choose MP4.</key>
@@ -3306,6 +3326,14 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>ここに入力…</string>
 	<key>Type in a text annotation</key>
 	<string>テキストの注釈に入力</string>
+	<key>Typed at %@. Press ⌫ to hide it from the video.</key>
+	<string>%@に入力されました。⌫を押すとビデオで非表示になります。</string>
+	<key>Typed text</key>
+	<string>入力した文字</string>
+	<key>Typed text hidden</key>
+	<string>入力した文字を非表示にしました</string>
+	<key>Typed “%@”</key>
+	<string>入力: “%@”</string>
 	<key>URL</key>
 	<string>URL</string>
 	<key>Under the voice</key>

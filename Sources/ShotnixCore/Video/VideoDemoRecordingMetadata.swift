@@ -1,4 +1,5 @@
 import AppKit
+import Carbon.HIToolbox
 import Foundation
 
 struct VideoDemoCursorSample: Codable, Equatable {
@@ -85,7 +86,8 @@ struct VideoDemoRecordingMetadata: Codable, Equatable {
     var renderCursor: Bool? = nil
     /// Camera footage recorded alongside the screen.
     var webcam: VideoWebcamRecording? = nil
-    /// Keyboard shortcuts pressed during the recording (never plain typing).
+    /// Keyboard shortcuts pressed during the recording, and what was typed
+    /// when "Show all keys" was on (never otherwise).
     var keystrokes: [VideoKeystrokeEvent]? = nil
     /// What each audio track carries, in file order.
     var audioTracks: [VideoAudioKind]? = nil
@@ -218,12 +220,13 @@ final class VideoDemoRecordingMetadataRecorder {
     private let nativeCursorVisible: Bool
     private let renderCursor: Bool
     private let recordsKeystrokes: Bool
+    private let recordsAllKeys: Bool
     /// Host clock → video time: t=0 at the first frame, pauses cut out.
     private var timeline = RecordingTimeline()
     private var timer: Timer?
     private var buttonMonitor: Any?
     private var keyMonitor: Any?
-    private var keystrokes: [VideoKeystrokeEvent] = []
+    private var keyPresses: [VideoKeyPress] = []
     private var cursorSamples: [VideoDemoCursorSample] = []
     private var clickEvents: [VideoDemoClickEvent] = []
     private var openPresses: [VideoDemoClickEvent.Button: Int] = [:]
@@ -233,7 +236,7 @@ final class VideoDemoRecordingMetadataRecorder {
     private var lastSampledPoint: CGPoint?
     private var shapeFingerprintCache: [ObjectIdentifier: String] = [:]
 
-    init(videoURL: URL, captureRect: CGRect, sourcePixelSize: CGSize, fps: Int, nativeCursorVisible: Bool, renderCursor: Bool, recordsKeystrokes: Bool = false) {
+    init(videoURL: URL, captureRect: CGRect, sourcePixelSize: CGSize, fps: Int, nativeCursorVisible: Bool, renderCursor: Bool, recordsKeystrokes: Bool = false, recordsAllKeys: Bool = false) {
         self.videoURL = videoURL
         self.captureRect = captureRect
         self.pointPixelScale = captureRect.width > 0 ? Double(sourcePixelSize.width / captureRect.width) : nil
@@ -242,6 +245,7 @@ final class VideoDemoRecordingMetadataRecorder {
         self.nativeCursorVisible = nativeCursorVisible
         self.renderCursor = renderCursor
         self.recordsKeystrokes = recordsKeystrokes
+        self.recordsAllKeys = recordsAllKeys
     }
 
     func start() {
@@ -267,26 +271,33 @@ final class VideoDemoRecordingMetadataRecorder {
             }
         }
 
-        // Shortcuts only: the formatter drops anything without ⌘/⌃/⌥
-        // (plus Esc and F-keys), so typed text never reaches the file.
+        // Shortcuts only, unless "Show all keys" is on: the formatter drops
+        // anything without ⌘/⌃/⌥ (plus Esc and F-keys), so typed text never
+        // reaches the file. In password fields (secure input) it never does.
         if recordsKeystrokes, VideoKeystrokeFormatter.isAllowed {
+            let allKeys = recordsAllKeys
             keyMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.keyDown]) { [weak self] event in
-                guard !event.isARepeat,
-                      let keys = VideoKeystrokeFormatter.keys(
-                          keyCode: event.keyCode,
-                          characters: event.charactersIgnoringModifiers,
-                          modifiers: event.modifierFlags
-                      ) else { return }
+                guard let press = VideoKeystrokeFormatter.press(
+                    time: 0,
+                    keyCode: event.keyCode,
+                    characters: event.characters,
+                    charactersIgnoringModifiers: event.charactersIgnoringModifiers,
+                    modifiers: event.modifierFlags,
+                    isRepeat: event.isARepeat,
+                    includesTyping: allKeys && !IsSecureEventInputEnabled()
+                ) else { return }
                 MainActor.assumeIsolated {
-                    self?.recordKeystroke(keys)
+                    self?.recordKeyPress(press)
                 }
             }
         }
     }
 
-    private func recordKeystroke(_ keys: [String]) {
+    func recordKeyPress(_ press: VideoKeyPress) {
         guard let time = elapsedTime else { return }
-        keystrokes.append(VideoKeystrokeEvent(time: time, keys: keys))
+        var press = press
+        press.time = time
+        keyPresses.append(press)
     }
 
     /// Pausing the recording pauses the data: nothing is sampled until
@@ -358,10 +369,10 @@ final class VideoDemoRecordingMetadataRecorder {
         }
         cursorShapeEvents = shiftedShapes
 
-        keystrokes = keystrokes.compactMap { event in
-            let time = event.time - offset
-            guard time >= 0 else { return nil }
-            return VideoKeystrokeEvent(id: event.id, time: time, keys: event.keys)
+        keyPresses = keyPresses.compactMap { press in
+            var moved = press
+            moved.time -= offset
+            return moved.time >= 0 ? moved : nil
         }
     }
 
@@ -405,7 +416,7 @@ final class VideoDemoRecordingMetadataRecorder {
             cursorShapeEvents: cursorShapeEvents.isEmpty ? nil : cursorShapeEvents,
             renderCursor: renderCursor,
             // The stop shortcut itself isn't part of the demo.
-            keystrokes: keystrokes.filter { $0.time < end - 0.05 },
+            keystrokes: VideoTypingLines.events(from: keyPresses.filter { $0.time < end - 0.05 }),
             // Renamed or moved later, it can still be found.
             bookmark: try? videoURL.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
         )

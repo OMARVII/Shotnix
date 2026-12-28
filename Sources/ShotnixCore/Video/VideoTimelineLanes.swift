@@ -376,28 +376,43 @@ enum VideoLaneDrag {
 
 // MARK: - Shortcuts lane
 
-/// Keyboard shortcuts as small chips on one canvas; click to select.
+/// Keyboard shortcuts and typed lines as small chips on one canvas; click
+/// to select.
 struct VideoKeysLane: View, Equatable {
     struct Item: Equatable {
         let id: UUID
         let time: Double
+        /// The last letter of a typed line (a shortcut's own time).
+        let end: Double
         let label: String
+        /// For VoiceOver.
+        let name: String
+        let hidden: Bool
     }
 
     let items: [Item]
     let selectedIDs: Set<UUID>
-    let hidden: Bool
     let geometry: VideoTimelineGeometry
     let model: VideoEditorModel
 
     nonisolated static func == (a: Self, b: Self) -> Bool {
-        a.items == b.items && a.selectedIDs == b.selectedIDs && a.hidden == b.hidden && a.geometry == b.geometry
+        a.items == b.items && a.selectedIDs == b.selectedIDs && a.geometry == b.geometry
     }
 
     private typealias M = VideoTimelineMetrics
 
     private func rect(_ item: Item) -> CGRect {
-        CGRect(x: geometry.x(item.time), y: 0, width: CGFloat(item.label.count) * 7 + 10, height: M.keysLaneHeight)
+        // A typed line is as wide as it lasts, so it doesn't cover what
+        // comes after it.
+        let start = geometry.x(item.time)
+        let label = CGFloat(item.label.count) * 7 + 10
+        let width = item.end > item.time ? min(label, max(geometry.x(item.end) - start, 34)) : label
+        return CGRect(x: start, y: 0, width: width, height: M.keysLaneHeight)
+    }
+
+    private func label(_ item: Item, in frame: CGRect) -> String {
+        let room = Int((frame.width - 10) / 7)
+        return item.label.count <= room ? item.label : String(item.label.prefix(max(room - 1, 1))) + "…"
     }
 
     private func hit(_ point: CGPoint) -> Item? {
@@ -411,10 +426,10 @@ struct VideoKeysLane: View, Equatable {
                 guard frame.maxX >= 0, frame.minX <= size.width else { continue }
                 let selected = selectedIDs.contains(item.id)
                 let path = Path(roundedRect: frame, cornerRadius: 5, style: .continuous)
-                context.fill(path, with: .color(VideoEditorTheme.keys.opacity(selected ? 0.9 : (hidden ? 0.16 : 0.4))))
+                context.fill(path, with: .color(VideoEditorTheme.keys.opacity(selected ? 0.9 : (item.hidden ? 0.16 : 0.4))))
                 context.stroke(path, with: .color(selected ? ShotnixTheme.solidInk(0.95) : Color.white.opacity(0.14)), lineWidth: selected ? 1.5 : 1)
                 context.draw(
-                    Text(item.label).font(.system(size: 9.5, weight: .semibold)).foregroundColor(VideoEditorTheme.onTint(hidden ? 0.45 : 0.95)),
+                    Text(label(item, in: frame)).font(.system(size: 9.5, weight: .semibold)).foregroundColor(VideoEditorTheme.onTint(item.hidden ? 0.45 : 0.95)),
                     at: CGPoint(x: frame.midX, y: frame.midY)
                 )
             }
@@ -443,7 +458,7 @@ struct VideoKeysLane: View, Equatable {
                     }
                 }
         )
-        .help(L("Keyboard shortcuts — click one to select it, ⌫ hides it"))
+        .help(L("Keys you pressed — click one to select it, ⌫ hides it"))
         .accessibilityElement(children: .contain)
         .accessibilityLabel(L("Keyboard shortcuts"))
         .accessibilityChildren {
@@ -454,7 +469,7 @@ struct VideoKeysLane: View, Equatable {
                         .frame(width: frame.width, height: frame.height)
                         .offset(x: frame.minX)
                         .accessibilityElement()
-                        .accessibilityLabel(L("Shortcut \(item.label)") + VideoEditorModel.spokenSpan(item.time, item.time))
+                        .accessibilityLabel(item.name + VideoEditorModel.spokenSpan(item.time, item.end))
                         .accessibilityAddTraits(selectedIDs.contains(item.id) ? [.isButton, .isSelected] : .isButton)
                         .accessibilityAction { model.selectKeystroke(item.id) }
                         .accessibilityAction(named: L("Hide")) { model.deleteKeystroke(item.id) }

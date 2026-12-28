@@ -277,27 +277,34 @@ struct VideoKeystrokeEvent: Codable, Equatable, Identifiable {
     var time: Double
     /// Display labels, modifiers first: ["⌘", "⇧", "4"].
     var keys: [String]
+    /// The letters of a typed line, each with its time ("Show all keys").
+    /// nil for shortcuts.
+    var typing: [VideoTypedKey]?
 
-    init(id: UUID = UUID(), time: Double, keys: [String]) {
+    init(id: UUID = UUID(), time: Double, keys: [String], typing: [VideoTypedKey]? = nil) {
         self.id = id
         self.time = time
         self.keys = keys
+        self.typing = typing
     }
 }
 
 struct VideoKeystrokeStyle: Codable, Equatable {
     var visible = true
+    /// Off hides what was typed and keeps the shortcuts.
+    var showsTyping = true
     var size: VideoTextSize = .medium
     var position: VideoTextPosition = .bottom
 
     init() {}
 
-    private enum CodingKeys: String, CodingKey { case visible, size, position }
+    private enum CodingKeys: String, CodingKey { case visible, showsTyping, size, position }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let d = VideoKeystrokeStyle()
         visible = try c.decodeIfPresent(Bool.self, forKey: .visible) ?? d.visible
+        showsTyping = try c.decodeIfPresent(Bool.self, forKey: .showsTyping) ?? d.showsTyping
         size = (try? c.decode(VideoTextSize.self, forKey: .size)) ?? d.size
         position = (try? c.decode(VideoTextPosition.self, forKey: .position)) ?? d.position
     }
@@ -353,8 +360,8 @@ extension VideoDemoProject {
 
 // MARK: - Keystroke capture
 
-/// Turns key presses into shortcut labels — and ignores plain typing, so
-/// passwords and messages never end up in a recording.
+/// Turns key presses into labels. Plain typing is ignored, so passwords and
+/// messages never end up in a recording, unless "Show all keys" is on.
 enum VideoKeystrokeFormatter {
     // Keycap legends drawn into the video, as printed on the keys (kept
     // as they are in every language).
@@ -399,6 +406,40 @@ enum VideoKeystrokeFormatter {
             return nil
         }
         return labels
+    }
+
+    /// Any key press, for "Show all keys". `includesTyping` is off for
+    /// everyone else and while macOS protects the keyboard: then only
+    /// shortcuts come back.
+    static func press(
+        time: Double,
+        keyCode: UInt16,
+        characters: String?,
+        charactersIgnoringModifiers: String?,
+        modifiers: NSEvent.ModifierFlags,
+        isRepeat: Bool = false,
+        includesTyping: Bool
+    ) -> VideoKeyPress? {
+        if let shortcut = keys(keyCode: keyCode, characters: charactersIgnoringModifiers, modifiers: modifiers) {
+            return VideoKeyPress(time: time, keys: shortcut, typed: nil, isRepeat: isRepeat)
+        }
+        guard includesTyping else { return nil }
+        if keyCode == 49 { return VideoKeyPress(time: time, keys: ["Space"], typed: " ", isRepeat: isRepeat) }
+        if let special = specialKeys[keyCode] {
+            if modifiers.contains(.shift) { return VideoKeyPress(time: time, keys: ["⇧", special], typed: nil, isRepeat: isRepeat) }
+            let typed: String? = switch keyCode {
+            case 36, 76: "\r"
+            case 48: "\t"
+            case 51: VideoTypedKey.backspace
+            default: nil
+            }
+            return VideoKeyPress(time: time, keys: [special], typed: typed, isRepeat: isRepeat)
+        }
+        // Dead keys (´ before e) type nothing yet; keys without a legend
+        // (Help, media keys) come as private-use characters.
+        guard let characters, !characters.isEmpty,
+              characters.unicodeScalars.allSatisfy({ $0.value >= 0x20 && $0.value != 0x7F && !(0xF700...0xF8FF).contains($0.value) }) else { return nil }
+        return VideoKeyPress(time: time, keys: [characters], typed: characters, isRepeat: isRepeat)
     }
 
     /// Whether macOS lets Shotnix see key presses in other apps.

@@ -760,9 +760,6 @@
   "Keyboard shortcuts (?)" : {
     "uk" : "Клавіатурні скорочення (?)"
   },
-  "Keyboard shortcuts — click one to select it, ⌫ hides it" : {
-    "uk" : "Клавіатурні скорочення — клацніть одне, щоб вибрати, ⌫ ховає його"
-  },
   "Keys on screen" : {
     "uk" : "Клавіші на екрані"
   },
@@ -888,9 +885,6 @@
   },
   "No ums" : {
     "uk" : "Немає слів-паразитів"
-  },
-  "None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording and every ⌘ shortcut you press appears as keycaps. Plain typing is never recorded." : {
-    "uk" : "У цьому записі їх немає. Увімкніть «Показувати клавіатурні скорочення» в розділі Параметри → Запис, і кожне натиснуте скорочення з ⌘ з’являтиметься у вигляді клавіш. Звичайне введення тексту ніколи не записується."
   },
   "Not for this video" : {
     "uk" : "Не для цього відео"
@@ -2435,5 +2429,35 @@
   },
   "Export Again" : {
     "uk" : "Експортувати знову"
+  },
+  "None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording before you record, and every ⌘ shortcut you press appears as keycaps. “Show all keys” there adds what you type." : {
+    "uk" : "У цьому записі їх немає. Перед записом увімкніть «Показувати клавіатурні скорочення» в розділі Параметри → Запис, і кожне натиснуте скорочення з ⌘ з’являтиметься у вигляді клавіш. «Показувати всі клавіші» там само додає те, що ви вводите."
+  },
+  "Keys you pressed — click one to select it, ⌫ hides it" : {
+    "uk" : "Натиснуті клавіші — клацніть елемент, щоб вибрати його, ⌫ ховає його"
+  },
+  "Typed text hidden" : {
+    "uk" : "Введений текст приховано"
+  },
+  "Typed text" : {
+    "uk" : "Введений текст"
+  },
+  "Typed “%@”" : {
+    "uk" : "Введено «%@»"
+  },
+  "Typed at %@. Press ⌫ to hide it from the video." : {
+    "uk" : "Введено на %@. Натисніть ⌫, щоб сховати текст із відео."
+  },
+  "Show keys" : {
+    "uk" : "Показувати клавіші"
+  },
+  "Show typed text" : {
+    "uk" : "Показувати введений текст"
+  },
+  "Off keeps only the shortcuts" : {
+    "uk" : "Якщо вимкнути, залишаться лише скорочення"
+  },
+  "To show every key in your next recording, turn on “Show all keys” in Settings → Recording." : {
+    "uk" : "Щоб показати кожну клавішу в наступному записі, увімкніть «Показувати всі клавіші» в розділі Параметри → Запис."
   }
 }

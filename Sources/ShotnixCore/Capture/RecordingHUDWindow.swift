@@ -221,7 +221,7 @@ final class RecordingHUDWindow: NSPanel {
         updateToolTips()
     }
 
-    func configure(systemAudio: Bool, microphone: Bool, camera: Bool, keystrokes: Bool, fps: Int, quality: String) {
+    func configure(systemAudio: Bool, microphone: Bool, camera: Bool, keystrokes: Bool, allKeys: Bool = false, fps: Int, quality: String) {
         let audio = if systemAudio && microphone {
             L("sys+mic")
         } else if systemAudio {
@@ -237,6 +237,11 @@ final class RecordingHUDWindow: NSPanel {
         showsMicrophone = microphone
         showsCamera = camera
         showsKeystrokes = keystrokes
+        // Recording what you type looks different from recording shortcuts.
+        keysIcon.image = symbol(allKeys ? "keyboard.fill" : "command", size: 10)
+        let keysLabel = allKeys ? L("Recording every key you press, typing included") : L("Recording keyboard shortcuts")
+        keysIcon.toolTip = keysLabel
+        keysIcon.setAccessibilityLabel(keysLabel)
         applyState()
     }
 

@@ -337,10 +337,18 @@ struct VideoTimelineSurface: View {
                 if !model.project.keystrokes.isEmpty {
                     VideoKeysLane(
                         items: model.project.keystrokes.compactMap { event in
-                            model.timelineTime(forSource: event.time).map { VideoKeysLane.Item(id: event.id, time: $0, label: event.keys.joined()) }
+                            model.timelineSpan(of: event).map { span in
+                                VideoKeysLane.Item(
+                                    id: event.id,
+                                    time: span.start,
+                                    end: span.end,
+                                    label: event.keys.joined(),
+                                    name: model.spokenName(of: event),
+                                    hidden: !model.project.keystrokeStyle.visible || (event.isTyped && !model.project.keystrokeStyle.showsTyping)
+                                )
+                            }
                         },
                         selectedIDs: model.selectedIDs { if case .keystroke(let id) = $0 { return id } else { return nil } },
-                        hidden: !model.project.keystrokeStyle.visible,
                         geometry: geometry,
                         model: model
                     )

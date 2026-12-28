@@ -695,9 +695,6 @@
   "Keyboard shortcuts (?)" : {
     "ja" : "キーボードショートカット（?）"
   },
-  "Keyboard shortcuts — click one to select it, ⌫ hides it" : {
-    "ja" : "キーボードショートカット: クリックで選択、⌫で非表示"
-  },
   "Keys on screen" : {
     "ja" : "キー表示"
   },
@@ -823,9 +820,6 @@
   },
   "No ums" : {
     "ja" : "フィラーなし"
-  },
-  "None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording and every ⌘ shortcut you press appears as keycaps. Plain typing is never recorded." : {
-    "ja" : "この収録にはありません。“設定”＞“収録”で“キーボードショートカットを表示”をオンにすると、押した⌘ショートカットがすべてキーキャップで表示されます。通常の文字入力が記録されることはありません。"
   },
   "Not for this video" : {
     "ja" : "このビデオでは使用しない"
@@ -2320,5 +2314,35 @@
   },
   "Export Again" : {
     "ja" : "もう一度書き出す"
+  },
+  "None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording before you record, and every ⌘ shortcut you press appears as keycaps. “Show all keys” there adds what you type." : {
+    "ja" : "この収録にはありません。収録の前に“設定”＞“収録”で“キーボードショートカットを表示”をオンにすると、押した⌘ショートカットがすべてキーキャップで表示されます。同じ場所の“すべてのキーを表示”をオンにすると、入力した文字も表示されます。"
+  },
+  "Keys you pressed — click one to select it, ⌫ hides it" : {
+    "ja" : "押したキー: クリックで選択、⌫で非表示"
+  },
+  "Typed text hidden" : {
+    "ja" : "入力した文字を非表示にしました"
+  },
+  "Typed text" : {
+    "ja" : "入力した文字"
+  },
+  "Typed “%@”" : {
+    "ja" : "入力: “%@”"
+  },
+  "Typed at %@. Press ⌫ to hide it from the video." : {
+    "ja" : "%@に入力されました。⌫を押すとビデオで非表示になります。"
+  },
+  "Show keys" : {
+    "ja" : "キーを表示"
+  },
+  "Show typed text" : {
+    "ja" : "入力した文字を表示"
+  },
+  "Off keeps only the shortcuts" : {
+    "ja" : "オフにするとショートカットだけが残ります"
+  },
+  "To show every key in your next recording, turn on “Show all keys” in Settings → Recording." : {
+    "ja" : "次の収録ですべてのキーを表示するには、“設定”＞“収録”で“すべてのキーを表示”をオンにします。"
   }
 }

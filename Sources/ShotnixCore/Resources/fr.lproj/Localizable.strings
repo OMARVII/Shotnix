@@ -200,6 +200,8 @@
 	<string>Toutes les captures</string>
 	<key>All Displays</key>
 	<string>Tous les écrans</string>
+	<key>All Keys, Typing Included</key>
+	<string>Toutes les touches, y compris ce que vous tapez</string>
 	<key>All captures are moved to Shotnix’s trash and permanently deleted after %lld days.</key>
 	<string>Toutes les captures sont placées dans la corbeille de Shotnix et définitivement supprimées après %lld jours.</string>
 	<key>All commands</key>
@@ -218,6 +220,8 @@
 	<string>Autorisez Shotnix dans Accessibilité — les raccourcis s’activeront d’eux-mêmes.</string>
 	<key>Almost done</key>
 	<string>Presque terminé</string>
+	<key>Also records what you type</key>
+	<string>Enregistre aussi ce que vous tapez</string>
 	<key>Also saves the voice and the computer sound as their own files next to the video, to mix somewhere else</key>
 	<string>Enregistre aussi la voix et le son de l’ordinateur dans leurs propres fichiers à côté de la vidéo, pour les mixer ailleurs</string>
 	<key>Always show the arrow</key>
@@ -970,8 +974,8 @@
 	<string>Pointeur modifiable</string>
 	<key>Editable cursor</key>
 	<string>Pointeur modifiable</string>
-	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
-	<string>« Pointeur modifiable » enregistre le pointeur séparément pour que l’éditeur puisse le lisser, le redimensionner et le garder net lors des zooms — l’éditeur vidéo le réintègre à l’exportation (le fichier brut de l’enregistrement ne contient pas de pointeur). Avec le zoom automatique, un nouvel enregistrement s’ouvre déjà monté : la caméra suit vos clics. « Afficher les raccourcis clavier » n’enregistre que les combinaisons avec ⌘, ⌃ et ⌥ (plus Échap et les touches de fonction) pour que l’éditeur puisse les afficher sous forme de touches — la frappe normale n’est jamais enregistrée ; macOS demande l’autorisation Accessibilité. La qualité élevée est utilisée par défaut ; la qualité maximale conserve plus de détails mais produit des fichiers plus volumineux. Le compte à rebours vous laisse un instant après avoir lancé l’enregistrement ; Échap l’annule. Arrêtez un enregistrement depuis n’importe quelle app avec %@ — un simple Échap reste destiné à l’app que vous enregistrez.</string>
+	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps; macOS asks for Accessibility access. Show all keys adds everything you type, and that text stays with the recording on your Mac — password fields are left out, but a password typed anywhere else isn't. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
+	<string>« Pointeur modifiable » enregistre le pointeur séparément pour que l’éditeur puisse le lisser, le redimensionner et le garder net lors des zooms — l’éditeur vidéo le réintègre à l’exportation (le fichier brut de l’enregistrement ne contient pas de pointeur). Avec le zoom automatique, un nouvel enregistrement s’ouvre déjà monté : la caméra suit vos clics. « Afficher les raccourcis clavier » n’enregistre que les combinaisons avec ⌘, ⌃ et ⌥ (plus Échap et les touches de fonction) pour que l’éditeur puisse les afficher sous forme de touches ; macOS demande l’autorisation Accessibilité. « Afficher toutes les touches » ajoute tout ce que vous tapez, et ce texte reste avec l’enregistrement sur votre Mac — les champs de mot de passe sont exclus, mais pas un mot de passe tapé ailleurs. La qualité élevée est utilisée par défaut ; la qualité maximale conserve plus de détails mais produit des fichiers plus volumineux. Le compte à rebours vous laisse un instant après avoir lancé l’enregistrement ; Échap l’annule. Arrêtez un enregistrement depuis n’importe quelle app avec %@ — un simple Échap reste destiné à l’app que vous enregistrez.</string>
 	<key>Edited by Shotnix %@</key>
 	<string>Modifié par Shotnix : %@</string>
 	<key>Editing</key>
@@ -1380,10 +1384,10 @@
 	<string>Raccourcis clavier (?)</string>
 	<key>Keyboard shortcuts are on</key>
 	<string>Les raccourcis clavier sont activés</string>
-	<key>Keyboard shortcuts — click one to select it, ⌫ hides it</key>
-	<string>Raccourcis clavier — cliquez sur l’un d’eux pour le sélectionner, ⌫ le masque</string>
 	<key>Keys on screen</key>
 	<string>Touches à l’écran</string>
+	<key>Keys you pressed — click one to select it, ⌫ hides it</key>
+	<string>Touches utilisées — cliquez sur un élément pour le sélectionner, ⌫ le masque</string>
 	<key>L</key>
 	<string>L</string>
 	<key>Lagoon</key>
@@ -1696,8 +1700,8 @@
 	<string>Plus aucun mot de remplissage</string>
 	<key>None</key>
 	<string>Aucun</string>
-	<key>None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording and every ⌘ shortcut you press appears as keycaps. Plain typing is never recorded.</key>
-	<string>Aucun dans cet enregistrement. Activez « Afficher les raccourcis clavier » dans Réglages → Enregistrement : chaque raccourci ⌘ que vous utilisez apparaît sous forme de touches. La saisie ordinaire n’est jamais enregistrée.</string>
+	<key>None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording before you record, and every ⌘ shortcut you press appears as keycaps. “Show all keys” there adds what you type.</key>
+	<string>Aucun dans cet enregistrement. Activez « Afficher les raccourcis clavier » dans Réglages → Enregistrement avant d’enregistrer : chaque raccourci ⌘ que vous utilisez apparaît sous forme de touches. « Afficher toutes les touches » y ajoute ce que vous tapez.</string>
 	<key>Not Now</key>
 	<string>Plus tard</string>
 	<key>Not enough disk space to record.</key>
@@ -1730,6 +1734,8 @@
 	<string>De la largeur du cadre.</string>
 	<key>Off</key>
 	<string>Désactivé</string>
+	<key>Off keeps only the shortcuts</key>
+	<string>Désactivé, seuls les raccourcis restent</string>
 	<key>Older</key>
 	<string>Plus ancien</string>
 	<key>On your clipboard · %@</key>
@@ -2020,6 +2026,8 @@
 	<string>Commandes d’enregistrement</string>
 	<key>Recording discarded</key>
 	<string>Enregistrement supprimé</string>
+	<key>Recording every key you press, typing included</key>
+	<string>Enregistrement de toutes les touches, y compris ce que vous tapez</string>
 	<key>Recording failed before saving.</key>
 	<string>L’enregistrement a échoué avant d’être sauvegardé.</string>
 	<key>Recording keyboard shortcuts</key>
@@ -2636,6 +2644,8 @@
 	<string>Raccourci masqué</string>
 	<key>Shortcuts</key>
 	<string>Raccourcis</string>
+	<key>Shortcuts Only</key>
+	<string>Raccourcis uniquement</string>
 	<key>Shorten Pauses</key>
 	<string>Raccourcir les pauses</string>
 	<key>Shortens every silence over a second (this video has no Shotnix pointer data to spot what happens on screen)</key>
@@ -2706,6 +2716,10 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>Afficher l’enregistrement dans le Finder</string>
 	<key>Show Video Editor</key>
 	<string>Afficher l’éditeur vidéo</string>
+	<key>Show all keys</key>
+	<string>Afficher toutes les touches</string>
+	<key>Show all keys, typing included</key>
+	<string>Afficher toutes les touches, y compris ce que vous tapez</string>
 	<key>Show background</key>
 	<string>Afficher l’arrière-plan</string>
 	<key>Show camera</key>
@@ -2722,6 +2736,8 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>Afficher dans le Finder — %@</string>
 	<key>Show keyboard shortcuts</key>
 	<string>Afficher les raccourcis clavier</string>
+	<key>Show keys</key>
+	<string>Afficher les touches</string>
 	<key>Show menu bar icon</key>
 	<string>Afficher l’icône dans la barre des menus</string>
 	<key>Show more / less detail</key>
@@ -2738,6 +2754,8 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>Afficher de nouveau toute la capture</string>
 	<key>Show tips under the video again</key>
 	<string>Réafficher les astuces sous la vidéo</string>
+	<key>Show typed text</key>
+	<string>Afficher le texte tapé</string>
 	<key>Shows what can be removed — data of recordings Shotnix can't find, unused footage and pictures, old clipboard exports — and asks before removing it</key>
 	<string>Montre ce qui peut être supprimé — données d’enregistrements introuvables, séquences et images inutilisées, anciennes exportations pour le presse-papiers — et demande avant de supprimer</string>
 	<key>Shrink while zoomed</key>
@@ -3096,6 +3114,8 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>À</string>
 	<key>To attach the full report, drag it from Finder onto the GitHub page.</key>
 	<string>Pour joindre le rapport complet, faites-le glisser du Finder vers la page GitHub.</string>
+	<key>To show every key in your next recording, turn on “Show all keys” in Settings → Recording.</key>
+	<string>Pour montrer chaque touche dans votre prochain enregistrement, activez « Afficher toutes les touches » dans Réglages → Enregistrement.</string>
 	<key>Today</key>
 	<string>Aujourd’hui</string>
 	<key>Too long for a GIF at this size — it would need about %@ of memory. Make it lighter, export a part, or choose MP4.</key>
@@ -3168,6 +3188,14 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>Saisissez du texte…</string>
 	<key>Type in a text annotation</key>
 	<string>Saisir du texte dans une annotation</string>
+	<key>Typed at %@. Press ⌫ to hide it from the video.</key>
+	<string>Tapé à %@. Appuyez sur ⌫ pour le masquer dans la vidéo.</string>
+	<key>Typed text</key>
+	<string>Texte tapé</string>
+	<key>Typed text hidden</key>
+	<string>Texte tapé masqué</string>
+	<key>Typed “%@”</key>
+	<string>Texte tapé « %@ »</string>
 	<key>URL</key>
 	<string>URL</string>
 	<key>Under the voice</key>

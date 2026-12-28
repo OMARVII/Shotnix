@@ -705,7 +705,7 @@ struct VideoKeyboardSection: View {
     var body: some View {
         VideoInspectorSection(L("Keys on screen")) {
             if model.project.keystrokes.isEmpty {
-                Text(L("None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording and every ⌘ shortcut you press appears as keycaps. Plain typing is never recorded."))
+                Text(L("None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording before you record, and every ⌘ shortcut you press appears as keycaps. “Show all keys” there adds what you type."))
                     .font(.system(size: 10.5))
                     .foregroundStyle(VideoEditorTheme.textTertiary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -714,11 +714,16 @@ struct VideoKeyboardSection: View {
                 }
                 .buttonStyle(VideoSecondaryButtonStyle())
             } else {
+                let hasTyping = model.project.keystrokes.contains(where: \.isTyped)
                 VideoToggleRow(
-                    title: L("Show shortcuts"),
+                    title: hasTyping ? L("Show keys") : L("Show shortcuts"),
                     detail: L("\(model.project.keystrokes.count) pressed — select one on the timeline and press ⌫ to hide it"),
                     isOn: binding(\.visible)
                 )
+                if hasTyping {
+                    VideoToggleRow(title: L("Show typed text"), detail: L("Off keeps only the shortcuts"), isOn: binding(\.showsTyping))
+                        .disabled(!model.project.keystrokeStyle.visible)
+                }
                 HStack(spacing: 10) {
                     Text(L("Size"))
                         .font(.system(size: 12, weight: .medium))
@@ -735,6 +740,12 @@ struct VideoKeyboardSection: View {
                     VideoSegmented(options: VideoTextPosition.allCases.map { ($0, $0.title) }, selection: binding(\.position))
                 }
                 .disabled(!model.project.keystrokeStyle.visible)
+                if !hasTyping {
+                    Text(L("To show every key in your next recording, turn on “Show all keys” in Settings → Recording."))
+                        .font(.system(size: 10.5))
+                        .foregroundStyle(VideoEditorTheme.textTertiary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
     }

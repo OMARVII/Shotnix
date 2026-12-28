@@ -872,15 +872,29 @@ extension VideoEditorModel {
 
 extension VideoEditorModel {
     func deleteKeystroke(_ id: UUID) {
+        let typed = project.keystrokes.first { $0.id == id }?.isTyped == true
         mutate { $0.keystrokes.removeAll { $0.id == id } }
         if selection == .keystroke(id) { selection = .none }
-        showNotice(L("Shortcut hidden"), symbol: "keyboard")
+        showNotice(typed ? L("Typed text hidden") : L("Shortcut hidden"), symbol: "keyboard")
     }
 
     func selectKeystroke(_ id: UUID) {
         selection = .keystroke(id)
-        if let event = project.keystrokes.first(where: { $0.id == id }), let time = timelineTime(forSource: event.time) {
-            seek(to: time + 0.2)
+        // A typed line shows complete at its last letter.
+        if let event = project.keystrokes.first(where: { $0.id == id }), let span = timelineSpan(of: event) {
+            seek(to: span.end + 0.2)
         }
+    }
+
+    /// Where it plays in the edited video, first to last key; nil when cut
+    /// away completely.
+    func timelineSpan(of event: VideoKeystrokeEvent) -> (start: Double, end: Double)? {
+        let times = event.times.compactMap { timelineTime(forSource: $0) }
+        guard let start = times.min(), let end = times.max() else { return nil }
+        return (start, end)
+    }
+
+    func spokenName(of event: VideoKeystrokeEvent) -> String {
+        event.isTyped ? L("Typed “\(event.keys.joined())”") : L("Shortcut \(event.keys.joined())")
     }
 }

@@ -204,6 +204,8 @@
 	<string>Усі знімки</string>
 	<key>All Displays</key>
 	<string>Усі дисплеї</string>
+	<key>All Keys, Typing Included</key>
+	<string>Усі клавіші, зокрема введений текст</string>
 	<key>All commands</key>
 	<string>Усі команди</string>
 	<key>All commands (⌘K)</key>
@@ -220,6 +222,8 @@
 	<string>Дозвольте Shotnix у розділі «Доступність» — скорочення ввімкнуться самі.</string>
 	<key>Almost done</key>
 	<string>Майже готово</string>
+	<key>Also records what you type</key>
+	<string>Записує й те, що ви вводите</string>
 	<key>Also saves the voice and the computer sound as their own files next to the video, to mix somewhere else</key>
 	<string>Також зберігає голос і звук комп’ютера в окремі файли поруч із відео, щоб звести їх в іншій програмі</string>
 	<key>Always show the arrow</key>
@@ -972,8 +976,8 @@
 	<string>Редагований курсор</string>
 	<key>Editable cursor</key>
 	<string>Редагований курсор</string>
-	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
-	<string>«Редагований курсор» записує курсор окремо, щоб редактор міг згладжувати його, змінювати розмір і зберігати чіткість під час наближення, — відеоредактор додає його назад під час експорту (у самому файлі запису курсора немає). «Автонаближення» відкриває новий запис уже змонтованим: камера наближається слідом за вашими клацаннями. «Показувати клавіатурні скорочення» записує лише комбінації з ⌘, ⌃ і ⌥ (а також Esc і функціональні клавіші), щоб редактор міг показати їх як клавіші, — звичайне введення тексту ніколи не записується; macOS запитає дозвіл у розділі «Доступність». Типова якість — «Висока»; «Максимальна» зберігає більше деталей, але створює більші файли. Зворотний відлік дає вам мить після натискання «Записати»; Esc скасовує його. Зупинити запис із будь-якої програми можна за допомогою %@ — звичайна клавіша Esc і далі діє у програмі, яку ви записуєте.</string>
+	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps; macOS asks for Accessibility access. Show all keys adds everything you type, and that text stays with the recording on your Mac — password fields are left out, but a password typed anywhere else isn't. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
+	<string>«Редагований курсор» записує курсор окремо, щоб редактор міг згладжувати його, змінювати розмір і зберігати чіткість під час наближення, — відеоредактор додає його назад під час експорту (у самому файлі запису курсора немає). «Автонаближення» відкриває новий запис уже змонтованим: камера наближається слідом за вашими клацаннями. «Показувати клавіатурні скорочення» записує лише комбінації з ⌘, ⌃ і ⌥ (а також Esc і функціональні клавіші), щоб редактор міг показати їх як клавіші; macOS запитає дозвіл у розділі «Доступність». «Показувати всі клавіші» додає все, що ви вводите, і цей текст зберігається разом із записом на вашому Mac — поля для паролів пропускаються, але пароль, введений деінде, — ні. Типова якість — «Висока»; «Максимальна» зберігає більше деталей, але створює більші файли. Зворотний відлік дає вам мить після натискання «Записати»; Esc скасовує його. Зупинити запис із будь-якої програми можна за допомогою %@ — звичайна клавіша Esc і далі діє у програмі, яку ви записуєте.</string>
 	<key>Edited by Shotnix %@</key>
 	<string>Відредаговано в Shotnix: %@</string>
 	<key>Editing</key>
@@ -1382,10 +1386,10 @@
 	<string>Клавіатурні скорочення (?)</string>
 	<key>Keyboard shortcuts are on</key>
 	<string>Клавіатурні скорочення ввімкнено</string>
-	<key>Keyboard shortcuts — click one to select it, ⌫ hides it</key>
-	<string>Клавіатурні скорочення — клацніть одне, щоб вибрати, ⌫ ховає його</string>
 	<key>Keys on screen</key>
 	<string>Клавіші на екрані</string>
+	<key>Keys you pressed — click one to select it, ⌫ hides it</key>
+	<string>Натиснуті клавіші — клацніть елемент, щоб вибрати його, ⌫ ховає його</string>
 	<key>L</key>
 	<string>L</string>
 	<key>Lagoon</key>
@@ -1698,8 +1702,8 @@
 	<string>Слів-паразитів не залишилося</string>
 	<key>None</key>
 	<string>Немає</string>
-	<key>None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording and every ⌘ shortcut you press appears as keycaps. Plain typing is never recorded.</key>
-	<string>У цьому записі їх немає. Увімкніть «Показувати клавіатурні скорочення» в розділі Параметри → Запис, і кожне натиснуте скорочення з ⌘ з’являтиметься у вигляді клавіш. Звичайне введення тексту ніколи не записується.</string>
+	<key>None in this recording. Turn on “Show keyboard shortcuts” in Settings → Recording before you record, and every ⌘ shortcut you press appears as keycaps. “Show all keys” there adds what you type.</key>
+	<string>У цьому записі їх немає. Перед записом увімкніть «Показувати клавіатурні скорочення» в розділі Параметри → Запис, і кожне натиснуте скорочення з ⌘ з’являтиметься у вигляді клавіш. «Показувати всі клавіші» там само додає те, що ви вводите.</string>
 	<key>Not Now</key>
 	<string>Не зараз</string>
 	<key>Not enough disk space to record.</key>
@@ -1732,6 +1736,8 @@
 	<string>Від ширини кадру.</string>
 	<key>Off</key>
 	<string>Вимкнено</string>
+	<key>Off keeps only the shortcuts</key>
+	<string>Якщо вимкнути, залишаться лише скорочення</string>
 	<key>Older</key>
 	<string>Раніше</string>
 	<key>On your clipboard · %@</key>
@@ -2022,6 +2028,8 @@
 	<string>Керування записом</string>
 	<key>Recording discarded</key>
 	<string>Запис відкинуто</string>
+	<key>Recording every key you press, typing included</key>
+	<string>Записуються всі натиснуті клавіші, зокрема введений текст</string>
 	<key>Recording failed before saving.</key>
 	<string>Під час запису сталася помилка, і його не збережено.</string>
 	<key>Recording keyboard shortcuts</key>
@@ -2638,6 +2646,8 @@
 	<string>Скорочення сховано</string>
 	<key>Shortcuts</key>
 	<string>Скорочення</string>
+	<key>Shortcuts Only</key>
+	<string>Лише скорочення</string>
 	<key>Shorten Pauses</key>
 	<string>Скоротити паузи</string>
 	<key>Shortens every silence over a second (this video has no Shotnix pointer data to spot what happens on screen)</key>
@@ -2708,6 +2718,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Показати запис у Finder</string>
 	<key>Show Video Editor</key>
 	<string>Показати відеоредактор</string>
+	<key>Show all keys</key>
+	<string>Показувати всі клавіші</string>
+	<key>Show all keys, typing included</key>
+	<string>Показувати всі клавіші, зокрема введений текст</string>
 	<key>Show background</key>
 	<string>Показувати тло</string>
 	<key>Show camera</key>
@@ -2724,6 +2738,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Показати у Finder — %@</string>
 	<key>Show keyboard shortcuts</key>
 	<string>Показувати клавіатурні скорочення</string>
+	<key>Show keys</key>
+	<string>Показувати клавіші</string>
 	<key>Show menu bar icon</key>
 	<string>Показувати значок у смузі меню</string>
 	<key>Show more / less detail</key>
@@ -2740,6 +2756,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Знову показати весь знімок</string>
 	<key>Show tips under the video again</key>
 	<string>Знову показувати поради під відео</string>
+	<key>Show typed text</key>
+	<string>Показувати введений текст</string>
 	<key>Shows what can be removed — data of recordings Shotnix can't find, unused footage and pictures, old clipboard exports — and asks before removing it</key>
 	<string>Показує, що можна вилучити, — дані записів, яких Shotnix не може знайти, невикористані відео й зображення, старі експорти в буфер обміну, — і запитує перед вилученням</string>
 	<key>Shrink while zoomed</key>
@@ -3098,6 +3116,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Кому</string>
 	<key>To attach the full report, drag it from Finder onto the GitHub page.</key>
 	<string>Щоб додати повний звіт, перетягніть його з Finder на сторінку GitHub.</string>
+	<key>To show every key in your next recording, turn on “Show all keys” in Settings → Recording.</key>
+	<string>Щоб показати кожну клавішу в наступному записі, увімкніть «Показувати всі клавіші» в розділі Параметри → Запис.</string>
 	<key>Today</key>
 	<string>Сьогодні</string>
 	<key>Too long for a GIF at this size — it would need about %@ of memory. Make it lighter, export a part, or choose MP4.</key>
@@ -3170,6 +3190,14 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Введіть текст…</string>
 	<key>Type in a text annotation</key>
 	<string>Вводити текст у текстовий елемент</string>
+	<key>Typed at %@. Press ⌫ to hide it from the video.</key>
+	<string>Введено на %@. Натисніть ⌫, щоб сховати текст із відео.</string>
+	<key>Typed text</key>
+	<string>Введений текст</string>
+	<key>Typed text hidden</key>
+	<string>Введений текст приховано</string>
+	<key>Typed “%@”</key>
+	<string>Введено «%@»</string>
 	<key>URL</key>
 	<string>URL</string>
 	<key>Under the voice</key>

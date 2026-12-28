@@ -1486,5 +1486,25 @@
     "de": "Verdeckt die Dateien, Ordner und Widgets auf diesem Bildschirm, bis die Aufzeichnung endet.",
     "fr": "Recouvre les fichiers, dossiers et widgets de cet écran jusqu’à la fin de l’enregistrement.",
     "zh-Hans": "遮住此显示器上的文件、文件夹和小组件，直到录制结束。"
+  },
+  "Recording every key you press, typing included": {
+    "de": "Jede gedrückte Taste wird aufgezeichnet, auch was du tippst",
+    "fr": "Enregistrement de toutes les touches, y compris ce que vous tapez",
+    "zh-Hans": "正在记录你按下的每个按键，包括键入的内容"
+  },
+  "Show all keys, typing included": {
+    "de": "Alle Tasten anzeigen, auch was du tippst",
+    "fr": "Afficher toutes les touches, y compris ce que vous tapez",
+    "zh-Hans": "显示所有按键，包括键入的内容"
+  },
+  "Shortcuts Only": {
+    "de": "Nur Kurzbefehle",
+    "fr": "Raccourcis uniquement",
+    "zh-Hans": "仅快捷键"
+  },
+  "All Keys, Typing Included": {
+    "de": "Alle Tasten, auch was du tippst",
+    "fr": "Toutes les touches, y compris ce que vous tapez",
+    "zh-Hans": "所有按键，包括键入的内容"
   }
 }

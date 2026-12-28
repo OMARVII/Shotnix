@@ -867,7 +867,7 @@ struct VideoSelectionInspector: View {
         case .overlay: return model.selectedOverlay?.kind.title ?? L("Annotation")
         case .click: return L("Click")
         case .caption: return L("Caption")
-        case .keystroke: return L("Shortcut")
+        case .keystroke(let id): return model.project.keystrokes.first { $0.id == id }?.isTyped == true ? L("Typed text") : L("Shortcut")
         case .cameraLayout: return L("Camera layout")
         case .range(let range): return L("Selected \(VideoEditorModel.format(range.duration))")
         case .none: return ""
@@ -993,10 +993,14 @@ struct VideoSelectionInspector: View {
         case .keystroke(let id):
             if let event = model.project.keystrokes.first(where: { $0.id == id }) {
                 VStack(alignment: .leading, spacing: 10) {
+                    let start = VideoEditorModel.timecode(model.timelineSpan(of: event)?.start ?? event.time)
                     Text(event.keys.joined(separator: " "))
-                        .font(.system(size: 22, weight: .semibold))
+                        .font(.system(size: event.isTypedLine ? 16 : 22, weight: .semibold))
                         .foregroundStyle(VideoEditorTheme.textPrimary)
-                    Text(L("Pressed at \(VideoEditorModel.timecode(model.timelineTime(forSource: event.time) ?? event.time)). Press ⌫ to hide it from the video — handy for a stray ⌘Tab."))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(event.isTyped
+                        ? L("Typed at \(start). Press ⌫ to hide it from the video.")
+                        : L("Pressed at \(start). Press ⌫ to hide it from the video — handy for a stray ⌘Tab."))
                         .font(.system(size: 11.5))
                         .foregroundStyle(VideoEditorTheme.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)

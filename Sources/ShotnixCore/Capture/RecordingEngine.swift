@@ -314,7 +314,8 @@ final class RecordingEngine: NSObject {
                 fps: configuration.fps,
                 nativeCursorVisible: configuration.bakesCursorIntoVideo,
                 renderCursor: configuration.showsCursor && !configuration.bakesCursorIntoVideo,
-                recordsKeystrokes: Settings.recordingKeystrokes
+                recordsKeystrokes: Settings.recordingKeystrokes,
+                recordsAllKeys: Settings.recordingAllKeys
             )
             self.metadataRecorder = metadataRecorder
             timeline = RecordingTimeline()
@@ -443,6 +444,7 @@ final class RecordingEngine: NSObject {
             microphone: configuration.recordsMicrophone,
             camera: configuration.recordsCamera,
             keystrokes: Settings.recordingKeystrokes && VideoKeystrokeFormatter.isAllowed,
+            allKeys: Settings.recordingAllKeys,
             fps: configuration.fps,
             quality: configuration.quality.displayName
         )

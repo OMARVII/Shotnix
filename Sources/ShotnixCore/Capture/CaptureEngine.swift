@@ -2544,6 +2544,7 @@ final class RecordingControlsWindow: NSWindow {
         cursorButton.isOn = Settings.recordingShowsCursor
         cameraButton.isOn = Settings.recordingCamera
         keysButton.isOn = Settings.recordingKeystrokes && VideoKeystrokeFormatter.isAllowed
+        updateKeysButton()
         selectItem(in: qualityPopup, representedObject: Settings.recordingQuality)
         selectItem(in: fpsPopup, representedObject: String(Settings.recordingFPS))
         reloadMicrophones()
@@ -2855,6 +2856,30 @@ final class RecordingControlsWindow: NSWindow {
         updateSizeEstimate()
     }
 
+    /// The button says when it records typing too; a right-click changes it
+    /// without a trip to Settings.
+    private func updateKeysButton() {
+        let allKeys = Settings.recordingAllKeys
+        keysButton.show(symbol: allKeys ? "keyboard" : "command", title: allKeys ? L("Show all keys, typing included") : L("Show keyboard shortcuts"))
+        let menu = NSMenu()
+        for (title, all) in [(L("Shortcuts Only"), false), (L("All Keys, Typing Included"), true)] {
+            let item = NSMenuItem(title: title, action: #selector(keysKindChosen(_:)), keyEquivalent: "")
+            item.target = self
+            item.representedObject = all
+            item.state = all == allKeys ? .on : .off
+            menu.addItem(item)
+        }
+        keysButton.menu = menu
+    }
+
+    @objc private func keysKindChosen(_ item: NSMenuItem) {
+        guard let all = item.representedObject as? Bool else { return }
+        Settings.recordingAllKeys = all
+        updateKeysButton()
+        // Choosing what to show turns it on.
+        if !keysButton.isOn { keysButton.performClick(nil) }
+    }
+
     private func waitForAccessibility() {
         stopWaitingForAccessibility()
         accessibilityPollTicks = 0
@@ -3152,9 +3177,17 @@ private final class RecordingToggleButton: NSButton {
         }
     }
 
-    private let symbol: String
-    private let label: String
+    private var symbol: String
+    private var label: String
     private let activeTint: NSColor
+
+    /// The same button for a different kind of the same thing.
+    func show(symbol: String, title: String) {
+        self.symbol = symbol
+        label = title
+        toolTip = title
+        updateAppearance()
+    }
 
     init(symbol: String, title: String, activeTint: NSColor = .controlAccentColor) {
         self.symbol = symbol

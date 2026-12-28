@@ -757,5 +757,17 @@
   },
   "✓ Text copied · %@ — click for options" : {
     "ja" : "✓ テキストをコピーしました · %@。クリックするとオプションを表示します"
+  },
+  "Recording every key you press, typing included" : {
+    "ja" : "入力した文字を含め、押したキーをすべて記録中"
+  },
+  "Show all keys, typing included" : {
+    "ja" : "入力した文字を含め、すべてのキーを表示"
+  },
+  "Shortcuts Only" : {
+    "ja" : "ショートカットのみ"
+  },
+  "All Keys, Typing Included" : {
+    "ja" : "入力した文字を含むすべてのキー"
   }
 }
