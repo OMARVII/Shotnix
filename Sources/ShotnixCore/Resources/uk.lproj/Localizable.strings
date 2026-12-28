@@ -176,6 +176,8 @@
 	<string>Додати стрілку на покажчику відтворення (A)</string>
 	<key>Add blur at the playhead (B)</key>
 	<string>Додати розмиття на покажчику відтворення (B)</string>
+	<key>Add captions</key>
+	<string>Додати субтитри</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>Додати виділення на покажчику відтворення (H)</string>
 	<key>Add spotlight at the playhead</key>
@@ -962,12 +964,16 @@
 	<string>Редагувати відео</string>
 	<key>Edit by text</key>
 	<string>Монтаж за текстом</string>
+	<key>Edit them for me</key>
+	<string>Відредагувати за мене</string>
 	<key>Editable Cursor</key>
 	<string>Редагований курсор</string>
 	<key>Editable cursor</key>
 	<string>Редагований курсор</string>
 	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
 	<string>«Редагований курсор» записує курсор окремо, щоб редактор міг згладжувати його, змінювати розмір і зберігати чіткість під час наближення, — відеоредактор додає його назад під час експорту (у самому файлі запису курсора немає). «Автонаближення» відкриває новий запис уже змонтованим: камера наближається слідом за вашими клацаннями. «Показувати клавіатурні скорочення» записує лише комбінації з ⌘, ⌃ і ⌥ (а також Esc і функціональні клавіші), щоб редактор міг показати їх як клавіші, — звичайне введення тексту ніколи не записується; macOS запитає дозвіл у розділі «Доступність». Типова якість — «Висока»; «Максимальна» зберігає більше деталей, але створює більші файли. Зворотний відлік дає вам мить після натискання «Записати»; Esc скасовує його. Зупинити запис із будь-якої програми можна за допомогою %@ — звичайна клавіша Esc і далі діє у програмі, яку ви записуєте.</string>
+	<key>Edited by Shotnix %@</key>
+	<string>Відредаговано в Shotnix: %@</string>
 	<key>Editing</key>
 	<string>Монтаж</string>
 	<key>Ellipse</key>
@@ -1040,6 +1046,8 @@
 	<string>Експорт</string>
 	<key>Export (⌘E)</key>
 	<string>Експортувати (⌘E)</string>
+	<key>Export Again</key>
+	<string>Експортувати знову</string>
 	<key>Export Format</key>
 	<string>Формат експорту</string>
 	<key>Export Settings</key>
@@ -1060,8 +1068,8 @@
 	<string>Експорт завершено</string>
 	<key>Export failed</key>
 	<string>Помилка експорту</string>
-	<key>Export the recordings you've edited one after another, each with its own edit and all with the same settings.</key>
-	<string>Експортуйте відредаговані записи один за одним: кожен зі своїми змінами, а параметри в усіх однакові.</string>
+	<key>Export your recordings one after another, each with its own edit and all with the same settings.</key>
+	<string>Експортуйте записи один за одним: кожен зі своїми змінами, а параметри в усіх однакові.</string>
 	<key>Export: %@</key>
 	<string>Експорт: %@</string>
 	<key>Exported</key>
@@ -1596,6 +1604,8 @@
 	<string>Мережа</string>
 	<key>Never</key>
 	<string>Ніколи</string>
+	<key>Never edited, so Shotnix edits it</key>
+	<string>Не редагувалося, це зробить Shotnix</string>
 	<key>Never edited, so it's skipped</key>
 	<string>Не редагувалося, тому пропускається</string>
 	<key>Never switch to the text beam or the hand</key>
@@ -2034,12 +2044,12 @@
 	<string>Іде запис — клацніть, щоб зупинити (%@)</string>
 	<key>Recordings</key>
 	<string>Записи</string>
+	<key>Recordings You Haven't Edited</key>
+	<string>Невідредаговані записи</string>
 	<key>Recordings in the Trash or on a drive that isn't plugged in keep their data. This can't be undone.</key>
 	<string>Записи в Кошику або на непід’єднаному диску зберігають свої дані. Цю дію не можна відмінити.</string>
 	<key>Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden.</key>
 	<string>Записи, зроблені в Shotnix, зберігають курсор окремо, тож його можна згладити, змінити розмір чи сховати.</string>
-	<key>Recordings you've never opened in the editor have no edit and are skipped.</key>
-	<string>Записи, які ви жодного разу не відкривали в редакторі, не мають змін і пропускаються.</string>
 	<key>Records %@ × %@ pixels (%@ × %@ points)</key>
 	<string>Записує %@ × %@ пікселів (%@ × %@ точок)</string>
 	<key>Records the pointer separately, so the editor can smooth it, resize it, and keep it crisp when zoomed.</key>
@@ -3024,6 +3034,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Тут уже є наближення</string>
 	<key>There's no video in this file</key>
 	<string>У цьому файлі немає відео</string>
+	<key>They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit.</key>
+	<string>Вони отримують стиль і зуми, з якими відкривається новий запис, а потім кожен можна змінити в редакторі. Записи, які ви там відкривали, зберігають ваші зміни.</string>
+	<key>They're skipped. Turn this on to give them the look and zooms a new recording opens with.</key>
+	<string>Вони пропускаються. Увімкніть, щоб вони отримали стиль і зуми нового запису.</string>
 	<key>Thickness</key>
 	<string>Товщина</string>
 	<key>Thin</key>
@@ -3108,6 +3122,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Розшифрувати знову?</string>
 	<key>Transcribe the narration to search its words</key>
 	<string>Розшифруйте мовлення, щоб шукати в ньому слова</string>
+	<key>Transcribed on this Mac · %@</key>
+	<string>Розшифровка на цьому Mac · %@</string>
 	<key>Transcribe…</key>
 	<string>Розшифрувати…</string>
 	<key>Transcribing “%@”</key>

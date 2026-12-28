@@ -146,6 +146,8 @@
 	<string>これらのフォルダの %lld 本のビデオは未編集のため、一覧に表示していません。</string>
 	<key>%lld videos in “%@” were never edited, so they aren't listed.</key>
 	<string>「%2$@」の %1$lld 本のビデオは未編集のため、一覧に表示していません。</string>
+	<key>%lld videos weren't recorded with Shotnix, so they aren't listed.</key>
+	<string>%lld本のビデオはShotnixで収録されたものではないため、一覧に表示していません。</string>
 	<key>%lld zooms</key>
 	<string>%lld個のズーム</string>
 	<key>%lld%%</key>
@@ -236,6 +238,8 @@
 	<string>再生ヘッドの位置に矢印を追加（A）</string>
 	<key>Add blur at the playhead (B)</key>
 	<string>再生ヘッドの位置にぼかしを追加（B）</string>
+	<key>Add captions</key>
+	<string>字幕を追加</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>再生ヘッドの位置にハイライトを追加（H）</string>
 	<key>Add spotlight at the playhead</key>
@@ -1038,12 +1042,16 @@
 	<string>ビデオを編集</string>
 	<key>Edit by text</key>
 	<string>テキストで編集</string>
+	<key>Edit them for me</key>
+	<string>自動で編集</string>
 	<key>Editable Cursor</key>
 	<string>編集可能なポインタ</string>
 	<key>Editable cursor</key>
 	<string>編集可能なポインタ</string>
 	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
 	<string>“編集可能なポインタ”では、ポインタが別に記録されるため、エディタでポインタの動きを滑らかにしたり、サイズを変えたり、ズームしてもくっきり表示したりできます。ポインタは書き出し時にビデオエディタで合成されます（収録したままのファイルにはポインタは入っていません）。“自動ズーム”を使うと、新しい収録が編集済みの状態で開き、クリックに合わせて画面がズームします。“キーボードショートカットを表示”では、⌘、⌃、⌥を使った組み合わせ（およびEscキーとファンクションキー）だけが記録され、エディタでキーとして表示できます。通常の入力が記録されることはありません。macOSからアクセシビリティへのアクセスを求められます。品質のデフォルトは“高”です。“最高”では細部がより保たれますが、ファイルサイズが大きくなります。カウントダウンがあると、“収録”を押してから開始までに少し時間ができます。Escキーでキャンセルできます。収録はどのアプリからでも%@で停止できます。Escキーだけを押した場合は、収録中のアプリに送られます。</string>
+	<key>Edited by Shotnix %@</key>
+	<string>Shotnixが編集：%@</string>
 	<key>Editing</key>
 	<string>編集</string>
 	<key>Ellipse</key>
@@ -1116,6 +1124,8 @@
 	<string>書き出す</string>
 	<key>Export (⌘E)</key>
 	<string>書き出す（⌘E）</string>
+	<key>Export Again</key>
+	<string>もう一度書き出す</string>
 	<key>Export Format</key>
 	<string>書き出しフォーマット</string>
 	<key>Export Settings</key>
@@ -1136,8 +1146,8 @@
 	<string>書き出しが完了しました</string>
 	<key>Export failed</key>
 	<string>書き出せませんでした</string>
-	<key>Export the recordings you've edited one after another, each with its own edit and all with the same settings.</key>
-	<string>編集した収録を1本ずつ順番に書き出します。それぞれの編集内容を使い、設定はすべて共通です。</string>
+	<key>Export your recordings one after another, each with its own edit and all with the same settings.</key>
+	<string>収録を1本ずつ順番に書き出します。それぞれの編集内容を使い、設定はすべて共通です。</string>
 	<key>Export: %@</key>
 	<string>書き出し: %@</string>
 	<key>Exported</key>
@@ -1694,6 +1704,8 @@
 	<string>ネットワーク</string>
 	<key>Never</key>
 	<string>しない</string>
+	<key>Never edited, so Shotnix edits it</key>
+	<string>未編集のためShotnixが編集します</string>
 	<key>Never edited, so it's skipped</key>
 	<string>未編集のためスキップします</string>
 	<key>Never switch to the text beam or the hand</key>
@@ -2136,12 +2148,12 @@
 	<string>収録中。クリックすると停止します（%@）</string>
 	<key>Recordings</key>
 	<string>収録したビデオ</string>
+	<key>Recordings You Haven't Edited</key>
+	<string>未編集の収録</string>
 	<key>Recordings in the Trash or on a drive that isn't plugged in keep their data. This can't be undone.</key>
 	<string>ゴミ箱内の収録や、接続されていないドライブ上の収録のデータは残ります。この操作は取り消せません。</string>
 	<key>Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden.</key>
 	<string>Shotnixで収録したビデオではポインタが別に記録されるため、滑らかにしたり、サイズを変えたり、非表示にしたりできます。</string>
-	<key>Recordings you've never opened in the editor have no edit and are skipped.</key>
-	<string>エディタで一度も開いていない収録には編集内容がないため、スキップされます。</string>
 	<key>Records %@ × %@ pixels (%@ × %@ points)</key>
 	<string>%@ × %@ピクセル（%@ × %@ポイント）を収録します</string>
 	<key>Records the pointer separately, so the editor can smooth it, resize it, and keep it crisp when zoomed.</key>
@@ -3156,6 +3168,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>ここにはすでにズームがあります</string>
 	<key>There's no video in this file</key>
 	<string>このファイルにはビデオがありません</string>
+	<key>They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit.</key>
+	<string>新しい収録を開いたときと同じスタイルとズームが付き、あとからエディタで1本ずつ変更できます。エディタで開いたことのある収録は、あなたの編集内容のままです。</string>
+	<key>They're skipped. Turn this on to give them the look and zooms a new recording opens with.</key>
+	<string>これらはスキップされます。オンにすると、新しい収録と同じスタイルとズームが付きます。</string>
 	<key>Thickness</key>
 	<string>太さ</string>
 	<key>Thin</key>
@@ -3242,6 +3258,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>もう一度文字起こししますか?</string>
 	<key>Transcribe the narration to search its words</key>
 	<string>ナレーションを文字起こしすると、単語を検索できます</string>
+	<key>Transcribed on this Mac · %@</key>
+	<string>このMacで文字起こし · %@</string>
 	<key>Transcribe…</key>
 	<string>文字起こし…</string>
 	<key>Transcribing “%@”</key>

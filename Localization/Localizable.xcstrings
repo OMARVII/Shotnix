@@ -5572,6 +5572,136 @@
         }
       }
     },
+    "%lld videos weren't recorded with Shotnix, so they aren't listed." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Video wurde nicht mit Shotnix aufgezeichnet und ist deshalb nicht aufgeführt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Videos wurden nicht mit Shotnix aufgezeichnet und sind deshalb nicht aufgeführt."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld video wasn't recorded with Shotnix, so it isn't listed."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld videos weren't recorded with Shotnix, so they aren't listed."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld vidéo n’a pas été enregistrée avec Shotnix, elle n’est donc pas listée."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld vidéos n’ont pas été enregistrées avec Shotnix, elles ne sont donc pas listées."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld本のビデオはShotnixで収録されたものではないため、一覧に表示していません。"
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld видео записаны не в Shotnix, поэтому их нет в списке."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld видео записаны не в Shotnix, поэтому их нет в списке."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld видео записано не в Shotnix, поэтому его нет в списке."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld видео записаны не в Shotnix, поэтому их нет в списке."
+                }
+              }
+            }
+          }
+        },
+        "uk" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld відео записано не в Shotnix, тому їх немає в списку."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld відео записано не в Shotnix, тому їх немає в списку."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld відео записано не в Shotnix, тому його немає в списку."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld відео записано не в Shotnix, тому їх немає в списку."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 个视频不是用 Shotnix 录制的，因此未列出。"
+          }
+        }
+      }
+    },
     "%lld zooms" : {
       "localizations" : {
         "de" : {
@@ -7469,6 +7599,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在播放头处添加模糊（B）"
+          }
+        }
+      }
+    },
+    "Add captions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untertitel hinzufügen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter des sous-titres"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "字幕を追加"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить субтитры"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Додати субтитри"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "添加字幕"
           }
         }
       }
@@ -24249,6 +24419,46 @@
         }
       }
     },
+    "Edit them for me" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für mich bearbeiten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les modifier pour moi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動で編集"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отредактировать за меня"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відредагувати за мене"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "帮我编辑"
+          }
+        }
+      }
+    },
     "Editable Cursor" : {
       "localizations" : {
         "de" : {
@@ -24365,6 +24575,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“可编辑指针”会单独记录指针，以便编辑器平滑指针、调整其大小，并在缩放时保持清晰 — 视频编辑器会在导出时将指针加回（原始录制文件中不含指针）。开启自动缩放后，新录制内容打开时就已制作完成：镜头会跟随你的点按进行缩放。“显示快捷键”只记录含 ⌘、⌃ 和 ⌥ 的组合键（以及 Esc 键和功能键），以便编辑器将其显示为按键 — 普通输入绝不会被记录；macOS 会请求辅助功能权限。默认使用“高”质量；“最高”保留更多细节，但文件更大。按下“录制”后，倒计时会给你片刻准备时间；按 Esc 键可取消。在任何 App 中按 %@ 都能停止录制 — 单独按 Esc 键仍会传给你正在录制的 App。"
+          }
+        }
+      }
+    },
+    "Edited by Shotnix %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von Shotnix bearbeitet: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifié par Shotnix : %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shotnixが編集：%@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отредактировано в Shotnix: %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відредаговано в Shotnix: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "由 Shotnix 编辑于 %@"
           }
         }
       }
@@ -25815,6 +26065,46 @@
         }
       }
     },
+    "Export Again" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut exportieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporter à nouveau"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度書き出す"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспортировать снова"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Експортувати знову"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再次导出"
+          }
+        }
+      }
+    },
     "Export Format" : {
       "localizations" : {
         "de" : {
@@ -26215,42 +26505,42 @@
         }
       }
     },
-    "Export the recordings you've edited one after another, each with its own edit and all with the same settings." : {
+    "Export your recordings one after another, each with its own edit and all with the same settings." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exportiere deine bearbeiteten Aufnahmen nacheinander, jede mit ihrer eigenen Bearbeitung und alle mit denselben Einstellungen."
+            "value" : "Exportiere deine Aufnahmen nacheinander, jede mit ihrer eigenen Bearbeitung und alle mit denselben Einstellungen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exportez vos enregistrements modifiés l’un après l’autre, chacun avec ses propres modifications et tous avec les mêmes réglages."
+            "value" : "Exportez vos enregistrements l’un après l’autre, chacun avec ses propres modifications et tous avec les mêmes réglages."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "編集した収録を1本ずつ順番に書き出します。それぞれの編集内容を使い、設定はすべて共通です。"
+            "value" : "収録を1本ずつ順番に書き出します。それぞれの編集内容を使い、設定はすべて共通です。"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Экспортируйте отредактированные записи одну за другой: у каждой свои изменения, а настройки у всех одинаковые."
+            "value" : "Экспортируйте записи одну за другой: у каждой свои изменения, а настройки у всех одинаковые."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Експортуйте відредаговані записи один за одним: кожен зі своїми змінами, а параметри в усіх однакові."
+            "value" : "Експортуйте записи один за одним: кожен зі своїми змінами, а параметри в усіх однакові."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "依次导出你编辑过的录制内容，每段使用各自的编辑，全部采用相同的设置。"
+            "value" : "依次导出你的录制内容，每段使用各自的编辑，全部采用相同的设置。"
           }
         }
       }
@@ -38430,6 +38720,46 @@
         }
       }
     },
+    "Never edited, so Shotnix edits it" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie bearbeitet, Shotnix übernimmt das"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jamais modifié, Shotnix s’en charge"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未編集のためShotnixが編集します"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не редактировалось, это сделает Shotnix"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не редагувалося, це зробить Shotnix"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "从未编辑过，将由 Shotnix 编辑"
+          }
+        }
+      }
+    },
     "Never edited, so it's skipped" : {
       "localizations" : {
         "de" : {
@@ -47474,6 +47804,46 @@
         }
       }
     },
+    "Recordings You Haven't Edited" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbearbeitete Aufnahmen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrements non modifiés"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未編集の収録"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неотредактированные записи"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Невідредаговані записи"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未编辑的录制内容"
+          }
+        }
+      }
+    },
     "Recordings in the Trash or on a drive that isn't plugged in keep their data. This can't be undone." : {
       "localizations" : {
         "de" : {
@@ -47550,46 +47920,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用 Shotnix 录制的内容会单独捕捉指针，以便平滑、调整大小和隐藏。"
-          }
-        }
-      }
-    },
-    "Recordings you've never opened in the editor have no edit and are skipped." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aufnahmen, die du nie im Editor geöffnet hast, haben keine Bearbeitung und werden übersprungen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les enregistrements jamais ouverts dans l’éditeur n’ont pas de modifications et sont ignorés."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "エディタで一度も開いていない収録には編集内容がないため、スキップされます。"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Записи, которые вы ни разу не открывали в редакторе, не имеют изменений и пропускаются."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Записи, які ви жодного разу не відкривали в редакторі, не мають змін і пропускаються."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "从未在编辑器中打开过的录制内容没有编辑，会被跳过。"
           }
         }
       }
@@ -69188,6 +69518,86 @@
         }
       }
     },
+    "They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie bekommen den Stil und die Zooms, mit denen eine neue Aufnahme geöffnet wird, und du kannst jede danach im Editor ändern. Aufnahmen, die du dort geöffnet hast, behalten deine Bearbeitung."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils reçoivent le style et les zooms d’un nouvel enregistrement, et vous pouvez ensuite modifier chacun dans l’éditeur. Ceux que vous y avez ouverts gardent vos modifications."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新しい収録を開いたときと同じスタイルとズームが付き、あとからエディタで1本ずつ変更できます。エディタで開いたことのある収録は、あなたの編集内容のままです。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Они получают стиль и зумы, с которыми открывается новая запись, а потом каждую можно изменить в редакторе. Записи, которые вы там открывали, сохраняют ваши изменения."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вони отримують стиль і зуми, з якими відкривається новий запис, а потім кожен можна змінити в редакторі. Записи, які ви там відкривали, зберігають ваші зміни."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它们会使用新录制内容打开时的风格和缩放，之后你可以在编辑器中逐个修改。你在编辑器中打开过的录制内容会保留你的编辑。"
+          }
+        }
+      }
+    },
+    "They're skipped. Turn this on to give them the look and zooms a new recording opens with." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie werden übersprungen. Schalte das ein, damit sie den Stil und die Zooms einer neuen Aufnahme bekommen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ils sont ignorés. Activez cette option pour leur donner le style et les zooms d’un nouvel enregistrement."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらはスキップされます。オンにすると、新しい収録と同じスタイルとズームが付きます。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Они пропускаются. Включите, чтобы они получили стиль и зумы новой записи."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вони пропускаються. Увімкніть, щоб вони отримали стиль і зуми нового запису."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它们会被跳过。打开此选项，即可为它们加上新录制内容的风格和缩放。"
+          }
+        }
+      }
+    },
     "Thickness" : {
       "localizations" : {
         "de" : {
@@ -71002,6 +71412,46 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "转录旁白后即可搜索其中的词语"
+          }
+        }
+      }
+    },
+    "Transcribed on this Mac · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Mac transkribiert · %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transcrits sur ce Mac · %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacで文字起こし · %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расшифровка на этом Mac · %@"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розшифровка на цьому Mac · %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在这台 Mac 上转写 · %@"
           }
         }
       }

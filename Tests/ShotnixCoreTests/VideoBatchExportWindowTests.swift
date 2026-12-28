@@ -17,7 +17,7 @@ final class VideoBatchExportWindowTests: XCTestCase {
         VideoTestStorage.isolate()
     }
 
-    private let size = CGSize(width: 600, height: 1040)
+    private let size = CGSize(width: 600, height: 1200)
     private var directory: URL!
     private var windows: [NSWindow] = []
     private var model: VideoBatchExport!
@@ -31,10 +31,14 @@ final class VideoBatchExportWindowTests: XCTestCase {
         settings.subtitles = nil
         settings.separateSound = false
         model.settings = settings
+        model.editsUnedited = false
+        model.addsCaptions = false
     }
 
     override func tearDown() async throws {
         L10n.use(nil)
+        model.editsUnedited = false
+        model.addsCaptions = false
         if model.isRunning { model.stop() }
         for job in VideoExportQueue.shared.jobs where !job.isDone { VideoExportQueue.shared.cancel(job) }
         let deadline = Date().addingTimeInterval(20)
@@ -153,6 +157,48 @@ final class VideoBatchExportWindowTests: XCTestCase {
         try await waitUntil(timeout: 60) { !model.isRunning }
         await settle(host)
         try picture(of: host, "finished-en")
+    }
+
+    /// "Edit them for me" on: what the window says, in every language, with
+    /// a recording waiting for its edit and one that has it.
+    func testEditingUneditedRecordingsInEveryLanguage() async throws {
+        try TestOptIn.pictures()
+        let mine = try await recording("Lesson 1.mp4")
+        let made = try await recording("Lesson 2.mp4")
+        VideoDemoDraftStore.save(try XCTUnwrap(VideoDemoDraftStore.load(for: made)).project, for: made, automatic: true)
+        let raw = try await recording("Lesson 3.mp4", edited: false)
+        model.editsUnedited = true
+        model.addsCaptions = true
+        model.add([mine, made, raw])
+        try await waitUntil { model.items.allSatisfy { $0.state != .checking } }
+        let host = await open()
+        for language in ["en"] + L10n.translations {
+            L10n.use(language == "en" ? nil : language)
+            model.objectWillChange.send()
+            await settle(host, 0.15)
+            try picture(of: host, "unedited-\(language)")
+        }
+    }
+
+    /// One click on the switch lets an unedited recording export, and a
+    /// second one takes it back.
+    func testTheSwitchTurnsEditingOnAndOff() async throws {
+        let raw = try await recording("Raw.mp4", edited: false)
+        model.add([raw])
+        try await waitUntil { model.items.first?.state == .neverEdited }
+        let host = await open()
+        func switches(in view: NSView) -> [NSView] {
+            view is NSSwitch ? [view] : view.subviews.flatMap(switches)
+        }
+        XCTAssertEqual(switches(in: host).count, 1, "captions only when it edits")
+        for expected in [true, false] {
+            let toggle = try XCTUnwrap(switches(in: host).max { $0.convert($0.bounds, to: nil).midY < $1.convert($1.bounds, to: nil).midY })
+            let frame = toggle.convert(toggle.bounds, to: nil)
+            await click(CGPoint(x: frame.midX, y: host.bounds.height - frame.midY), in: host)
+            XCTAssertEqual(model.editsUnedited, expected)
+            XCTAssertEqual(model.exportableCount, expected ? 1 : 0)
+            XCTAssertEqual(switches(in: host).count, expected ? 2 : 1)
+        }
     }
 
     /// Start Export is a real button in the corner: one click starts the run.

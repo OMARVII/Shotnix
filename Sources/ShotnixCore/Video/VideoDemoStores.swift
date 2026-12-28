@@ -163,6 +163,9 @@ struct VideoDemoDraftRecord: Codable, Equatable {
     /// Finds the video again after a rename or a move on the same drive
     /// (the leftover-data cleanup looks it up).
     var sourceBookmark: Data? = nil
+    /// Shotnix made this edit (Export Several Videos) and nobody has opened
+    /// it since: it may be made again. The editor's saves leave it out.
+    var automatic: Bool? = nil
 }
 
 extension VideoDemoDraftRecord {
@@ -236,7 +239,7 @@ enum VideoDemoDraftStore {
     }
 
     @discardableResult
-    static func save(_ project: VideoDemoProject, for videoURL: URL, baseDirectory: URL? = nil) -> Bool {
+    static func save(_ project: VideoDemoProject, for videoURL: URL, automatic: Bool = false, baseDirectory: URL? = nil) -> Bool {
         let folder = directory(baseDirectory: baseDirectory)
         let canonical = VideoFileIdentity.canonicalURL(videoURL)
         var id = VideoFileIdentity.ensureID(of: canonical)
@@ -261,7 +264,8 @@ enum VideoDemoDraftStore {
                 project: project,
                 sourceSize: fingerprint?.size,
                 sourceModified: fingerprint?.modified,
-                sourceBookmark: try? canonical.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
+                sourceBookmark: try? canonical.bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil),
+                automatic: automatic ? true : nil
             )
             try encoder.encode(record).write(to: url, options: .atomic)
             // This file's drafts under older names are superseded.

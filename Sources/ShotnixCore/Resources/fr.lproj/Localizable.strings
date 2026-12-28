@@ -172,6 +172,8 @@
 	<string>Ajouter une flèche à la tête de lecture (A)</string>
 	<key>Add blur at the playhead (B)</key>
 	<string>Ajouter un flou à la tête de lecture (B)</string>
+	<key>Add captions</key>
+	<string>Ajouter des sous-titres</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>Ajouter un surlignage à la tête de lecture (H)</string>
 	<key>Add spotlight at the playhead</key>
@@ -960,12 +962,16 @@
 	<string>Modifier la vidéo</string>
 	<key>Edit by text</key>
 	<string>Montage par texte</string>
+	<key>Edit them for me</key>
+	<string>Les modifier pour moi</string>
 	<key>Editable Cursor</key>
 	<string>Pointeur modifiable</string>
 	<key>Editable cursor</key>
 	<string>Pointeur modifiable</string>
 	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
 	<string>« Pointeur modifiable » enregistre le pointeur séparément pour que l’éditeur puisse le lisser, le redimensionner et le garder net lors des zooms — l’éditeur vidéo le réintègre à l’exportation (le fichier brut de l’enregistrement ne contient pas de pointeur). Avec le zoom automatique, un nouvel enregistrement s’ouvre déjà monté : la caméra suit vos clics. « Afficher les raccourcis clavier » n’enregistre que les combinaisons avec ⌘, ⌃ et ⌥ (plus Échap et les touches de fonction) pour que l’éditeur puisse les afficher sous forme de touches — la frappe normale n’est jamais enregistrée ; macOS demande l’autorisation Accessibilité. La qualité élevée est utilisée par défaut ; la qualité maximale conserve plus de détails mais produit des fichiers plus volumineux. Le compte à rebours vous laisse un instant après avoir lancé l’enregistrement ; Échap l’annule. Arrêtez un enregistrement depuis n’importe quelle app avec %@ — un simple Échap reste destiné à l’app que vous enregistrez.</string>
+	<key>Edited by Shotnix %@</key>
+	<string>Modifié par Shotnix : %@</string>
 	<key>Editing</key>
 	<string>Montage</string>
 	<key>Ellipse</key>
@@ -1038,6 +1044,8 @@
 	<string>Exporter</string>
 	<key>Export (⌘E)</key>
 	<string>Exporter (⌘E)</string>
+	<key>Export Again</key>
+	<string>Exporter à nouveau</string>
 	<key>Export Format</key>
 	<string>Format d’exportation</string>
 	<key>Export Settings</key>
@@ -1058,8 +1066,8 @@
 	<string>Exportation terminée</string>
 	<key>Export failed</key>
 	<string>Échec de l’exportation</string>
-	<key>Export the recordings you've edited one after another, each with its own edit and all with the same settings.</key>
-	<string>Exportez vos enregistrements modifiés l’un après l’autre, chacun avec ses propres modifications et tous avec les mêmes réglages.</string>
+	<key>Export your recordings one after another, each with its own edit and all with the same settings.</key>
+	<string>Exportez vos enregistrements l’un après l’autre, chacun avec ses propres modifications et tous avec les mêmes réglages.</string>
 	<key>Export: %@</key>
 	<string>Exportation : %@</string>
 	<key>Exported</key>
@@ -1594,6 +1602,8 @@
 	<string>Réseau</string>
 	<key>Never</key>
 	<string>Jamais</string>
+	<key>Never edited, so Shotnix edits it</key>
+	<string>Jamais modifié, Shotnix s’en charge</string>
 	<key>Never edited, so it's skipped</key>
 	<string>Jamais modifié, donc ignoré</string>
 	<key>Never switch to the text beam or the hand</key>
@@ -2032,12 +2042,12 @@
 	<string>Enregistrement en cours — cliquez pour l’arrêter (%@)</string>
 	<key>Recordings</key>
 	<string>Enregistrements</string>
+	<key>Recordings You Haven't Edited</key>
+	<string>Enregistrements non modifiés</string>
 	<key>Recordings in the Trash or on a drive that isn't plugged in keep their data. This can't be undone.</key>
 	<string>Les enregistrements placés dans la corbeille ou sur un disque non branché conservent leurs données. Cette action est irréversible.</string>
 	<key>Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden.</key>
 	<string>Les enregistrements réalisés avec Shotnix capturent le pointeur pour qu’il puisse être lissé, redimensionné et masqué.</string>
-	<key>Recordings you've never opened in the editor have no edit and are skipped.</key>
-	<string>Les enregistrements jamais ouverts dans l’éditeur n’ont pas de modifications et sont ignorés.</string>
 	<key>Records %@ × %@ pixels (%@ × %@ points)</key>
 	<string>Enregistre %@ × %@ pixels (%@ × %@ points)</string>
 	<key>Records the pointer separately, so the editor can smooth it, resize it, and keep it crisp when zoomed.</key>
@@ -3022,6 +3032,10 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>Il y a déjà un zoom ici</string>
 	<key>There's no video in this file</key>
 	<string>Ce fichier ne contient pas de vidéo</string>
+	<key>They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit.</key>
+	<string>Ils reçoivent le style et les zooms d’un nouvel enregistrement, et vous pouvez ensuite modifier chacun dans l’éditeur. Ceux que vous y avez ouverts gardent vos modifications.</string>
+	<key>They're skipped. Turn this on to give them the look and zooms a new recording opens with.</key>
+	<string>Ils sont ignorés. Activez cette option pour leur donner le style et les zooms d’un nouvel enregistrement.</string>
 	<key>Thickness</key>
 	<string>Épaisseur</string>
 	<key>Thin</key>
@@ -3106,6 +3120,8 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>Transcrire à nouveau ?</string>
 	<key>Transcribe the narration to search its words</key>
 	<string>Transcrivez la narration pour rechercher dans ses mots</string>
+	<key>Transcribed on this Mac · %@</key>
+	<string>Transcrits sur ce Mac · %@</string>
 	<key>Transcribe…</key>
 	<string>Transcrire…</string>
 	<key>Transcribing “%@”</key>

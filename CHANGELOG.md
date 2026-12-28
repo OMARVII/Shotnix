@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **Export Several Videos can edit your recordings for you.** Turn on Edit them for me, and recordings you never opened in the editor get the look and zooms a new recording opens with, then export with the rest. Add captions transcribes them on your Mac too. Each edit is saved, so you can open it and change it. Change your look for new recordings and export again, and those edits follow it; recordings you've opened in the editor keep your edit.
+- **Export the same videos again.** When Export Several Videos is done, Export Again sends the whole list out once more, with another resolution or look, without adding the videos again.
+
 ## [0.39.0-beta] - 2026-12-28
 
 ### Fixed

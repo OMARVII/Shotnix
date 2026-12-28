@@ -172,6 +172,8 @@
 	<string>Добавить стрелку у указателя воспроизведения (A)</string>
 	<key>Add blur at the playhead (B)</key>
 	<string>Добавить размытие у указателя воспроизведения (B)</string>
+	<key>Add captions</key>
+	<string>Добавить субтитры</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>Добавить выделение у указателя воспроизведения (H)</string>
 	<key>Add spotlight at the playhead</key>
@@ -960,12 +962,16 @@
 	<string>Редактировать видео</string>
 	<key>Edit by text</key>
 	<string>Монтаж по тексту</string>
+	<key>Edit them for me</key>
+	<string>Отредактировать за меня</string>
 	<key>Editable Cursor</key>
 	<string>Редактируемый указатель</string>
 	<key>Editable cursor</key>
 	<string>Редактируемый указатель</string>
 	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
 	<string>«Редактируемый указатель» записывает указатель отдельно, чтобы редактор мог сглаживать его, менять размер и сохранять четкость при увеличении, — видеоредактор добавляет его обратно при экспорте (в исходном файле записи указателя нет). С автомасштабом новая запись открывается уже смонтированной: камера приближается вслед за вашими нажатиями. «Показывать сочетания клавиш» записывает только комбинации с ⌘, ⌃ и ⌥ (а также Esc и функциональные клавиши), чтобы редактор мог показать их в виде клавиш, — обычный набор текста никогда не записывается; macOS запросит доступ в разделе «Универсальный доступ». По умолчанию используется высокое качество; максимальное сохраняет больше деталей, но файлы получаются крупнее. Обратный отсчет дает вам время после нажатия кнопки «Записать»; Esc отменяет его. Остановить запись из любого приложения можно сочетанием %@ — обычная клавиша Esc остается за приложением, которое вы записываете.</string>
+	<key>Edited by Shotnix %@</key>
+	<string>Отредактировано в Shotnix: %@</string>
 	<key>Editing</key>
 	<string>Монтаж</string>
 	<key>Ellipse</key>
@@ -1038,6 +1044,8 @@
 	<string>Экспорт</string>
 	<key>Export (⌘E)</key>
 	<string>Экспорт (⌘E)</string>
+	<key>Export Again</key>
+	<string>Экспортировать снова</string>
 	<key>Export Format</key>
 	<string>Формат экспорта</string>
 	<key>Export Settings</key>
@@ -1058,8 +1066,8 @@
 	<string>Экспорт завершен</string>
 	<key>Export failed</key>
 	<string>Не удалось экспортировать</string>
-	<key>Export the recordings you've edited one after another, each with its own edit and all with the same settings.</key>
-	<string>Экспортируйте отредактированные записи одну за другой: у каждой свои изменения, а настройки у всех одинаковые.</string>
+	<key>Export your recordings one after another, each with its own edit and all with the same settings.</key>
+	<string>Экспортируйте записи одну за другой: у каждой свои изменения, а настройки у всех одинаковые.</string>
 	<key>Export: %@</key>
 	<string>Экспорт: %@</string>
 	<key>Exported</key>
@@ -1594,6 +1602,8 @@
 	<string>Сеть</string>
 	<key>Never</key>
 	<string>Никогда</string>
+	<key>Never edited, so Shotnix edits it</key>
+	<string>Не редактировалось, это сделает Shotnix</string>
 	<key>Never edited, so it's skipped</key>
 	<string>Не редактировалось, поэтому пропускается</string>
 	<key>Never switch to the text beam or the hand</key>
@@ -2032,12 +2042,12 @@
 	<string>Идет запись — нажмите, чтобы остановить (%@)</string>
 	<key>Recordings</key>
 	<string>Записи</string>
+	<key>Recordings You Haven't Edited</key>
+	<string>Неотредактированные записи</string>
 	<key>Recordings in the Trash or on a drive that isn't plugged in keep their data. This can't be undone.</key>
 	<string>Записи в Корзине или на неподключенном диске сохранят свои данные. Это действие нельзя отменить.</string>
 	<key>Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden.</key>
 	<string>Записи, сделанные в Shotnix, сохраняют указатель отдельно, чтобы его можно было сгладить, увеличить или скрыть.</string>
-	<key>Recordings you've never opened in the editor have no edit and are skipped.</key>
-	<string>Записи, которые вы ни разу не открывали в редакторе, не имеют изменений и пропускаются.</string>
 	<key>Records %@ × %@ pixels (%@ × %@ points)</key>
 	<string>Запись %@ × %@ пикс. (%@ × %@ пт)</string>
 	<key>Records the pointer separately, so the editor can smooth it, resize it, and keep it crisp when zoomed.</key>
@@ -3022,6 +3032,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Здесь уже есть увеличение</string>
 	<key>There's no video in this file</key>
 	<string>В этом файле нет видео</string>
+	<key>They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit.</key>
+	<string>Они получают стиль и зумы, с которыми открывается новая запись, а потом каждую можно изменить в редакторе. Записи, которые вы там открывали, сохраняют ваши изменения.</string>
+	<key>They're skipped. Turn this on to give them the look and zooms a new recording opens with.</key>
+	<string>Они пропускаются. Включите, чтобы они получили стиль и зумы новой записи.</string>
 	<key>Thickness</key>
 	<string>Толщина</string>
 	<key>Thin</key>
@@ -3106,6 +3120,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Расшифровать заново?</string>
 	<key>Transcribe the narration to search its words</key>
 	<string>Расшифруйте речь, чтобы искать по ее словам</string>
+	<key>Transcribed on this Mac · %@</key>
+	<string>Расшифровка на этом Mac · %@</string>
 	<key>Transcribe…</key>
 	<string>Расшифровать…</string>
 	<key>Transcribing “%@”</key>

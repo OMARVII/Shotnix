@@ -234,6 +234,31 @@ final class VideoBatchExportTests: XCTestCase {
         XCTAssertEqual(model.summary, L("Exported: \(1)"))
     }
 
+    /// All done: the same list can go again, but a failed one goes alone.
+    func testAFinishedListCanBeExportedAgain() async throws {
+        try await recording("A.mp4")
+        let second = try await recording("B.mp4")
+        model.add([directory])
+        try await checked()
+        XCTAssertFalse(model.startsAgain)
+        model.start()
+        try await waitUntil { !model.isRunning }
+        XCTAssertEqual(model.exportableCount, 0)
+        XCTAssertTrue(model.startsAgain)
+        let aside = directory.appendingPathComponent("B.away")
+        try FileManager.default.moveItem(at: second, to: aside)
+        model.start()
+        try await waitUntil { !model.isRunning }
+        XCTAssertTrue(FileManager.default.fileExists(atPath: output.appendingPathComponent("A (edited) 2.mp4").path), "both kept")
+        XCTAssertEqual(model.summary, "\(L("Exported: \(1)")) · \(L("Failed: \(1)"))")
+        try FileManager.default.moveItem(at: aside, to: second)
+        XCTAssertFalse(model.startsAgain, "only the failed one is left to do")
+        model.start()
+        try await waitUntil { !model.isRunning }
+        XCTAssertEqual(model.summary, L("Exported: \(1)"))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: output.appendingPathComponent("A (edited) 3.mp4").path))
+    }
+
     func testStopCancelsTheVideoInProgressAndKeepsTheRestForLater() async throws {
         try await recording("A.mp4", seconds: 8)
         try await recording("B.mp4", seconds: 8)

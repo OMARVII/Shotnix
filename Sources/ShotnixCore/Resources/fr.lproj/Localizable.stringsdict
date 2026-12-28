@@ -498,6 +498,22 @@
 			<string>%lld vidéos de « %@ » n’ont jamais été modifiées, elles ne sont donc pas listées.</string>
 		</dict>
 	</dict>
+	<key>%lld videos weren't recorded with Shotnix, so they aren't listed.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld vidéo n’a pas été enregistrée avec Shotnix, elle n’est donc pas listée.</string>
+			<key>other</key>
+			<string>%lld vidéos n’ont pas été enregistrées avec Shotnix, elles ne sont donc pas listées.</string>
+		</dict>
+	</dict>
 	<key>%lld zooms</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

@@ -1024,11 +1024,6 @@
     "fr": "Exporter la vidéo…",
     "zh-Hans": "导出视频…"
   },
-  "Export the recordings you've edited one after another, each with its own edit and all with the same settings.": {
-    "de": "Exportiere deine bearbeiteten Aufnahmen nacheinander, jede mit ihrer eigenen Bearbeitung und alle mit denselben Einstellungen.",
-    "fr": "Exportez vos enregistrements modifiés l’un après l’autre, chacun avec ses propres modifications et tous avec les mêmes réglages.",
-    "zh-Hans": "依次导出你编辑过的录制内容，每段使用各自的编辑，全部采用相同的设置。"
-  },
   "Exported: %lld": {
     "de": "Exportiert: %lld",
     "fr": "Exportées : %lld",
@@ -1733,11 +1728,6 @@
     "de": "Mit Shotnix erstellte Aufnahmen zeichnen den Zeiger separat auf, damit er geglättet, vergrößert und ausgeblendet werden kann.",
     "fr": "Les enregistrements réalisés avec Shotnix capturent le pointeur pour qu’il puisse être lissé, redimensionné et masqué.",
     "zh-Hans": "使用 Shotnix 录制的内容会单独捕捉指针，以便平滑、调整大小和隐藏。"
-  },
-  "Recordings you've never opened in the editor have no edit and are skipped.": {
-    "de": "Aufnahmen, die du nie im Editor geöffnet hast, haben keine Bearbeitung und werden übersprungen.",
-    "fr": "Les enregistrements jamais ouverts dans l’éditeur n’ont pas de modifications et sont ignorés.",
-    "zh-Hans": "从未在编辑器中打开过的录制内容没有编辑，会被跳过。"
   },
   "Redo": {
     "comment": "The Redo command when there's nothing named to redo",
@@ -4134,5 +4124,70 @@
     "de": "Zeilenschalter sichert, Esc lässt die Wörter, wie sie waren. Nur der Text ändert sich, nicht das Video.",
     "fr": "Retour enregistre, Échap laisse les mots tels qu’ils étaient. Seul le texte change, pas la vidéo.",
     "zh-Hans": "按 Return 键保存，按 Esc 键保留原来的文字。只更改文字，不更改视频。"
+  },
+  "Export your recordings one after another, each with its own edit and all with the same settings.": {
+    "de": "Exportiere deine Aufnahmen nacheinander, jede mit ihrer eigenen Bearbeitung und alle mit denselben Einstellungen.",
+    "fr": "Exportez vos enregistrements l’un après l’autre, chacun avec ses propres modifications et tous avec les mêmes réglages.",
+    "zh-Hans": "依次导出你的录制内容，每段使用各自的编辑，全部采用相同的设置。"
+  },
+  "Recordings You Haven't Edited": {
+    "de": "Unbearbeitete Aufnahmen",
+    "fr": "Enregistrements non modifiés",
+    "zh-Hans": "未编辑的录制内容"
+  },
+  "Edit them for me": {
+    "de": "Für mich bearbeiten",
+    "fr": "Les modifier pour moi",
+    "zh-Hans": "帮我编辑"
+  },
+  "Add captions": {
+    "de": "Untertitel hinzufügen",
+    "fr": "Ajouter des sous-titres",
+    "zh-Hans": "添加字幕"
+  },
+  "Transcribed on this Mac · %@": {
+    "de": "Auf diesem Mac transkribiert · %@",
+    "fr": "Transcrits sur ce Mac · %@",
+    "zh-Hans": "在这台 Mac 上转写 · %@"
+  },
+  "They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit.": {
+    "de": "Sie bekommen den Stil und die Zooms, mit denen eine neue Aufnahme geöffnet wird, und du kannst jede danach im Editor ändern. Aufnahmen, die du dort geöffnet hast, behalten deine Bearbeitung.",
+    "fr": "Ils reçoivent le style et les zooms d’un nouvel enregistrement, et vous pouvez ensuite modifier chacun dans l’éditeur. Ceux que vous y avez ouverts gardent vos modifications.",
+    "zh-Hans": "它们会使用新录制内容打开时的风格和缩放，之后你可以在编辑器中逐个修改。你在编辑器中打开过的录制内容会保留你的编辑。"
+  },
+  "They're skipped. Turn this on to give them the look and zooms a new recording opens with.": {
+    "de": "Sie werden übersprungen. Schalte das ein, damit sie den Stil und die Zooms einer neuen Aufnahme bekommen.",
+    "fr": "Ils sont ignorés. Activez cette option pour leur donner le style et les zooms d’un nouvel enregistrement.",
+    "zh-Hans": "它们会被跳过。打开此选项，即可为它们加上新录制内容的风格和缩放。"
+  },
+  "Never edited, so Shotnix edits it": {
+    "de": "Nie bearbeitet, Shotnix übernimmt das",
+    "fr": "Jamais modifié, Shotnix s’en charge",
+    "zh-Hans": "从未编辑过，将由 Shotnix 编辑"
+  },
+  "Edited by Shotnix %@": {
+    "de": "Von Shotnix bearbeitet: %@",
+    "fr": "Modifié par Shotnix : %@",
+    "zh-Hans": "由 Shotnix 编辑于 %@"
+  },
+  "%lld videos weren't recorded with Shotnix, so they aren't listed.": {
+    "en": {
+      "one": "%lld video wasn't recorded with Shotnix, so it isn't listed.",
+      "other": "%lld videos weren't recorded with Shotnix, so they aren't listed."
+    },
+    "de": {
+      "one": "%lld Video wurde nicht mit Shotnix aufgezeichnet und ist deshalb nicht aufgeführt.",
+      "other": "%lld Videos wurden nicht mit Shotnix aufgezeichnet und sind deshalb nicht aufgeführt."
+    },
+    "fr": {
+      "one": "%lld vidéo n’a pas été enregistrée avec Shotnix, elle n’est donc pas listée.",
+      "other": "%lld vidéos n’ont pas été enregistrées avec Shotnix, elles ne sont donc pas listées."
+    },
+    "zh-Hans": "%lld 个视频不是用 Shotnix 录制的，因此未列出。"
+  },
+  "Export Again": {
+    "de": "Erneut exportieren",
+    "fr": "Exporter à nouveau",
+    "zh-Hans": "再次导出"
   }
 }

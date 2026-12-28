@@ -146,6 +146,8 @@
 	<string>这些文件夹中有 %lld 个视频从未编辑过，因此未列出。</string>
 	<key>%lld videos in “%@” were never edited, so they aren't listed.</key>
 	<string>“%2$@”中有 %1$lld 个视频从未编辑过，因此未列出。</string>
+	<key>%lld videos weren't recorded with Shotnix, so they aren't listed.</key>
+	<string>%lld 个视频不是用 Shotnix 录制的，因此未列出。</string>
 	<key>%lld zooms</key>
 	<string>%lld 个缩放</string>
 	<key>%lld%%</key>
@@ -236,6 +238,8 @@
 	<string>在播放头处添加箭头（A）</string>
 	<key>Add blur at the playhead (B)</key>
 	<string>在播放头处添加模糊（B）</string>
+	<key>Add captions</key>
+	<string>添加字幕</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>在播放头处添加高亮（H）</string>
 	<key>Add spotlight at the playhead</key>
@@ -1038,12 +1042,16 @@
 	<string>编辑视频</string>
 	<key>Edit by text</key>
 	<string>按文字编辑</string>
+	<key>Edit them for me</key>
+	<string>帮我编辑</string>
 	<key>Editable Cursor</key>
 	<string>可编辑指针</string>
 	<key>Editable cursor</key>
 	<string>可编辑指针</string>
 	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
 	<string>“可编辑指针”会单独记录指针，以便编辑器平滑指针、调整其大小，并在缩放时保持清晰 — 视频编辑器会在导出时将指针加回（原始录制文件中不含指针）。开启自动缩放后，新录制内容打开时就已制作完成：镜头会跟随你的点按进行缩放。“显示快捷键”只记录含 ⌘、⌃ 和 ⌥ 的组合键（以及 Esc 键和功能键），以便编辑器将其显示为按键 — 普通输入绝不会被记录；macOS 会请求辅助功能权限。默认使用“高”质量；“最高”保留更多细节，但文件更大。按下“录制”后，倒计时会给你片刻准备时间；按 Esc 键可取消。在任何 App 中按 %@ 都能停止录制 — 单独按 Esc 键仍会传给你正在录制的 App。</string>
+	<key>Edited by Shotnix %@</key>
+	<string>由 Shotnix 编辑于 %@</string>
 	<key>Editing</key>
 	<string>编辑</string>
 	<key>Ellipse</key>
@@ -1116,6 +1124,8 @@
 	<string>导出</string>
 	<key>Export (⌘E)</key>
 	<string>导出（⌘E）</string>
+	<key>Export Again</key>
+	<string>再次导出</string>
 	<key>Export Format</key>
 	<string>导出格式</string>
 	<key>Export Settings</key>
@@ -1136,8 +1146,8 @@
 	<string>导出完成</string>
 	<key>Export failed</key>
 	<string>导出失败</string>
-	<key>Export the recordings you've edited one after another, each with its own edit and all with the same settings.</key>
-	<string>依次导出你编辑过的录制内容，每段使用各自的编辑，全部采用相同的设置。</string>
+	<key>Export your recordings one after another, each with its own edit and all with the same settings.</key>
+	<string>依次导出你的录制内容，每段使用各自的编辑，全部采用相同的设置。</string>
 	<key>Export: %@</key>
 	<string>导出：%@</string>
 	<key>Exported</key>
@@ -1694,6 +1704,8 @@
 	<string>网络</string>
 	<key>Never</key>
 	<string>永不</string>
+	<key>Never edited, so Shotnix edits it</key>
+	<string>从未编辑过，将由 Shotnix 编辑</string>
 	<key>Never edited, so it's skipped</key>
 	<string>从未编辑过，将被跳过</string>
 	<key>Never switch to the text beam or the hand</key>
@@ -2136,12 +2148,12 @@
 	<string>正在录制 — 点按即可停止（%@）</string>
 	<key>Recordings</key>
 	<string>录制内容</string>
+	<key>Recordings You Haven't Edited</key>
+	<string>未编辑的录制内容</string>
 	<key>Recordings in the Trash or on a drive that isn't plugged in keep their data. This can't be undone.</key>
 	<string>废纸篓中或未连接磁盘上的录制内容会保留其数据。此操作无法撤销。</string>
 	<key>Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden.</key>
 	<string>使用 Shotnix 录制的内容会单独捕捉指针，以便平滑、调整大小和隐藏。</string>
-	<key>Recordings you've never opened in the editor have no edit and are skipped.</key>
-	<string>从未在编辑器中打开过的录制内容没有编辑，会被跳过。</string>
 	<key>Records %@ × %@ pixels (%@ × %@ points)</key>
 	<string>录制 %@ × %@ 像素（%@ × %@ 点）</string>
 	<key>Records the pointer separately, so the editor can smooth it, resize it, and keep it crisp when zoomed.</key>
@@ -3156,6 +3168,10 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>这里已有缩放</string>
 	<key>There's no video in this file</key>
 	<string>此文件中没有视频</string>
+	<key>They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit.</key>
+	<string>它们会使用新录制内容打开时的风格和缩放，之后你可以在编辑器中逐个修改。你在编辑器中打开过的录制内容会保留你的编辑。</string>
+	<key>They're skipped. Turn this on to give them the look and zooms a new recording opens with.</key>
+	<string>它们会被跳过。打开此选项，即可为它们加上新录制内容的风格和缩放。</string>
 	<key>Thickness</key>
 	<string>粗细</string>
 	<key>Thin</key>
@@ -3242,6 +3258,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>要重新转录吗？</string>
 	<key>Transcribe the narration to search its words</key>
 	<string>转录旁白后即可搜索其中的词语</string>
+	<key>Transcribed on this Mac · %@</key>
+	<string>在这台 Mac 上转写 · %@</string>
 	<key>Transcribe…</key>
 	<string>转录…</string>
 	<key>Transcribing “%@”</key>

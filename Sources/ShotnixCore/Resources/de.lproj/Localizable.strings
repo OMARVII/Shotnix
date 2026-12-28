@@ -178,6 +178,8 @@
 	<string>Pfeil an der Abspielposition hinzufügen (A)</string>
 	<key>Add blur at the playhead (B)</key>
 	<string>Weichzeichnen an der Abspielposition hinzufügen (B)</string>
+	<key>Add captions</key>
+	<string>Untertitel hinzufügen</string>
 	<key>Add highlight at the playhead (H)</key>
 	<string>Markierung an der Abspielposition hinzufügen (H)</string>
 	<key>Add spotlight at the playhead</key>
@@ -966,12 +968,16 @@
 	<string>Video bearbeiten</string>
 	<key>Edit by text</key>
 	<string>Per Text bearbeiten</string>
+	<key>Edit them for me</key>
+	<string>Für mich bearbeiten</string>
 	<key>Editable Cursor</key>
 	<string>Bearbeitbarer Zeiger</string>
 	<key>Editable cursor</key>
 	<string>Bearbeitbarer Zeiger</string>
 	<key>Editable cursor records the pointer separately so the editor can smooth it, resize it, and keep it crisp when zoomed — the video editor adds it back on export (the raw recording file has no pointer). Auto-zoom makes a fresh recording open already produced: the camera zooms to follow your clicks. Keyboard shortcuts records only ⌘, ⌃ and ⌥ combos (plus Esc and F-keys) so the editor can show them as keycaps — plain typing is never recorded; macOS asks for Accessibility access. High quality is the default; Max keeps more detail but creates larger files. The countdown gives you a moment after pressing Record; Esc cancels it. Stop a recording with %@ from any app — plain Esc stays with the app you're recording.</key>
 	<string>„Bearbeitbarer Zeiger“ zeichnet den Zeiger separat auf, damit der Editor ihn glätten, skalieren und beim Zoomen scharf halten kann – der Video-Editor fügt ihn beim Exportieren wieder ein (die Rohdatei der Aufnahme enthält keinen Zeiger). Mit automatischem Zoom öffnet sich eine neue Aufnahme schon fertig produziert: Die Kamera folgt deinen Klicks. „Tastaturkurzbefehle anzeigen“ zeichnet nur Kombinationen mit ⌘, ⌃ und ⌥ auf (dazu Esc und die F-Tasten), damit der Editor sie als Tasten zeigen kann – normales Tippen wird nie aufgezeichnet; macOS fragt nach Zugriff auf die Bedienungshilfen. „Hoch“ ist die Standardqualität; „Maximal“ bewahrt mehr Details, erzeugt aber größere Dateien. Der Countdown gibt dir nach dem Start einen Moment Zeit; Esc bricht ihn ab. Stoppe eine Aufzeichnung aus jeder App mit %@ – ein einfaches Esc bleibt bei der App, die du aufzeichnest.</string>
+	<key>Edited by Shotnix %@</key>
+	<string>Von Shotnix bearbeitet: %@</string>
 	<key>Editing</key>
 	<string>Bearbeiten</string>
 	<key>Ellipse</key>
@@ -1044,6 +1050,8 @@
 	<string>Exportieren</string>
 	<key>Export (⌘E)</key>
 	<string>Exportieren (⌘E)</string>
+	<key>Export Again</key>
+	<string>Erneut exportieren</string>
 	<key>Export Format</key>
 	<string>Exportformat</string>
 	<key>Export Settings</key>
@@ -1064,8 +1072,8 @@
 	<string>Export abgeschlossen</string>
 	<key>Export failed</key>
 	<string>Export fehlgeschlagen</string>
-	<key>Export the recordings you've edited one after another, each with its own edit and all with the same settings.</key>
-	<string>Exportiere deine bearbeiteten Aufnahmen nacheinander, jede mit ihrer eigenen Bearbeitung und alle mit denselben Einstellungen.</string>
+	<key>Export your recordings one after another, each with its own edit and all with the same settings.</key>
+	<string>Exportiere deine Aufnahmen nacheinander, jede mit ihrer eigenen Bearbeitung und alle mit denselben Einstellungen.</string>
 	<key>Export: %@</key>
 	<string>Export: %@</string>
 	<key>Exported</key>
@@ -1600,6 +1608,8 @@
 	<string>Netzwerk</string>
 	<key>Never</key>
 	<string>Nie</string>
+	<key>Never edited, so Shotnix edits it</key>
+	<string>Nie bearbeitet, Shotnix übernimmt das</string>
 	<key>Never edited, so it's skipped</key>
 	<string>Nie bearbeitet, wird übersprungen</string>
 	<key>Never switch to the text beam or the hand</key>
@@ -2038,12 +2048,12 @@
 	<string>Aufzeichnung läuft – zum Stoppen klicken (%@)</string>
 	<key>Recordings</key>
 	<string>Aufnahmen</string>
+	<key>Recordings You Haven't Edited</key>
+	<string>Unbearbeitete Aufnahmen</string>
 	<key>Recordings in the Trash or on a drive that isn't plugged in keep their data. This can't be undone.</key>
 	<string>Aufnahmen im Papierkorb oder auf einem nicht angeschlossenen Laufwerk behalten ihre Daten. Dies kann nicht widerrufen werden.</string>
 	<key>Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden.</key>
 	<string>Mit Shotnix erstellte Aufnahmen zeichnen den Zeiger separat auf, damit er geglättet, vergrößert und ausgeblendet werden kann.</string>
-	<key>Recordings you've never opened in the editor have no edit and are skipped.</key>
-	<string>Aufnahmen, die du nie im Editor geöffnet hast, haben keine Bearbeitung und werden übersprungen.</string>
 	<key>Records %@ × %@ pixels (%@ × %@ points)</key>
 	<string>Zeichnet %@ × %@ Pixel auf (%@ × %@ Punkte)</string>
 	<key>Records the pointer separately, so the editor can smooth it, resize it, and keep it crisp when zoomed.</key>
@@ -3028,6 +3038,10 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Hier gibt es bereits einen Zoom</string>
 	<key>There's no video in this file</key>
 	<string>Diese Datei enthält kein Video</string>
+	<key>They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit.</key>
+	<string>Sie bekommen den Stil und die Zooms, mit denen eine neue Aufnahme geöffnet wird, und du kannst jede danach im Editor ändern. Aufnahmen, die du dort geöffnet hast, behalten deine Bearbeitung.</string>
+	<key>They're skipped. Turn this on to give them the look and zooms a new recording opens with.</key>
+	<string>Sie werden übersprungen. Schalte das ein, damit sie den Stil und die Zooms einer neuen Aufnahme bekommen.</string>
 	<key>Thickness</key>
 	<string>Stärke</string>
 	<key>Thin</key>
@@ -3112,6 +3126,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Erneut transkribieren?</string>
 	<key>Transcribe the narration to search its words</key>
 	<string>Transkribiere den gesprochenen Text, um darin zu suchen</string>
+	<key>Transcribed on this Mac · %@</key>
+	<string>Auf diesem Mac transkribiert · %@</string>
 	<key>Transcribe…</key>
 	<string>Transkribieren …</string>
 	<key>Transcribing “%@”</key>

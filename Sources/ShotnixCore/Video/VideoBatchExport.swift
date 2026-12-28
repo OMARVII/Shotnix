@@ -5,7 +5,10 @@ import UniformTypeIdentifiers
 
 /// Several edited recordings exported one after another with the same
 /// settings: each from its saved edit, as its editor would export it.
-/// Recordings never opened in the editor have no edit and are skipped.
+/// Recordings never opened in the editor have no edit: they're skipped, or
+/// Shotnix edits them (VideoAutoEdit). An edit opened in the editor is
+/// yours and never changed; one Shotnix made is made again on the next run,
+/// so a new look reaches it.
 ///
 /// The queue gets one video at a time (only the one exporting holds its
 /// project in memory), the Mac stays awake until the last one is done, and
@@ -57,6 +60,14 @@ final class VideoBatchExport: ObservableObject {
         }
         /// When its edit was last saved.
         @Published fileprivate(set) var editedAt: Date?
+        /// Shotnix made that edit, and nobody has opened it since.
+        @Published fileprivate(set) var isAutomatic = false
+        /// Recorded with Shotnix (not just any video).
+        fileprivate(set) var isRecording = false
+        /// The folder it was found in (nil: chosen on its own).
+        fileprivate(set) var folder: URL?
+        /// Its captions being made, before the export starts.
+        @Published fileprivate(set) var captions: VideoCaptionJob?
         /// The export while it runs.
         @Published fileprivate(set) var job: VideoExportQueue.Job?
         /// The video and what was saved beside it.
@@ -68,6 +79,12 @@ final class VideoBatchExport: ObservableObject {
             self.owner = owner
         }
 
+        fileprivate func take(_ edit: Edit) {
+            editedAt = edit.savedAt
+            isAutomatic = edit.isAutomatic
+            isRecording = edit.isRecording
+        }
+
         var fileName: String { url.lastPathComponent }
         var recordingName: String { url.deletingPathExtension().lastPathComponent }
 
@@ -75,10 +92,20 @@ final class VideoBatchExport: ObservableObject {
         /// one too, for when Replace was chosen since).
         var isExportable: Bool {
             switch state {
-            case .ready, .failed, .cancelled, .skipped: return editedAt != nil
+            case .neverEdited: return owner?.editsUnedited ?? false
+            case .ready, .failed, .cancelled, .skipped: return editedAt != nil || (owner?.editsUnedited ?? false)
             default: return false
             }
         }
+
+        /// Shotnix makes (or made again) the edit it exports with.
+        var getsAutomaticEdit: Bool { (owner?.editsUnedited ?? false) && (editedAt == nil || isAutomatic) }
+
+        /// How it's listed while it isn't in a run.
+        fileprivate var idleState: State { editedAt == nil ? .neverEdited : .ready }
+
+        /// What fills the row's bar.
+        var progress: Double { job?.progress ?? captions?.fraction ?? 0 }
 
         /// Part of the run going on now.
         var isInRun: Bool { state == .waiting || state == .exporting }
@@ -89,10 +116,10 @@ final class VideoBatchExport: ObservableObject {
             case .ready:
                 guard let editedAt else { return "" }
                 let when = editedAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(L10n.locale))
-                return L("Last edited \(when)")
-            case .neverEdited: return L("Never edited, so it's skipped")
+                return isAutomatic ? L("Edited by Shotnix \(when)") : L("Last edited \(when)")
+            case .neverEdited: return getsAutomaticEdit ? L("Never edited, so Shotnix edits it") : L("Never edited, so it's skipped")
             case .waiting: return L("Waiting…")
-            case .exporting: return job?.statusText ?? L("Preparing…")
+            case .exporting: return job?.statusText ?? captions?.title ?? L("Preparing…")
             case .exported(let url, let bytes): return L("Saved as “\(url.lastPathComponent)” · \(VideoEditorModel.formatBytes(bytes))")
             case .skipped(let url): return L("Skipped: “\(url.lastPathComponent)” is already there")
             case .failed(let message): return message
@@ -102,6 +129,20 @@ final class VideoBatchExport: ObservableObject {
     }
 
     @Published private(set) var items: [Item] = []
+    /// Everything added, with the videos of a folder that aren't listed.
+    private var all: [Item] = []
+    /// Shotnix edits the recordings that have no edit (else they're skipped).
+    @Published var editsUnedited: Bool {
+        didSet {
+            guard editsUnedited != oldValue else { return }
+            UserDefaults.standard.set(editsUnedited, forKey: Self.editsUneditedKey)
+            arrange()
+        }
+    }
+    /// Those edits get captions.
+    @Published var addsCaptions: Bool {
+        didSet { UserDefaults.standard.set(addsCaptions, forKey: Self.addsCaptionsKey) }
+    }
     /// MP4 only; the rest (captions, subtitles, sound files, end card) as
     /// the last export from the editor left them.
     @Published var settings: VideoExportSettings
@@ -122,11 +163,16 @@ final class VideoBatchExport: ObservableObject {
     private var runIDs: Set<UUID> = []
     /// The settings at Start: the whole run uses them.
     private var runSettings = VideoExportSettings()
+    /// How it edits unedited recordings (nil: it doesn't).
+    private var runAutoEdit: VideoAutoEdit.Options?
 
     /// The Mac is kept from sleeping while a run goes on.
     var keepsMacAwake: Bool { activity != nil }
 
     private static let folderKey = "videoBatchExportFolder"
+    private static let editsUneditedKey = "videoBatchExportEditsUnedited"
+    private static let addsCaptionsKey = "videoBatchExportAddsCaptions"
+    private var preparing: Task<Void, Never>?
     private var names: Set<String> = []
     private var activity: NSObjectProtocol?
     private var quitToken: AppTermination.Token?
@@ -141,6 +187,8 @@ final class VideoBatchExport: ObservableObject {
         var settings = VideoExportSettings.fromSettings
         settings.format = .mp4
         self.settings = settings
+        editsUnedited = UserDefaults.standard.bool(forKey: Self.editsUneditedKey)
+        addsCaptions = UserDefaults.standard.bool(forKey: Self.addsCaptionsKey)
         let saved = UserDefaults.standard.string(forKey: Self.folderKey)
         let path = saved.flatMap { FileManager.default.fileExists(atPath: $0) ? $0 : nil } ?? Settings.autoSaveLocation
         folder = URL(fileURLWithPath: path, isDirectory: true)
@@ -150,9 +198,19 @@ final class VideoBatchExport: ObservableObject {
 
     var exportableCount: Int { items.filter(\.isExportable).count }
 
+    /// Everything went out: Start does it all again (another resolution,
+    /// another look), without adding the videos again.
+    var startsAgain: Bool { exportableCount == 0 && !exportedItems.isEmpty }
+
+    private var exportedItems: [Item] {
+        items.filter { if case .exported = $0.state { return true }; return false }
+    }
+
     /// Videos and folders (their videos, subfolders included). A video
     /// chosen on its own stays listed even without an edit, so you see why
-    /// it won't export; a folder's unedited videos are only counted.
+    /// it won't export; a folder's unedited videos are only counted, unless
+    /// Shotnix edits them (its own recordings only: a folder may hold
+    /// finished videos too).
     func add(_ urls: [URL]) {
         var chosen: [URL] = []
         var scanned: [(folder: URL, videos: [URL])] = []
@@ -166,79 +224,99 @@ final class VideoBatchExport: ObservableObject {
             }
         }
         var known = Set(items.map { VideoFileIdentity.canonicalURL($0.url).path })
-        func fresh(_ urls: [URL]) -> [Item] {
+        func fresh(_ urls: [URL], in folder: URL? = nil) -> [Item] {
             var added: [Item] = []
             for url in urls.sorted(by: Self.byName) {
                 let path = VideoFileIdentity.canonicalURL(url).path
                 guard known.insert(path).inserted else { continue }
-                added.append(Item(url: url, owner: self))
+                let item = Item(url: url, owner: self)
+                item.folder = folder
+                added.append(item)
             }
             return added
         }
         let chosenItems = fresh(chosen)
-        let folderItems = scanned.map { (folder: $0.folder, items: fresh($0.videos)) }
-        let added = chosenItems + folderItems.flatMap(\.items)
+        let added = chosenItems + scanned.flatMap { fresh($0.videos, in: $0.folder) }
         guard !added.isEmpty else {
             if !scanned.isEmpty, scanned.allSatisfy({ $0.videos.isEmpty }) {
                 notice = L("There are no videos in that folder.")
             }
             return
         }
+        // One left out of a folder before, now added again: listed anew.
+        let paths = Set(added.map { VideoFileIdentity.canonicalURL($0.url).path })
+        all.removeAll { paths.contains(VideoFileIdentity.canonicalURL($0.url).path) }
+        all.append(contentsOf: added)
         items.append(contentsOf: added)
         summary = nil
         notice = nil
         let previous = checking
         checking = Task { [weak self] in
             await previous?.value
-            let found = await Self.editDates(added.map(\.url))
+            let found = await Self.edits(added.map(\.url))
             guard let self else { return }
-            var leftOut: [(folder: URL, count: Int)] = []
-            for (item, date) in zip(added, found) {
-                item.editedAt = date
-                item.state = date == nil ? .neverEdited : .ready
+            for (item, edit) in zip(added, found) {
+                item.take(edit)
+                item.state = item.idleState
             }
-            // A folder's videos without an edit only clutter the list.
-            for entry in folderItems {
-                let unedited = entry.items.filter { $0.state == .neverEdited }
-                guard !unedited.isEmpty else { continue }
-                let ids = Set(unedited.map(\.id))
-                self.items.removeAll { ids.contains($0.id) }
-                leftOut.append((entry.folder, unedited.count))
-            }
-            if let first = leftOut.first {
-                let count = leftOut.reduce(0) { $0 + $1.count }
-                self.notice = leftOut.count == 1
-                    ? L("\(count) videos in “\(first.folder.lastPathComponent)” were never edited, so they aren't listed.")
-                    : L("\(count) videos in these folders were never edited, so they aren't listed.")
-            }
+            self.arrange()
+        }
+    }
+
+    /// Lists what can export or was chosen on its own, and says what a
+    /// folder held besides.
+    private func arrange() {
+        func isListed(_ item: Item) -> Bool {
+            guard item.state == .neverEdited, item.folder != nil else { return true }
+            return editsUnedited && item.isRecording
+        }
+        items = all.filter(isListed)
+        let leftOut = all.filter { !isListed($0) }
+        guard !leftOut.isEmpty else {
+            notice = nil
+            return
+        }
+        let folders = Set(leftOut.compactMap(\.folder))
+        if editsUnedited {
+            notice = L("\(leftOut.count) videos weren't recorded with Shotnix, so they aren't listed.")
+        } else if folders.count == 1, let folder = folders.first {
+            notice = L("\(leftOut.count) videos in “\(folder.lastPathComponent)” were never edited, so they aren't listed.")
+        } else {
+            notice = L("\(leftOut.count) videos in these folders were never edited, so they aren't listed.")
         }
     }
 
     func remove(_ item: Item) {
         guard !item.isInRun else { return }
+        all.removeAll { $0.id == item.id }
         items.removeAll { $0.id == item.id }
     }
 
     /// Empties the list (not while exporting).
     func clear() {
         guard !isRunning else { return }
+        all.removeAll()
         items.removeAll()
         notice = nil
         summary = nil
     }
 
-    /// Looks again for edits of the videos that had none (back from
+    /// Looks again at the videos without an edit of yours (back from
     /// opening one in the editor).
     func recheck() {
-        let unedited = items.filter { $0.state == .neverEdited }
+        let unedited = all.filter { $0.state != .checking && ($0.editedAt == nil || $0.isAutomatic) }
         guard !unedited.isEmpty, !isRunning else { return }
         Task { [weak self] in
-            let found = await Self.editDates(unedited.map(\.url))
-            guard self != nil else { return }
-            for (item, date) in zip(unedited, found) where item.state == .neverEdited && date != nil {
-                item.editedAt = date
+            let found = await Self.edits(unedited.map(\.url))
+            guard let self, !self.isRunning else { return }
+            var foundOne = false
+            for (item, edit) in zip(unedited, found) where edit.savedAt != nil {
+                item.take(edit)
+                guard item.state == .neverEdited else { continue }
                 item.state = .ready
+                foundOne = true
             }
+            if foundOne { self.arrange() }
         }
     }
 
@@ -246,7 +324,7 @@ final class VideoBatchExport: ObservableObject {
 
     func start() {
         guard !isRunning else { return }
-        let run = items.filter(\.isExportable)
+        let run = startsAgain ? exportedItems : items.filter(\.isExportable)
         guard !run.isEmpty else { return }
         guard Self.canWrite(to: folder) else {
             notice = VideoExportFailure.noPermission
@@ -262,6 +340,7 @@ final class VideoBatchExport: ObservableObject {
         runTotal = run.count
         runIDs = Set(run.map(\.id))
         runSettings = settings
+        runAutoEdit = editsUnedited ? VideoAutoEdit.Options(captions: addsCaptions, language: Settings.videoCaptionLanguage) : nil
         isRunning = true
         // Hours of exports shouldn't stop when the Mac would doze off.
         activity = ProcessInfo.processInfo.beginActivity(options: [.idleSystemSleepDisabled, .userInitiated], reason: "Exporting videos")
@@ -274,11 +353,13 @@ final class VideoBatchExport: ObservableObject {
         guard isRunning else { return }
         for item in items {
             switch item.state {
-            case .waiting: item.state = .ready
+            case .waiting: item.state = item.idleState
             case .exporting:
                 if let job = item.job {
                     VideoExportQueue.shared.cancel(job)
                 } else {
+                    preparing?.cancel()
+                    item.captions = nil
                     item.state = .cancelled
                 }
             default: break
@@ -295,16 +376,32 @@ final class VideoBatchExport: ObservableObject {
         let waiting = items.filter { $0.state == .waiting }.count
         runPosition = (max(runTotal - waiting, 1), max(runTotal, 1))
         updateQuitToken()
+        // No transcript for a video that won't be exported.
+        if item.getsAutomaticEdit, isLeftAlone(item.recordingName) {
+            item.state = .skipped(plainDestination(for: item.recordingName))
+            return exportNext()
+        }
         let settings = runSettings
-        Task { [weak self] in
-            let prepared = await Self.prepare(item.url)
-            guard let self, self.isRunning, self.current === item, item.state == .exporting else { return }
+        let autoEdit = runAutoEdit
+        let report: @Sendable (VideoCaptionTranscriber.Stage) -> Void = { [weak item] stage in
+            Task { @MainActor in
+                guard let item, item.state == .exporting, item.job == nil else { return }
+                item.captions = VideoCaptionJob(stage: stage)
+            }
+        }
+        preparing = Task { [weak self] in
+            let prepared = await Self.prepare(item.url, autoEdit: autoEdit, progress: report)
+            // Stopped meanwhile (and maybe started again).
+            guard !Task.isCancelled, let self, self.isRunning, self.current === item, item.state == .exporting else { return }
+            item.captions = nil
             let project: VideoDemoProject
             let recording: VideoDemoRecordingMetadata?
             let separate: Bool
             switch prepared {
             case .success(let value):
                 (project, recording, separate) = (value.project, value.recording, value.hasVoiceAndSystem)
+                item.isAutomatic = value.isAutomatic
+                item.editedAt = value.editedAt
             case .failure(let failure):
                 item.state = .failed(failure.message)
                 return self.exportNext()
@@ -316,8 +413,12 @@ final class VideoBatchExport: ObservableObject {
             var jobSettings = settings
             jobSettings.format = .mp4
             jobSettings.separateSound = jobSettings.separateSound && separate
+            // Captions asked for here show up somewhere, whatever the last
+            // export from the editor left out.
+            if item.isAutomatic, autoEdit?.captions == true, jobSettings.subtitles == nil { jobSettings.burnCaptions = true }
             let job = VideoExportQueue.shared.enqueue(project: project, recording: recording, settings: jobSettings, destination: destination, toClipboard: false, announces: false)
             item.job = job
+            self.updateQuitToken()
             item.watch = job.$state.sink { [weak self, weak item] state in
                 // Published before it's stored: read it once it's in.
                 Task { @MainActor in
@@ -381,7 +482,8 @@ final class VideoBatchExport: ObservableObject {
     /// The quit question lists the videos still waiting; quitting finishes
     /// the one exporting (its own entry) and leaves them.
     private func updateQuitToken() {
-        let waiting = items.filter { $0.state == .waiting }.count
+        // One still being edited hasn't started exporting: quitting drops it.
+        let waiting = items.filter { $0.state == .waiting || ($0.state == .exporting && $0.job == nil && $0.getsAutomaticEdit) }.count
         let old = quitToken
         quitToken = waiting > 0
             ? AppTermination.begin(L("Videos still waiting: \(waiting). They won't be exported if you quit."), asksBeforeQuit: true) { [weak self] done in
@@ -394,7 +496,11 @@ final class VideoBatchExport: ObservableObject {
 
     /// Quitting: the waiting videos aren't started.
     private func leaveTheRest() {
-        for item in items where item.state == .waiting { item.state = .ready }
+        preparing?.cancel()
+        for item in items where item.state == .waiting || (item.state == .exporting && item.job == nil) {
+            item.captions = nil
+            item.state = item.idleState
+        }
         isRunning = false
         current = nil
         runPosition = nil
@@ -418,7 +524,7 @@ final class VideoBatchExport: ObservableObject {
         if !taken(plain) {
             switch existingFile {
             case .replace: break
-            case .skip: if exists(plain) { return nil }
+            case .skip: if isLeftAlone(recordingName) { return nil }
             case .keepBoth: url = numbered(base, avoiding: { taken($0) || exists($0) })
             }
         } else {
@@ -426,6 +532,13 @@ final class VideoBatchExport: ObservableObject {
         }
         names.insert(url.lastPathComponent.lowercased())
         return url
+    }
+
+    /// A video with its name is there, and those are skipped.
+    private func isLeftAlone(_ recordingName: String) -> Bool {
+        let plain = plainDestination(for: recordingName)
+        return existingFile == .skip && !names.contains(plain.lastPathComponent.lowercased())
+            && FileManager.default.fileExists(atPath: plain.path)
     }
 
     func plainDestination(for recordingName: String) -> URL {
@@ -475,11 +588,21 @@ final class VideoBatchExport: ObservableObject {
             && FileManager.default.isWritableFile(atPath: folder.path)
     }
 
-    /// When each video's edit was last saved (nil: never edited). Reads the
-    /// drafts away from the main thread.
-    nonisolated static func editDates(_ urls: [URL]) async -> [Date?] {
+    /// What's known about a video's edit.
+    struct Edit: Sendable {
+        /// When it was last saved (nil: never edited).
+        var savedAt: Date?
+        var isAutomatic = false
+        var isRecording = false
+    }
+
+    /// Reads the drafts away from the main thread.
+    nonisolated static func edits(_ urls: [URL]) async -> [Edit] {
         await Task.detached(priority: .userInitiated) {
-            urls.map { VideoDemoDraftStore.load(for: $0)?.savedAt }
+            urls.map { url in
+                let draft = VideoDemoDraftStore.load(for: url)
+                return Edit(savedAt: draft?.savedAt, isAutomatic: draft?.automatic == true, isRecording: VideoDemoSidecarStore.load(for: url) != nil)
+            }
         }.value
     }
 
@@ -489,6 +612,9 @@ final class VideoBatchExport: ObservableObject {
         /// The voice and the computer sound were recorded apart (the sound
         /// files can be saved).
         let hasVoiceAndSystem: Bool
+        /// Shotnix made the edit.
+        var isAutomatic = false
+        var editedAt: Date?
     }
 
     struct PrepareFailure: Error {
@@ -497,18 +623,45 @@ final class VideoBatchExport: ObservableObject {
 
     /// The video's project as its editor would export it: the saved edit,
     /// for the file where it is now, with the recording's pointer path.
-    nonisolated static func prepare(_ url: URL) async -> Result<Prepared, PrepareFailure> {
-        let loaded: (VideoDemoProject, VideoDemoRecordingMetadata?)? = await Task.detached(priority: .userInitiated) {
-            let canonical = VideoFileIdentity.canonicalURL(url)
-            guard FileManager.default.fileExists(atPath: canonical.path) else { return nil }
-            let recording = VideoDemoSidecarStore.load(for: canonical).map { VideoDemoSidecarStore.recordLocation(of: $0, for: canonical) }
-            guard let draft = VideoDemoDraftStore.load(for: canonical) else { return nil }
-            return (draft.project(sourcePath: canonical.path, recording: recording), recording)
-        }.value
-        guard let (project, recording) = loaded else {
-            let missing = !FileManager.default.fileExists(atPath: url.path)
-            return .failure(PrepareFailure(message: missing ? VideoExportFailure.missingSource : L("Its edit can't be found anymore. Open it in the video editor, then export again.")))
+    /// With `autoEdit`, a video without an edit of yours gets one, saved
+    /// like the editor's so it can be opened and changed.
+    nonisolated static func prepare(
+        _ url: URL,
+        autoEdit: VideoAutoEdit.Options? = nil,
+        progress: @escaping @Sendable (VideoCaptionTranscriber.Stage) -> Void = { _ in }
+    ) async -> Result<Prepared, PrepareFailure> {
+        let canonical = VideoFileIdentity.canonicalURL(url)
+        guard FileManager.default.fileExists(atPath: canonical.path) else {
+            return .failure(PrepareFailure(message: VideoExportFailure.missingSource))
         }
+        var (draft, recording): (VideoDemoDraftRecord?, VideoDemoRecordingMetadata?) = await Task.detached(priority: .userInitiated) {
+            let recording = VideoDemoSidecarStore.load(for: canonical).map { VideoDemoSidecarStore.recordLocation(of: $0, for: canonical) }
+            return (VideoDemoDraftStore.load(for: canonical), recording)
+        }.value
+        if let autoEdit, draft == nil || draft?.automatic == true {
+            do {
+                let made = try await VideoAutoEdit.project(for: canonical, recording: recording, options: autoEdit, previous: draft?.project, progress: progress)
+                try Task.checkCancellation()
+                // Opened in the editor while its captions were made: that
+                // edit is yours now, and wins.
+                let now = VideoDemoDraftStore.load(for: canonical)
+                if let now, now.automatic != true {
+                    draft = now
+                } else {
+                    var saved = made
+                    // Drafts leave the pointer path in the recording's data.
+                    if let recording, recording.cursorSamples == saved.cursorSamples { saved.cursorSamples = [] }
+                    VideoDemoDraftStore.save(saved, for: canonical, automatic: true)
+                    draft = VideoDemoDraftRecord(sourcePath: canonical.path, savedAt: Date(), project: made, automatic: true)
+                }
+            } catch {
+                return .failure(PrepareFailure(message: error.localizedDescription))
+            }
+        }
+        guard let draft else {
+            return .failure(PrepareFailure(message: L("Its edit can't be found anymore. Open it in the video editor, then export again.")))
+        }
+        let project = draft.project(sourcePath: canonical.path, recording: recording)
         let asset = AVURLAsset(url: project.sourceURL)
         var counts: [Int] = []
         for track in (try? await asset.loadTracks(withMediaType: .audio)) ?? [] {
@@ -516,7 +669,7 @@ final class VideoBatchExport: ObservableObject {
             counts.append(Int(formats.first.flatMap { CMAudioFormatDescriptionGetStreamBasicDescription($0)?.pointee.mChannelsPerFrame } ?? 2))
         }
         let kinds = counts.isEmpty ? [] : VideoAudioKind.resolve(recorded: recording?.audioTracks, channelCounts: counts)
-        return .success(Prepared(project: project, recording: recording, hasVoiceAndSystem: kinds.contains(.microphone) && kinds.contains(.system)))
+        return .success(Prepared(project: project, recording: recording, hasVoiceAndSystem: kinds.contains(.microphone) && kinds.contains(.system), isAutomatic: draft.automatic == true, editedAt: draft.savedAt))
     }
 
     private static var isRunningTests: Bool { NSClassFromString("XCTestCase") != nil }

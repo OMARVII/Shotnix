@@ -90,6 +90,8 @@ struct VideoBatchExportView: View {
                         if let notice = model.notice {
                             PreferenceFootnote(text: notice)
                         }
+                        unedited
+                        PreferenceFootnote(text: uneditedNote)
                         exportSettings
                         PreferenceFootnote(text: L("Captions, subtitle files and sound files follow your last export from the editor."))
                         destination
@@ -131,7 +133,7 @@ struct VideoBatchExportView: View {
             Text(L("Export Several Videos"))
                 .font(.system(size: 20, weight: .bold))
                 .foregroundStyle(ShotnixTheme.ink(0.92))
-            Text(L("Export the recordings you've edited one after another, each with its own edit and all with the same settings."))
+            Text(L("Export your recordings one after another, each with its own edit and all with the same settings."))
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(ShotnixTheme.ink(0.55))
                 .fixedSize(horizontal: false, vertical: true)
@@ -172,14 +174,44 @@ struct VideoBatchExportView: View {
             Text(L("Drop recordings or folders here"))
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(ShotnixTheme.ink(0.78))
-            Text(L("Recordings you've never opened in the editor have no edit and are skipped."))
-                .font(.system(size: 11, weight: .medium))
-                .foregroundStyle(ShotnixTheme.ink(0.45))
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: .infinity, minHeight: 130)
+    }
+
+    /// What happens to recordings that have no edit.
+    private var unedited: some View {
+        PreferenceSection(L("Recordings You Haven't Edited")) {
+            PreferenceRow(L("Edit them for me")) {
+                Toggle("", isOn: $model.editsUnedited)
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .accessibilityLabel(L("Edit them for me"))
+            }
+            if model.editsUnedited {
+                PreferenceDivider()
+                PreferenceRow(L("Add captions"), detail: L("Transcribed on this Mac · \(Self.captionLanguage)")) {
+                    Toggle("", isOn: $model.addsCaptions)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                        .accessibilityLabel(L("Add captions"))
+                }
+            }
+        }
+        .allowsHitTesting(!model.isRunning)
+        .opacity(model.isRunning ? 0.55 : 1)
+    }
+
+    private var uneditedNote: String {
+        model.editsUnedited
+            ? L("They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit.")
+            : L("They're skipped. Turn this on to give them the look and zooms a new recording opens with.")
+    }
+
+    /// The language chosen for captions in the editor.
+    private static var captionLanguage: String {
+        let chosen = Settings.videoCaptionLanguage
+        return chosen.isEmpty ? VideoEditorModel.systemLanguageTitle : Locale.current.localizedString(forIdentifier: chosen) ?? chosen
     }
 
     private var exportSettings: some View {
@@ -280,10 +312,10 @@ struct VideoBatchExportView: View {
                 Button(L("Stop")) { model.stop() }
                     .controlSize(.large)
             } else {
-                Button(L("Start Export")) { model.start() }
+                Button(model.startsAgain ? L("Export Again") : L("Start Export")) { model.start() }
                     .controlSize(.large)
                     .keyboardShortcut(.defaultAction)
-                    .disabled(model.exportableCount == 0)
+                    .disabled(model.exportableCount == 0 && !model.startsAgain)
             }
         }
     }
@@ -339,7 +371,7 @@ private struct VideoBatchRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(item.fileName)
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(ShotnixTheme.ink(item.state == .neverEdited ? 0.5 : 0.88))
+                    .foregroundStyle(ShotnixTheme.ink(item.state == .neverEdited && !item.isExportable ? 0.5 : 0.88))
                     .lineLimit(1)
                     .truncationMode(.middle)
                 Text(item.statusText)
@@ -349,7 +381,7 @@ private struct VideoBatchRow: View {
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
                 if item.state == .exporting {
-                    ProgressView(value: item.job?.progress ?? 0)
+                    ProgressView(value: item.progress)
                         .progressViewStyle(.linear)
                         .controlSize(.mini)
                         .tint(Color.accentColor)
@@ -376,14 +408,18 @@ private struct VideoBatchRow: View {
         case .ready:
             Image(systemName: "film").foregroundStyle(ShotnixTheme.ink(0.6)).font(.system(size: 13))
         case .neverEdited:
-            Image(systemName: "minus.circle").foregroundStyle(ShotnixTheme.ink(0.4)).font(.system(size: 14))
+            if item.isExportable {
+                Image(systemName: "sparkles").foregroundStyle(ShotnixTheme.ink(0.6)).font(.system(size: 13))
+            } else {
+                Image(systemName: "minus.circle").foregroundStyle(ShotnixTheme.ink(0.4)).font(.system(size: 14))
+            }
         case .waiting:
             Image(systemName: "clock").foregroundStyle(ShotnixTheme.ink(0.6)).font(.system(size: 13))
         case .exporting:
             ZStack {
                 Circle().stroke(ShotnixTheme.ink(0.18), lineWidth: 2.5)
                 Circle()
-                    .trim(from: 0, to: min(max(item.job?.progress ?? 0, 0.03), 1))
+                    .trim(from: 0, to: min(max(item.progress, 0.03), 1))
                     .stroke(Color.accentColor, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
                     .rotationEffect(.degrees(-90))
             }

@@ -518,9 +518,6 @@
   "Export Video…" : {
     "ja" : "ビデオを書き出す…"
   },
-  "Export the recordings you've edited one after another, each with its own edit and all with the same settings." : {
-    "ja" : "編集した収録を1本ずつ順番に書き出します。それぞれの編集内容を使い、設定はすべて共通です。"
-  },
   "Exported: %lld" : {
     "ja" : "書き出し済み：%lld"
   },
@@ -928,9 +925,6 @@
   },
   "Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden." : {
     "ja" : "Shotnixで収録したビデオではポインタが別に記録されるため、滑らかにしたり、サイズを変えたり、非表示にしたりできます。"
-  },
-  "Recordings you've never opened in the editor have no edit and are skipped." : {
-    "ja" : "エディタで一度も開いていない収録には編集内容がないため、スキップされます。"
   },
   "Redo" : {
     "ja" : "やり直す"
@@ -2293,5 +2287,38 @@
   },
   "Return saves, Esc leaves the words as they were. Only the text changes, not the video." : {
     "ja" : "Returnキーで保存、Escキーで元のままにします。変わるのはテキストだけで、ビデオは変わりません。"
+  },
+  "Export your recordings one after another, each with its own edit and all with the same settings." : {
+    "ja" : "収録を1本ずつ順番に書き出します。それぞれの編集内容を使い、設定はすべて共通です。"
+  },
+  "Recordings You Haven't Edited" : {
+    "ja" : "未編集の収録"
+  },
+  "Edit them for me" : {
+    "ja" : "自動で編集"
+  },
+  "Add captions" : {
+    "ja" : "字幕を追加"
+  },
+  "Transcribed on this Mac · %@" : {
+    "ja" : "このMacで文字起こし · %@"
+  },
+  "They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit." : {
+    "ja" : "新しい収録を開いたときと同じスタイルとズームが付き、あとからエディタで1本ずつ変更できます。エディタで開いたことのある収録は、あなたの編集内容のままです。"
+  },
+  "They're skipped. Turn this on to give them the look and zooms a new recording opens with." : {
+    "ja" : "これらはスキップされます。オンにすると、新しい収録と同じスタイルとズームが付きます。"
+  },
+  "Never edited, so Shotnix edits it" : {
+    "ja" : "未編集のためShotnixが編集します"
+  },
+  "Edited by Shotnix %@" : {
+    "ja" : "Shotnixが編集：%@"
+  },
+  "%lld videos weren't recorded with Shotnix, so they aren't listed." : {
+    "ja" : "%lld本のビデオはShotnixで収録されたものではないため、一覧に表示していません。"
+  },
+  "Export Again" : {
+    "ja" : "もう一度書き出す"
   }
 }

@@ -500,11 +500,7 @@ final class VideoEditorModel: ObservableObject {
             }
             loaded.sourceWidth = Double(source.size.width)
             loaded.sourceHeight = Double(source.size.height)
-            if !restoredDraft, loaded.sourceHeight > loaded.sourceWidth * 1.1,
-               loaded.aspectPreset == .widescreen || loaded.aspectPreset == .classic {
-                // A tall recording in a wide frame would be a sliver.
-                loaded.aspectPreset = .source
-            }
+            if !restoredDraft { loaded.fitTallSource() }
             // Added recordings extend the source axis past this one.
             let total = loaded.sourceAxisDuration ?? source.duration
             sourceDuration = total
@@ -514,15 +510,7 @@ final class VideoEditorModel: ObservableObject {
             loaded.ensureTimeline(totalDuration: total)
 
             // A fresh recording opens already produced.
-            if isFresh, Settings.autoZoomNewRecordings, loaded.zoomRegions.isEmpty, !loaded.clickEvents.isEmpty {
-                loaded.zoomRegions = VideoAutoZoomPlanner.regions(
-                    clicks: loaded.clicksInsideCrop,
-                    cursorSamples: loaded.cursorSamples,
-                    segments: loaded.timelineSegments(totalDuration: source.duration),
-                    scale: loaded.defaultZoomScale,
-                    speed: loaded.zoomSpeed
-                )
-            }
+            if isFresh { loaded.addAutoZooms(totalDuration: source.duration) }
             if restoredDraft { restoreKeptHistory(for: loaded) }
             project = loaded
             if hasWebcamFootage {
@@ -1498,18 +1486,8 @@ final class VideoEditorModel: ObservableObject {
         fresh.ensureTimeline(totalDuration: primaryDuration)
         restoreAddedRecordings(into: &fresh)
         let total = fresh.sourceAxisDuration ?? primaryDuration
-        if fresh.sourceHeight > fresh.sourceWidth * 1.1, fresh.aspectPreset == .widescreen || fresh.aspectPreset == .classic {
-            fresh.aspectPreset = .source
-        }
-        if recording != nil, Settings.autoZoomNewRecordings, !fresh.clickEvents.isEmpty {
-            fresh.zoomRegions = VideoAutoZoomPlanner.regions(
-                clicks: fresh.clicksInsideCrop,
-                cursorSamples: fresh.cursorSamples,
-                segments: fresh.timelineSegments(totalDuration: total),
-                scale: fresh.defaultZoomScale,
-                speed: fresh.zoomSpeed
-            )
-        }
+        fresh.fitTallSource()
+        if recording != nil { fresh.addAutoZooms(totalDuration: total) }
         selection = .none
         mutate(label: "Start Over") { $0 = fresh }
         endGesture()

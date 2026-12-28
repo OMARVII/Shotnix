@@ -588,9 +588,6 @@
   "Export Video…" : {
     "ru" : "Экспортировать видео…"
   },
-  "Export the recordings you've edited one after another, each with its own edit and all with the same settings." : {
-    "ru" : "Экспортируйте отредактированные записи одну за другой: у каждой свои изменения, а настройки у всех одинаковые."
-  },
   "Exported: %lld" : {
     "ru" : "Экспортировано: %lld"
   },
@@ -1003,9 +1000,6 @@
   },
   "Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden." : {
     "ru" : "Записи, сделанные в Shotnix, сохраняют указатель отдельно, чтобы его можно было сгладить, увеличить или скрыть."
-  },
-  "Recordings you've never opened in the editor have no edit and are skipped." : {
-    "ru" : "Записи, которые вы ни разу не открывали в редакторе, не имеют изменений и пропускаются."
   },
   "Redo" : {
     "ru" : "Повторить"
@@ -2408,5 +2402,43 @@
   },
   "Return saves, Esc leaves the words as they were. Only the text changes, not the video." : {
     "ru" : "Return сохраняет, Esc оставляет слова как были. Меняется только текст, а не видео."
+  },
+  "Export your recordings one after another, each with its own edit and all with the same settings." : {
+    "ru" : "Экспортируйте записи одну за другой: у каждой свои изменения, а настройки у всех одинаковые."
+  },
+  "Recordings You Haven't Edited" : {
+    "ru" : "Неотредактированные записи"
+  },
+  "Edit them for me" : {
+    "ru" : "Отредактировать за меня"
+  },
+  "Add captions" : {
+    "ru" : "Добавить субтитры"
+  },
+  "Transcribed on this Mac · %@" : {
+    "ru" : "Расшифровка на этом Mac · %@"
+  },
+  "They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit." : {
+    "ru" : "Они получают стиль и зумы, с которыми открывается новая запись, а потом каждую можно изменить в редакторе. Записи, которые вы там открывали, сохраняют ваши изменения."
+  },
+  "They're skipped. Turn this on to give them the look and zooms a new recording opens with." : {
+    "ru" : "Они пропускаются. Включите, чтобы они получили стиль и зумы новой записи."
+  },
+  "Never edited, so Shotnix edits it" : {
+    "ru" : "Не редактировалось, это сделает Shotnix"
+  },
+  "Edited by Shotnix %@" : {
+    "ru" : "Отредактировано в Shotnix: %@"
+  },
+  "%lld videos weren't recorded with Shotnix, so they aren't listed." : {
+    "ru" : {
+      "one" : "%lld видео записано не в Shotnix, поэтому его нет в списке.",
+      "few" : "%lld видео записаны не в Shotnix, поэтому их нет в списке.",
+      "many" : "%lld видео записаны не в Shotnix, поэтому их нет в списке.",
+      "other" : "%lld видео записаны не в Shotnix, поэтому их нет в списке."
+    }
+  },
+  "Export Again" : {
+    "ru" : "Экспортировать снова"
   }
 }

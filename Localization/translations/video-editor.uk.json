@@ -583,9 +583,6 @@
   "Export Video…" : {
     "uk" : "Експортувати відео…"
   },
-  "Export the recordings you've edited one after another, each with its own edit and all with the same settings." : {
-    "uk" : "Експортуйте відредаговані записи один за одним: кожен зі своїми змінами, а параметри в усіх однакові."
-  },
   "Exported: %lld" : {
     "uk" : "Експортовано: %lld"
   },
@@ -998,9 +995,6 @@
   },
   "Recordings made with Shotnix capture the pointer so it can be smoothed, resized, and hidden." : {
     "uk" : "Записи, зроблені в Shotnix, зберігають курсор окремо, тож його можна згладити, змінити розмір чи сховати."
-  },
-  "Recordings you've never opened in the editor have no edit and are skipped." : {
-    "uk" : "Записи, які ви жодного разу не відкривали в редакторі, не мають змін і пропускаються."
   },
   "Redo" : {
     "uk" : "Повторити"
@@ -2403,5 +2397,43 @@
   },
   "Return saves, Esc leaves the words as they were. Only the text changes, not the video." : {
     "uk" : "Return зберігає, Esc залишає слова як були. Змінюється лише текст, а не відео."
+  },
+  "Export your recordings one after another, each with its own edit and all with the same settings." : {
+    "uk" : "Експортуйте записи один за одним: кожен зі своїми змінами, а параметри в усіх однакові."
+  },
+  "Recordings You Haven't Edited" : {
+    "uk" : "Невідредаговані записи"
+  },
+  "Edit them for me" : {
+    "uk" : "Відредагувати за мене"
+  },
+  "Add captions" : {
+    "uk" : "Додати субтитри"
+  },
+  "Transcribed on this Mac · %@" : {
+    "uk" : "Розшифровка на цьому Mac · %@"
+  },
+  "They get the look and zooms a new recording opens with, and you can change each one in the editor afterwards. Recordings you've opened there keep your edit." : {
+    "uk" : "Вони отримують стиль і зуми, з якими відкривається новий запис, а потім кожен можна змінити в редакторі. Записи, які ви там відкривали, зберігають ваші зміни."
+  },
+  "They're skipped. Turn this on to give them the look and zooms a new recording opens with." : {
+    "uk" : "Вони пропускаються. Увімкніть, щоб вони отримали стиль і зуми нового запису."
+  },
+  "Never edited, so Shotnix edits it" : {
+    "uk" : "Не редагувалося, це зробить Shotnix"
+  },
+  "Edited by Shotnix %@" : {
+    "uk" : "Відредаговано в Shotnix: %@"
+  },
+  "%lld videos weren't recorded with Shotnix, so they aren't listed." : {
+    "uk" : {
+      "one" : "%lld відео записано не в Shotnix, тому його немає в списку.",
+      "few" : "%lld відео записано не в Shotnix, тому їх немає в списку.",
+      "many" : "%lld відео записано не в Shotnix, тому їх немає в списку.",
+      "other" : "%lld відео записано не в Shotnix, тому їх немає в списку."
+    }
+  },
+  "Export Again" : {
+    "uk" : "Експортувати знову"
   }
 }
