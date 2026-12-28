@@ -1040,9 +1040,9 @@ final class CaptureEngine {
     /// Shotnix windows that belong in a screenshot: its real content windows
     /// (editors, history, Settings, the Command Center — users capture those),
     /// its menu bar icon, the recording setup windows (the choosers and the
-    /// controls bar) and the desktop covers. Everything else it owns — overlays, toasts, pins, the
-    /// quick access thumbnail, HUDs — is floating chrome, left out of every
-    /// capture.
+    /// controls bar) and the desktop covers. Everything else it owns —
+    /// overlays, toasts, pins, the quick access thumbnail, HUDs — is floating
+    /// chrome, left out of every capture.
     static func isCapturableOwnWindow(_ window: NSWindow) -> Bool {
         window.level == .normal || window.styleMask.contains(.titled) || isMenuBarIcon(window)
             || isRecordingSetupWindow(window) || OpenMenus.isCommandCenter(window) || DesktopIconsCover.isCoverWindow(window)
