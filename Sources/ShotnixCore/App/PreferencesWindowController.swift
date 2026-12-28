@@ -1227,7 +1227,7 @@ struct RecordingSettingsView: View {
 }
 
 struct AboutSettingsView: View {
-    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.38.0"
+    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.39.0"
     
     var body: some View {
         PreferencesPane {
@@ -1271,6 +1271,10 @@ struct AboutSettingsView: View {
                 ScrollView {
                     // The release notes stay in English (l10n-ignore); everything around them is localized.
                     Text(verbatim: """
+                    Version 0.39.0
+                    • Capture open menus, popovers, launcher panels and notifications
+                    • Capture Window picks a menu or panel on its own, or a window with its open menus
+
                     Version 0.38.0
                     • The sound on the timeline is easy to see over any recording
                     • Hide the file extension of what you save, in Settings > Screenshots
