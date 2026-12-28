@@ -1395,6 +1395,7 @@ final class RecordingEngine: NSObject {
             VideoDemoSidecarStore.save(recordingMetadata, for: url)
         }
         RecordingRecovery.clear(ifFor: url)
+        FinderVisibility.hideExtensionIfWanted(url)
         let screen = recordingScreen
         let forTermination = endsForTermination
         // Decided once, here: the next take already on its way (its editor

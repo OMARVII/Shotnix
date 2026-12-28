@@ -1330,6 +1330,10 @@
 	<string>“デスクトップのアイコンを非表示”をオンにすると、収録が終わるまで、収録するディスプレイ上のファイル、フォルダ、ウィジェットが隠されます。</string>
 	<key>Hide desktop icons in screenshots</key>
 	<string>スクリーンショットではデスクトップのアイコンを非表示</string>
+	<key>Hide file extension</key>
+	<string>拡張子を隠す</string>
+	<key>Hide file extension leaves .png or .mp4 out of the names Finder shows for new files. If Finder is set to show all filename extensions, they still appear.</key>
+	<string>「拡張子を隠す」をオンにすると、Finderに表示される新しいファイルの名前から.pngや.mp4が省かれます。Finderで「すべてのファイル名拡張子を表示」がオンの場合は、引き続き表示されます。</string>
 	<key>Hide menu bar icons</key>
 	<string>メニューバーのアイコンを非表示</string>
 	<key>Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out.</key>

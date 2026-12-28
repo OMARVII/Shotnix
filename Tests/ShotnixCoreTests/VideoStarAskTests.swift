@@ -260,6 +260,7 @@ final class VideoStarAskTests: XCTestCase {
     // MARK: How it reads
 
     func testTheLineInEachLanguage() async throws {
+        try TestOptIn.pictures()
         let model = try await makeModel()
         askIsWaiting()
         for language in ["en"] + L10n.translations {

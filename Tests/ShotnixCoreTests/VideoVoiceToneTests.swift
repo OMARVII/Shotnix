@@ -194,12 +194,8 @@ final class VideoVoiceToneTests: XCTestCase {
         let spoken = directory.appendingPathComponent("speech.caf")
         var made = false
         for voice in ["Daniel", "Samantha"] where !made {
-            let say = Process()
-            say.executableURL = URL(fileURLWithPath: "/usr/bin/say")
-            say.arguments = ["-v", voice, "-o", spoken.path, "--data-format=LEF32@48000", "[[slnc 1000]] Welcome to the demo. Let me show you how this works, step by step."]
-            try say.run()
-            say.waitUntilExit()
-            made = say.terminationStatus == 0 && exists(spoken)
+            let status = try TestSpeech.say(["-v", voice, "-o", spoken.path, "--data-format=LEF32@48000", "[[slnc 1000]] Welcome to the demo. Let me show you how this works, step by step."])
+            made = status == 0 && exists(spoken)
         }
         let file = try AVAudioFile(forReading: spoken)
         let frames = AVAudioFrameCount(file.length)

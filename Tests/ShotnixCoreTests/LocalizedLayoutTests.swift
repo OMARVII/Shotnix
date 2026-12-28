@@ -84,6 +84,7 @@ final class LocalizedLayoutTests: XCTestCase {
     }
 
     func testRenderEditorToolbarInEveryLanguage() throws {
+        try TestOptIn.pictures()
         let states: [(AnnotationTool, AnnotationToolOptions)] = [
             (.select, AnnotationToolOptions(context: .none)),
             (.numberedStep, AnnotationToolOptions(context: .none)),
@@ -115,6 +116,7 @@ final class LocalizedLayoutTests: XCTestCase {
     }
 
     func testRenderEditorPopoversInEveryLanguage() throws {
+        try TestOptIn.pictures()
         for language in Self.languages {
             L10n.use(language)
             var styles: [ScreenshotBackgroundOptions] = []
@@ -169,6 +171,7 @@ final class LocalizedLayoutTests: XCTestCase {
     }
 
     func testRenderSettingsInEveryLanguage() async throws {
+        try TestOptIn.pictures()
         for language in Self.languages {
             L10n.use(language)
             for tab in PreferencesTab.allCases {
@@ -219,6 +222,7 @@ final class LocalizedLayoutTests: XCTestCase {
     }
 
     func testRenderLanguagePopUpInEveryLanguage() async throws {
+        try TestOptIn.pictures()
         for language in Self.languages {
             L10n.use(language)
             // One row per Mac language, for every System Default title.
@@ -241,6 +245,7 @@ final class LocalizedLayoutTests: XCTestCase {
     }
 
     func testRenderCommandCenterInEveryLanguage() async throws {
+        try TestOptIn.pictures()
         let delegate = AppDelegate()
         let broken = ShotnixHealthSnapshot(
             screenRecordingGranted: false, sharesKeysWithMacOS: true, updatesConfigured: false,
@@ -271,6 +276,7 @@ final class LocalizedLayoutTests: XCTestCase {
     }
 
     func testRenderWelcomeWindowInEveryLanguage() throws {
+        try TestOptIn.pictures()
         typealias State = WelcomeWindowController.SetupState
         let states: [(String, State)] = [
             ("fresh", State(hasPermission: false, requestedPermission: false, sharedKeys: "⇧⌘3, ⇧⌘4, ⇧⌘5", onboardingCompleted: false, captureAreaShortcut: "⇧⌘4")),

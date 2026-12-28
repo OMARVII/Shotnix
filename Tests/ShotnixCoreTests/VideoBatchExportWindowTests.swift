@@ -113,6 +113,7 @@ final class VideoBatchExportWindowTests: XCTestCase {
     }
 
     func testTheEmptyWindowInEveryLanguage() async throws {
+        try TestOptIn.pictures()
         let host = await open()
         for language in ["en"] + L10n.translations {
             L10n.use(language == "en" ? nil : language)
@@ -126,6 +127,7 @@ final class VideoBatchExportWindowTests: XCTestCase {
     /// video with that name was there), failed (the file went missing),
     /// exporting, and a recording never edited.
     func testEveryRowStateInEveryLanguage() async throws {
+        try TestOptIn.pictures()
         let first = try await recording("Lesson 1.mp4")
         let second = try await recording("Lesson 2.mp4")
         let third = try await recording("Lesson 3.mp4")

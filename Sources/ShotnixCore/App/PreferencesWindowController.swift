@@ -819,6 +819,7 @@ struct ScreenshotsSettingsView: View {
     @AppStorage("afterCaptureCopyToClipboard") var copyToClipboard = true
     @AppStorage("autoSaveLocation") var autoSaveLocation = ""
     @AppStorage("filenameTemplate") var filenameTemplate = Settings.defaultFilenameTemplate
+    @AppStorage("hidesFileExtension") var hidesFileExtension = false
     @AppStorage("windowCaptureShadow") var windowCaptureShadow = true
     @AppStorage("timedCaptureDelaySeconds") var timedCaptureDelay = 5
 
@@ -843,7 +844,8 @@ struct ScreenshotsSettingsView: View {
     private var filenamePreview: String {
         let trimmed = filenameTemplate.trimmingCharacters(in: .whitespaces)
         let template = trimmed.isEmpty ? Settings.defaultFilenameTemplate : filenameTemplate
-        return "\(ImageExporter.renderFilenameTemplate(template)).\(screenshotFormat)"
+        let name = ImageExporter.renderFilenameTemplate(template)
+        return hidesFileExtension ? name : "\(name).\(screenshotFormat)"
     }
 
     var body: some View {
@@ -947,6 +949,14 @@ struct ScreenshotsSettingsView: View {
 
                 PreferenceDivider()
 
+                PreferenceRow(L("Hide file extension")) {
+                    Toggle("", isOn: $hidesFileExtension)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                }
+
+                PreferenceDivider()
+
                 PreferenceRow(L("Preview")) {
                     Text(filenamePreview)
                         .font(.system(size: 11, weight: .semibold, design: .monospaced))
@@ -957,6 +967,8 @@ struct ScreenshotsSettingsView: View {
             }
 
             PreferenceFootnote(text: L("Used for screenshots and recordings. Tokens: %y year, %m month, %d day, %H hour, %M minute, %S second. Leave empty to restore the default."))
+
+            PreferenceFootnote(text: L("Hide file extension leaves .png or .mp4 out of the names Finder shows for new files. If Finder is set to show all filename extensions, they still appear."))
 
             HistoryPreferences()
         }
@@ -1215,7 +1227,7 @@ struct RecordingSettingsView: View {
 }
 
 struct AboutSettingsView: View {
-    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.37.0"
+    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.38.0"
     
     var body: some View {
         PreferencesPane {
@@ -1259,6 +1271,11 @@ struct AboutSettingsView: View {
                 ScrollView {
                     // The release notes stay in English (l10n-ignore); everything around them is localized.
                     Text(verbatim: """
+                    Version 0.38.0
+                    • The sound on the timeline is easy to see over any recording
+                    • Hide the file extension of what you save, in Settings > Screenshots
+                    • Esc closes a selection whichever app has the keyboard
+
                     Version 0.37.0
                     • Load an image or video from the clipboard, under Tools
                     • Window recordings show the views you open while recording

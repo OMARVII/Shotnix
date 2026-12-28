@@ -30204,6 +30204,86 @@
         }
       }
     },
+    "Hide file extension" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateisuffix ausblenden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer l’extension de fichier"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡張子を隠す"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрывать расширение файла"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приховувати розширення файлу"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隐藏文件扩展名"
+          }
+        }
+      }
+    },
+    "Hide file extension leaves .png or .mp4 out of the names Finder shows for new files. If Finder is set to show all filename extensions, they still appear." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Dateisuffix ausblenden“ lässt .png oder .mp4 in den Namen weg, die der Finder für neue Dateien zeigt. Wenn der Finder alle Dateinamensuffixe einblendet, sind sie weiterhin zu sehen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Masquer l’extension de fichier » retire .png ou .mp4 des noms que le Finder affiche pour les nouveaux fichiers. Si le Finder est réglé pour afficher toutes les extensions de fichiers, elles restent visibles."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「拡張子を隠す」をオンにすると、Finderに表示される新しいファイルの名前から.pngや.mp4が省かれます。Finderで「すべてのファイル名拡張子を表示」がオンの場合は、引き続き表示されます。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если включить «Скрывать расширение файла», Finder показывает имена новых файлов без .png или .mp4. Если в Finder включён показ всех расширений имён файлов, они останутся видны."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Якщо ввімкнути «Приховувати розширення файлу», Finder показує назви нових файлів без .png чи .mp4. Якщо у Finder увімкнено показ усіх розширень назв файлів, вони залишаться видимими."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启“隐藏文件扩展名”后，访达显示的新文件名称不带 .png 或 .mp4。如果访达设为显示所有文件扩展名，扩展名仍会显示。"
+          }
+        }
+      }
+    },
     "Hide menu bar icons" : {
       "comment" : "Recording setting: other apps' icons and the clock stay out of the video",
       "localizations" : {

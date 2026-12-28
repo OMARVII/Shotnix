@@ -158,6 +158,7 @@ final class RecordingBarTests: XCTestCase {
     }
 
     func testRendersTheBar() throws {
+        try TestOptIn.pictures()
         Settings.recordingMicrophone = true
         Settings.recordingSystemAudio = true
         let bar = try makeBar()
@@ -166,6 +167,7 @@ final class RecordingBarTests: XCTestCase {
     }
 
     func testRendersTheRecordingSettings() throws {
+        try TestOptIn.pictures()
         Settings.recordingCountdownSeconds = 3
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 560, height: 1340), styleMask: [.borderless], backing: .buffered, defer: false)
         window.isReleasedWhenClosed = false

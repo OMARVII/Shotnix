@@ -422,6 +422,7 @@ final class AnnotationRenderTests: XCTestCase {
     // MARK: – Snapshots to look at
 
     func testRenderAnnotationShowcaseSnapshot() throws {
+        try TestOptIn.pictures()
         let image = AnnotationTestImages.document(pointSize: CGSize(width: 520, height: 300), density: 2)
         let canvas = makeCanvas(image)
         let spotlight = SpotlightAnnotation(rect: CGRect(x: 20, y: 150, width: 230, height: 110), isEllipse: false)
@@ -476,6 +477,7 @@ final class AnnotationRenderTests: XCTestCase {
     }
 
     func testOutlinedTextSnapshot() throws {
+        try TestOptIn.pictures()
         let size = CGSize(width: 520, height: 300)
         let image = AnnotationTestImages.make(pointSize: size, density: 2) { ctx, pixels in
             ctx.setFillColor(NSColor.white.cgColor)

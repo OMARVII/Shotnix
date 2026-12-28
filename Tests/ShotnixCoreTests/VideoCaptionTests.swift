@@ -99,11 +99,7 @@ final class VideoCaptionTests: XCTestCase {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let audio = directory.appendingPathComponent("speech.aiff")
-        let say = Process()
-        say.executableURL = URL(fileURLWithPath: "/usr/bin/say")
-        say.arguments = ["-v", "Samantha", "-o", audio.path, "[[slnc 1200]] Open the settings panel. Then turn on dark mode and save your changes."]
-        try say.run()
-        say.waitUntilExit()
+        try TestSpeech.say(["-v", "Samantha", "-o", audio.path, "[[slnc 1200]] Open the settings panel. Then turn on dark mode and save your changes."])
 
         let stages = StageLog()
         let result = try await VideoCaptionTranscriber.transcribe(url: audio, languageIdentifier: "en-US") { stage in
@@ -288,11 +284,7 @@ extension VideoCaptionTests {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
         let audio = directory.appendingPathComponent("speech.aiff")
-        let say = Process()
-        say.executableURL = URL(fileURLWithPath: "/usr/bin/say")
-        say.arguments = ["-v", "Samantha", "-o", audio.path, "Open the settings panel. [[slnc 2500]] Then turn on dark mode. [[slnc 2500]] Finally save your changes."]
-        try say.run()
-        say.waitUntilExit()
+        try TestSpeech.say(["-v", "Samantha", "-o", audio.path, "Open the settings panel. [[slnc 2500]] Then turn on dark mode. [[slnc 2500]] Finally save your changes."])
         // The older recognizer needs the Speech Recognition permission (and
         // a usage description the test runner doesn't have).
         guard SFSpeechRecognizer.authorizationStatus() == .authorized else {
@@ -351,11 +343,7 @@ extension VideoCaptionTests {
         var spans: [(filler: Bool, start: Double, end: Double)] = []
         for (index, piece) in pieces.enumerated() {
             let spoken = directory.appendingPathComponent("piece\(index).aiff")
-            let say = Process()
-            say.executableURL = URL(fileURLWithPath: "/usr/bin/say")
-            say.arguments = ["-v", voice, "-o", spoken.path, piece.text]
-            try say.run()
-            say.waitUntilExit()
+            try TestSpeech.say(["-v", voice, "-o", spoken.path, piece.text])
             let file = try AVAudioFile(forReading: spoken)
             let buffer = try XCTUnwrap(AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: AVAudioFrameCount(file.length)))
             try file.read(into: buffer)
@@ -414,11 +402,7 @@ extension VideoCaptionTests {
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let speech = directory.appendingPathComponent("speech.aiff")
-        let say = Process()
-        say.executableURL = URL(fileURLWithPath: "/usr/bin/say")
-        say.arguments = ["-v", "Samantha", "-o", speech.path, "[[slnc 1200]] Click the export button. Pick a size and share the link with your team."]
-        try say.run()
-        say.waitUntilExit()
+        try TestSpeech.say(["-v", "Samantha", "-o", speech.path, "[[slnc 1200]] Click the export button. Pick a size and share the link with your team."])
 
         let silent = directory.appendingPathComponent("silent.mp4")
         try await VideoTestSupport.writeFakeRecording(to: silent, size: CGSize(width: 640, height: 400), seconds: 6, fps: 30)

@@ -90,6 +90,7 @@ final class VideoReframeTests: XCTestCase {
     }
 
     func testVerticalSnapshot() throws {
+        try TestOptIn.pictures()
         var project = project()
         project.sourceWidth = 2880
         project.sourceHeight = 1800

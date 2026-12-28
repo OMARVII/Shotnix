@@ -1252,6 +1252,10 @@
 	<string>«Ховати значки робочого столу» закриває файли, папки й віджети на дисплеї, який записується, доки запис не закінчиться.</string>
 	<key>Hide desktop icons in screenshots</key>
 	<string>Ховати значки робочого столу на знімках екрана</string>
+	<key>Hide file extension</key>
+	<string>Приховувати розширення файлу</string>
+	<key>Hide file extension leaves .png or .mp4 out of the names Finder shows for new files. If Finder is set to show all filename extensions, they still appear.</key>
+	<string>Якщо ввімкнути «Приховувати розширення файлу», Finder показує назви нових файлів без .png чи .mp4. Якщо у Finder увімкнено показ усіх розширень назв файлів, вони залишаться видимими.</string>
 	<key>Hide menu bar icons</key>
 	<string>Ховати значки у смузі меню</string>
 	<key>Hide menu bar icons leaves the icons and the clock on the right of the menu bar out of the video, while you still see them on your screen. Hide desktop icons covers the files, folders and widgets on the display you record until the recording stops. The recording timer in the menu bar and the purple indicator beside it are always left out.</key>

@@ -447,6 +447,7 @@ final class VideoVolumeBoostTests: XCTestCase {
 
     /// The panels with a level past 100%, in every language, for a look.
     func testBoostedLevelsRenderInEveryLanguage() async throws {
+        try TestOptIn.pictures()
         let url = directory.appendingPathComponent("rec.mov")
         let voice = try writeTone(amplitude: 0.2, frequency: 440, seconds: 6)
         let computer = try writeTone(amplitude: 0.1, frequency: 1_000, seconds: 6)

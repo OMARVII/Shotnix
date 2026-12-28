@@ -366,7 +366,7 @@ enum RecordingMenuBar {
     @MainActor
     static func ownItemFrames() -> [CGRect] {
         NSApp.windows.compactMap { window -> CGRect? in
-            guard window.className == "NSStatusBarWindow", window.isVisible, window.occlusionState.contains(.visible) else { return nil }
+            guard CaptureEngine.isMenuBarIcon(window), window.isVisible, window.occlusionState.contains(.visible) else { return nil }
             return ScreenCoordinates.cgRect(fromAppKit: window.frame)
         }
     }

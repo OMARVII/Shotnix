@@ -1181,6 +1181,9 @@ struct VideoClipFilmstrip: View {
     let waveform: VideoWaveform?
     let sourceAspect: Double
 
+    /// How much of the clip's height the loudest sound takes.
+    static let waveformShare: CGFloat = 0.42
+
     var body: some View {
         Canvas { context, size in
             context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(white: 0.16)))
@@ -1201,8 +1204,12 @@ struct VideoClipFilmstrip: View {
             if let waveform {
                 let barWidth: CGFloat = 2
                 let spacing: CGFloat = 1
-                let baseline = size.height - 3
-                let maxHeight = size.height * 0.42
+                let baseline = size.height - 4
+                let maxHeight = size.height * Self.waveformShare
+                // A dark strip of its own: straight on the thumbnails, white
+                // bars vanished over a light recording.
+                let strip = CGRect(x: 0, y: baseline - maxHeight - 3, width: size.width, height: size.height - (baseline - maxHeight - 3))
+                context.fill(Path(strip), with: .color(Color.black.opacity(0.66)))
                 var path = Path()
                 var x: CGFloat = 2
                 while x < size.width - 2 {
@@ -1213,7 +1220,7 @@ struct VideoClipFilmstrip: View {
                     path.addRoundedRect(in: CGRect(x: x, y: baseline - h, width: barWidth, height: h), cornerSize: CGSize(width: 1, height: 1))
                     x += barWidth + spacing
                 }
-                context.fill(path, with: .color(segment.clip.muted ? Color.white.opacity(0.25) : Color.white.opacity(0.78)))
+                context.fill(path, with: .color(segment.clip.muted ? Color.white.opacity(0.32) : Color.white.opacity(0.92)))
             }
         }
         .frame(width: width, height: height)

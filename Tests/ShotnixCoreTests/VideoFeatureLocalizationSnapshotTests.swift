@@ -86,6 +86,7 @@ final class VideoFeatureLocalizationSnapshotTests: XCTestCase {
     // MARK: Export
 
     func testExportSheetInEachLanguage() async throws {
+        try TestOptIn.pictures()
         let model = try await model(seconds: 6)
         model.mutate { $0.captions = [VideoCaptionLine(start: 0.5, end: 2.5, text: "Hello there")] }
         model.setIntroEnabled(true)
@@ -129,6 +130,7 @@ final class VideoFeatureLocalizationSnapshotTests: XCTestCase {
     /// list it opens, and the panel a finished export shows when its editor
     /// is closed.
     func testExportStatusInEachLanguage() async throws {
+        try TestOptIn.pictures()
         let model = try await model(seconds: 3)
         model.exportSettings.resolution = .p720
         model.exportSettings.endCard = false
@@ -181,6 +183,7 @@ final class VideoFeatureLocalizationSnapshotTests: XCTestCase {
     }
 
     func testCleanUpConfirmationInEachLanguage() throws {
+        try TestOptIn.pictures()
         func file(_ name: String, megabytes: Double) throws -> URL {
             let url = directory.appendingPathComponent(name)
             try Data(count: Int(megabytes * 1_000_000)).write(to: url)
@@ -208,6 +211,7 @@ final class VideoFeatureLocalizationSnapshotTests: XCTestCase {
     }
 
     func testStorageRowInEachLanguage() async throws {
+        try TestOptIn.pictures()
         for language in Self.languages {
             L10n.use(language)
             try await render(RecordingSettingsView().background(Color(white: 0.13)), size: CGSize(width: 620, height: 1180), name: "\(language)-settings-storage")
@@ -217,6 +221,7 @@ final class VideoFeatureLocalizationSnapshotTests: XCTestCase {
     // MARK: Inspector sections
 
     func testCaptionLooksAndTranslationInEachLanguage() async throws {
+        try TestOptIn.pictures()
         let model = try await model()
         let words: [(String, Double)] = [("Open", 1.0), ("the", 1.3), ("settings", 1.45), ("panel.", 1.9), ("Then", 3.0), ("pick", 3.3), ("a", 3.5), ("theme", 3.6)]
         model.mutate { $0.captions = VideoCaptionBuilder.lines(from: words.map { VideoCaptionWord(text: $0.0, start: $0.1, end: $0.1 + 0.3) }) }
@@ -239,6 +244,7 @@ final class VideoFeatureLocalizationSnapshotTests: XCTestCase {
     }
 
     func testStyleAndAudioSectionsInEachLanguage() async throws {
+        try TestOptIn.pictures()
         let model = try await model()
         model.setIntroEnabled(true)
         model.setOutroEnabled(true)

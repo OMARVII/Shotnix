@@ -532,6 +532,12 @@
   "Hide Desktop Icons" : {
     "ru" : "Скрыть значки рабочего стола"
   },
+  "Hide file extension" : {
+    "ru" : "Скрывать расширение файла"
+  },
+  "Hide file extension leaves .png or .mp4 out of the names Finder shows for new files. If Finder is set to show all filename extensions, they still appear." : {
+    "ru" : "Если включить «Скрывать расширение файла», Finder показывает имена новых файлов без .png или .mp4. Если в Finder включён показ всех расширений имён файлов, они останутся видны."
+  },
   "Hide Icon" : {
     "ru" : "Скрыть значок"
   },

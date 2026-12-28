@@ -140,7 +140,7 @@ final class VideoEditorDiscoverabilityTests: XCTestCase {
 
         VideoStageView.drawsStills = true
         defer { VideoStageView.drawsStills = false }
-        try await VideoEditorFixesSnapshotTests.render(VideoEditorRootView(model: unreadable), size: CGSize(width: 1280, height: 800), name: "fix-11-unreadable-file")
+        try await EditorPicture.render(VideoEditorRootView(model: unreadable), size: CGSize(width: 1280, height: 800), name: "fix-11-unreadable-file")
     }
 
     func testNarratedRecordingsSuggestATranscript() async throws {
@@ -152,7 +152,7 @@ final class VideoEditorDiscoverabilityTests: XCTestCase {
         XCTAssertTrue(model.suggestsTranscript)
         VideoStageView.drawsStills = true
         defer { VideoStageView.drawsStills = false }
-        try await VideoEditorFixesSnapshotTests.render(VideoEditorRootView(model: model), size: CGSize(width: 1512, height: 944), name: "fix-11-transcribe-suggestion")
+        try await EditorPicture.render(VideoEditorRootView(model: model), size: CGSize(width: 1512, height: 944), name: "fix-11-transcribe-suggestion")
         model.dismissTranscriptSuggestion()
         XCTAssertFalse(model.suggestsTranscript, "waved away for this video")
         Settings.videoTranscribeHintDismissed = []
@@ -221,6 +221,7 @@ final class VideoEditorDiscoverabilityTests: XCTestCase {
     /// caption lines have Remove all in sight; Enhance voice has its tone.
     /// Rendered in English and French (it runs longer).
     func testPartsCaptionsAndVoiceToneRenderInEnglishAndFrench() async throws {
+        try TestOptIn.pictures()
         var options = T.Options(seconds: 12, size: CGSize(width: 1440, height: 900))
         options.audio = true
         options.audioTracks = [.microphone]
@@ -245,15 +246,15 @@ final class VideoEditorDiscoverabilityTests: XCTestCase {
             UserDefaults.standard.set("transcript", forKey: "videoScriptMode")
             model.inspectorTab = .captions
             model.selectClip(clip)
-            try await VideoEditorFixesSnapshotTests.render(VideoEditorRootView(model: model), size: full, name: "parts-clip-panel-\(language)")
+            try await EditorPicture.render(VideoEditorRootView(model: model), size: full, name: "parts-clip-panel-\(language)")
             model.selection = .none
             UserDefaults.standard.set("captions", forKey: "videoScriptMode")
-            try await VideoEditorFixesSnapshotTests.render(VideoEditorRootView(model: model), size: full, name: "parts-caption-lines-\(language)")
+            try await EditorPicture.render(VideoEditorRootView(model: model), size: full, name: "parts-caption-lines-\(language)")
             model.inspectorTab = .audio
             model.mutate { $0.audio.enhanceVoice = true; $0.audio.voicePresence = 3 }
-            try await VideoEditorFixesSnapshotTests.render(VideoEditorRootView(model: model), size: full, name: "parts-voice-tone-\(language)")
+            try await EditorPicture.render(VideoEditorRootView(model: model), size: full, name: "parts-voice-tone-\(language)")
             model.isShortcutsPresented = true
-            try await VideoEditorFixesSnapshotTests.render(VideoEditorRootView(model: model), size: full, name: "parts-shortcuts-\(language)")
+            try await EditorPicture.render(VideoEditorRootView(model: model), size: full, name: "parts-shortcuts-\(language)")
             model.isShortcutsPresented = false
             model.mutate { $0.audio.enhanceVoice = false }
         }

@@ -202,11 +202,12 @@ final class RecordingCleanScreenIntegrationTests: XCTestCase {
             return differing
         }
 
-        /// The share of `rect` that is magenta, the color nothing else on a Mac's screen is.
+        /// The share of `rect` that is magenta. Strict: macOS's own purple and
+        /// pink wallpapers come close (a wide-color display shows 234, 51, 247).
         func magenta(in rect: CGRect) -> Double {
             var found = 0
             let total = each(in: rect) { offset in
-                if data[offset] > 170, data[offset + 1] < 110, data[offset + 2] > 170 { found += 1 }
+                if data[offset] > 215, data[offset + 1] < 90, data[offset + 2] > 215 { found += 1 }
             }
             return total > 0 ? Double(found) / Double(total) : 0
         }

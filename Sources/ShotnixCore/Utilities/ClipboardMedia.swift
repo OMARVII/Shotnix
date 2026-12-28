@@ -50,6 +50,7 @@ enum ClipboardMediaReader {
             try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             let url = ImageExporter.uniqueURL(in: directory, baseName: ImageExporter.timestampedName, pathExtension: candidate.fileExtension)
             if (try? data.write(to: url, options: .withoutOverwriting)) != nil {
+                FinderVisibility.hideExtensionIfWanted(url)
                 return .video(url)
             }
         }

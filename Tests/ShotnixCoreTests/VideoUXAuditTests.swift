@@ -203,6 +203,7 @@ final class VideoUXAuditTests: XCTestCase {
     }
 
     func testProgressAndResultStates() async throws {
+        try TestOptIn.pictures()
         let model = try await richModel(camera: false)
         let full = CGSize(width: 1512, height: 944)
         model.isExportPresented = true
@@ -234,6 +235,7 @@ final class VideoUXAuditTests: XCTestCase {
     }
 
     func testPortraitAndSilentRecordings() async throws {
+        try TestOptIn.pictures()
         let model = try await richModel(size: CGSize(width: 1080, height: 1920), seconds: 6, camera: false)
         XCTAssertEqual(model.project.aspectPreset, .source, "a tall recording keeps its own shape")
         try await render(VideoEditorRootView(model: model), size: CGSize(width: 1512, height: 944), name: "50-portrait-recording")

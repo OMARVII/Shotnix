@@ -44,14 +44,14 @@ final class VideoEditorLocalizedSnapshotTests: XCTestCase {
         if let directory { try? FileManager.default.removeItem(at: directory) }
     }
 
-    func testGerman() async throws { try await renderEveryState(in: "de") }
-    func testFrench() async throws { try await renderEveryState(in: "fr") }
-    func testChinese() async throws { try await renderEveryState(in: "zh-Hans") }
-    func testRussian() async throws { try await renderEveryState(in: "ru") }
-    func testUkrainian() async throws { try await renderEveryState(in: "uk") }
-    func testJapanese() async throws { try await renderEveryState(in: "ja") }
+    func testGerman() async throws { try TestOptIn.pictures(); try await renderEveryState(in: "de") }
+    func testFrench() async throws { try TestOptIn.pictures(); try await renderEveryState(in: "fr") }
+    func testChinese() async throws { try TestOptIn.pictures(); try await renderEveryState(in: "zh-Hans") }
+    func testRussian() async throws { try TestOptIn.pictures(); try await renderEveryState(in: "ru") }
+    func testUkrainian() async throws { try TestOptIn.pictures(); try await renderEveryState(in: "uk") }
+    func testJapanese() async throws { try TestOptIn.pictures(); try await renderEveryState(in: "ja") }
     /// The same states in English, to set beside the others.
-    func testEnglish() async throws { try await renderEveryState(in: "en") }
+    func testEnglish() async throws { try TestOptIn.pictures(); try await renderEveryState(in: "en") }
 
     private let full = CGSize(width: 1512, height: 944)
     private let smallest = CGSize(width: 1080, height: 700)
