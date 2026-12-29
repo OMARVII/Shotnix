@@ -574,6 +574,8 @@
 	<string>Нажатие</string>
 	<key>Click a window to capture it  ·  Esc cancels</key>
 	<string>Нажмите окно, чтобы снять его  ·  Esc — отмена</string>
+	<key>Click a window to record it  ·  Switch desktops to reach others  ·  Tab shows a list  ·  Esc cancels</key>
+	<string>Нажмите окно, чтобы записать его  ·  Другие окна — на других рабочих столах  ·  Tab — список  ·  Esc — отмена</string>
 	<key>Click a zoom</key>
 	<string>Выберите увеличение</string>
 	<key>Click an annotation to edit it</key>
@@ -2572,8 +2574,8 @@
 	<string>Выберите клип или выделите фрагмент на шкале времени, перетянув с ⇧, чтобы задать только ему свою громкость или выключить его звук. Для клипа можно также настроить нарастание и затухание.</string>
 	<key>Select a part to cut, or to change its speed or sound</key>
 	<string>Выделить фрагмент, чтобы вырезать его или изменить скорость и звук</string>
-	<key>Select a window to record without blocking other apps</key>
-	<string>Выберите окно для записи, не блокируя другие приложения</string>
+	<key>Select a window to record without blocking other apps  ·  Tab goes back to pointing at one</key>
+	<string>Выберите окно для записи, не блокируя другие приложения  ·  Tab — снова выбрать указателем</string>
 	<key>Select previous / next item</key>
 	<string>Выбрать предыдущий / следующий объект</string>
 	<key>Select several items</key>
@@ -2966,6 +2968,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Этот участок шкалы времени — только титр. Включите в диапазон часть видео и экспортируйте снова.</string>
 	<key>That video is empty</key>
 	<string>Это видео пустое</string>
+	<key>That window can't be recorded. Try again.</key>
+	<string>Это окно нельзя записать. Попробуйте ещё раз.</string>
 	<key>That window closed before recording could start.</key>
 	<string>Окно закрылось до начала записи.</string>
 	<key>The camera couldn't start.</key>

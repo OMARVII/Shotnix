@@ -646,6 +646,8 @@
 	<string>クリック</string>
 	<key>Click a window to capture it  ·  Esc cancels</key>
 	<string>ウインドウをクリックして取り込む  ·  Escキーでキャンセル</string>
+	<key>Click a window to record it  ·  Switch desktops to reach others  ·  Tab shows a list  ·  Esc cancels</key>
+	<string>ウインドウをクリックして収録  ·  デスクトップを切り替えて他のウインドウを選択  ·  Tabキーでリストを表示  ·  Escキーでキャンセル</string>
 	<key>Click a zoom</key>
 	<string>ズームをクリック</string>
 	<key>Click an annotation to edit it</key>
@@ -2700,8 +2702,8 @@
 	<string>クリップを選択するか、タイムラインを⇧ドラッグすると、その部分だけの音量を設定したり消音したりできます。クリップにはフェードイン/フェードアウトも設定できます。</string>
 	<key>Select a part to cut, or to change its speed or sound</key>
 	<string>部分を選択してカット、または速度やサウンドを変更</string>
-	<key>Select a window to record without blocking other apps</key>
-	<string>収録するウインドウを選択します。ほかのアプリはそのまま使えます。</string>
+	<key>Select a window to record without blocking other apps  ·  Tab goes back to pointing at one</key>
+	<string>収録するウインドウを選択します。ほかのアプリはそのまま使えます。  ·  Tabキーでポインタでの選択に戻る</string>
 	<key>Select previous / next item</key>
 	<string>前/次の項目を選択</string>
 	<key>Select several items</key>
@@ -3102,6 +3104,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>タイムラインのその部分はタイトルカードだけです。範囲にビデオの一部を含めてから、もう一度書き出してください。</string>
 	<key>That video is empty</key>
 	<string>そのビデオは空です</string>
+	<key>That window can't be recorded. Try again.</key>
+	<string>このウインドウは収録できません。もう一度お試しください。</string>
 	<key>That window closed before recording could start.</key>
 	<string>収録を開始する前にウインドウが閉じられました。</string>
 	<key>The camera couldn't start.</key>

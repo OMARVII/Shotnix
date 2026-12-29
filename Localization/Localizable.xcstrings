@@ -16097,6 +16097,47 @@
         }
       }
     },
+    "Click a window to record it  ·  Switch desktops to reach others  ·  Tab shows a list  ·  Esc cancels" : {
+      "comment" : "Hint bar at the bottom of the screen; keep the double spaces around the dots",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf ein Fenster, um es aufzunehmen  ·  Wechsle den Schreibtisch für weitere  ·  Tab zeigt eine Liste  ·  Esc bricht ab"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur une fenêtre pour l’enregistrer  ·  Changez de bureau pour en voir d’autres  ·  Tab affiche une liste  ·  Échap pour annuler"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウをクリックして収録  ·  デスクトップを切り替えて他のウインドウを選択  ·  Tabキーでリストを表示  ·  Escキーでキャンセル"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите окно, чтобы записать его  ·  Другие окна — на других рабочих столах  ·  Tab — список  ·  Esc — отмена"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Клацніть вікно, щоб записати його  ·  Інші вікна — на інших робочих столах  ·  Tab — список  ·  Esc — скасувати"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按窗口以录制  ·  切换桌面以选择其他窗口  ·  按 Tab 键显示列表  ·  按 Esc 键取消"
+          }
+        }
+      }
+    },
     "Click a zoom" : {
       "localizations" : {
         "de" : {
@@ -59867,42 +59908,43 @@
         }
       }
     },
-    "Select a window to record without blocking other apps" : {
+    "Select a window to record without blocking other apps  ·  Tab goes back to pointing at one" : {
+      "comment" : "Under the title of the window list; keep the double spaces around the dot",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wähle ein Fenster zum Aufzeichnen, ohne andere Apps zu blockieren"
+            "value" : "Wähle ein Fenster zum Aufzeichnen, ohne andere Apps zu blockieren  ·  Tab: wieder per Mauszeiger wählen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez une fenêtre à enregistrer sans bloquer les autres apps"
+            "value" : "Choisissez une fenêtre à enregistrer sans bloquer les autres apps  ·  Tab pour revenir au pointage"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "収録するウインドウを選択します。ほかのアプリはそのまま使えます。"
+            "value" : "収録するウインドウを選択します。ほかのアプリはそのまま使えます。  ·  Tabキーでポインタでの選択に戻る"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выберите окно для записи, не блокируя другие приложения"
+            "value" : "Выберите окно для записи, не блокируя другие приложения  ·  Tab — снова выбрать указателем"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Виберіть вікно для запису, не блокуючи інших програм"
+            "value" : "Виберіть вікно для запису, не блокуючи інших програм  ·  Tab — знову вибрати вказівником"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "选择要录制的窗口，不影响其他 App 的使用"
+            "value" : "选择要录制的窗口，不影响其他 App 的使用  ·  按 Tab 键返回指针选择"
           }
         }
       }
@@ -68191,6 +68233,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "该视频为空"
+          }
+        }
+      }
+    },
+    "That window can't be recorded. Try again." : {
+      "comment" : "Toast: the window clicked for a recording is gone",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Fenster kann nicht aufgenommen werden. Versuche es erneut."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d’enregistrer cette fenêtre. Réessayez."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このウインドウは収録できません。もう一度お試しください。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это окно нельзя записать. Попробуйте ещё раз."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Це вікно не можна записати. Спробуйте ще раз."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法录制此窗口。请重试。"
           }
         }
       }

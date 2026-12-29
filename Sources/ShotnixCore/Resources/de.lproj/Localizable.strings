@@ -580,6 +580,8 @@
 	<string>Klick</string>
 	<key>Click a window to capture it  ·  Esc cancels</key>
 	<string>Klicke auf ein Fenster, um es aufzunehmen  ·  Esc bricht ab</string>
+	<key>Click a window to record it  ·  Switch desktops to reach others  ·  Tab shows a list  ·  Esc cancels</key>
+	<string>Klicke auf ein Fenster, um es aufzunehmen  ·  Wechsle den Schreibtisch für weitere  ·  Tab zeigt eine Liste  ·  Esc bricht ab</string>
 	<key>Click a zoom</key>
 	<string>Auf einen Zoom klicken</string>
 	<key>Click an annotation to edit it</key>
@@ -2578,8 +2580,8 @@
 	<string>Wähle einen Clip aus oder markiere mit ⇧-Ziehen einen Abschnitt in der Zeitleiste, um nur diesem Teil eine eigene Lautstärke zu geben oder ihn stummzuschalten. Ein Clip lässt sich außerdem ein- und ausblenden.</string>
 	<key>Select a part to cut, or to change its speed or sound</key>
 	<string>Abschnitt wählen, um ihn zu schneiden oder Tempo und Ton zu ändern</string>
-	<key>Select a window to record without blocking other apps</key>
-	<string>Wähle ein Fenster zum Aufzeichnen, ohne andere Apps zu blockieren</string>
+	<key>Select a window to record without blocking other apps  ·  Tab goes back to pointing at one</key>
+	<string>Wähle ein Fenster zum Aufzeichnen, ohne andere Apps zu blockieren  ·  Tab: wieder per Mauszeiger wählen</string>
 	<key>Select previous / next item</key>
 	<string>Vorheriges/nächstes Objekt auswählen</string>
 	<key>Select several items</key>
@@ -2972,6 +2974,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Dieser Teil der Zeitleiste ist nur eine Titelkarte. Nimm einen Moment des Videos in den Bereich auf und exportiere erneut.</string>
 	<key>That video is empty</key>
 	<string>Dieses Video ist leer</string>
+	<key>That window can't be recorded. Try again.</key>
+	<string>Dieses Fenster kann nicht aufgenommen werden. Versuche es erneut.</string>
 	<key>That window closed before recording could start.</key>
 	<string>Das Fenster wurde geschlossen, bevor die Aufzeichnung beginnen konnte.</string>
 	<key>The camera couldn't start.</key>

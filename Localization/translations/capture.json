@@ -287,6 +287,18 @@
     "fr": "Cliquez sur une fenêtre pour la capturer  ·  Échap pour annuler",
     "zh-Hans": "点按窗口以捕捉  ·  按 Esc 键取消"
   },
+  "Click a window to record it  ·  Switch desktops to reach others  ·  Tab shows a list  ·  Esc cancels": {
+    "comment": "Hint bar at the bottom of the screen; keep the double spaces around the dots",
+    "de": "Klicke auf ein Fenster, um es aufzunehmen  ·  Wechsle den Schreibtisch für weitere  ·  Tab zeigt eine Liste  ·  Esc bricht ab",
+    "fr": "Cliquez sur une fenêtre pour l’enregistrer  ·  Changez de bureau pour en voir d’autres  ·  Tab affiche une liste  ·  Échap pour annuler",
+    "zh-Hans": "点按窗口以录制  ·  切换桌面以选择其他窗口  ·  按 Tab 键显示列表  ·  按 Esc 键取消"
+  },
+  "That window can't be recorded. Try again.": {
+    "comment": "Toast: the window clicked for a recording is gone",
+    "de": "Dieses Fenster kann nicht aufgenommen werden. Versuche es erneut.",
+    "fr": "Impossible d’enregistrer cette fenêtre. Réessayez.",
+    "zh-Hans": "无法录制此窗口。请重试。"
+  },
   "Click or press Esc to cancel": {
     "de": "Zum Abbrechen klicken oder Esc drücken",
     "fr": "Cliquez ou appuyez sur Échap pour annuler",
@@ -1120,10 +1132,11 @@
     "fr": "Choisir",
     "zh-Hans": "选择"
   },
-  "Select a window to record without blocking other apps": {
-    "de": "Wähle ein Fenster zum Aufzeichnen, ohne andere Apps zu blockieren",
-    "fr": "Choisissez une fenêtre à enregistrer sans bloquer les autres apps",
-    "zh-Hans": "选择要录制的窗口，不影响其他 App 的使用"
+  "Select a window to record without blocking other apps  ·  Tab goes back to pointing at one": {
+    "comment": "Under the title of the window list; keep the double spaces around the dot",
+    "de": "Wähle ein Fenster zum Aufzeichnen, ohne andere Apps zu blockieren  ·  Tab: wieder per Mauszeiger wählen",
+    "fr": "Choisissez une fenêtre à enregistrer sans bloquer les autres apps  ·  Tab pour revenir au pointage",
+    "zh-Hans": "选择要录制的窗口，不影响其他 App 的使用  ·  按 Tab 键返回指针选择"
   },
   "Select which display to record fullscreen": {
     "de": "Wähle den Bildschirm für die Vollbildaufzeichnung",

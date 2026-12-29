@@ -62,6 +62,20 @@ final class CaptureSelectionTests: XCTestCase {
         XCTAssertEqual(picked.count, 1, "the X takes nothing")
     }
 
+    func testPickingAWindowToRecordSkipsTinyOnesAndIsBlockedByShotnixsOwn() {
+        func window(_ id: CGWindowID, pid: pid_t, width: CGFloat, height: CGFloat) -> OpenMenus.Window {
+            .init(layer: 0, ownerPID: pid, bounds: CGRect(x: 10, y: 20, width: width, height: height), alpha: 1, id: id)
+        }
+        let list = [window(1, pid: 7, width: 100, height: 40), window(2, pid: 42, width: 500, height: 400), window(3, pid: 7, width: 600, height: 500)]
+
+        let recording = SelectionOverlayView.pickableWindows(in: list, forRecording: true, ownProcessID: 42)
+        XCTAssertEqual(recording.map(\.windowID), [nil, 3])
+        XCTAssertEqual(recording.last?.rect, ScreenCoordinates.appKitRect(fromCG: list[2].bounds))
+
+        let capture = SelectionOverlayView.pickableWindows(in: list, forRecording: false, ownProcessID: 42)
+        XCTAssertEqual(capture.map(\.windowID), [1, 2, 3])
+    }
+
     func testReleaseCapturesRightAwayByDefault() {
         drag(from: CGPoint(x: 100, y: 100), to: CGPoint(x: 300, y: 250))
         XCTAssertEqual(captured.count, 1)
