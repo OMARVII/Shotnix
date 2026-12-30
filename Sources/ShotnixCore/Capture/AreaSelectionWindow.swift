@@ -7,7 +7,7 @@ enum SelectionMode { case area, window }
 /// In `.window` mode it highlights the window under the cursor instead.
 /// With `freezesScreen`, an area is selected on a still of the screen taken
 /// the moment the selection begins (FrozenScreen). So is a window, from
-/// `openWindows`, when a menu or panel is open.
+/// `openWindows`, when a menu or panel is open or a web page is in front.
 @MainActor
 final class AreaSelectionWindow: NSObject {
 
@@ -30,15 +30,18 @@ final class AreaSelectionWindow: NSObject {
     /// made on, set just before the completion fires. The shot is cut from it.
     private(set) var selectedFrozenScreen: FrozenScreen?
 
-    /// In `.window` mode with a menu or panel open: the windows to pick from,
+    /// In `.window` mode with the screen frozen: the windows to pick from,
     /// front to back, as they were at the shortcut. Nil picks live ones.
     private let openWindows: [OpenMenus.Window]?
     /// The menus and panels among them. Found once: they close as the
     /// overlays show.
     private let openPanels: [OpenMenus.Window]
+    /// The window of the web page in front, which may have a menu of its own open.
+    private let webWindow: OpenMenus.Window?
     /// The icons and windows they opened from. Clicking one takes both.
     private let openGroups: [OpenMenus.Group]
-    /// A menu or panel would close in sight as Shotnix takes the foreground.
+    /// A menu or panel would close in sight as Shotnix takes the foreground, or
+    /// may, in a web page.
     private let hasSomethingOpen: Bool
     /// The open menus and panels, and the icons and windows they opened from, each on its own, taken before Shotnix's
     /// foreground closes them.
@@ -68,10 +71,12 @@ final class AreaSelectionWindow: NSObject {
     init(mode: SelectionMode, freezesScreen: Bool = false, openWindows: [OpenMenus.Window]? = nil, leadsToAnotherWindow: Bool = false, completion: @escaping Completion) {
         self.mode = mode
         openPanels = mode == .window ? OpenMenus.openOnes(in: openWindows ?? []) : []
-        self.openWindows = openPanels.isEmpty ? nil : openWindows
+        webWindow = mode == .window ? OpenMenus.webWindow(in: openWindows ?? []) : nil
+        let picksOnStill = !openPanels.isEmpty || webWindow != nil
+        self.openWindows = picksOnStill ? openWindows : nil
         openGroups = OpenMenus.groups(of: openPanels, in: self.openWindows ?? [])
-        self.freezesScreen = mode == .area ? freezesScreen : !openPanels.isEmpty
-        hasSomethingOpen = mode == .area ? freezesScreen && OpenMenus.anyOpen() : !openPanels.isEmpty
+        self.freezesScreen = mode == .area ? freezesScreen : picksOnStill
+        hasSomethingOpen = mode == .area ? freezesScreen && (OpenMenus.anyOpen() || OpenMenus.webAppInFront() != nil) : picksOnStill
         self.leadsToAnotherWindow = leadsToAnotherWindow
         self.completion = completion
     }
@@ -112,7 +117,10 @@ final class AreaSelectionWindow: NSObject {
         // was at the shortcut: the front window still active, its menu
         // still open, the video on the frame that was playing.
         let windows = openWindows ?? []
-        let panels = (openPanels + openGroups.map(\.target)).filter { panelShots[$0.id] == nil }
+        let targets = openGroups.map(\.target)
+        // In a group, its parts are photographed one by one.
+        let loneWebWindow = webWindow.flatMap { targets.contains($0) ? nil : $0 }
+        let panels = (openPanels + targets + [loneWebWindow].compactMap { $0 }).filter { panelShots[$0.id] == nil }
         let openPanels = openPanels
         let panelShot = panelShotProvider ?? { panel in
             guard #available(macOS 14.0, *) else { return nil }
@@ -121,7 +129,7 @@ final class AreaSelectionWindow: NSObject {
                 return await engine.captureIsolatedWindowImage(windowID: panel.id, expectedSize: panel.bounds.size, withAttached: false, shadow: false)
                     .flatMap(CaptureEngine.visibleOnAnyBackground)
             }
-            return await engine.captureIsolatedWindowImage(windowID: panel.id, expectedSize: panel.bounds.size, withAttached: panel.layer != 0 && windows.contains { OpenMenus.isPart($0, of: panel) })
+            return await engine.captureIsolatedWindowImage(windowID: panel.id, expectedSize: panel.bounds.size, withAttached: panel == loneWebWindow || panel.layer != 0 && windows.contains { OpenMenus.isPart($0, of: panel) })
         }
         let arrivals = StillArrivals(expected: screens.count + panels.count)
         for panel in panels {

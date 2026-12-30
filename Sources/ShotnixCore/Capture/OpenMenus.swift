@@ -58,6 +58,25 @@ enum OpenMenus {
         !openOnes(in: onScreenWindows()).isEmpty
     }
 
+    /// The app in front, when it draws web pages (tests stand in): a browser
+    /// or an Electron app. A page's own menus are drawn in the page, not in
+    /// windows, so nothing tells whether one is open. It closes as the overlays
+    /// take the pointer and the foreground.
+    static var webAppInFront: () -> pid_t? = {
+        guard let app = NSWorkspace.shared.frontmostApplication, let bundle = app.bundleURL.flatMap(Bundle.init(url:)) else { return nil }
+        let urlTypes = bundle.object(forInfoDictionaryKey: "CFBundleURLTypes") as? [[String: Any]] ?? []
+        let isBrowser = urlTypes.contains { ($0["CFBundleURLSchemes"] as? [String])?.contains("https") == true }
+        let electron = bundle.privateFrameworksURL?.appendingPathComponent("Electron Framework.framework").path
+        return isBrowser || electron.map(FileManager.default.fileExists) == true ? app.processIdentifier : nil
+    }
+
+    /// The front window of the app in front, when it draws web pages.
+    static func webWindow(in windows: [Window]) -> Window? {
+        guard let app = webAppInFront() else { return nil }
+        // Chrome shows a link's address in a small window over its own.
+        return windows.first { $0.ownerPID == app && $0.layer == 0 && $0.alpha > 0.01 && $0.bounds.height > tallestMenuBar }
+    }
+
     /// The visible menus and panels among `windows`, front to back. Of
     /// Shotnix's own only the Command Center: its menus close as their item
     /// starts the capture, and the rest is chrome no capture shows.

@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- **A menu open in a web page stays in the shot.** A dropdown on a web page, opened by pointing or by a click, closed the moment you pressed a capture shortcut. With a browser or an app built on one (Slack, VS Code) in front, the screen now freezes while you select, for area, text and QR code captures. Capture Window takes the front window with the menu still open.
+
 ## [0.40.0-beta] - 2026-12-28
 
 ### Added

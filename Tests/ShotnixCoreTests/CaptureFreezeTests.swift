@@ -16,12 +16,15 @@ final class CaptureFreezeTests: XCTestCase {
     private var engine: CaptureEngine!
     private var completions: [CGRect?] = []
     private var deadline: TimeInterval = 0
+    private var webApp: (() -> pid_t?)!
 
     override func setUp() async throws {
         _ = NSApplication.shared
         suiteName = "ShotnixCoreTests.CaptureFreeze.\(UUID().uuidString)"
         Settings.defaults = UserDefaults(suiteName: suiteName)!
         deadline = AreaSelectionWindow.freezeDeadline
+        webApp = OpenMenus.webAppInFront
+        OpenMenus.webAppInFront = { nil }
         engine = CaptureEngine()
         completions = []
     }
@@ -31,6 +34,7 @@ final class CaptureFreezeTests: XCTestCase {
         selection = nil
         engine = nil
         AreaSelectionWindow.freezeDeadline = deadline
+        OpenMenus.webAppInFront = webApp
         Settings.defaults.removePersistentDomain(forName: suiteName)
         Settings.defaults = .standard
     }
@@ -117,6 +121,44 @@ final class CaptureFreezeTests: XCTestCase {
         try await sleep(0.1)
         XCTAssertEqual(asked, 0, "with no menu or panel open a window is picked on the live screen: no stills at all")
         XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in false })
+    }
+
+    /// A menu in a web page closes as the overlays show, so the page's window
+    /// is photographed first. Another app's window is captured as it's clicked.
+    func testAWebPagesWindowIsPhotographedBeforeItsMenusClose() async throws {
+        let screen = NSScreen.screens[0]
+        OpenMenus.webAppInFront = { 4242 }
+        let page = OpenMenus.Window(layer: 0, ownerPID: 4242, bounds: CGRect(x: 100, y: 100, width: 300, height: 200), alpha: 1, id: 71)
+        let other = OpenMenus.Window(layer: 0, ownerPID: 4343, bounds: CGRect(x: 500, y: 100, width: 300, height: 200), alpha: 1, id: 72)
+        for clicked in [page, other] {
+            completions = []
+            let shot = NSImage(size: page.bounds.size)
+            let selection = AreaSelectionWindow(mode: .window, openWindows: [page, other]) { [weak self] rect, _ in self?.completions.append(rect) }
+            self.selection = selection
+            selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
+            var photographed: [CGWindowID] = []
+            selection.panelShotProvider = { [unowned selection] window in
+                XCTAssertFalse(selection.isShowingOverlays, "taken before Shotnix takes the foreground")
+                photographed.append(window.id)
+                return shot
+            }
+            await selection.prepareAndShow(engine: engine)
+            XCTAssertEqual(photographed, [page.id])
+            XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in true })
+
+            let view = try XCTUnwrap(overlayViews().first { $0.screen == screen }?.view)
+            let number = try XCTUnwrap(view.window).windowNumber
+            func event(_ type: NSEvent.EventType) -> NSEvent {
+                NSEvent.mouseEvent(with: type, location: CGPoint(x: clicked.bounds.midX, y: screen.frame.height - clicked.bounds.midY), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: number, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
+            }
+            view.mouseMoved(with: event(.mouseMoved))
+            view.mouseDown(with: event(.leftMouseDown))
+            view.mouseUp(with: event(.leftMouseUp))
+            try await sleep(0.2)
+            XCTAssertEqual(completions.count, 1)
+            XCTAssertEqual(selection.selectedWindowID, clicked.id)
+            XCTAssertTrue(selection.selectedPanelShot === (clicked == page ? shot : nil))
+        }
     }
 
     /// Raycast, a menu bar popover, Shotnix's Command Center (here): gone once Shotnix is in front, so it's

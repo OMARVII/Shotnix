@@ -104,9 +104,10 @@ final class CaptureEngine {
     /// Whether an area selection starting now is made on a still of the
     /// screen: always with "Freeze the screen while selecting", and
     /// whenever a menu or panel is open, which Shotnix taking the
-    /// foreground would close (#47). Otherwise live, the crosshair at once.
+    /// foreground would close (#47), or may be, in a web page. Otherwise
+    /// live, the crosshair at once.
     static var freezesSelection: Bool {
-        Settings.freezeScreenWhileSelecting || OpenMenus.anyOpen()
+        Settings.freezeScreenWhileSelecting || OpenMenus.anyOpen() || OpenMenus.webAppInFront() != nil
     }
 
     func startAreaCapture(historyManager: HistoryManager) async {
