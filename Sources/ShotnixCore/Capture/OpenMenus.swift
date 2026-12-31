@@ -58,6 +58,23 @@ enum OpenMenus {
         !openOnes(in: onScreenWindows()).isEmpty
     }
 
+    /// Those of `windows`, front to back, that a click can reach.
+    static func uncovered(_ windows: [Window]) -> [Window] {
+        windows.enumerated().filter { index, window in
+            !windows[..<index].contains { $0.bounds.contains(window.bounds) }
+        }.map(\.element)
+    }
+
+    /// Those of `windows`, front to back, that change as a selection starts:
+    /// the one in front and the one under the pointer (AppKit space). A menu
+    /// an app draws in its own window closes then.
+    @MainActor static func changing(among windows: [Window], pointer: CGPoint) -> [Window] {
+        // Chrome shows a link's address in a small window over its own.
+        let front = windows.first { $0.alpha > 0.01 && $0.bounds.height > tallestMenuBar }
+        let pointedAt = windows.first { ScreenCoordinates.appKitRect(fromCG: $0.bounds).contains(pointer) }
+        return windows.filter { $0 == front || $0 == pointedAt }
+    }
+
     /// The visible menus and panels among `windows`, front to back. Of
     /// Shotnix's own only the Command Center: its menus close as their item
     /// starts the capture, and the rest is chrome no capture shows.

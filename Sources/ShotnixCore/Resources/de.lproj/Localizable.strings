@@ -2534,6 +2534,12 @@
 	<string>Bildschirmaufnahme</string>
 	<key>Screen Recording Permission Required</key>
 	<string>Berechtigung für Bildschirmaufnahme erforderlich</string>
+	<key>Screen frozen  ·  Tap or hold F to let it run</key>
+	<string>Bildschirm eingefroren  ·  F tippen oder halten, um ihn weiterlaufen zu lassen</string>
+	<key>Screen live  ·  Let go of F to freeze it</key>
+	<string>Bildschirm live  ·  F loslassen, um ihn einzufrieren</string>
+	<key>Screen live  ·  Press F to freeze it again</key>
+	<string>Bildschirm live  ·  F drücken, um ihn wieder einzufrieren</string>
 	<key>Screen recording didn't start in time. Try again.</key>
 	<string>Die Bildschirmaufnahme hat nicht rechtzeitig begonnen. Versuche es erneut.</string>
 	<key>Screenshot Editor</key>
@@ -3506,6 +3512,8 @@ Aktiviere sie unter „Systemeinstellungen“ → „Datenschutz &amp; Sicherhei
 	<string>Was auf deinem Mac zu hören war</string>
 	<key>What's New</key>
 	<string>Neuigkeiten</string>
+	<key>While selecting, hold F to let the screen run and let go to freeze it again, or tap F to switch.</key>
+	<string>Halte beim Auswählen F gedrückt, damit der Bildschirm weiterläuft, und lass los, um ihn wieder einzufrieren. Tippe auf F, um umzuschalten.</string>
 	<key>White</key>
 	<string>Weiß</string>
 	<key>Whole video</key>

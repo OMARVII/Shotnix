@@ -2331,5 +2331,11 @@
     "de" : "© 2026 Shotnix-Mitwirkende",
     "fr" : "© 2026 Contributeurs de Shotnix",
     "zh-Hans" : "© 2026 Shotnix 贡献者"
+  },
+  "While selecting, hold F to let the screen run and let go to freeze it again, or tap F to switch." : {
+    "comment" : "Screenshot settings footnote, after the sentence about freezing",
+    "de" : "Halte beim Auswählen F gedrückt, damit der Bildschirm weiterläuft, und lass los, um ihn wieder einzufrieren. Tippe auf F, um umzuschalten.",
+    "fr" : "Pendant la sélection, maintenez F pour laisser défiler l’écran et relâchez pour le figer à nouveau, ou appuyez brièvement sur F pour basculer.",
+    "zh-Hans" : "选择时按住 F 键可恢复实时画面，松开后再次冻结；按一下 F 键可在两者之间切换。"
   }
 }

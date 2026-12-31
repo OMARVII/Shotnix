@@ -591,6 +591,15 @@
   "Saving…" : {
     "uk" : "Збереження…"
   },
+  "Screen frozen  ·  Tap or hold F to let it run" : {
+    "uk" : "Екран заморожено  ·  Натисніть або утримуйте F, щоб він ожив"
+  },
+  "Screen live  ·  Press F to freeze it again" : {
+    "uk" : "Екран наживо  ·  Натисніть F, щоб знову його заморозити"
+  },
+  "Screen live  ·  Let go of F to freeze it" : {
+    "uk" : "Екран наживо  ·  Відпустіть F, щоб його заморозити"
+  },
   "Screen recording didn't start in time. Try again." : {
     "uk" : "Запис екрана не почався вчасно. Спробуйте ще раз."
   },

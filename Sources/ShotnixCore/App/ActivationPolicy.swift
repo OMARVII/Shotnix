@@ -21,6 +21,11 @@ extension NSApplication {
         guard !hasVisiblePersistentWindow(excluding: closingWindow) else {
             return
         }
+        // A thumbnail or panel closing mid-selection. The selection calls this
+        // again once it's over.
+        guard !windows.contains(where: { $0 is SelectionOverlayWindow && $0.isVisible }) else {
+            return
+        }
 
         setActivationPolicy(.prohibited)
     }

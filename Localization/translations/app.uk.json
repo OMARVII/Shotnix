@@ -1325,5 +1325,8 @@
   },
   "© 2026 Shotnix Contributors" : {
     "uk" : "© 2026 Учасники Shotnix"
+  },
+  "While selecting, hold F to let the screen run and let go to freeze it again, or tap F to switch." : {
+    "uk" : "Під час вибору утримуйте F, щоб екран ожив, і відпустіть, щоб знову його заморозити. Коротке натискання F перемикає режим."
   }
 }

@@ -2652,6 +2652,12 @@
 	<string>画面収録</string>
 	<key>Screen Recording Permission Required</key>
 	<string>画面収録のアクセス許可が必要です</string>
+	<key>Screen frozen  ·  Tap or hold F to let it run</key>
+	<string>画面を静止中  ·  Fキーを押すか押し続けると動き出します</string>
+	<key>Screen live  ·  Let go of F to freeze it</key>
+	<string>画面はライブ表示中  ·  Fキーを放すと静止</string>
+	<key>Screen live  ·  Press F to freeze it again</key>
+	<string>画面はライブ表示中  ·  Fキーを押すと再び静止</string>
 	<key>Screen recording didn't start in time. Try again.</key>
 	<string>画面収録が時間内に開始されませんでした。もう一度お試しください。</string>
 	<key>Screenshot Editor</key>
@@ -3642,6 +3648,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Macで再生されていたサウンド</string>
 	<key>What's New</key>
 	<string>新機能</string>
+	<key>While selecting, hold F to let the screen run and let go to freeze it again, or tap F to switch.</key>
+	<string>選択中にFキーを押し続けると画面が動き、放すとその瞬間で再び静止します。Fキーを短く押すと切り替わります。</string>
 	<key>White</key>
 	<string>ホワイト</string>
 	<key>Whole video</key>

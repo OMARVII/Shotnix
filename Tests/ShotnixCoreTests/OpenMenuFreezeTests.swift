@@ -119,6 +119,18 @@ final class OpenMenuFreezeTests: XCTestCase {
         XCTAssertTrue(CaptureEngine.freezesSelection, "the setting on: always frozen, as before")
     }
 
+    func testTheWindowsThatChangeAreTheFrontOneAndTheOnePointedAt() {
+        func at(_ x: CGFloat, height: CGFloat = 600, id: CGWindowID) -> OpenMenus.Window {
+            OpenMenus.Window(layer: 0, ownerPID: otherApp, bounds: CGRect(x: x, y: 0, width: 300, height: height), alpha: 1, id: id)
+        }
+        let address = at(0, height: 24, id: 1), front = at(0, id: 2), behind = at(400, id: 3), other = at(800, id: 4)
+        let windows = [address, front, behind, other]
+        func pointer(_ x: CGFloat) -> CGPoint { CGPoint(x: x, y: NSScreen.screens[0].frame.height - 300) }
+        XCTAssertEqual(OpenMenus.changing(among: windows, pointer: pointer(100)), [front], "not the link's address over it")
+        XCTAssertEqual(OpenMenus.changing(among: windows, pointer: pointer(500)), [front, behind])
+        XCTAssertEqual(OpenMenus.changing(among: windows, pointer: pointer(350)), [front], "on the desktop")
+    }
+
     /// The real thing (opt-in, SHOTNIX_MENU_HOLD=<path to a helper that
     /// keeps a menu open, its first argument in seconds>): a menu another
     /// process holds open is seen, and gone once it closes.

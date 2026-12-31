@@ -2528,6 +2528,12 @@
 	<string>Enregistrement de l’écran</string>
 	<key>Screen Recording Permission Required</key>
 	<string>Autorisation d’enregistrement de l’écran requise</string>
+	<key>Screen frozen  ·  Tap or hold F to let it run</key>
+	<string>Écran figé  ·  Appuyez sur F ou maintenez-la pour le laisser défiler</string>
+	<key>Screen live  ·  Let go of F to freeze it</key>
+	<string>Écran en direct  ·  Relâchez F pour le figer</string>
+	<key>Screen live  ·  Press F to freeze it again</key>
+	<string>Écran en direct  ·  Appuyez sur F pour le figer à nouveau</string>
 	<key>Screen recording didn't start in time. Try again.</key>
 	<string>L’enregistrement de l’écran n’a pas démarré à temps. Réessayez.</string>
 	<key>Screenshot Editor</key>
@@ -3500,6 +3506,8 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>Ce qui était diffusé sur votre Mac</string>
 	<key>What's New</key>
 	<string>Nouveautés</string>
+	<key>While selecting, hold F to let the screen run and let go to freeze it again, or tap F to switch.</key>
+	<string>Pendant la sélection, maintenez F pour laisser défiler l’écran et relâchez pour le figer à nouveau, ou appuyez brièvement sur F pour basculer.</string>
 	<key>White</key>
 	<string>Blanc</string>
 	<key>Whole video</key>

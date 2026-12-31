@@ -109,14 +109,121 @@ final class CaptureFreezeTests: XCTestCase {
         XCTAssertNil(selection.selectedFrozenScreen, "captured live")
     }
 
-    func testWindowModeStaysLiveWithNoPanelOpen() async throws {
+    func testWindowModeStaysLiveWithoutTheWindowsAtTheShortcut() async throws {
         var asked = 0
         let selection = makeSelection(mode: .window, freezes: true, delay: 0, onStill: { asked += 1 })
         await selection.prepareAndShow(engine: engine)
         XCTAssertTrue(selection.isShowingOverlays)
         try await sleep(0.1)
-        XCTAssertEqual(asked, 0, "with no menu or panel open a window is picked on the live screen: no stills at all")
+        XCTAssertEqual(asked, 0, "a window is picked on the live screen: no stills at all")
         XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in false })
+    }
+
+    private func window(_ id: CGWindowID, at x: CGFloat, width: CGFloat = 300) -> OpenMenus.Window {
+        OpenMenus.Window(layer: 0, ownerPID: 4242, bounds: CGRect(x: x, y: 100, width: width, height: 200), alpha: 1, id: id)
+    }
+
+    private func click(_ window: OpenMenus.Window, on screen: NSScreen) throws {
+        let view = try XCTUnwrap(overlayViews().first { $0.screen == screen }?.view)
+        let number = try XCTUnwrap(view.window).windowNumber
+        func event(_ type: NSEvent.EventType) -> NSEvent {
+            NSEvent.mouseEvent(with: type, location: CGPoint(x: window.bounds.midX, y: screen.frame.height - window.bounds.midY), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: number, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
+        }
+        view.mouseMoved(with: event(.mouseMoved))
+        view.mouseDown(with: event(.leftMouseDown))
+        view.mouseUp(with: event(.leftMouseUp))
+    }
+
+    /// Whatever window is clicked, its picture is the one from the shortcut.
+    /// The one in front may have a menu of its own open: it's taken before
+    /// the overlays close that.
+    func testAnyWindowIsTheOneOnTheStill() async throws {
+        Settings.windowCaptureShadow = false
+        let screen = NSScreen.screens[0]
+        let front = window(71, at: 100), covered = window(72, at: 150, width: 100), behind = window(73, at: 500)
+        for clicked in [front, behind] {
+            completions = []
+            let selection = AreaSelectionWindow(mode: .window, freezesScreen: true, openWindows: [front, covered, behind]) { [weak self] rect, _ in self?.completions.append(rect) }
+            self.selection = selection
+            selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
+            var shots: [CGWindowID: NSImage] = [:]
+            selection.panelShotProvider = { [unowned selection] window in
+                if window == front { XCTAssertFalse(selection.isShowingOverlays, "taken before Shotnix takes the foreground") }
+                shots[window.id] = NSImage(size: window.bounds.size)
+                return shots[window.id]
+            }
+            await selection.prepareAndShow(engine: engine)
+            XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in true })
+            try await sleep(0.1)
+            XCTAssertEqual(Set(shots.keys), [front.id, behind.id], "no click reaches the covered one")
+
+            try click(clicked, on: screen)
+            try await sleep(0.2)
+            XCTAssertEqual(completions.count, 1)
+            XCTAssertEqual(selection.selectedWindowID, clicked.id)
+            XCTAssertNotNil(selection.selectedPanelShot)
+            XCTAssertTrue(selection.selectedPanelShot === shots[clicked.id])
+        }
+    }
+
+    /// The front window with no picture: live, its menu would be gone by now.
+    func testAFrontWindowWithoutAPictureIsCutFromTheStill() async throws {
+        let screen = NSScreen.screens[0]
+        let front = window(71, at: 100)
+        let selection = AreaSelectionWindow(mode: .window, freezesScreen: true, openWindows: [front]) { [weak self] rect, _ in self?.completions.append(rect) }
+        self.selection = selection
+        selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
+        selection.panelShotProvider = { _ in nil }
+        await selection.prepareAndShow(engine: engine)
+        try click(front, on: screen)
+        try await sleep(0.2)
+        XCTAssertEqual(completions.count, 1)
+        XCTAssertNil(selection.selectedWindowID)
+        XCTAssertNotNil(selection.selectedFrozenScreen)
+    }
+
+    /// The last shot's thumbnail closes while the next is being picked.
+    func testAClosingThumbnailLeavesTheSelectionInFront() async throws {
+        let selection = AreaSelectionWindow(mode: .window, freezesScreen: true, openWindows: [window(71, at: 100)]) { [weak self] rect, _ in self?.completions.append(rect) }
+        self.selection = selection
+        selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
+        selection.panelShotProvider = { NSImage(size: $0.bounds.size) }
+        await selection.prepareAndShow(engine: engine)
+        NSApp.restoreBackgroundOnlyActivationPolicyIfNeeded()
+        XCTAssertNotEqual(NSApp.activationPolicy(), .prohibited)
+        try await sleep(0.2)
+        XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in true })
+    }
+
+    /// ⌘Tab or another Space, with the selection open: the window gone to
+    /// isn't on the still.
+    func testGoingToAnotherAppPicksLiveWindows() async throws {
+        let windows = OpenMenus.onScreenWindows
+        defer { OpenMenus.onScreenWindows = windows }
+        let screen = NSScreen.screens[0]
+        let front = window(71, at: 100), broughtForward = window(74, at: 100)
+        for (center, name) in [
+            (NotificationCenter.default, NSApplication.didResignActiveNotification),
+            (NSWorkspace.shared.notificationCenter, NSWorkspace.activeSpaceDidChangeNotification),
+        ] {
+            completions = []
+            let selection = AreaSelectionWindow(mode: .window, freezesScreen: true, openWindows: [front]) { [weak self] rect, _ in self?.completions.append(rect) }
+            self.selection = selection
+            selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
+            selection.panelShotProvider = { NSImage(size: $0.bounds.size) }
+            await selection.prepareAndShow(engine: engine)
+            XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in true })
+
+            OpenMenus.onScreenWindows = { [broughtForward, front] }
+            center.post(name: name, object: nil)
+            try await sleep(0.05)
+            XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in false })
+            try click(broughtForward, on: screen)
+            try await sleep(0.2)
+            XCTAssertEqual(selection.selectedWindowID, broughtForward.id)
+            XCTAssertNil(selection.selectedPanelShot, "captured live")
+            XCTAssertNil(selection.selectedFrozenScreen)
+        }
     }
 
     /// Raycast, a menu bar popover, Shotnix's Command Center (here): gone once Shotnix is in front, so it's
@@ -130,7 +237,7 @@ final class CaptureFreezeTests: XCTestCase {
         let id = CGWindowID(commandCenter.windowNumber)
         let panel = OpenMenus.Window(layer: 3, ownerPID: ProcessInfo.processInfo.processIdentifier, bounds: CGRect(x: 100, y: 100, width: 300, height: 200), alpha: 1, id: id)
         let shot = NSImage(size: panel.bounds.size)
-        let selection = AreaSelectionWindow(mode: .window, openWindows: [panel]) { [weak self] rect, _ in self?.completions.append(rect) }
+        let selection = AreaSelectionWindow(mode: .window, freezesScreen: true, openWindows: [panel]) { [weak self] rect, _ in self?.completions.append(rect) }
         self.selection = selection
         selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
         var overlaysUpWhenAsked: Bool?
@@ -171,7 +278,7 @@ final class CaptureFreezeTests: XCTestCase {
         ] {
             completions = []
             let shot = CaptureEngine.nsImage(from: picture(.systemBlue, size: panel.bounds.size), logicalSize: panel.bounds.size)
-            let selection = AreaSelectionWindow(mode: .window, openWindows: [panel, icon]) { [weak self] rect, _ in self?.completions.append(rect) }
+            let selection = AreaSelectionWindow(mode: .window, freezesScreen: true, openWindows: [panel, icon]) { [weak self] rect, _ in self?.completions.append(rect) }
             self.selection = selection
             selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen, size: screen.frame.size), screenFrame: screen.frame) }
             let iconShot = CaptureEngine.nsImage(from: picture(.gray, size: icon.bounds.size), logicalSize: icon.bounds.size)
@@ -203,7 +310,7 @@ final class CaptureFreezeTests: XCTestCase {
     func testAPanelWithNoPictureIsCutFromTheStill() async throws {
         let screen = NSScreen.screens[0]
         let panel = OpenMenus.Window(layer: 25, ownerPID: 4242, bounds: CGRect(x: 100, y: 24, width: 300, height: 200), alpha: 1, id: 71)
-        let selection = AreaSelectionWindow(mode: .window, openWindows: [panel]) { [weak self] rect, _ in self?.completions.append(rect) }
+        let selection = AreaSelectionWindow(mode: .window, freezesScreen: true, openWindows: [panel]) { [weak self] rect, _ in self?.completions.append(rect) }
         self.selection = selection
         selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
         selection.panelShotProvider = { _ in nil }
@@ -336,10 +443,133 @@ final class CaptureFreezeTests: XCTestCase {
 
     // MARK: The setting
 
-    func testFreezingIsOffUnlessTurnedOn() {
-        XCTAssertFalse(Settings.freezeScreenWhileSelecting)
+    func testFreezingIsOnUnlessTurnedOff() {
+        XCTAssertTrue(Settings.freezeScreenWhileSelecting)
+        Settings.defaults.set(false, forKey: "freezeScreenWhileSelecting")
+        XCTAssertFalse(Settings.freezeScreenWhileSelecting, "the key the Settings window binds to")
         Settings.freezeScreenWhileSelecting = true
         XCTAssertTrue(Settings.freezeScreenWhileSelecting)
-        XCTAssertTrue(Settings.defaults.bool(forKey: "freezeScreenWhileSelecting"), "the key the Settings window binds to")
+    }
+
+    // MARK: F
+
+    private func press(_ type: NSEvent.EventType, after seconds: TimeInterval = 0, repeats: Bool = false) throws {
+        let number = try XCTUnwrap(overlayViews().first?.view.window).windowNumber
+        let event = try XCTUnwrap(NSEvent.keyEvent(with: type, location: .zero, modifierFlags: [], timestamp: 100 + seconds, windowNumber: number, context: nil, characters: "f", charactersIgnoringModifiers: "f", isARepeat: repeats, keyCode: 3))
+        NSApp.sendEvent(event)
+    }
+
+    /// Held, the screen runs. Let go, it's frozen as it is then.
+    func testHoldingFFreezesAnotherMoment() async throws {
+        let pictures = [picture(.systemRed), picture(.systemGreen)]
+        var now = pictures[0]
+        let selection = AreaSelectionWindow(mode: .area, freezesScreen: true) { [weak self] rect, _ in self?.completions.append(rect) }
+        self.selection = selection
+        selection.stillProvider = { FrozenScreen(image: now, screenFrame: $0.frame) }
+        await selection.prepareAndShow(engine: engine)
+        let view = try XCTUnwrap(overlayViews().first?.view)
+        XCTAssertEqual(view.freezeState, .frozen)
+
+        try press(.keyDown)
+        try press(.keyDown, after: 0.4, repeats: true)
+        XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in false }, "the screen runs")
+        XCTAssertEqual(view.freezeState, .liveWhileHeld)
+        try await sleep(0.05)
+        now = pictures[1]
+        try press(.keyUp, after: 1)
+        try await sleep(0.05)
+        XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in true })
+        XCTAssertEqual(view.freezeState, .frozen)
+
+        try await select(on: NSScreen.screens[0])
+        XCTAssertTrue(selection.selectedFrozenScreen?.image === pictures[1], "the moment F was let go")
+    }
+
+    func testTappingFSwitchesBetweenFrozenAndLive() async throws {
+        let selection = makeSelection(freezes: true, delay: 0)
+        await selection.prepareAndShow(engine: engine)
+        try press(.keyDown)
+        try press(.keyUp, after: 0.1)
+        try await sleep(0.05)
+        XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in false }, "stays live")
+        XCTAssertEqual(overlayViews().first?.view.freezeState, .live)
+        try press(.keyDown, after: 2)
+        try press(.keyUp, after: 3)
+        try await sleep(0.05)
+        XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in true })
+        try press(.keyDown, after: 4)
+        try press(.keyUp, after: 4.1)
+        try await select(on: NSScreen.screens[0])
+        XCTAssertEqual(completions.count, 1)
+        XCTAssertNil(selection.selectedFrozenScreen, "captured live")
+    }
+
+    /// Another app takes the keyboard: F let go is never heard.
+    func testLosingTheKeyboardForgetsFIsHeld() async throws {
+        let selection = makeSelection(freezes: true, delay: 0)
+        await selection.prepareAndShow(engine: engine)
+        try press(.keyDown)
+        NotificationCenter.default.post(name: NSApplication.didResignActiveNotification, object: NSApp)
+        XCTAssertEqual(overlayViews().first?.view.freezeState, .live)
+    }
+
+    /// A still of the moment before, arriving late, mustn't show.
+    func testALateStillOfAnotherMomentIsDropped() async throws {
+        let late = picture(.systemRed), current = picture(.systemGreen)
+        var asked = 0
+        let selection = AreaSelectionWindow(mode: .area, freezesScreen: false) { [weak self] rect, _ in self?.completions.append(rect) }
+        self.selection = selection
+        selection.stillProvider = { [self] screen in
+            asked += 1
+            guard asked <= NSScreen.screens.count else { return FrozenScreen(image: current, screenFrame: screen.frame) }
+            try? await sleep(0.2)
+            return FrozenScreen(image: late, screenFrame: screen.frame)
+        }
+        await selection.prepareAndShow(engine: engine)
+        try await sleep(0.05)
+        try press(.keyDown)
+        try await sleep(0.3)
+        try await select(on: NSScreen.screens[0])
+        XCTAssertTrue(selection.selectedFrozenScreen?.image === current)
+    }
+
+    /// A countdown or a recording follows: there's no moment to hold.
+    func testFDoesNothingWhenWhatsCapturedComesLater() async throws {
+        let selection = AreaSelectionWindow(mode: .area) { [weak self] rect, _ in self?.completions.append(rect) }
+        self.selection = selection
+        selection.stillProvider = { [self] in FrozenScreen(image: picture(.systemGreen), screenFrame: $0.frame) }
+        await selection.prepareAndShow(engine: engine)
+        try press(.keyDown)
+        try await sleep(0.05)
+        XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in false })
+        XCTAssertNil(try XCTUnwrap(overlayViews().first?.view).freezeText)
+    }
+
+    /// Frozen again, the windows are the ones on screen by then.
+    func testFreezingAgainPicksTheWindowsOfThatMoment() async throws {
+        Settings.windowCaptureShadow = false
+        let onScreen = OpenMenus.onScreenWindows
+        defer { OpenMenus.onScreenWindows = onScreen }
+        let screen = NSScreen.screens[0]
+        let before = window(71, at: 100), after = window(74, at: 100)
+        let selection = AreaSelectionWindow(mode: .window, freezesScreen: true, openWindows: [before]) { [weak self] rect, _ in self?.completions.append(rect) }
+        self.selection = selection
+        selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
+        var shots: [CGWindowID: NSImage] = [:]
+        selection.panelShotProvider = { window in
+            shots[window.id] = NSImage(size: window.bounds.size)
+            return shots[window.id]
+        }
+        await selection.prepareAndShow(engine: engine)
+        OpenMenus.onScreenWindows = { [after] }
+        try press(.keyDown)
+        try press(.keyUp, after: 1)
+        for _ in 0..<40 where shots[after.id] == nil { try await sleep(0.05) }
+        try await sleep(0.05)
+        try click(after, on: screen)
+        try await sleep(0.2)
+        XCTAssertEqual(selection.selectedWindowID, after.id)
+        XCTAssertNotNil(selection.selectedPanelShot)
+        XCTAssertTrue(selection.selectedPanelShot === shots[after.id])
     }
 }

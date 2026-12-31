@@ -1,5 +1,17 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- **F picks another moment.** While selecting an area or a window, hold F and the screen runs again. Let go, and it freezes on that moment. Tap F to switch between frozen and live; live, the shot is taken as you click. A line over the hint says which one you're in and how to switch, in blue while the screen is live.
+
+### Changed
+- **The screen freezes while you select, unless you turn it off.** "Freeze the screen while selecting", in Settings > Screenshots, is now on by default and also covers Capture Window. Turned off, the screen still freezes while a menu or panel is open.
+
+### Fixed
+- **A menu open in a web page stays in the shot.** A dropdown on a web page, opened by pointing or by a click, closed the moment you pressed a capture shortcut. The frozen screen keeps it, in any app.
+- **Capture Window takes the window as you saw it.** The shot has the menu that was open and the video frame that was playing at the shortcut, and the window in front keeps its active look. Go to another Space or app with the selection open and you pick from the live screen again.
+
 ## [0.40.0-beta] - 2026-12-28
 
 ### Added

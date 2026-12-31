@@ -2652,6 +2652,12 @@
 	<string>屏幕录制</string>
 	<key>Screen Recording Permission Required</key>
 	<string>需要屏幕录制权限</string>
+	<key>Screen frozen  ·  Tap or hold F to let it run</key>
+	<string>屏幕已冻结  ·  按一下或按住 F 键恢复实时画面</string>
+	<key>Screen live  ·  Let go of F to freeze it</key>
+	<string>实时画面  ·  松开 F 键即可冻结</string>
+	<key>Screen live  ·  Press F to freeze it again</key>
+	<string>实时画面  ·  按 F 键重新冻结</string>
 	<key>Screen recording didn't start in time. Try again.</key>
 	<string>屏幕录制未能及时开始。请重试。</string>
 	<key>Screenshot Editor</key>
@@ -3642,6 +3648,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>你的 Mac 上播放的声音</string>
 	<key>What's New</key>
 	<string>新功能</string>
+	<key>While selecting, hold F to let the screen run and let go to freeze it again, or tap F to switch.</key>
+	<string>选择时按住 F 键可恢复实时画面，松开后再次冻结；按一下 F 键可在两者之间切换。</string>
 	<key>White</key>
 	<string>白色</string>
 	<key>Whole video</key>
