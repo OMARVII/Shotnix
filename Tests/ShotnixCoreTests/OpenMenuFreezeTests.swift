@@ -9,19 +9,15 @@ import XCTest
 final class OpenMenuFreezeTests: XCTestCase {
     private var suiteName: String!
     private var windows: (() -> [OpenMenus.Window])!
-    private var webApp: (() -> Bool)!
 
     override func setUp() async throws {
         suiteName = "ShotnixCoreTests.OpenMenuFreeze.\(UUID().uuidString)"
         Settings.defaults = UserDefaults(suiteName: suiteName)!
         windows = OpenMenus.onScreenWindows
-        webApp = OpenMenus.isWebAppInFront
-        OpenMenus.isWebAppInFront = { false }
     }
 
     override func tearDown() async throws {
         OpenMenus.onScreenWindows = windows
-        OpenMenus.isWebAppInFront = webApp
         Settings.defaults.removePersistentDomain(forName: suiteName)
         Settings.defaults = .standard
     }
@@ -121,13 +117,6 @@ final class OpenMenuFreezeTests: XCTestCase {
         Settings.freezeScreenWhileSelecting = true
         OpenMenus.onScreenWindows = { [] }
         XCTAssertTrue(CaptureEngine.freezesSelection, "the setting on: always frozen, as before")
-    }
-
-    /// A page draws its menus itself: no window tells that one is open.
-    func testTheSelectionFreezesWithAWebPageInFront() {
-        OpenMenus.onScreenWindows = { [self] in [window(layer: 0, of: otherApp)] }
-        OpenMenus.isWebAppInFront = { true }
-        XCTAssertTrue(CaptureEngine.freezesSelection)
     }
 
     func testTheWindowsThatChangeAreTheFrontOneAndTheOnePointedAt() {

@@ -102,12 +102,11 @@ final class CaptureEngine {
     // MARK: – Area Capture
 
     /// Whether an area selection starting now is made on a still of the
-    /// screen: always with "Freeze the screen while selecting", and
-    /// whenever a menu or panel is open, which Shotnix taking the
-    /// foreground would close (#47), or may be, in a web page. Otherwise
-    /// live, the crosshair at once.
+    /// screen: with "Freeze the screen while selecting", and whenever a menu
+    /// or panel is open, which Shotnix taking the foreground would close
+    /// (#47). Otherwise live, the crosshair at once.
     static var freezesSelection: Bool {
-        Settings.freezeScreenWhileSelecting || OpenMenus.anyOpen() || OpenMenus.isWebAppInFront()
+        Settings.freezeScreenWhileSelecting || OpenMenus.anyOpen()
     }
 
     func startAreaCapture(historyManager: HistoryManager) async {
@@ -177,8 +176,10 @@ final class CaptureEngine {
         // Before anything of Shotnix's can close an open menu or panel.
         preparingSelection = true
         let (windows, notificationShots) = await withNotificationsApart(OpenMenus.onScreenWindows())
+        // Among those: a notification counts as a panel.
+        let freezes = Settings.freezeScreenWhileSelecting || !OpenMenus.openOnes(in: windows).isEmpty
         let hiddenByCapture = await hideDesktopIconsBeforeSelecting()
-        areaSelectionWindow = AreaSelectionWindow(mode: .window, openWindows: windows) { [weak self] rect, screen in
+        areaSelectionWindow = AreaSelectionWindow(mode: .window, freezesScreen: freezes, openWindows: windows) { [weak self] rect, screen in
             guard let self else { return }
             // Read before releasing the selection window — the clicked
             // window's ID enables the clean isolated-window capture path.
@@ -201,7 +202,7 @@ final class CaptureEngine {
 
     /// `windows` with each notification on screen as one of its own, in place
     /// of the window they're all drawn in, and their pictures.
-    private func withNotificationsApart(_ windows: [OpenMenus.Window]) async -> ([OpenMenus.Window], [CGWindowID: NSImage]) {
+    func withNotificationsApart(_ windows: [OpenMenus.Window]) async -> ([OpenMenus.Window], [CGWindowID: NSImage]) {
         guard #available(macOS 14.0, *),
               let center = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.notificationcenterui").first?.processIdentifier
         else { return (windows, [:]) }

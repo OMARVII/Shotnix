@@ -1473,5 +1473,17 @@
     "de": "Verdeckt die Dateien, Ordner und Widgets auf diesem Bildschirm, bis die Aufzeichnung endet.",
     "fr": "Recouvre les fichiers, dossiers et widgets de cet écran jusqu’à la fin de l’enregistrement.",
     "zh-Hans": "遮住此显示器上的文件、文件夹和小组件，直到录制结束。"
+  },
+  "Screen frozen  ·  Tap or hold F to let it run": {
+    "comment": "Second line of the hint while selecting an area or window; keep the double spaces around the dot",
+    "de": "Bildschirm eingefroren  ·  F tippen oder halten, um ihn weiterlaufen zu lassen",
+    "fr": "Écran figé  ·  Appuyez sur F ou maintenez-la pour le laisser défiler",
+    "zh-Hans": "屏幕已冻结  ·  按一下或按住 F 键恢复实时画面"
+  },
+  "Screen live  ·  F freezes it": {
+    "comment": "Second line of the hint while selecting an area or window; keep the double spaces around the dot",
+    "de": "Bildschirm live  ·  F friert ihn ein",
+    "fr": "Écran en direct  ·  F pour le figer",
+    "zh-Hans": "实时画面  ·  按 F 键冻结"
   }
 }

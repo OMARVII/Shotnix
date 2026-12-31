@@ -159,6 +159,10 @@ final class CaptureLocalizationTests: XCTestCase {
                 view.captureImmediately = immediate
                 XCTAssertLessThan(Self.width(view.hintText, .systemFont(ofSize: 12, weight: .medium)) + 28, 1024 - 48, "\(language): fits the narrowest Mac screen")
             }
+            for frozen in [true, false] {
+                view.isFrozen = frozen
+                XCTAssertLessThan(Self.width(try XCTUnwrap(view.freezeText), .systemFont(ofSize: 12, weight: .medium)) + 28, 1024 - 48, "\(language): fits the narrowest Mac screen")
+            }
             // Adjusting: the Capture button and the longest hint.
             view.captureImmediately = false
             drag(view, in: window, from: CGPoint(x: 360, y: 300), to: CGPoint(x: 900, y: 620))

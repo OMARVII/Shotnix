@@ -551,6 +551,12 @@
   "Saving…" : {
     "ja" : "保存中…"
   },
+  "Screen frozen  ·  Tap or hold F to let it run" : {
+    "ja" : "画面を静止中  ·  Fキーを押すか押し続けると動き出します"
+  },
+  "Screen live  ·  F freezes it" : {
+    "ja" : "画面はライブ表示中  ·  Fキーで静止"
+  },
   "Screen recording didn't start in time. Try again." : {
     "ja" : "画面収録が時間内に開始されませんでした。もう一度お試しください。"
   },

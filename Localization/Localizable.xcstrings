@@ -58720,6 +58720,88 @@
         }
       }
     },
+    "Screen frozen  ·  Tap or hold F to let it run" : {
+      "comment" : "Second line of the hint while selecting an area or window; keep the double spaces around the dot",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirm eingefroren  ·  F tippen oder halten, um ihn weiterlaufen zu lassen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écran figé  ·  Appuyez sur F ou maintenez-la pour le laisser défiler"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面を静止中  ·  Fキーを押すか押し続けると動き出します"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экран заморожен  ·  Нажмите или удерживайте F, чтобы он ожил"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Екран заморожено  ·  Натисніть або утримуйте F, щоб він ожив"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "屏幕已冻结  ·  按一下或按住 F 键恢复实时画面"
+          }
+        }
+      }
+    },
+    "Screen live  ·  F freezes it" : {
+      "comment" : "Second line of the hint while selecting an area or window; keep the double spaces around the dot",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirm live  ·  F friert ihn ein"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écran en direct  ·  F pour le figer"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面はライブ表示中  ·  Fキーで静止"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экран живой  ·  F замораживает его"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Екран наживо  ·  F заморожує його"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实时画面  ·  按 F 键冻结"
+          }
+        }
+      }
+    },
     "Screen recording didn't start in time. Try again." : {
       "localizations" : {
         "de" : {
@@ -79287,6 +79369,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新功能"
+          }
+        }
+      }
+    },
+    "While selecting, hold F to let the screen run and let go to freeze it again, or tap F to switch." : {
+      "comment" : "Screenshot settings footnote, after the sentence about freezing",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte beim Auswählen F gedrückt, damit der Bildschirm weiterläuft, und lass los, um ihn wieder einzufrieren. Tippe auf F, um umzuschalten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant la sélection, maintenez F pour laisser défiler l’écran et relâchez pour le figer à nouveau, ou appuyez brièvement sur F pour basculer."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択中にFキーを押し続けると画面が動き、放すとその瞬間で再び静止します。Fキーを短く押すと切り替わります。"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Во время выбора удерживайте F, чтобы экран ожил, и отпустите, чтобы снова его заморозить. Короткое нажатие F переключает режим."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Під час вибору утримуйте F, щоб екран ожив, і відпустіть, щоб знову його заморозити. Коротке натискання F перемикає режим."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择时按住 F 键可恢复实时画面，松开后再次冻结；按一下 F 键可在两者之间切换。"
           }
         }
       }

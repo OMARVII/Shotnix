@@ -8,7 +8,7 @@ import SwiftUI
 /// Capture on release vs. an adjustable selection.
 struct CaptureSelectionPreferences: View {
     @AppStorage("captureImmediatelyAfterSelecting") var captureImmediately = true
-    @AppStorage("freezeScreenWhileSelecting") var freezesScreen = false
+    @AppStorage("freezeScreenWhileSelecting") var freezesScreen = true
 
     var body: some View {
         PreferenceSection(L("Selection")) {
@@ -32,6 +32,7 @@ struct CaptureSelectionPreferences: View {
                 ? L("Releasing the mouse takes the shot. Hold ⇧ as you release to adjust the selection first — drag its edges, nudge it with the arrow keys, then press Return.")
                 : L("The selection stays on screen to adjust — drag its edges, nudge it with the arrow keys, then press Return. Hold ⇧ as you release to capture right away."),
             L("Freezing holds the screen still from the moment you press the shortcut until the shot is taken, so a video frame or an open menu is captured exactly as it was."),
+            L("While selecting, hold F to let the screen run and let go to freeze it again, or tap F to switch."),
         ]))
     }
 }

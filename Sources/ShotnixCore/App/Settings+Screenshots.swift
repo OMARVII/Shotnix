@@ -18,9 +18,10 @@ extension Settings {
 
     /// The screen holds still from the capture shortcut until the selection
     /// is made, and the shot is cut from that still: what was on screen at
-    /// the shortcut is what gets captured, however long selecting takes.
+    /// the shortcut is what gets captured, however long selecting takes. On
+    /// unless turned off.
     static var freezeScreenWhileSelecting: Bool {
-        get { defaults.bool(forKey: "freezeScreenWhileSelecting") }
+        get { defaults.object(forKey: "freezeScreenWhileSelecting") as? Bool ?? true }
         set { defaults.set(newValue, forKey: "freezeScreenWhileSelecting") }
     }
 

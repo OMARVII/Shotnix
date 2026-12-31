@@ -591,6 +591,12 @@
   "Saving…" : {
     "ru" : "Сохранение…"
   },
+  "Screen frozen  ·  Tap or hold F to let it run" : {
+    "ru" : "Экран заморожен  ·  Нажмите или удерживайте F, чтобы он ожил"
+  },
+  "Screen live  ·  F freezes it" : {
+    "ru" : "Экран живой  ·  F замораживает его"
+  },
   "Screen recording didn't start in time. Try again." : {
     "ru" : "Запись экрана не началась вовремя. Повторите попытку."
   },

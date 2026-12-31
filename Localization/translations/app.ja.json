@@ -1477,5 +1477,8 @@
   },
   "✓ Copied to clipboard" : {
     "ja" : "✓ クリップボードにコピーしました"
+  },
+  "While selecting, hold F to let the screen run and let go to freeze it again, or tap F to switch." : {
+    "ja" : "選択中にFキーを押し続けると画面が動き、放すとその瞬間で再び静止します。Fキーを短く押すと切り替わります。"
   }
 }

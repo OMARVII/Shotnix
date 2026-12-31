@@ -58,18 +58,6 @@ enum OpenMenus {
         !openOnes(in: onScreenWindows()).isEmpty
     }
 
-    /// Whether the app in front draws web pages (tests stand in): a browser
-    /// or an Electron app. A page's own menus are drawn in the page, not in
-    /// windows, so nothing tells whether one is open. It closes as the overlays
-    /// take the pointer and the foreground.
-    static var isWebAppInFront: () -> Bool = {
-        guard let app = NSWorkspace.shared.frontmostApplication, let bundle = app.bundleURL.flatMap(Bundle.init(url:)) else { return false }
-        let urlTypes = bundle.object(forInfoDictionaryKey: "CFBundleURLTypes") as? [[String: Any]] ?? []
-        let isBrowser = urlTypes.contains { ($0["CFBundleURLSchemes"] as? [String])?.contains("https") == true }
-        let electron = bundle.privateFrameworksURL?.appendingPathComponent("Electron Framework.framework").path
-        return isBrowser || electron.map(FileManager.default.fileExists) == true
-    }
-
     /// Those of `windows`, front to back, that a click can reach.
     static func uncovered(_ windows: [Window]) -> [Window] {
         windows.enumerated().filter { index, window in

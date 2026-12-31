@@ -2528,6 +2528,10 @@
 	<string>Запись экрана</string>
 	<key>Screen Recording Permission Required</key>
 	<string>Нужно разрешение на запись экрана</string>
+	<key>Screen frozen  ·  Tap or hold F to let it run</key>
+	<string>Экран заморожен  ·  Нажмите или удерживайте F, чтобы он ожил</string>
+	<key>Screen live  ·  F freezes it</key>
+	<string>Экран живой  ·  F замораживает его</string>
 	<key>Screen recording didn't start in time. Try again.</key>
 	<string>Запись экрана не началась вовремя. Повторите попытку.</string>
 	<key>Screenshot Editor</key>
@@ -3500,6 +3504,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>То, что звучало на вашем Mac</string>
 	<key>What's New</key>
 	<string>Что нового</string>
+	<key>While selecting, hold F to let the screen run and let go to freeze it again, or tap F to switch.</key>
+	<string>Во время выбора удерживайте F, чтобы экран ожил, и отпустите, чтобы снова его заморозить. Короткое нажатие F переключает режим.</string>
 	<key>White</key>
 	<string>Белый</string>
 	<key>Whole video</key>
