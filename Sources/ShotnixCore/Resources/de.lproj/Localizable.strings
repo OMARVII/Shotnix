@@ -2536,8 +2536,10 @@
 	<string>Berechtigung für Bildschirmaufnahme erforderlich</string>
 	<key>Screen frozen  ·  Tap or hold F to let it run</key>
 	<string>Bildschirm eingefroren  ·  F tippen oder halten, um ihn weiterlaufen zu lassen</string>
-	<key>Screen live  ·  F freezes it</key>
-	<string>Bildschirm live  ·  F friert ihn ein</string>
+	<key>Screen live  ·  Let go of F to freeze it</key>
+	<string>Bildschirm live  ·  F loslassen, um ihn einzufrieren</string>
+	<key>Screen live  ·  Press F to freeze it again</key>
+	<string>Bildschirm live  ·  F drücken, um ihn wieder einzufrieren</string>
 	<key>Screen recording didn't start in time. Try again.</key>
 	<string>Die Bildschirmaufnahme hat nicht rechtzeitig begonnen. Versuche es erneut.</string>
 	<key>Screenshot Editor</key>

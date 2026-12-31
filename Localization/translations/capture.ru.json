@@ -594,8 +594,11 @@
   "Screen frozen  ·  Tap or hold F to let it run" : {
     "ru" : "Экран заморожен  ·  Нажмите или удерживайте F, чтобы он ожил"
   },
-  "Screen live  ·  F freezes it" : {
-    "ru" : "Экран живой  ·  F замораживает его"
+  "Screen live  ·  Press F to freeze it again" : {
+    "ru" : "Экран живой  ·  Нажмите F, чтобы снова его заморозить"
+  },
+  "Screen live  ·  Let go of F to freeze it" : {
+    "ru" : "Экран живой  ·  Отпустите F, чтобы его заморозить"
   },
   "Screen recording didn't start in time. Try again." : {
     "ru" : "Запись экрана не началась вовремя. Повторите попытку."

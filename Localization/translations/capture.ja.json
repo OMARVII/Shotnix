@@ -554,8 +554,11 @@
   "Screen frozen  ·  Tap or hold F to let it run" : {
     "ja" : "画面を静止中  ·  Fキーを押すか押し続けると動き出します"
   },
-  "Screen live  ·  F freezes it" : {
-    "ja" : "画面はライブ表示中  ·  Fキーで静止"
+  "Screen live  ·  Press F to freeze it again" : {
+    "ja" : "画面はライブ表示中  ·  Fキーを押すと再び静止"
+  },
+  "Screen live  ·  Let go of F to freeze it" : {
+    "ja" : "画面はライブ表示中  ·  Fキーを放すと静止"
   },
   "Screen recording didn't start in time. Try again." : {
     "ja" : "画面収録が時間内に開始されませんでした。もう一度お試しください。"

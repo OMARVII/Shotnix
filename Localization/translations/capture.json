@@ -1480,10 +1480,16 @@
     "fr": "Écran figé  ·  Appuyez sur F ou maintenez-la pour le laisser défiler",
     "zh-Hans": "屏幕已冻结  ·  按一下或按住 F 键恢复实时画面"
   },
-  "Screen live  ·  F freezes it": {
+  "Screen live  ·  Press F to freeze it again": {
     "comment": "Second line of the hint while selecting an area or window; keep the double spaces around the dot",
-    "de": "Bildschirm live  ·  F friert ihn ein",
-    "fr": "Écran en direct  ·  F pour le figer",
-    "zh-Hans": "实时画面  ·  按 F 键冻结"
+    "de": "Bildschirm live  ·  F drücken, um ihn wieder einzufrieren",
+    "fr": "Écran en direct  ·  Appuyez sur F pour le figer à nouveau",
+    "zh-Hans": "实时画面  ·  按 F 键重新冻结"
+  },
+  "Screen live  ·  Let go of F to freeze it": {
+    "comment": "Second line of the hint while selecting an area or window; keep the double spaces around the dot",
+    "de": "Bildschirm live  ·  F loslassen, um ihn einzufrieren",
+    "fr": "Écran en direct  ·  Relâchez F pour le figer",
+    "zh-Hans": "实时画面  ·  松开 F 键即可冻结"
   }
 }

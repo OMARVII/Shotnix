@@ -2654,8 +2654,10 @@
 	<string>画面収録のアクセス許可が必要です</string>
 	<key>Screen frozen  ·  Tap or hold F to let it run</key>
 	<string>画面を静止中  ·  Fキーを押すか押し続けると動き出します</string>
-	<key>Screen live  ·  F freezes it</key>
-	<string>画面はライブ表示中  ·  Fキーで静止</string>
+	<key>Screen live  ·  Let go of F to freeze it</key>
+	<string>画面はライブ表示中  ·  Fキーを放すと静止</string>
+	<key>Screen live  ·  Press F to freeze it again</key>
+	<string>画面はライブ表示中  ·  Fキーを押すと再び静止</string>
 	<key>Screen recording didn't start in time. Try again.</key>
 	<string>画面収録が時間内に開始されませんでした。もう一度お試しください。</string>
 	<key>Screenshot Editor</key>

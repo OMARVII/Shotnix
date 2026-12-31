@@ -2654,8 +2654,10 @@
 	<string>需要屏幕录制权限</string>
 	<key>Screen frozen  ·  Tap or hold F to let it run</key>
 	<string>屏幕已冻结  ·  按一下或按住 F 键恢复实时画面</string>
-	<key>Screen live  ·  F freezes it</key>
-	<string>实时画面  ·  按 F 键冻结</string>
+	<key>Screen live  ·  Let go of F to freeze it</key>
+	<string>实时画面  ·  松开 F 键即可冻结</string>
+	<key>Screen live  ·  Press F to freeze it again</key>
+	<string>实时画面  ·  按 F 键重新冻结</string>
 	<key>Screen recording didn't start in time. Try again.</key>
 	<string>屏幕录制未能及时开始。请重试。</string>
 	<key>Screenshot Editor</key>

@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 ### Added
-- **F picks another moment.** While selecting an area or a window, hold F and the screen runs again. Let go, and it freezes on that moment. Tap F to switch between frozen and live; live, the shot is taken as you click. A line over the hint says which one you're in.
+- **F picks another moment.** While selecting an area or a window, hold F and the screen runs again. Let go, and it freezes on that moment. Tap F to switch between frozen and live; live, the shot is taken as you click. A line over the hint says which one you're in and how to switch, in blue while the screen is live.
 
 ### Changed
 - **The screen freezes while you select, unless you turn it off.** "Freeze the screen while selecting", in Settings > Screenshots, is now on by default and also covers Capture Window. Turned off, the screen still freezes while a menu or panel is open.

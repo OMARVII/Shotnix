@@ -58761,43 +58761,84 @@
         }
       }
     },
-    "Screen live  ·  F freezes it" : {
+    "Screen live  ·  Let go of F to freeze it" : {
       "comment" : "Second line of the hint while selecting an area or window; keep the double spaces around the dot",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bildschirm live  ·  F friert ihn ein"
+            "value" : "Bildschirm live  ·  F loslassen, um ihn einzufrieren"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Écran en direct  ·  F pour le figer"
+            "value" : "Écran en direct  ·  Relâchez F pour le figer"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "画面はライブ表示中  ·  Fキーで静止"
+            "value" : "画面はライブ表示中  ·  Fキーを放すと静止"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Экран живой  ·  F замораживает его"
+            "value" : "Экран живой  ·  Отпустите F, чтобы его заморозить"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Екран наживо  ·  F заморожує його"
+            "value" : "Екран наживо  ·  Відпустіть F, щоб його заморозити"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "实时画面  ·  按 F 键冻结"
+            "value" : "实时画面  ·  松开 F 键即可冻结"
+          }
+        }
+      }
+    },
+    "Screen live  ·  Press F to freeze it again" : {
+      "comment" : "Second line of the hint while selecting an area or window; keep the double spaces around the dot",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bildschirm live  ·  F drücken, um ihn wieder einzufrieren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écran en direct  ·  Appuyez sur F pour le figer à nouveau"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "画面はライブ表示中  ·  Fキーを押すと再び静止"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экран живой  ·  Нажмите F, чтобы снова его заморозить"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Екран наживо  ·  Натисніть F, щоб знову його заморозити"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实时画面  ·  按 F 键重新冻结"
           }
         }
       }

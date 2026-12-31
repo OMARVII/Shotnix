@@ -2530,8 +2530,10 @@
 	<string>Нужно разрешение на запись экрана</string>
 	<key>Screen frozen  ·  Tap or hold F to let it run</key>
 	<string>Экран заморожен  ·  Нажмите или удерживайте F, чтобы он ожил</string>
-	<key>Screen live  ·  F freezes it</key>
-	<string>Экран живой  ·  F замораживает его</string>
+	<key>Screen live  ·  Let go of F to freeze it</key>
+	<string>Экран живой  ·  Отпустите F, чтобы его заморозить</string>
+	<key>Screen live  ·  Press F to freeze it again</key>
+	<string>Экран живой  ·  Нажмите F, чтобы снова его заморозить</string>
 	<key>Screen recording didn't start in time. Try again.</key>
 	<string>Запись экрана не началась вовремя. Повторите попытку.</string>
 	<key>Screenshot Editor</key>

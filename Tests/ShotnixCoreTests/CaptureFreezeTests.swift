@@ -468,18 +468,18 @@ final class CaptureFreezeTests: XCTestCase {
         selection.stillProvider = { FrozenScreen(image: now, screenFrame: $0.frame) }
         await selection.prepareAndShow(engine: engine)
         let view = try XCTUnwrap(overlayViews().first?.view)
-        XCTAssertEqual(view.isFrozen, true)
+        XCTAssertEqual(view.freezeState, .frozen)
 
         try press(.keyDown)
         try press(.keyDown, after: 0.4, repeats: true)
         XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in false }, "the screen runs")
-        XCTAssertEqual(view.isFrozen, false)
+        XCTAssertEqual(view.freezeState, .liveWhileHeld)
         try await sleep(0.05)
         now = pictures[1]
         try press(.keyUp, after: 1)
         try await sleep(0.05)
         XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in true })
-        XCTAssertEqual(view.isFrozen, true)
+        XCTAssertEqual(view.freezeState, .frozen)
 
         try await select(on: NSScreen.screens[0])
         XCTAssertTrue(selection.selectedFrozenScreen?.image === pictures[1], "the moment F was let go")
@@ -492,6 +492,7 @@ final class CaptureFreezeTests: XCTestCase {
         try press(.keyUp, after: 0.1)
         try await sleep(0.05)
         XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in false }, "stays live")
+        XCTAssertEqual(overlayViews().first?.view.freezeState, .live)
         try press(.keyDown, after: 2)
         try press(.keyUp, after: 3)
         try await sleep(0.05)
@@ -501,6 +502,15 @@ final class CaptureFreezeTests: XCTestCase {
         try await select(on: NSScreen.screens[0])
         XCTAssertEqual(completions.count, 1)
         XCTAssertNil(selection.selectedFrozenScreen, "captured live")
+    }
+
+    /// Another app takes the keyboard: F let go is never heard.
+    func testLosingTheKeyboardForgetsFIsHeld() async throws {
+        let selection = makeSelection(freezes: true, delay: 0)
+        await selection.prepareAndShow(engine: engine)
+        try press(.keyDown)
+        NotificationCenter.default.post(name: NSApplication.didResignActiveNotification, object: NSApp)
+        XCTAssertEqual(overlayViews().first?.view.freezeState, .live)
     }
 
     /// A still of the moment before, arriving late, mustn't show.
@@ -554,7 +564,8 @@ final class CaptureFreezeTests: XCTestCase {
         OpenMenus.onScreenWindows = { [after] }
         try press(.keyDown)
         try press(.keyUp, after: 1)
-        try await sleep(0.1)
+        for _ in 0..<40 where shots[after.id] == nil { try await sleep(0.05) }
+        try await sleep(0.05)
         try click(after, on: screen)
         try await sleep(0.2)
         XCTAssertEqual(selection.selectedWindowID, after.id)

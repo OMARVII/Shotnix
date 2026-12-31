@@ -24,7 +24,9 @@ final class AreaSelectionWindow: NSObject {
     /// the last one is of another moment.
     private var moment = 0
     /// F while it's held to let the screen run, and since when.
-    private var heldKey: (code: UInt16, since: TimeInterval)?
+    private var heldKey: (code: UInt16, since: TimeInterval)? {
+        didSet { if !isOver { showFreezeState() } }
+    }
     /// F held longer than this freezes again as it's let go.
     static let longPress: TimeInterval = 0.3
     private weak var engine: CaptureEngine?
@@ -256,7 +258,11 @@ final class AreaSelectionWindow: NSObject {
     }
 
     private func showFreezeState() {
-        overlays.forEach { $0.overlayView.isFrozen = canFreeze ? freezesScreen : nil }
+        let state: SelectionOverlayView.FreezeState? = !canFreeze ? nil : freezesScreen ? .frozen : heldKey == nil ? .live : .liveWhileHeld
+        for overlay in overlays where overlay.overlayView.freezeState != state {
+            overlay.overlayView.freezeState = state
+            if overlay.frame.contains(NSEvent.mouseLocation) { overlay.overlayView.showHint() }
+        }
     }
 
     /// F: a tap switches between frozen and live. Held, the screen runs until
@@ -271,8 +277,8 @@ final class AreaSelectionWindow: NSObject {
         guard event.modifierFlags.isDisjoint(with: [.command, .control, .option]) else { return false }
         guard !event.isARepeat else { return true }
         if freezesScreen {
-            unfreeze()
             heldKey = (event.keyCode, event.timestamp)
+            unfreeze()
         } else {
             freeze()
         }
@@ -377,6 +383,12 @@ final class AreaSelectionWindow: NSObject {
                 })
             }
         }
+        // Whoever has the keyboard now hears F let go.
+        liveObservers.append((NotificationCenter.default, NotificationCenter.default.addObserver(
+            forName: NSApplication.didResignActiveNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.heldKey = nil }
+        }))
 
         NSCursor.crosshair.push()
         // push() alone can be overridden by the cursor rect that was active
@@ -672,8 +684,10 @@ final class SelectionOverlayView: NSView {
 
     /// Only the display with the pointer shows the hint line.
     private var showsHint = false
-    /// Whether the screen holds still, shown over the hint. Nil when F does nothing.
-    var isFrozen: Bool? {
+    enum FreezeState { case frozen, live, liveWhileHeld }
+
+    /// Shown over the hint. Nil when F does nothing.
+    var freezeState: FreezeState? {
         willSet { setNeedsDisplay(hintArea()) }
         didSet {
             updateAccessibilityHelp()
@@ -878,14 +892,27 @@ final class SelectionOverlayView: NSView {
         }
     }
 
+    /// Hidden since the pointer left this display.
+    func showHint() {
+        guard !showsHint else { return }
+        showsHint = true
+        setNeedsDisplay(hintArea())
+    }
+
     private func updateAccessibilityHelp() {
         setAccessibilityHelp([hintText, freezeText].compactMap { $0 }.joined(separator: ". "))
     }
 
     var freezeText: String? {
-        isFrozen.map { $0 ? L("Screen frozen  ·  Tap or hold F to let it run") : L("Screen live  ·  F freezes it") }
+        switch freezeState {
+        case .frozen: L("Screen frozen  ·  Tap or hold F to let it run")
+        case .live: L("Screen live  ·  Press F to freeze it again")
+        case .liveWhileHeld: L("Screen live  ·  Let go of F to freeze it")
+        case nil: nil
+        }
     }
 
+    private static let hintFill = NSColor.black.withAlphaComponent(0.72)
     private static let hintAttributes: [NSAttributedString.Key: Any] = [
         .font: NSFont.systemFont(ofSize: 12, weight: .medium),
         .foregroundColor: NSColor.white.withAlphaComponent(0.92),
@@ -942,12 +969,13 @@ final class SelectionOverlayView: NSView {
     private func drawHint() {
         drawPill(hintText, in: hintRect(), textX: mode == .window ? hintRect().minX + 14 : nil)
         if mode == .window { drawCancelButton() }
-        if let freezeText, let rect = freezeRect() { drawPill(freezeText, in: rect) }
+        // Live, nothing else on screen says Shotnix is still waiting.
+        if let freezeText, let rect = freezeRect() { drawPill(freezeText, in: rect, fill: freezeState == .frozen ? Self.hintFill : .systemBlue) }
     }
 
     /// The text is centered without `textX`.
-    private func drawPill(_ text: String, in rect: NSRect, textX: CGFloat? = nil) {
-        NSColor.black.withAlphaComponent(0.72).setFill()
+    private func drawPill(_ text: String, in rect: NSRect, textX: CGFloat? = nil, fill: NSColor = hintFill) {
+        fill.setFill()
         NSBezierPath(roundedRect: rect, xRadius: rect.height / 2, yRadius: rect.height / 2).fill()
         let size = (text as NSString).size(withAttributes: Self.hintAttributes)
         (text as NSString).draw(at: NSPoint(x: textX ?? rect.midX - size.width / 2, y: rect.midY - size.height / 2), withAttributes: Self.hintAttributes)
@@ -1471,10 +1499,7 @@ final class SelectionOverlayView: NSView {
     }
 
     override func mouseMoved(with event: NSEvent) {
-        if !showsHint {
-            showsHint = true
-            setNeedsDisplay(hintArea())
-        }
+        showHint()
         if mode == .window {
             pointAtWindow(under: event.locationInWindow)
         } else if mode == .area && stage == .idle {

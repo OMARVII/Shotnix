@@ -2532,8 +2532,10 @@
 	<string>Потрібен дозвіл на запис екрана</string>
 	<key>Screen frozen  ·  Tap or hold F to let it run</key>
 	<string>Екран заморожено  ·  Натисніть або утримуйте F, щоб він ожив</string>
-	<key>Screen live  ·  F freezes it</key>
-	<string>Екран наживо  ·  F заморожує його</string>
+	<key>Screen live  ·  Let go of F to freeze it</key>
+	<string>Екран наживо  ·  Відпустіть F, щоб його заморозити</string>
+	<key>Screen live  ·  Press F to freeze it again</key>
+	<string>Екран наживо  ·  Натисніть F, щоб знову його заморозити</string>
 	<key>Screen recording didn't start in time. Try again.</key>
 	<string>Запис екрана не почався вчасно. Спробуйте ще раз.</string>
 	<key>Screenshot Editor</key>
