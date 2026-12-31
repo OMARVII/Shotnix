@@ -107,7 +107,7 @@ final class CaptureEngine {
     /// foreground would close (#47), or may be, in a web page. Otherwise
     /// live, the crosshair at once.
     static var freezesSelection: Bool {
-        Settings.freezeScreenWhileSelecting || OpenMenus.anyOpen() || OpenMenus.webAppInFront() != nil
+        Settings.freezeScreenWhileSelecting || OpenMenus.anyOpen() || OpenMenus.isWebAppInFront()
     }
 
     func startAreaCapture(historyManager: HistoryManager) async {
@@ -233,9 +233,7 @@ final class CaptureEngine {
                 let size = CGSize(width: shape.width / scale, height: shape.height / scale)
                 let origin = CGPoint(x: window.bounds.minX + shape.minX / scale, y: window.bounds.minY + shape.minY / scale)
                 apart.append(OpenMenus.Window(layer: window.layer, ownerPID: window.ownerPID, bounds: CGRect(origin: origin, size: size), alpha: 1, id: id))
-                shots[id] = Settings.windowCaptureShadow
-                    ? Self.compositeWindowShadow(around: picture, logicalSize: size, scale: scale)
-                    : Self.nsImage(from: picture, logicalSize: size)
+                shots[id] = Self.withWindowShadow(Self.nsImage(from: picture, logicalSize: size))
             }
         }
         return (apart, shots)
@@ -245,8 +243,8 @@ final class CaptureEngine {
     /// windows, no background) via SCK's desktop-independent window filter,
     /// optionally composited over a drawn shadow with transparent padding.
     /// Falls back to the display-region crop when the window can't be
-    /// resolved or on macOS 13. `panelShot`: the clicked menu or panel, already
-    /// taken because it closed when the selection began.
+    /// resolved or on macOS 13. `panelShot`: what was clicked, already
+    /// taken as it was at the shortcut.
     private func captureWindow(windowID: CGWindowID?, fallbackRect: CGRect, on screen: NSScreen, historyManager: HistoryManager, panelShot: NSImage?, frozen: FrozenScreen?) async {
         if let panelShot {
             finishCapture(image: panelShot, rect: fallbackRect, type: .window, historyManager: historyManager, on: screen)
@@ -356,6 +354,12 @@ final class CaptureEngine {
             context.draw(image, in: CGRect(x: ((frame.minX - canvas.minX) * scale).rounded(), y: ((frame.minY - canvas.minY) * scale).rounded(), width: frame.width * scale, height: frame.height * scale))
         }
         return context.makeImage().map { nsImage(from: $0, logicalSize: canvas.size) }
+    }
+
+    /// A window's picture as the shadow setting wants it.
+    static func withWindowShadow(_ picture: NSImage) -> NSImage? {
+        guard Settings.windowCaptureShadow, let image = picture.bestCGImage else { return picture }
+        return compositeWindowShadow(around: image, logicalSize: picture.size, scale: CGFloat(image.width) / picture.size.width)
     }
 
     /// Draws the window image onto a larger transparent canvas with a soft

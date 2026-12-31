@@ -16,15 +16,15 @@ final class CaptureFreezeTests: XCTestCase {
     private var engine: CaptureEngine!
     private var completions: [CGRect?] = []
     private var deadline: TimeInterval = 0
-    private var webApp: (() -> pid_t?)!
+    private var webApp: (() -> Bool)!
 
     override func setUp() async throws {
         _ = NSApplication.shared
         suiteName = "ShotnixCoreTests.CaptureFreeze.\(UUID().uuidString)"
         Settings.defaults = UserDefaults(suiteName: suiteName)!
         deadline = AreaSelectionWindow.freezeDeadline
-        webApp = OpenMenus.webAppInFront
-        OpenMenus.webAppInFront = { nil }
+        webApp = OpenMenus.isWebAppInFront
+        OpenMenus.isWebAppInFront = { false }
         engine = CaptureEngine()
         completions = []
     }
@@ -34,7 +34,7 @@ final class CaptureFreezeTests: XCTestCase {
         selection = nil
         engine = nil
         AreaSelectionWindow.freezeDeadline = deadline
-        OpenMenus.webAppInFront = webApp
+        OpenMenus.isWebAppInFront = webApp
         Settings.defaults.removePersistentDomain(forName: suiteName)
         Settings.defaults = .standard
     }
@@ -113,51 +113,120 @@ final class CaptureFreezeTests: XCTestCase {
         XCTAssertNil(selection.selectedFrozenScreen, "captured live")
     }
 
-    func testWindowModeStaysLiveWithNoPanelOpen() async throws {
+    func testWindowModeStaysLiveWithoutTheWindowsAtTheShortcut() async throws {
         var asked = 0
         let selection = makeSelection(mode: .window, freezes: true, delay: 0, onStill: { asked += 1 })
         await selection.prepareAndShow(engine: engine)
         XCTAssertTrue(selection.isShowingOverlays)
         try await sleep(0.1)
-        XCTAssertEqual(asked, 0, "with no menu or panel open a window is picked on the live screen: no stills at all")
+        XCTAssertEqual(asked, 0, "a window is picked on the live screen: no stills at all")
         XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in false })
     }
 
-    /// A menu in a web page closes as the overlays show, so the page's window
-    /// is photographed first. Another app's window is captured as it's clicked.
-    func testAWebPagesWindowIsPhotographedBeforeItsMenusClose() async throws {
+    private func window(_ id: CGWindowID, at x: CGFloat, width: CGFloat = 300) -> OpenMenus.Window {
+        OpenMenus.Window(layer: 0, ownerPID: 4242, bounds: CGRect(x: x, y: 100, width: width, height: 200), alpha: 1, id: id)
+    }
+
+    private func click(_ window: OpenMenus.Window, on screen: NSScreen) throws {
+        let view = try XCTUnwrap(overlayViews().first { $0.screen == screen }?.view)
+        let number = try XCTUnwrap(view.window).windowNumber
+        func event(_ type: NSEvent.EventType) -> NSEvent {
+            NSEvent.mouseEvent(with: type, location: CGPoint(x: window.bounds.midX, y: screen.frame.height - window.bounds.midY), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: number, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
+        }
+        view.mouseMoved(with: event(.mouseMoved))
+        view.mouseDown(with: event(.leftMouseDown))
+        view.mouseUp(with: event(.leftMouseUp))
+    }
+
+    /// Whatever window is clicked, its picture is the one from the shortcut.
+    /// The one in front may have a menu of its own open: it's taken before
+    /// the overlays close that.
+    func testAnyWindowIsTheOneOnTheStill() async throws {
+        Settings.windowCaptureShadow = false
         let screen = NSScreen.screens[0]
-        OpenMenus.webAppInFront = { 4242 }
-        let page = OpenMenus.Window(layer: 0, ownerPID: 4242, bounds: CGRect(x: 100, y: 100, width: 300, height: 200), alpha: 1, id: 71)
-        let other = OpenMenus.Window(layer: 0, ownerPID: 4343, bounds: CGRect(x: 500, y: 100, width: 300, height: 200), alpha: 1, id: 72)
-        for clicked in [page, other] {
+        let front = window(71, at: 100), covered = window(72, at: 150, width: 100), behind = window(73, at: 500)
+        for clicked in [front, behind] {
             completions = []
-            let shot = NSImage(size: page.bounds.size)
-            let selection = AreaSelectionWindow(mode: .window, openWindows: [page, other]) { [weak self] rect, _ in self?.completions.append(rect) }
+            let selection = AreaSelectionWindow(mode: .window, openWindows: [front, covered, behind]) { [weak self] rect, _ in self?.completions.append(rect) }
             self.selection = selection
             selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
-            var photographed: [CGWindowID] = []
+            var shots: [CGWindowID: NSImage] = [:]
             selection.panelShotProvider = { [unowned selection] window in
-                XCTAssertFalse(selection.isShowingOverlays, "taken before Shotnix takes the foreground")
-                photographed.append(window.id)
-                return shot
+                if window == front { XCTAssertFalse(selection.isShowingOverlays, "taken before Shotnix takes the foreground") }
+                shots[window.id] = NSImage(size: window.bounds.size)
+                return shots[window.id]
             }
             await selection.prepareAndShow(engine: engine)
-            XCTAssertEqual(photographed, [page.id])
             XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in true })
+            try await sleep(0.1)
+            XCTAssertEqual(Set(shots.keys), [front.id, behind.id], "no click reaches the covered one")
 
-            let view = try XCTUnwrap(overlayViews().first { $0.screen == screen }?.view)
-            let number = try XCTUnwrap(view.window).windowNumber
-            func event(_ type: NSEvent.EventType) -> NSEvent {
-                NSEvent.mouseEvent(with: type, location: CGPoint(x: clicked.bounds.midX, y: screen.frame.height - clicked.bounds.midY), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: number, context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
-            }
-            view.mouseMoved(with: event(.mouseMoved))
-            view.mouseDown(with: event(.leftMouseDown))
-            view.mouseUp(with: event(.leftMouseUp))
+            try click(clicked, on: screen)
             try await sleep(0.2)
             XCTAssertEqual(completions.count, 1)
             XCTAssertEqual(selection.selectedWindowID, clicked.id)
-            XCTAssertTrue(selection.selectedPanelShot === (clicked == page ? shot : nil))
+            XCTAssertNotNil(selection.selectedPanelShot)
+            XCTAssertTrue(selection.selectedPanelShot === shots[clicked.id])
+        }
+    }
+
+    /// The front window with no picture: live, its menu would be gone by now.
+    func testAFrontWindowWithoutAPictureIsCutFromTheStill() async throws {
+        let screen = NSScreen.screens[0]
+        let front = window(71, at: 100)
+        let selection = AreaSelectionWindow(mode: .window, openWindows: [front]) { [weak self] rect, _ in self?.completions.append(rect) }
+        self.selection = selection
+        selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
+        selection.panelShotProvider = { _ in nil }
+        await selection.prepareAndShow(engine: engine)
+        try click(front, on: screen)
+        try await sleep(0.2)
+        XCTAssertEqual(completions.count, 1)
+        XCTAssertNil(selection.selectedWindowID)
+        XCTAssertNotNil(selection.selectedFrozenScreen)
+    }
+
+    /// The last shot's thumbnail closes while the next is being picked.
+    func testAClosingThumbnailLeavesTheSelectionInFront() async throws {
+        let selection = AreaSelectionWindow(mode: .window, openWindows: [window(71, at: 100)]) { [weak self] rect, _ in self?.completions.append(rect) }
+        self.selection = selection
+        selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
+        selection.panelShotProvider = { NSImage(size: $0.bounds.size) }
+        await selection.prepareAndShow(engine: engine)
+        NSApp.restoreBackgroundOnlyActivationPolicyIfNeeded()
+        XCTAssertNotEqual(NSApp.activationPolicy(), .prohibited)
+        try await sleep(0.2)
+        XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in true })
+    }
+
+    /// ⌘Tab or another Space, with the selection open: the window gone to
+    /// isn't on the still.
+    func testGoingToAnotherAppPicksLiveWindows() async throws {
+        let windows = OpenMenus.onScreenWindows
+        defer { OpenMenus.onScreenWindows = windows }
+        let screen = NSScreen.screens[0]
+        let front = window(71, at: 100), broughtForward = window(74, at: 100)
+        for (center, name) in [
+            (NotificationCenter.default, NSApplication.didResignActiveNotification),
+            (NSWorkspace.shared.notificationCenter, NSWorkspace.activeSpaceDidChangeNotification),
+        ] {
+            completions = []
+            let selection = AreaSelectionWindow(mode: .window, openWindows: [front]) { [weak self] rect, _ in self?.completions.append(rect) }
+            self.selection = selection
+            selection.stillProvider = { [self] screen in FrozenScreen(image: picture(.systemGreen), screenFrame: screen.frame) }
+            selection.panelShotProvider = { NSImage(size: $0.bounds.size) }
+            await selection.prepareAndShow(engine: engine)
+            XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in true })
+
+            OpenMenus.onScreenWindows = { [broughtForward, front] }
+            center.post(name: name, object: nil)
+            try await sleep(0.05)
+            XCTAssertEqual(selection.showsFrozenScreens, NSScreen.screens.map { _ in false })
+            try click(broughtForward, on: screen)
+            try await sleep(0.2)
+            XCTAssertEqual(selection.selectedWindowID, broughtForward.id)
+            XCTAssertNil(selection.selectedPanelShot, "captured live")
+            XCTAssertNil(selection.selectedFrozenScreen)
         }
     }
 

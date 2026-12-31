@@ -3,7 +3,8 @@
 ## [Unreleased]
 
 ### Fixed
-- **A menu open in a web page stays in the shot.** A dropdown on a web page, opened by pointing or by a click, closed the moment you pressed a capture shortcut. With a browser or an app built on one (Slack, VS Code) in front, the screen now freezes while you select, for area, text and QR code captures. Capture Window takes the front window with the menu still open.
+- **A menu open in a web page stays in the shot.** A dropdown on a web page, opened by pointing or by a click, closed the moment you pressed a capture shortcut. With a browser or an app built on one (Slack, VS Code) in front, the screen now freezes while you select, for area, text and QR code captures.
+- **Capture Window takes the window as you saw it.** The screen now freezes at the shortcut, whichever app is in front, so the shot has the menu that was open and the video frame that was playing. The window in front keeps its active look. Go to another Space or app with the selection open and you pick from the live screen again.
 
 ## [0.40.0-beta] - 2026-12-28
 

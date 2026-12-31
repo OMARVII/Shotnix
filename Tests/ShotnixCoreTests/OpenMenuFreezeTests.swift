@@ -9,19 +9,19 @@ import XCTest
 final class OpenMenuFreezeTests: XCTestCase {
     private var suiteName: String!
     private var windows: (() -> [OpenMenus.Window])!
-    private var webApp: (() -> pid_t?)!
+    private var webApp: (() -> Bool)!
 
     override func setUp() async throws {
         suiteName = "ShotnixCoreTests.OpenMenuFreeze.\(UUID().uuidString)"
         Settings.defaults = UserDefaults(suiteName: suiteName)!
         windows = OpenMenus.onScreenWindows
-        webApp = OpenMenus.webAppInFront
-        OpenMenus.webAppInFront = { nil }
+        webApp = OpenMenus.isWebAppInFront
+        OpenMenus.isWebAppInFront = { false }
     }
 
     override func tearDown() async throws {
         OpenMenus.onScreenWindows = windows
-        OpenMenus.webAppInFront = webApp
+        OpenMenus.isWebAppInFront = webApp
         Settings.defaults.removePersistentDomain(forName: suiteName)
         Settings.defaults = .standard
     }
@@ -126,18 +126,20 @@ final class OpenMenuFreezeTests: XCTestCase {
     /// A page draws its menus itself: no window tells that one is open.
     func testTheSelectionFreezesWithAWebPageInFront() {
         OpenMenus.onScreenWindows = { [self] in [window(layer: 0, of: otherApp)] }
-        OpenMenus.webAppInFront = { [self] in otherApp }
+        OpenMenus.isWebAppInFront = { true }
         XCTAssertTrue(CaptureEngine.freezesSelection)
     }
 
-    func testTheWebWindowIsTheFrontOneOfTheAppInFront() {
-        let address = OpenMenus.Window(layer: 0, ownerPID: otherApp, bounds: CGRect(x: 0, y: 576, width: 300, height: 24), alpha: 1, id: 1)
-        let otherApps = OpenMenus.Window(layer: 0, ownerPID: 4343, bounds: CGRect(x: 0, y: 0, width: 800, height: 600), alpha: 1, id: 2)
-        let front = OpenMenus.Window(layer: 0, ownerPID: otherApp, bounds: CGRect(x: 0, y: 0, width: 800, height: 600), alpha: 1, id: 3)
-        let behind = OpenMenus.Window(layer: 0, ownerPID: otherApp, bounds: CGRect(x: 50, y: 50, width: 800, height: 600), alpha: 1, id: 4)
-        XCTAssertNil(OpenMenus.webWindow(in: [address, otherApps, front, behind]), "the app in front shows no web pages")
-        OpenMenus.webAppInFront = { [self] in otherApp }
-        XCTAssertEqual(OpenMenus.webWindow(in: [address, otherApps, front, behind]), front, "not the link's address over it")
+    func testTheWindowsThatChangeAreTheFrontOneAndTheOnePointedAt() {
+        func at(_ x: CGFloat, height: CGFloat = 600, id: CGWindowID) -> OpenMenus.Window {
+            OpenMenus.Window(layer: 0, ownerPID: otherApp, bounds: CGRect(x: x, y: 0, width: 300, height: height), alpha: 1, id: id)
+        }
+        let address = at(0, height: 24, id: 1), front = at(0, id: 2), behind = at(400, id: 3), other = at(800, id: 4)
+        let windows = [address, front, behind, other]
+        func pointer(_ x: CGFloat) -> CGPoint { CGPoint(x: x, y: NSScreen.screens[0].frame.height - 300) }
+        XCTAssertEqual(OpenMenus.changing(among: windows, pointer: pointer(100)), [front], "not the link's address over it")
+        XCTAssertEqual(OpenMenus.changing(among: windows, pointer: pointer(500)), [front, behind])
+        XCTAssertEqual(OpenMenus.changing(among: windows, pointer: pointer(350)), [front], "on the desktop")
     }
 
     /// The real thing (opt-in, SHOTNIX_MENU_HOLD=<path to a helper that

@@ -7,7 +7,7 @@ enum SelectionMode { case area, window }
 /// In `.window` mode it highlights the window under the cursor instead.
 /// With `freezesScreen`, an area is selected on a still of the screen taken
 /// the moment the selection begins (FrozenScreen). So is a window, from
-/// `openWindows`, when a menu or panel is open or a web page is in front.
+/// `openWindows`.
 @MainActor
 final class AreaSelectionWindow: NSObject {
 
@@ -15,7 +15,7 @@ final class AreaSelectionWindow: NSObject {
     typealias Completion = (CGRect?, NSScreen) -> Void
 
     private let mode: SelectionMode
-    private let freezesScreen: Bool
+    private var freezesScreen: Bool
     private let completion: Completion
     private var overlays: [SelectionOverlayWindow] = []
     /// Each display as it was when the selection began, in `NSScreen.screens`' order.
@@ -32,31 +32,33 @@ final class AreaSelectionWindow: NSObject {
 
     /// In `.window` mode with the screen frozen: the windows to pick from,
     /// front to back, as they were at the shortcut. Nil picks live ones.
-    private let openWindows: [OpenMenus.Window]?
+    private var openWindows: [OpenMenus.Window]?
     /// The menus and panels among them. Found once: they close as the
     /// overlays show.
-    private let openPanels: [OpenMenus.Window]
-    /// The window of the web page in front, which may have a menu of its own open.
-    private let webWindow: OpenMenus.Window?
+    private var openPanels: [OpenMenus.Window]
     /// The icons and windows they opened from. Clicking one takes both.
-    private let openGroups: [OpenMenus.Group]
+    private var openGroups: [OpenMenus.Group]
     /// A menu or panel would close in sight as Shotnix takes the foreground, or
-    /// may, in a web page.
+    /// may, drawn in its app's own window.
     private let hasSomethingOpen: Bool
     /// The open menus and panels, and the icons and windows they opened from, each on its own, taken before Shotnix's
     /// foreground closes them.
     /// The engine puts the notifications' in, already taken.
     var panelShots: [CGWindowID: NSImage] = [:]
-    /// The clicked menu or panel, set just before the completion fires.
+    /// The other windows' pictures, without a shadow: only the clicked one gets it.
+    private var windowShots: [CGWindowID: NSImage] = [:]
+    /// The windows that change once the overlays show, so a live shot is too late.
+    private var changingWindows: [OpenMenus.Window] = []
+    /// The clicked window, menu or panel as it was at the shortcut, set just before the completion fires.
     private(set) var selectedPanelShot: NSImage?
-    /// Takes a menu's or panel's picture. Tests put their own here.
+    /// Takes a window's, menu's or panel's picture. Tests put their own here.
     var panelShotProvider: ((OpenMenus.Window) async -> NSImage?)?
 
     /// How long the overlays wait for the stills when the screen freezes. A
     /// display whose still takes longer (ScreenCaptureKit busy elsewhere)
-    /// freezes when it arrives: the crosshair never waits longer than this.
+    /// freezes when it arrives.
     static var freezeDeadline: TimeInterval = 0.6
-    /// Longer with a menu or panel open: its picture can't be taken later. Only
+    /// Longer for a window, menu or panel: its picture can't be taken later. Only
     /// the first capture after launch comes near it.
     private static let panelDeadline: TimeInterval = 1.5
 
@@ -71,18 +73,18 @@ final class AreaSelectionWindow: NSObject {
     init(mode: SelectionMode, freezesScreen: Bool = false, openWindows: [OpenMenus.Window]? = nil, leadsToAnotherWindow: Bool = false, completion: @escaping Completion) {
         self.mode = mode
         openPanels = mode == .window ? OpenMenus.openOnes(in: openWindows ?? []) : []
-        webWindow = mode == .window ? OpenMenus.webWindow(in: openWindows ?? []) : nil
-        let picksOnStill = !openPanels.isEmpty || webWindow != nil
-        self.openWindows = picksOnStill ? openWindows : nil
+        let picksOnStill = mode == .window && openWindows != nil
+        self.openWindows = openWindows
         openGroups = OpenMenus.groups(of: openPanels, in: self.openWindows ?? [])
         self.freezesScreen = mode == .area ? freezesScreen : picksOnStill
-        hasSomethingOpen = mode == .area ? freezesScreen && (OpenMenus.anyOpen() || OpenMenus.webAppInFront() != nil) : picksOnStill
+        hasSomethingOpen = mode == .area ? freezesScreen && (OpenMenus.anyOpen() || OpenMenus.isWebAppInFront()) : picksOnStill
         self.leadsToAnotherWindow = leadsToAnotherWindow
         self.completion = completion
     }
 
     private var keyMonitor: Any?
     private var escapeHotKey: TemporaryHotKey?
+    private var liveObservers: [(NotificationCenter, NSObjectProtocol)] = []
 
     /// Whether the displays are shown as stills (for tests).
     var showsFrozenScreens: [Bool] { overlays.map(\.showsFrozenScreen) }
@@ -118,10 +120,14 @@ final class AreaSelectionWindow: NSObject {
         // still open, the video on the frame that was playing.
         let windows = openWindows ?? []
         let targets = openGroups.map(\.target)
-        // In a group, its parts are photographed one by one.
-        let loneWebWindow = webWindow.flatMap { targets.contains($0) ? nil : $0 }
-        let panels = (openPanels + targets + [loneWebWindow].compactMap { $0 }).filter { panelShots[$0.id] == nil }
         let openPanels = openPanels
+        // In a group, its parts are photographed one by one.
+        let lone = OpenMenus.uncovered(pickableWindows ?? []).filter { $0.layer == 0 && $0.id != 0 && !targets.contains($0) && !openPanels.contains($0) }
+        // Each picture holds the selection back. Shotnix's foreground and
+        // overlays change only the window in front and the one pointed at.
+        let changing = OpenMenus.changing(among: lone, pointer: NSEvent.mouseLocation)
+        changingWindows = changing
+        let panels = (openPanels + targets + changing).filter { panelShots[$0.id] == nil }
         let panelShot = panelShotProvider ?? { panel in
             guard #available(macOS 14.0, *) else { return nil }
             // A menu bar icon.
@@ -129,14 +135,19 @@ final class AreaSelectionWindow: NSObject {
                 return await engine.captureIsolatedWindowImage(windowID: panel.id, expectedSize: panel.bounds.size, withAttached: false, shadow: false)
                     .flatMap(CaptureEngine.visibleOnAnyBackground)
             }
-            return await engine.captureIsolatedWindowImage(windowID: panel.id, expectedSize: panel.bounds.size, withAttached: panel == loneWebWindow || panel.layer != 0 && windows.contains { OpenMenus.isPart($0, of: panel) })
+            if lone.contains(panel) {
+                return await engine.captureIsolatedWindowImage(windowID: panel.id, expectedSize: panel.bounds.size, shadow: false)
+            }
+            return await engine.captureIsolatedWindowImage(windowID: panel.id, expectedSize: panel.bounds.size, withAttached: panel.layer != 0 && windows.contains { OpenMenus.isPart($0, of: panel) })
         }
         let arrivals = StillArrivals(expected: screens.count + panels.count)
         for panel in panels {
             Task { @MainActor [weak self] in
                 let shot = await panelShot(panel)
                 // One taken after the overlays showed may be of a closing panel.
-                if let self, !self.isOver, self.overlays.isEmpty { self.panelShots[panel.id] = shot }
+                if let self, !self.isOver, self.overlays.isEmpty {
+                    if lone.contains(panel) { self.windowShots[panel.id] = shot } else { self.panelShots[panel.id] = shot }
+                }
                 arrivals.oneArrived()
             }
         }
@@ -151,6 +162,38 @@ final class AreaSelectionWindow: NSObject {
         // Cancelled while the stills were taken.
         guard !isOver else { return }
         showOverlays(on: screens)
+        // One at a time, so a click on one not taken yet isn't kept waiting.
+        Task { @MainActor [weak self] in
+            for window in lone where !changing.contains(window) {
+                guard self?.isPickingOnStill == true else { return }
+                let shot = await panelShot(window)
+                guard let self, self.isPickingOnStill else { return }
+                self.windowShots[window.id] = shot
+            }
+        }
+    }
+
+    private var isPickingOnStill: Bool { !isOver && openWindows != nil }
+
+    /// What a click can take on the still, front to back.
+    private var pickableWindows: [OpenMenus.Window]? {
+        // Icons first: some panels reach up over their icon's edge.
+        let icons = openGroups.map(\.target).filter { $0.layer != 0 }
+        return openWindows.map { windows in icons + windows.filter { $0.layer == 0 || openPanels.contains($0) } }
+    }
+
+    /// Another Space or app came forward: what's wanted now isn't on the still.
+    private func pickLiveWindows() {
+        guard isPickingOnStill else { return }
+        freezesScreen = false
+        openWindows = nil
+        openPanels = []
+        openGroups = []
+        changingWindows = []
+        panelShots = [:]
+        windowShots = [:]
+        stills = []
+        overlays.forEach { $0.pickLiveWindows() }
     }
 
     /// A display's still, at its pixel size.
@@ -172,20 +215,18 @@ final class AreaSelectionWindow: NSObject {
     }
 
     private func showOverlays(on screens: [NSScreen]) {
-        // Icons first: some panels reach up over their icon's edge.
-        let icons = openGroups.map(\.target).filter { $0.layer != 0 }
-        let pickable = openWindows.map { windows in icons + windows.filter { $0.layer == 0 || openPanels.contains($0) } }
+        let pickable = pickableWindows
         for (index, screen) in screens.enumerated() {
             let still = stills.indices.contains(index) ? stills[index] : nil
             let overlay = SelectionOverlayWindow(screen: screen, mode: mode, frozenImage: still?.image, freezes: freezesScreen, openWindows: pickable, openGroups: openGroups)
             overlay.selectionHandler = { [weak self] rect, windowID in
                 guard let self else { return }
                 let group = self.openGroups.first { $0.target.id == windowID }
-                self.selectedPanelShot = group.map { self.shot(of: $0, on: index) } ?? windowID.flatMap { self.panelShots[$0] }
-                // A panel with no picture of its own is closed by now: it's
-                // cut from the still, not captured by its ID.
-                let isPanel = group != nil || self.openPanels.contains { $0.id == windowID }
-                self.selectedWindowID = isPanel && self.selectedPanelShot == nil ? nil : windowID
+                self.selectedPanelShot = group.map { self.shot(of: $0, on: index) } ?? windowID.flatMap { self.panelShots[$0] ?? self.windowShots[$0].flatMap(CaptureEngine.withWindowShadow) }
+                // With no picture of its own, what has closed or changed by now
+                // is cut from the still, not captured by its ID.
+                let isGone = group != nil || (self.openPanels + self.changingWindows).contains { $0.id == windowID }
+                self.selectedWindowID = isGone && self.selectedPanelShot == nil ? nil : windowID
                 self.finish(rect: rect, screen: screen, index: index)
             }
             overlay.cancelHandler = { [weak self] in self?.cancel() }
@@ -230,6 +271,16 @@ final class AreaSelectionWindow: NSObject {
             guard let self else { return event }
             if event.keyCode == 53 { self.cancel(); return nil }
             return event
+        }
+
+        // The user can still go to a window the still doesn't show.
+        liveObservers = [
+            (NSWorkspace.shared.notificationCenter, NSWorkspace.activeSpaceDidChangeNotification),
+            (NotificationCenter.default, NSApplication.didResignActiveNotification),
+        ].map { center, name in
+            (center, center.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.pickLiveWindows() }
+            })
         }
 
         NSCursor.crosshair.push()
@@ -305,6 +356,8 @@ final class AreaSelectionWindow: NSObject {
         escapeHotKey?.unregister()
         escapeHotKey = nil
         if let m = keyMonitor { NSEvent.removeMonitor(m); keyMonitor = nil }
+        liveObservers.forEach { $0.removeObserver($1) }
+        liveObservers = []
         // Before the overlays go: with them gone and Shotnix still the
         // active app, macOS would bring an editor left open in the
         // background in front of what's being captured.
@@ -313,6 +366,7 @@ final class AreaSelectionWindow: NSObject {
         overlays.removeAll()
         stills.removeAll()
         panelShots.removeAll()
+        windowShots.removeAll()
         // Restore background-only policy
         NSApp.restoreBackgroundOnlyActivationPolicyIfNeeded()
     }
@@ -353,7 +407,7 @@ final class StillArrivals {
 // MARK: – Overlay NSWindow
 
 @MainActor
-private final class SelectionOverlayWindow: NSWindow {
+final class SelectionOverlayWindow: NSWindow {
 
     var selectionHandler: ((CGRect, CGWindowID?) -> Void)?
     var cancelHandler: (() -> Void)?
@@ -439,6 +493,13 @@ private final class SelectionOverlayWindow: NSWindow {
         CATransaction.commit()
     }
 
+    func pickLiveWindows() {
+        backdrop.isHidden = true
+        backdrop.layer?.contents = nil
+        overlayView.updateFrozenImage(nil)
+        overlayView.pickLiveWindows()
+    }
+
     func resetSelection() {
         overlayView.resetSelection()
     }
@@ -492,8 +553,8 @@ final class SelectionOverlayView: NSView {
     private var cachedWindows: [(rect: NSRect, windowID: CGWindowID)] = []
     private var lastWindowListRefresh: TimeInterval = 0
     /// The windows to pick from on the still, when the screen is frozen (window mode).
-    private let openWindows: [OpenMenus.Window]?
-    private let openGroups: [OpenMenus.Group]
+    private var openWindows: [OpenMenus.Window]?
+    private var openGroups: [OpenMenus.Group]
 
     // Space-drag: holding space while dragging moves the selection instead of
     // resizing it (matches the native macOS screenshot behavior).
@@ -1132,6 +1193,8 @@ final class SelectionOverlayView: NSView {
         }
 
         if mode == .window {
+            // The windows changed and the pointer hasn't moved since.
+            if highlightedWindowRect == nil { pointAtWindow(under: event.locationInWindow) }
             if let r = highlightedWindowRect {
                 // Convert to global AppKit coordinates — view-local rects are
                 // only correct on the primary display (screen origin 0,0).
@@ -1574,6 +1637,16 @@ final class SelectionOverlayView: NSView {
     private func viewRect(of opened: OpenMenus.Window) -> NSRect {
         let rect = ScreenCoordinates.appKitRect(fromCG: opened.bounds)
         return window?.convertFromScreen(rect) ?? rect
+    }
+
+    func pickLiveWindows() {
+        openWindows = nil
+        openGroups = []
+        lastWindowListRefresh = 0
+        // What was highlighted may be gone. The next move or click points again.
+        highlightedWindowRect = nil
+        highlightedWindowID = nil
+        needsDisplay = true
     }
 
     private func refreshWindowRectsIfNeeded() {
