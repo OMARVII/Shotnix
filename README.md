@@ -179,7 +179,7 @@ Shotnix has no account, no analytics, and no cloud. Everything happens on your M
 - **Screen Recording:** to take screenshots and recordings.
 - **Microphone and Camera:** only when you turn them on for a recording.
 - **Speech Recognition:** to make captions, on this Mac.
-- **Accessibility** (optional): to show the keyboard shortcuts you press in a recording.
+- **Accessibility** (optional): to show the keyboard shortcuts you press in a recording, or every key if you turn on Show all keys.
 
 The app talks to the internet only to check for updates.
 

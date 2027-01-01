@@ -179,7 +179,7 @@ Bei Shotnix gibt es kein Konto, kein Tracking und keine Cloud. Alles passiert au
 - **Bildschirmaufnahme:** für Bildschirmfotos und Aufnahmen.
 - **Mikrofon und Kamera:** nur, wenn du sie für eine Aufzeichnung einschaltest.
 - **Spracherkennung:** für Untertitel, direkt auf diesem Mac.
-- **Bedienungshilfen** (optional): um die Tastaturkurzbefehle, die du drückst, in einer Aufnahme einzublenden.
+- **Bedienungshilfen** (optional): um die Tastaturkurzbefehle, die du drückst, in einer Aufnahme einzublenden, oder jede Taste, wenn du „Alle Tasten anzeigen“ einschaltest.
 
 Ins Internet geht die App nur, um nach Updates zu suchen.
 

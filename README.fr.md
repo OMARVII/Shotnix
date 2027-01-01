@@ -179,7 +179,7 @@ Shotnix n’a ni compte, ni télémétrie, ni cloud. Tout se passe sur votre Mac
 - **Enregistrement de l’écran :** pour prendre des captures d’écran et des enregistrements.
 - **Micro et Caméra :** uniquement quand vous les activez pour un enregistrement.
 - **Reconnaissance vocale :** pour créer les sous-titres, sur ce Mac.
-- **Accessibilité** (en option) : pour afficher dans un enregistrement les raccourcis clavier que vous utilisez.
+- **Accessibilité** (en option) : pour afficher dans un enregistrement les raccourcis clavier que vous utilisez, ou toutes les touches si vous activez « Afficher toutes les touches ».
 
 L’app ne se connecte à Internet que pour rechercher des mises à jour.
 
