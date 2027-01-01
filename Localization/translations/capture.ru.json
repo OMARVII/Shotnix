@@ -156,6 +156,12 @@
   "Click a window to capture it  ·  Esc cancels" : {
     "ru" : "Нажмите окно, чтобы снять его  ·  Esc — отмена"
   },
+  "Click a window to record it  ·  Switch desktops to reach others  ·  Tab shows a list  ·  Esc cancels" : {
+    "ru" : "Нажмите окно, чтобы записать его  ·  Другие окна — на других рабочих столах  ·  Tab — список  ·  Esc — отмена"
+  },
+  "That window can't be recorded. Try again." : {
+    "ru" : "Это окно нельзя записать. Попробуйте ещё раз."
+  },
   "Click or press Esc to cancel" : {
     "ru" : "Нажмите сюда или Esc, чтобы отменить"
   },
@@ -637,8 +643,8 @@
   "Security" : {
     "ru" : "Безопасность"
   },
-  "Select a window to record without blocking other apps" : {
-    "ru" : "Выберите окно для записи, не блокируя другие приложения"
+  "Select a window to record without blocking other apps  ·  Tab goes back to pointing at one" : {
+    "ru" : "Выберите окно для записи, не блокируя другие приложения  ·  Tab — снова выбрать указателем"
   },
   "Select which display to record fullscreen" : {
     "ru" : "Выберите дисплей для записи всего экрана"

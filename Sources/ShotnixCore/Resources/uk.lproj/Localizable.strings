@@ -576,6 +576,8 @@
 	<string>Клацання</string>
 	<key>Click a window to capture it  ·  Esc cancels</key>
 	<string>Клацніть вікно, щоб зняти його  ·  Esc — скасувати</string>
+	<key>Click a window to record it  ·  Switch desktops to reach others  ·  Tab shows a list  ·  Esc cancels</key>
+	<string>Клацніть вікно, щоб записати його  ·  Інші вікна — на інших робочих столах  ·  Tab — список  ·  Esc — скасувати</string>
 	<key>Click a zoom</key>
 	<string>Клацніть наближення</string>
 	<key>Click an annotation to edit it</key>
@@ -2574,8 +2576,8 @@
 	<string>Виберіть кліп або виділіть проміжок на шкалі часу, перетягнувши з ⇧, щоб задати лише йому власну гучність або вимкнути його звук. Для кліпу можна також додати плавну появу й зникнення.</string>
 	<key>Select a part to cut, or to change its speed or sound</key>
 	<string>Виділити проміжок, щоб вирізати його або змінити швидкість і звук</string>
-	<key>Select a window to record without blocking other apps</key>
-	<string>Виберіть вікно для запису, не блокуючи інших програм</string>
+	<key>Select a window to record without blocking other apps  ·  Tab goes back to pointing at one</key>
+	<string>Виберіть вікно для запису, не блокуючи інших програм  ·  Tab — знову вибрати вказівником</string>
 	<key>Select previous / next item</key>
 	<string>Вибрати попередній/наступний елемент</string>
 	<key>Select several items</key>
@@ -2968,6 +2970,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>Ця частина шкали часу — лише заставка. Додайте до діапазону момент відео, а потім експортуйте ще раз.</string>
 	<key>That video is empty</key>
 	<string>Це відео порожнє</string>
+	<key>That window can't be recorded. Try again.</key>
+	<string>Це вікно не можна записати. Спробуйте ще раз.</string>
 	<key>That window closed before recording could start.</key>
 	<string>Вікно закрилося до початку запису.</string>
 	<key>The camera couldn't start.</key>

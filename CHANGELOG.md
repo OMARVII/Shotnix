@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- **Record Window picks a window by pointing at it.** It used to open a list of the windows on the current desktop. Now it works like Capture Window: the window under the pointer lights up, and a click takes you to the recording controls. To record a window on another desktop, switch to it while you pick. Press Tab for the list, and Tab again to go back to pointing. Capture Window also highlights the right window as soon as you switch desktops.
+
 ## [0.40.0-beta] - 2026-12-28
 
 ### Added

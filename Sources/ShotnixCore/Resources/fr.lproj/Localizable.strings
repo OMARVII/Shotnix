@@ -574,6 +574,8 @@
 	<string>Clic</string>
 	<key>Click a window to capture it  ·  Esc cancels</key>
 	<string>Cliquez sur une fenêtre pour la capturer  ·  Échap pour annuler</string>
+	<key>Click a window to record it  ·  Switch desktops to reach others  ·  Tab shows a list  ·  Esc cancels</key>
+	<string>Cliquez sur une fenêtre pour l’enregistrer  ·  Changez de bureau pour en voir d’autres  ·  Tab affiche une liste  ·  Échap pour annuler</string>
 	<key>Click a zoom</key>
 	<string>Cliquer sur un zoom</string>
 	<key>Click an annotation to edit it</key>
@@ -2572,8 +2574,8 @@
 	<string>Sélectionnez un clip, ou faites ⇧-glisser dans la timeline, pour régler le volume de ce passage seul ou couper son son. Un clip peut aussi recevoir un fondu.</string>
 	<key>Select a part to cut, or to change its speed or sound</key>
 	<string>Sélectionner un passage pour le couper ou en régler la vitesse et le son</string>
-	<key>Select a window to record without blocking other apps</key>
-	<string>Choisissez une fenêtre à enregistrer sans bloquer les autres apps</string>
+	<key>Select a window to record without blocking other apps  ·  Tab goes back to pointing at one</key>
+	<string>Choisissez une fenêtre à enregistrer sans bloquer les autres apps  ·  Tab pour revenir au pointage</string>
 	<key>Select previous / next item</key>
 	<string>Sélectionner l’élément précédent/suivant</string>
 	<key>Select several items</key>
@@ -2966,6 +2968,8 @@ Activez-la dans Réglages Système → Confidentialité et sécurité → Enregi
 	<string>Cette partie de la timeline n’est qu’un carton de titre. Incluez un moment de la vidéo dans la plage, puis exportez à nouveau.</string>
 	<key>That video is empty</key>
 	<string>Cette vidéo est vide</string>
+	<key>That window can't be recorded. Try again.</key>
+	<string>Impossible d’enregistrer cette fenêtre. Réessayez.</string>
 	<key>That window closed before recording could start.</key>
 	<string>La fenêtre s’est fermée avant le début de l’enregistrement.</string>
 	<key>The camera couldn't start.</key>

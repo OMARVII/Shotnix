@@ -277,6 +277,42 @@ final class CaptureFreezeTests: XCTestCase {
         }
     }
 
+    /// The hint offers Tab, and another app may have the keyboard while the
+    /// selection is up. The key can't be taken twice, so failing to take it
+    /// here means the selection holds it.
+    func testPickingAWindowToRecordHoldsTabWhicheverAppHasTheKeyboard() async throws {
+        func tabIsFree() -> Bool {
+            guard let hotKey = TemporaryHotKey(keyCode: UInt32(kVK_Tab), action: {}) else { return false }
+            hotKey.unregister()
+            return true
+        }
+        try XCTSkipUnless(tabIsFree(), "another app holds Tab")
+        for forRecording in [true, false] {
+            let selection = AreaSelectionWindow(mode: .window, forRecording: forRecording) { _, _ in }
+            self.selection = selection
+            await selection.prepareAndShow(engine: engine)
+            XCTAssertEqual(tabIsFree(), !forRecording, "Tab is only the recording's")
+            selection.cancel()
+            XCTAssertTrue(tabIsFree(), "Tab is everyone's again")
+        }
+    }
+
+    func testTabInTheWindowListGoesBackToPointingOncePerPress() throws {
+        var backs = 0
+        let list = RecordingWindowChooserWindow(choices: [], selectHandler: { _ in }, closeHandler: {}, pointHandler: { backs += 1 })
+        list.show()
+        defer { list.closeChooser() }
+        func pressTab(_ modifiers: NSEvent.ModifierFlags = [], held: Bool = false) throws {
+            NSApp.sendEvent(try XCTUnwrap(NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: modifiers, timestamp: 0, windowNumber: list.windowNumber, context: nil, characters: "\t", charactersIgnoringModifiers: "\t", isARepeat: held, keyCode: UInt16(kVK_Tab))))
+        }
+        try pressTab(held: true)
+        XCTAssertEqual(backs, 0, "still held from opening the list")
+        try pressTab(.shift)
+        XCTAssertEqual(backs, 0, "⇧Tab moves through the list")
+        try pressTab()
+        XCTAssertEqual(backs, 1)
+    }
+
     func testAStillThatTakesTooLongDoesNotHoldTheCrosshair() async throws {
         AreaSelectionWindow.freezeDeadline = 0.15
         let selection = makeSelection(freezes: true, delay: 1.2)

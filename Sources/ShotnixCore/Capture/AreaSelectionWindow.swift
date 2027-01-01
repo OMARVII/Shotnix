@@ -65,8 +65,16 @@ final class AreaSelectionWindow: NSObject {
     /// Otherwise the app the user was in gets it back as the overlay closes.
     private let leadsToAnotherWindow: Bool
 
-    init(mode: SelectionMode, freezesScreen: Bool = false, openWindows: [OpenMenus.Window]? = nil, leadsToAnotherWindow: Bool = false, completion: @escaping Completion) {
+    /// In `.window` mode: the window is picked for a recording, not a shot.
+    private let forRecording: Bool
+
+    /// Picking for a recording: Tab was pressed to pick from the list
+    /// instead. Set just before the completion fires, without a selection.
+    private(set) var wantsWindowList = false
+
+    init(mode: SelectionMode, freezesScreen: Bool = false, openWindows: [OpenMenus.Window]? = nil, leadsToAnotherWindow: Bool = false, forRecording: Bool = false, completion: @escaping Completion) {
         self.mode = mode
+        self.forRecording = forRecording
         openPanels = mode == .window ? OpenMenus.openOnes(in: openWindows ?? []) : []
         self.openWindows = openPanels.isEmpty ? nil : openWindows
         openGroups = OpenMenus.groups(of: openPanels, in: self.openWindows ?? [])
@@ -78,6 +86,8 @@ final class AreaSelectionWindow: NSObject {
 
     private var keyMonitor: Any?
     private var escapeHotKey: TemporaryHotKey?
+    private var windowListHotKey: TemporaryHotKey?
+    private var spaceObserver: NSObjectProtocol?
 
     /// Whether the displays are shown as stills (for tests).
     var showsFrozenScreens: [Bool] { overlays.map(\.showsFrozenScreen) }
@@ -169,7 +179,7 @@ final class AreaSelectionWindow: NSObject {
         let pickable = openWindows.map { windows in icons + windows.filter { $0.layer == 0 || openPanels.contains($0) } }
         for (index, screen) in screens.enumerated() {
             let still = stills.indices.contains(index) ? stills[index] : nil
-            let overlay = SelectionOverlayWindow(screen: screen, mode: mode, frozenImage: still?.image, freezes: freezesScreen, openWindows: pickable, openGroups: openGroups)
+            let overlay = SelectionOverlayWindow(screen: screen, mode: mode, frozenImage: still?.image, freezes: freezesScreen, openWindows: pickable, openGroups: openGroups, forRecording: forRecording)
             overlay.selectionHandler = { [weak self] rect, windowID in
                 guard let self else { return }
                 let group = self.openGroups.first { $0.target.id == windowID }
@@ -217,11 +227,28 @@ final class AreaSelectionWindow: NSObject {
         // Mission Control, a Space switch or ⌘Tab hands the keyboard to another
         // app with the overlays still up: only a hot key hears Esc then.
         escapeHotKey = TemporaryHotKey(keyCode: UInt32(kVK_Escape)) { [weak self] in self?.cancel() }
+        if forRecording {
+            windowListHotKey = TemporaryHotKey(keyCode: UInt32(kVK_Tab)) { [weak self] in self?.showWindowList() }
+        }
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             // A monitor that outlives its selection must never eat Esc.
             guard let self else { return event }
             if event.keyCode == 53 { self.cancel(); return nil }
+            if event.keyCode == 48, self.forRecording {
+                if !event.isARepeat { self.showWindowList() }
+                return nil
+            }
             return event
+        }
+
+        // The overlays stay up on every Space, so a window on another one is
+        // picked by switching there: highlight what's under the pointer now.
+        if mode == .window {
+            spaceObserver = NSWorkspace.shared.notificationCenter.addObserver(
+                forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil, queue: .main
+            ) { [weak self] _ in
+                MainActor.assumeIsolated { self?.pointAtWindowUnderMouse() }
+            }
         }
 
         NSCursor.crosshair.push()
@@ -248,6 +275,11 @@ final class AreaSelectionWindow: NSObject {
             }
         }
         return CaptureEngine.composite(pictures)
+    }
+
+    /// Highlights what's under the pointer now, without waiting for it to move.
+    func pointAtWindowUnderMouse() {
+        overlays.forEach { $0.pointAtWindowUnderMouse() }
     }
 
     private func focusFirstOverlay() {
@@ -284,10 +316,19 @@ final class AreaSelectionWindow: NSObject {
         }
     }
 
+    private func showWindowList() {
+        wantsWindowList = true
+        cancel(more: true)
+    }
+
     func cancel() {
+        cancel(more: false)
+    }
+
+    private func cancel(more: Bool) {
         // Only a selection that got as far as its overlays pushed a cursor.
         if !overlays.isEmpty { NSCursor.pop() }
-        tearDown(more: false)
+        tearDown(more: more)
         guard let screen = NSScreen.main ?? NSScreen.screens.first else { return }
         completion(nil, screen)
     }
@@ -296,7 +337,10 @@ final class AreaSelectionWindow: NSObject {
         isOver = true
         escapeHotKey?.unregister()
         escapeHotKey = nil
+        windowListHotKey?.unregister()
+        windowListHotKey = nil
         if let m = keyMonitor { NSEvent.removeMonitor(m); keyMonitor = nil }
+        if let observer = spaceObserver { NSWorkspace.shared.notificationCenter.removeObserver(observer); spaceObserver = nil }
         // Before the overlays go: with them gone and Shotnix still the
         // active app, macOS would bring an editor left open in the
         // background in front of what's being captured.
@@ -365,10 +409,10 @@ private final class SelectionOverlayWindow: NSWindow {
     private let targetScreen: NSScreen
     private let mode: SelectionMode
 
-    init(screen: NSScreen, mode: SelectionMode, frozenImage: CGImage?, freezes: Bool, openWindows: [OpenMenus.Window]?, openGroups: [OpenMenus.Group]) {
+    init(screen: NSScreen, mode: SelectionMode, frozenImage: CGImage?, freezes: Bool, openWindows: [OpenMenus.Window]?, openGroups: [OpenMenus.Group], forRecording: Bool) {
         self.targetScreen = screen
         self.mode = mode
-        self.overlayView = SelectionOverlayView(mode: mode, frozenImage: frozenImage, openWindows: openWindows, openGroups: openGroups)
+        self.overlayView = SelectionOverlayView(mode: mode, frozenImage: frozenImage, openWindows: openWindows, openGroups: openGroups, forRecording: forRecording)
         super.init(
             contentRect: screen.frame,
             styleMask: [.borderless],
@@ -413,6 +457,8 @@ private final class SelectionOverlayWindow: NSWindow {
         overlayView.primeInitialMouseState()
         invalidateCursorRects(for: overlayView)
     }
+
+    func pointAtWindowUnderMouse() { overlayView.pointAtWindowUnderMouse() }
 
     /// The loupe's pixel source arrives asynchronously after the overlay is
     /// already on screen — swap it in and repaint if the loupe is visible.
@@ -470,6 +516,8 @@ final class SelectionOverlayView: NSView {
     var captureImmediately = Settings.captureImmediatelyAfterSelecting
 
     private let mode: SelectionMode
+    /// Window mode: the window is picked for a recording.
+    private let forRecording: Bool
     private(set) var stage: Stage = .idle
     private var startPoint: NSPoint?
     private(set) var currentRect: NSRect = .zero
@@ -481,7 +529,7 @@ final class SelectionOverlayView: NSView {
     private var highlightedWindowRect: NSRect?
     private var highlightedWindowID: CGWindowID?
     private var trackingArea: NSTrackingArea?
-    private var cachedWindows: [(rect: NSRect, windowID: CGWindowID)] = []
+    private var cachedWindows: [PickableWindow] = []
     private var lastWindowListRefresh: TimeInterval = 0
     /// The windows to pick from on the still, when the screen is frozen (window mode).
     private let openWindows: [OpenMenus.Window]?
@@ -514,10 +562,11 @@ final class SelectionOverlayView: NSView {
     private static let handleSize: CGFloat = 9
     private static let handleHitRadius: CGFloat = 10
 
-    init(mode: SelectionMode, frozenImage: CGImage?, openWindows: [OpenMenus.Window]? = nil, openGroups: [OpenMenus.Group] = []) {
+    init(mode: SelectionMode, frozenImage: CGImage?, openWindows: [OpenMenus.Window]? = nil, openGroups: [OpenMenus.Group] = [], forRecording: Bool = false) {
         self.mode = mode
         self.openWindows = openWindows
         self.openGroups = openGroups
+        self.forRecording = forRecording
         self.frozenImage = frozenImage
         super.init(frame: .zero)
         wantsLayer = true
@@ -525,7 +574,7 @@ final class SelectionOverlayView: NSView {
         updateTrackingArea()
         setAccessibilityElement(true)
         setAccessibilityRole(.layoutArea)
-        setAccessibilityLabel(mode == .window ? L("Window capture") : L("Screenshot selection"))
+        setAccessibilityLabel(mode == .window ? (forRecording ? L("Record Window") : L("Window capture")) : L("Screenshot selection"))
         setAccessibilityHelp(hintText)
     }
     required init?(coder: NSCoder) { fatalError() }
@@ -589,6 +638,16 @@ final class SelectionOverlayView: NSView {
         } else {
             pointAtWindow(under: viewPoint)
         }
+    }
+
+    /// The windows under the pointer changed without it moving.
+    func pointAtWindowUnderMouse() {
+        lastWindowListRefresh = 0
+        let previous = highlightedWindowRect
+        highlightedWindowRect = nil
+        highlightedWindowID = nil
+        invalidateWindowHighlight(from: previous, to: nil)
+        primeInitialMouseState()
     }
 
     private func updateTrackingArea() {
@@ -692,6 +751,9 @@ final class SelectionOverlayView: NSView {
     /// Says what a release will do — and how to get the other behavior.
     var hintText: String {
         if mode == .window {
+            if forRecording {
+                return L("Click a window to record it  ·  Switch desktops to reach others  ·  Tab shows a list  ·  Esc cancels")
+            }
             return L("Click a window to capture it  ·  Esc cancels")
         }
         switch stage {
@@ -1554,11 +1616,12 @@ final class SelectionOverlayView: NSView {
         let screenPoint = win.convertToScreen(NSRect(origin: point, size: .zero)).origin
         refreshWindowRectsIfNeeded()
         for cached in cachedWindows where cached.rect.contains(screenPoint) {
-            if let group = openGroups.first(where: { $0.target.id == cached.windowID }) {
-                return (group.parts.map(viewRect).reduce(.null) { $0.union($1) }, cached.windowID)
+            guard let windowID = cached.windowID else { return nil }
+            if let group = openGroups.first(where: { $0.target.id == windowID }) {
+                return (group.parts.map(viewRect).reduce(.null) { $0.union($1) }, windowID)
             }
             let viewOrigin = win.convertFromScreen(NSRect(origin: cached.rect.origin, size: .zero)).origin
-            return (NSRect(origin: viewOrigin, size: cached.rect.size), cached.windowID)
+            return (NSRect(origin: viewOrigin, size: cached.rect.size), windowID)
         }
         return nil
     }
@@ -1573,7 +1636,25 @@ final class SelectionOverlayView: NSView {
         guard now - lastWindowListRefresh > 0.15 else { return }
         lastWindowListRefresh = now
         let windows = openWindows ?? OpenMenus.onScreenWindows().filter { $0.layer == 0 }
-        cachedWindows = windows.map { (rect: ScreenCoordinates.appKitRect(fromCG: $0.bounds), windowID: $0.id) }
+        cachedWindows = Self.pickableWindows(in: windows, forRecording: forRecording)
+    }
+
+    /// A window the pointer can be over. Without an ID it can't be picked,
+    /// but still covers what's behind it.
+    typealias PickableWindow = (rect: NSRect, windowID: CGWindowID?)
+
+    /// Front to back. A recording leaves out windows too small to record,
+    /// and Shotnix's own can't be picked for one.
+    static func pickableWindows(
+        in windows: [OpenMenus.Window],
+        forRecording: Bool,
+        ownProcessID: pid_t = ProcessInfo.processInfo.processIdentifier
+    ) -> [PickableWindow] {
+        windows.compactMap { window in
+            if forRecording, !CaptureEngine.isRecordableWindowSize(window.bounds.size) { return nil }
+            let isBlocked = forRecording && window.ownerPID == ownProcessID
+            return (rect: ScreenCoordinates.appKitRect(fromCG: window.bounds), windowID: isBlocked ? nil : window.id)
+        }
     }
 
 }

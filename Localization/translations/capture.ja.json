@@ -116,6 +116,12 @@
   "Click a window to capture it  ·  Esc cancels" : {
     "ja" : "ウインドウをクリックして取り込む  ·  Escキーでキャンセル"
   },
+  "Click a window to record it  ·  Switch desktops to reach others  ·  Tab shows a list  ·  Esc cancels" : {
+    "ja" : "ウインドウをクリックして収録  ·  デスクトップを切り替えて他のウインドウを選択  ·  Tabキーでリストを表示  ·  Escキーでキャンセル"
+  },
+  "That window can't be recorded. Try again." : {
+    "ja" : "このウインドウは収録できません。もう一度お試しください。"
+  },
   "Click or press Esc to cancel" : {
     "ja" : "クリックするかEscキーを押してキャンセル"
   },
@@ -587,8 +593,8 @@
   "Security" : {
     "ja" : "セキュリティ"
   },
-  "Select a window to record without blocking other apps" : {
-    "ja" : "収録するウインドウを選択します。ほかのアプリはそのまま使えます。"
+  "Select a window to record without blocking other apps  ·  Tab goes back to pointing at one" : {
+    "ja" : "収録するウインドウを選択します。ほかのアプリはそのまま使えます。  ·  Tabキーでポインタでの選択に戻る"
   },
   "Select which display to record fullscreen" : {
     "ja" : "画面全体を収録するディスプレイを選択します"

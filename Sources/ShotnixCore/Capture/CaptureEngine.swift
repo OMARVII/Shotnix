@@ -441,17 +441,56 @@ final class CaptureEngine {
         await areaSelectionWindow?.prepareAndShow(engine: self)
     }
 
+    /// Picks the window by pointing at it, like Capture Window. Tab opens
+    /// the list instead.
     func startWindowRecording() async {
-        let started = CFAbsoluteTimeGetCurrent()
         guard PermissionsManager.hasScreenRecordingPermission else {
             PermissionsManager.showPermissionDeniedAlert(); return
         }
         guard canBeginRecordingSetup() else { return }
         RecordingFocus.noteSetupStarted()
 
+        recordingSelectionActive = true
+        areaSelectionWindow = AreaSelectionWindow(mode: .window, leadsToAnotherWindow: true, forRecording: true) { [weak self] rect, screen in
+            guard let self else { return }
+            let windowID = self.areaSelectionWindow?.selectedWindowID
+            let wantsList = self.areaSelectionWindow?.wantsWindowList == true
+            self.areaSelectionWindow = nil
+            guard wantsList || (rect != nil && windowID != nil) else {
+                self.recordingSelectionActive = false
+                return
+            }
+            Task {
+                if let rect, let windowID {
+                    await self.showRecordingControls(windowID: windowID, rect: rect, on: screen)
+                } else {
+                    await self.showRecordingWindowList()
+                }
+                self.recordingSelectionActive = false
+            }
+        }
+        await areaSelectionWindow?.prepareAndShow(engine: self)
+    }
+
+    /// The controls for the window clicked. `recordingSelectionActive` goes
+    /// off when the setup is cancelled while the window is looked up.
+    private func showRecordingControls(windowID: CGWindowID, rect: CGRect, on screen: NSScreen) async {
+        let content = try? await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
+        guard recordingSelectionActive else { return }
+        guard let window = content?.windows.first(where: { $0.windowID == windowID }) else {
+            CaptureFocus.finish()
+            ToastWindow.show(message: L("That window can't be recorded. Try again."))
+            return
+        }
+        showRecordingControls(rect: rect, on: screen, target: .window, selectedWindow: window)
+    }
+
+    private func showRecordingWindowList() async {
+        let started = CFAbsoluteTimeGetCurrent()
         do {
             let content = try await SCShareableContent.excludingDesktopWindows(true, onScreenWindowsOnly: true)
             let choices = await recordingWindowChoices(from: content.windows)
+            guard recordingSelectionActive else { return }
             guard !choices.isEmpty else {
                 ToastWindow.show(message: L("No recordable windows found"))
                 return
@@ -471,7 +510,8 @@ final class CaptureEngine {
                 },
                 closeHandler: { [weak self] in
                     self?.recordingWindowChooserWindow = nil
-                }
+                },
+                pointHandler: { [weak self] in self?.leaveWindowListToPoint() }
             )
             recordingWindowChooserWindow = chooser
             chooser.show()
@@ -479,6 +519,21 @@ final class CaptureEngine {
         } catch {
             ToastWindow.show(message: L("Could not list windows. Check permissions."))
             print("[Shotnix] Window picker failed: \(error)")
+        }
+    }
+
+    /// Tab in the list: back to picking by pointing. The list closes once the
+    /// selection has the keyboard, so no window of Shotnix's comes forward.
+    private func leaveWindowListToPoint() {
+        guard let chooser = recordingWindowChooserWindow else { return }
+        recordingWindowChooserWindow = nil
+        Task {
+            await startWindowRecording()
+            guard let selection = areaSelectionWindow, selection.isShowingOverlays else {
+                return chooser.closeChooser()
+            }
+            chooser.makeWayForSelection()
+            selection.pointAtWindowUnderMouse()
         }
     }
 
@@ -642,10 +697,12 @@ final class CaptureEngine {
         value.isMultiple(of: 2) ? value : value + 1
     }
 
+    nonisolated static func isRecordableWindowSize(_ size: CGSize) -> Bool {
+        size.width >= 160 && size.height >= 120 && size.width / max(size.height, 1) <= 10
+    }
+
     nonisolated private static func isRecordableWindowCandidate(_ window: SCWindow) -> Bool {
-        guard window.frame.width >= 160, window.frame.height >= 120 else { return false }
-        let aspectRatio = window.frame.width / max(window.frame.height, 1)
-        guard aspectRatio <= 10 else { return false }
+        guard isRecordableWindowSize(window.frame.size) else { return false }
 
         let title = (window.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
         let appName = window.owningApplication?.applicationName.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -1482,13 +1539,15 @@ final class RecordingWindowChooserWindow: NSWindow {
     private let choices: [RecordingWindowChoice]
     private let selectHandler: (RecordingWindowChoice) -> Void
     private let closeHandler: () -> Void
+    private let pointHandler: () -> Void
     private var keyMonitor: Any?
     private var didClose = false
 
-    init(choices: [RecordingWindowChoice], selectHandler: @escaping (RecordingWindowChoice) -> Void, closeHandler: @escaping () -> Void) {
+    init(choices: [RecordingWindowChoice], selectHandler: @escaping (RecordingWindowChoice) -> Void, closeHandler: @escaping () -> Void, pointHandler: @escaping () -> Void = {}) {
         self.choices = choices
         self.selectHandler = selectHandler
         self.closeHandler = closeHandler
+        self.pointHandler = pointHandler
         super.init(contentRect: NSRect(x: 0, y: 0, width: Self.panelWidth, height: Self.panelHeight), styleMask: [.borderless], backing: .buffered, defer: false)
         staysDark()
 
@@ -1561,7 +1620,7 @@ final class RecordingWindowChooserWindow: NSWindow {
         panel.addSubview(title)
 
         // Runs under the close button's row, so it can take the panel's width.
-        let subtitle = label(L("Select a window to record without blocking other apps"), size: 10.5, weight: .semibold, color: NSColor.white.withAlphaComponent(0.48))
+        let subtitle = label(L("Select a window to record without blocking other apps  ·  Tab goes back to pointing at one"), size: 10.5, weight: .semibold, color: NSColor.white.withAlphaComponent(0.48))
         subtitle.frame = NSRect(x: 24, y: frame.height - 63, width: max(360, frame.width - 48), height: 14)
         panel.addSubview(subtitle)
 
@@ -1612,6 +1671,12 @@ final class RecordingWindowChooserWindow: NSWindow {
                 self.closeChooser()
                 return nil
             }
+            // ⇧Tab still moves through the list with keyboard navigation on.
+            if event.keyCode == 48, !event.modifierFlags.contains(.shift) {
+                // Held since it opened the list: only a new press goes back.
+                if !event.isARepeat { self.pointHandler() }
+                return nil
+            }
             return event
         }
     }
@@ -1620,7 +1685,12 @@ final class RecordingWindowChooserWindow: NSWindow {
         closeChooser(notify: true)
     }
 
-    private func closeChooser(notify: Bool = true) {
+    /// The selection took over: Shotnix stays in front for it.
+    func makeWayForSelection() {
+        closeChooser(notify: false, staysInFront: true)
+    }
+
+    private func closeChooser(notify: Bool, staysInFront: Bool = false) {
         guard !didClose else { return }
         didClose = true
         if let keyMonitor {
@@ -1630,7 +1700,7 @@ final class RecordingWindowChooserWindow: NSWindow {
         orderOut(nil)
         Self.openWindows.removeAll { $0 === self }
         if notify { closeHandler() }
-        if Self.openWindows.isEmpty {
+        if Self.openWindows.isEmpty, !staysInFront {
             NSApp.restoreBackgroundOnlyActivationPolicyIfNeeded()
         }
     }

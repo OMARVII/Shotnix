@@ -646,6 +646,8 @@
 	<string>点按</string>
 	<key>Click a window to capture it  ·  Esc cancels</key>
 	<string>点按窗口以捕捉  ·  按 Esc 键取消</string>
+	<key>Click a window to record it  ·  Switch desktops to reach others  ·  Tab shows a list  ·  Esc cancels</key>
+	<string>点按窗口以录制  ·  切换桌面以选择其他窗口  ·  按 Tab 键显示列表  ·  按 Esc 键取消</string>
 	<key>Click a zoom</key>
 	<string>点按缩放</string>
 	<key>Click an annotation to edit it</key>
@@ -2700,8 +2702,8 @@
 	<string>选择一个片段，或按住 ⇧ 拖移时间线，即可单独设置这一部分的音量或将其静音。片段还可以设置淡入淡出。</string>
 	<key>Select a part to cut, or to change its speed or sound</key>
 	<string>选择一部分来剪掉，或更改它的速度或声音</string>
-	<key>Select a window to record without blocking other apps</key>
-	<string>选择要录制的窗口，不影响其他 App 的使用</string>
+	<key>Select a window to record without blocking other apps  ·  Tab goes back to pointing at one</key>
+	<string>选择要录制的窗口，不影响其他 App 的使用  ·  按 Tab 键返回指针选择</string>
 	<key>Select previous / next item</key>
 	<string>选择上一个/下一个项目</string>
 	<key>Select several items</key>
@@ -3102,6 +3104,8 @@ Please enable it in System Settings → Privacy &amp; Security → Screen &amp; 
 	<string>时间线的这部分只有标题卡。请在范围中包含视频的一部分，然后重新导出。</string>
 	<key>That video is empty</key>
 	<string>该视频为空</string>
+	<key>That window can't be recorded. Try again.</key>
+	<string>无法录制此窗口。请重试。</string>
 	<key>That window closed before recording could start.</key>
 	<string>窗口在录制开始前已关闭。</string>
 	<key>The camera couldn't start.</key>
