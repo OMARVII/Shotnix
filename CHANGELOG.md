@@ -8,6 +8,9 @@
 ### Changed
 - **Record Window picks a window by pointing at it.** It used to open a list of the windows on the current desktop. Now it works like Capture Window: the window under the pointer lights up, and a click takes you to the recording controls. To record a window on another desktop, switch to it while you pick. Press Tab for the list, and Tab again to go back to pointing. Capture Window also highlights the right window as soon as you switch desktops. Thanks to Edson Boldrini, who built it.
 
+### Fixed
+- **The list of windows opens at the top.** With more windows than fit, Record Window's list opened scrolled to the last ones. It now starts with the first. Each row also leads with the window's name, which sat at the bottom, and a scroll bar that always shows no longer covers the edge.
+
 ## [0.40.0-beta] - 2026-12-28
 
 ### Added

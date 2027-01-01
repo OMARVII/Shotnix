@@ -1641,14 +1641,19 @@ final class RecordingWindowChooserWindow: NSWindow {
         let documentHeight = max(scrollFrame.height, CGFloat(choices.count) * rowHeight)
         let document = NSView(frame: NSRect(x: 0, y: 0, width: scrollFrame.width, height: documentHeight))
         scroll.documentView = document
+        // Narrower where the scroll bar always shows, so it doesn't cover the rows.
+        scroll.tile()
+        let rowWidth = min(scrollFrame.width - 8, scroll.contentSize.width)
 
         for (index, choice) in choices.enumerated() {
             let y = documentHeight - CGFloat(index + 1) * rowHeight
-            let button = RecordingWindowChoiceButton(frame: NSRect(x: 0, y: y + 6, width: scrollFrame.width - 8, height: rowHeight - 12), choice: choice)
+            let button = RecordingWindowChoiceButton(frame: NSRect(x: 0, y: y + 6, width: rowWidth, height: rowHeight - 12), choice: choice)
             button.target = self
             button.action = #selector(windowChosen(_:))
             document.addSubview(button)
         }
+        // The first window is at the top, and a scroll view starts at the bottom.
+        document.scroll(NSPoint(x: 0, y: documentHeight - scrollFrame.height))
     }
 
     private func label(_ text: String, size: CGFloat, weight: NSFont.Weight, color: NSColor) -> NSTextField {
@@ -1723,6 +1728,9 @@ private final class RecordingWindowChoiceButton: NSButton {
     private let idleBackground = NSColor.white.withAlphaComponent(0.074)
     private let pressedBackground = NSColor.white.withAlphaComponent(0.125)
 
+    /// A button counts from the top, which put the window's name last.
+    override var isFlipped: Bool { false }
+
     init(frame: NSRect, choice: RecordingWindowChoice) {
         self.choice = choice
         super.init(frame: frame)
@@ -1763,7 +1771,7 @@ private final class RecordingWindowChoiceButton: NSButton {
         description.font = .systemFont(ofSize: 11, weight: .medium)
         description.textColor = NSColor.white.withAlphaComponent(0.42)
         description.lineBreakMode = .byTruncatingTail
-        description.frame = NSRect(x: 214, y: 48, width: frame.width - 358, height: 15)
+        description.frame = NSRect(x: 214, y: 48, width: frame.width - 350, height: 15)
         addSubview(description)
 
         let sizePill = RecordingWindowPillLabel(text: choice.pixelSizeText)

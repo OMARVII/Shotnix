@@ -134,6 +134,39 @@ final class ScreenshotWindowListTests: XCTestCase {
         return window
     }
 
+    func testTheRecordWindowListOpensAtItsFirstWindow() async throws {
+        let screen = try XCTUnwrap(NSScreen.screens.last)
+        let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
+        let window = try XCTUnwrap(content.windows.first)
+        // More than the list shows at once.
+        let choices = (1...9).map { RecordingWindowChoice(window: window, appName: "App \($0)", title: "Window \($0)", frame: window.frame, screen: screen, previewRect: window.frame, previewImage: nil, appIcon: nil) }
+        let list = RecordingWindowChooserWindow(choices: choices, selectHandler: { _ in }, closeHandler: {})
+        defer { list.closeChooser() }
+        list.show()
+
+        func scrollView(in view: NSView) -> NSScrollView? {
+            view as? NSScrollView ?? view.subviews.lazy.compactMap(scrollView).first
+        }
+        func texts(in view: NSView) -> [String] {
+            ((view as? NSTextField).map { [$0.stringValue] } ?? []) + view.subviews.flatMap(texts)
+        }
+        let scroll = try XCTUnwrap(list.contentView.flatMap(scrollView))
+        let document = try XCTUnwrap(scroll.documentView)
+        let visible = scroll.documentVisibleRect
+        XCTAssertGreaterThan(document.frame.height, visible.height, "the list scrolls")
+        let first = try XCTUnwrap(document.subviews.first { texts(in: $0).contains("Window 1") })
+        let last = try XCTUnwrap(document.subviews.first { texts(in: $0).contains("Window 9") })
+        XCTAssertTrue(visible.contains(first.frame), "the first window is in view, all of it: \(first.frame) in \(visible)")
+        XCTAssertFalse(visible.intersects(last.frame), "the last one is further down")
+
+        // In a row the name comes first, above the app and the size.
+        func middle(of text: String) throws -> CGFloat {
+            let field = try XCTUnwrap(first.subviews.first { texts(in: $0).contains(text) })
+            return field.convert(field.bounds, to: nil).midY
+        }
+        XCTAssertGreaterThan(try middle(of: "Window 1"), try middle(of: L("Preview the target, then continue to recording controls.")))
+    }
+
     /// Until ScreenCaptureKit lists `windows` on screen (a few dozen ms).
     private func waitUntilListed(_ windows: [NSWindow]) async throws {
         let ids = Set(windows.compactMap { CGWindowID(exactly: $0.windowNumber) })
