@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [0.41.0-beta] - 2027-01-01
 
 ### Added
 - **Show every key you press, not only shortcuts.** Turn on Show all keys in Settings > Recording (or right-click the ⌘ button in the recording bar) before you record, and what you type appears in the video too: a line fills in as you type, Backspace corrects it, and single keys and arrows show as keycaps. The keys stay in place and readable when the video zooms in. It's off unless you turn it on, because the text is kept with the recording on your Mac. Password fields are left out. In the editor you can hide one line, or all typed text and keep the shortcuts.

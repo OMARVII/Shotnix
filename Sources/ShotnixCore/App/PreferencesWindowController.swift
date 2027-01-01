@@ -1237,7 +1237,7 @@ struct RecordingSettingsView: View {
 }
 
 struct AboutSettingsView: View {
-    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.40.0"
+    let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.41.0"
     
     var body: some View {
         PreferencesPane {
@@ -1281,6 +1281,10 @@ struct AboutSettingsView: View {
                 ScrollView {
                     // The release notes stay in English (l10n-ignore); everything around them is localized.
                     Text(verbatim: """
+                    Version 0.41.0
+                    • Show all keys: what you type appears in your videos too, not only shortcuts
+                    • Record Window picks a window by pointing at it, and Tab opens the list
+
                     Version 0.40.0
                     • Export Several Videos can edit recordings you never opened, with your look, zooms and captions
                     • Change your look, export again, and those edits follow it
